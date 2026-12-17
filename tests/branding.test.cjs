@@ -41,6 +41,7 @@ test('signed-in styling is staged with a transparent dark-mode mark', () => {
 
 test('interactive login has a compact ASCII CeylonWRT banner', () => {
   const banner = read('files/etc/banner').replaceAll(String.fromCharCode(13), '');
+  assert.ok(banner.includes('| |_| |_|'));
   assert.match(banner, /CeylonWRT \| Home LTE Edition/);
   assert.match(banner, /[_\\/|]/);
   assert.ok([...banner].every(char => char === '\n' || (char.charCodeAt(0) >= 32 && char.charCodeAt(0) <= 126)));
