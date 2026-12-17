@@ -1,0 +1,32 @@
+# TechDisk WRT - Executable File Mode Manifest (0755 on Linux / Git 100755)
+# Used to enforce Windows-to-Linux executable permissions during Phase C commit,
+# CI staging (scripts/apply-patches.sh), and post-build SquashFS verification.
+
+# Host build & QA scripts
+scripts/validate-env.sh
+scripts/fetch-openwrt.sh
+scripts/build-sdk-packages.sh
+scripts/prepare-packages.sh
+scripts/apply-patches.sh
+scripts/build-firmware.sh
+scripts/validate-firmware.sh
+scripts/generate-manifest.sh
+scripts/security-audit.sh
+scripts/clean.sh
+tests/static-qa.sh
+
+# Clean-room package runtime binary
+packages/techdisk-lte-band-manager/files/usr/bin/modemband.sh
+
+# Router runtime scripts (staged into /rom with 0755)
+files/usr/sbin/modemband-restore
+files/usr/sbin/modem-watchdog
+files/usr/sbin/modem-leds-monitor
+files/usr/sbin/wifi-led-monitor
+files/etc/init.d/modemband-restore
+files/etc/init.d/modem-watchdog
+files/etc/init.d/modem-leds
+files/etc/init.d/wifi-led
+files/etc/hotplug.d/tty/95-modemband-restore
+files/etc/uci-defaults/99-techdisk-defaults
+files/usr/share/modemband/17824055

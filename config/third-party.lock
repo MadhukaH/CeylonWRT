@@ -1,0 +1,57 @@
+# TechDisk WRT - Pinned Third-Party & SDK Source Lockfile
+# All external inputs are pinned to exact release tags, commits, and SHA-256 digests.
+# Zero floating branches. Zero private repositories. Zero authentication tokens.
+# Note: obsy/modemband has been replaced by our clean-room GPL-2.0-only
+# packages/techdisk-lte-band-manager (PROVIDES:=modemband) to ensure 100%
+# unambiguous open-source redistribution compliance.
+
+# ------------------------------------------------------------
+# 1. Native APK Upstream Releases (Verified SHA-256)
+# ------------------------------------------------------------
+
+# jerrykuku/luci-theme-argon v3.2.2 (Apache-2.0 / MIT)
+ARGON_VERSION="3.2.2"
+ARGON_TAG="v3.2.2"
+ARGON_COMMIT="490a6d323a5a2dcae459ef9a4436c6eceeba8b11"
+ARGON_THEME_APK="luci-theme-argon-3.2.2-r1.apk"
+ARGON_THEME_URL="https://github.com/jerrykuku/luci-theme-argon/releases/download/v3.2.2/luci-theme-argon-3.2.2-r1.apk"
+ARGON_THEME_SHA256="acd55dc750842c408e707972c5bf5d7680122898f1a03028eecd95f169478dbc"
+ARGON_CONFIG_APK="luci-app-argon-config-3.2.2-r1.apk"
+ARGON_CONFIG_URL="https://github.com/jerrykuku/luci-theme-argon/releases/download/v3.2.2/luci-app-argon-config-3.2.2-r1.apk"
+ARGON_CONFIG_SHA256="2a3a2274c4c48b34b5d0df086fe3dd76a8b924f56eec92da8f3686c803ae5bc5"
+
+# 4IceG/Modem-extras-apk pinned commit (signed with IceG-apkpub.pem)
+ICEG_APK_REPO_COMMIT="2e49ffffb6649f1b66d7a2d74161a375eec89e0d"
+ICEG_APK_BASE_URL="https://raw.githubusercontent.com/4IceG/Modem-extras-apk/${ICEG_APK_REPO_COMMIT}/myapk"
+
+ICEG_APK_PUBKEY_FILE="IceG-apkpub.pem"
+ICEG_APK_PUBKEY_URL="${ICEG_APK_BASE_URL}/IceG-apkpub.pem"
+ICEG_APK_PUBKEY_SHA256="76ee77d09474b09743d12ada75200746fa3028204e9537451c0b6bbac001a5c9"
+
+THREEGINFO_APK="luci-app-3ginfo-lite-1.0.77-r20260215.apk"
+THREEGINFO_URL="${ICEG_APK_BASE_URL}/${THREEGINFO_APK}"
+THREEGINFO_SHA256="556f4e24da5a3d3b2cdc0efec65334ee35eab6d4e142d2b211a0b68931c21296"
+THREEGINFO_SRC_REPO="https://github.com/4IceG/luci-app-3ginfo-lite"
+THREEGINFO_SRC_COMMIT="060026c1c7f25876e930638ab82f4e8fa85112f4"
+
+LUCI_MODEMBAND_APK="luci-app-modemband-1.0.32-r20260508.apk"
+LUCI_MODEMBAND_URL="${ICEG_APK_BASE_URL}/${LUCI_MODEMBAND_APK}"
+LUCI_MODEMBAND_SHA256="af86131366e3ccb34570d4c494b7f388acbaf1809d629216235d507486627797"
+LUCI_MODEMBAND_SRC_REPO="https://github.com/4IceG/luci-app-modemband"
+LUCI_MODEMBAND_SRC_COMMIT="9d2477269726be7b40f4b9f526f1ca25c6b748ff"
+
+# ------------------------------------------------------------
+# 2. SDK-Built Native APK Sources (Pinned Git Commits)
+# ------------------------------------------------------------
+
+# 4IceG/luci-app-atcommands (GPL-3.0-only; not present in Modem-extras-apk)
+ATCOMMANDS_SRC_REPO="https://github.com/4IceG/luci-app-atcommands.git"
+ATCOMMANDS_SRC_COMMIT="5bc400c523c9331b19761d3ef95624e244161eb3"
+ATCOMMANDS_PKG_VERSION="1.0.9"
+
+# Official openwrt/packages openwrt-25.12 branch pinned commit for collectd 5.12.3
+# Built via matching 25.12.6 SDK without broken collectd-mod-mqtt
+OPENWRT_PACKAGES_REPO="https://github.com/openwrt/packages.git"
+OPENWRT_PACKAGES_COMMIT="eea195a6e57b8a2558d287c54f43dc0e1bbd8092"
+COLLECTD_VERSION="5.12.3"
+COLLECTD_SOURCE_SHA256="1a5afdcbece746da4818aae4cb7c7b08d28daf8703b8b41e4b80be69b883d419"

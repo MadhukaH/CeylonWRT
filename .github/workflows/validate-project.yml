@@ -1,0 +1,46 @@
+name: Validate Project
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-qa:
+    name: Static QA & Lint
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install lightweight linters
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends jq shellcheck python3-yaml
+
+      - name: Validate YAML workflows and issue templates
+        run: |
+          python3 - <<'PY'
+          import pathlib, yaml
+          for p in sorted(pathlib.Path('.github').rglob('*.yml')):
+              with p.open('r', encoding='utf-8') as f:
+                  yaml.safe_load(f)
+              print(f"[OK] YAML valid: {p}")
+          PY
+
+      - name: Run TechDisk WRT static QA suite
+        run: bash tests/static-qa.sh
+
+      - name: Run ShellCheck on Bash automation scripts
+        run: shellcheck -S warning scripts/*.sh scripts/lib/*.sh tests/*.sh

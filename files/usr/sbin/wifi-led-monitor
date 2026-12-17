@@ -1,0 +1,64 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# TechDisk WRT - Smart Dual-Band Wi-Fi LED monitor
+# Turns the system Wi-Fi LED ON when ANY local Wi-Fi AP (2.4 GHz or 5 GHz) is active,
+# and OFF when ALL local Wi-Fi APs are inactive.
+# Independent of STA/client wireless links, LTE, SIM, WAN, and Ethernet state.
+
+INTERVAL=5
+LAST_STATE=""
+
+detect_wifi_led() {
+    for candidate in blue:wifi green:wifi white:wifi blue:wlan green:wlan; do
+        if [ -d "/sys/class/leds/$candidate" ] && [ -w "/sys/class/leds/$candidate/brightness" ]; then
+            echo "/sys/class/leds/$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
+
+LED_DIR="$(detect_wifi_led || true)"
+if [ -z "$LED_DIR" ]; then
+    logger -t wifi-led "No supported Wi-Fi LED found in /sys/class/leds; exiting cleanly."
+    exit 0
+fi
+
+LED_TRIG="$LED_DIR/trigger"
+LED_BRIGHT="$LED_DIR/brightness"
+
+# Ensure kernel trigger does not conflict with dual-AP manual control
+[ -w "$LED_TRIG" ] && echo none > "$LED_TRIG" 2>/dev/null
+
+any_ap_active() {
+    # Dynamically discover all mac80211 AP interfaces via iw dev (ignoring STA/managed clients)
+    ap_ifaces="$(iw dev 2>/dev/null | awk '
+        $1 == "Interface" { iface = $2 }
+        $1 == "type" && $2 == "AP" && iface != "" { print iface; iface = "" }
+    ')"
+
+    for iface in $ap_ifaces; do
+        carrier="$(cat "/sys/class/net/$iface/carrier" 2>/dev/null || echo 0)"
+        operstate="$(cat "/sys/class/net/$iface/operstate" 2>/dev/null || echo down)"
+        if [ "$carrier" = "1" ] && [ "$operstate" != "down" ]; then
+            return 0
+        fi
+    done
+
+    return 1
+}
+
+while true; do
+    if any_ap_active; then
+        NEW_STATE="1"
+    else
+        NEW_STATE="0"
+    fi
+
+    if [ "$NEW_STATE" != "$LAST_STATE" ]; then
+        [ -w "$LED_BRIGHT" ] && echo "$NEW_STATE" > "$LED_BRIGHT" 2>/dev/null
+        LAST_STATE="$NEW_STATE"
+    fi
+
+    sleep "$INTERVAL"
+done

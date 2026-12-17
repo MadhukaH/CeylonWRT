@@ -1,0 +1,135 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# TechDisk WRT - TOZED LT72-A (Unisoc SL8563, USB 1782:4055) 3ginfo-lite modem handler
+# Uses verified read-only AT commands under flock serialization.
+# Does not invent unsupported metrics or modify modem/SIM settings.
+
+. /usr/lib/lt72a-modem.sh
+
+PROTO="ncm"
+MODEL="TOZED LT72-A (Unisoc SL8563)"
+
+_at() {
+    lt72a_at "$DEVICE" "$1" "${2:-}" 2>/dev/null
+}
+
+FW="$(_at 'AT+SPTZVER' 'SL8563' | grep 'SL8563' | head -n 1 | tr -d '\r' | xargs)"
+
+# Verified signal metrics via AT+ZRSSI? (RSRP, RSRQ, RSSI/unused, SINR)
+ZDATA="$(_at 'AT+ZRSSI?' '+ZRSSI:' | grep '+ZRSSI:' | tail -n 1 | awk '{print $2}' | tr -d '\r')"
+if [ -n "$ZDATA" ]; then
+    _rsrp="$(echo "$ZDATA" | cut -d',' -f1)"
+    _rsrq="$(echo "$ZDATA" | cut -d',' -f2)"
+    _sinr="$(echo "$ZDATA" | cut -d',' -f4)"
+    case "$_rsrp" in -[0-9]*|[0-9]*) RSRP="$_rsrp" ;; esac
+    case "$_rsrq" in -[0-9]*|[0-9]*) RSRQ="$_rsrq" ;; esac
+    case "$_sinr" in -[0-9]*|[0-9]*) SINR="$_sinr" ;; esac
+fi
+
+# Verified serving cell & CA data via AT+SPENGMD=0,6,0
+SPD_DATA="$(_at 'AT+SPENGMD=0,6,0' ',' | grep ',' | head -n 1 | tr -d '\r' | awk '{print $1}')"
+if [ -n "$SPD_DATA" ]; then
+    _pband="$(echo "$SPD_DATA" | cut -d',' -f1)"
+    _earfcn="$(echo "$SPD_DATA" | cut -d',' -f2 | cut -d'-' -f2)"
+    _pci="$(echo "$SPD_DATA" | cut -d',' -f3 | cut -d'-' -f2)"
+    case "$_pband" in [0-9]*) [ "$_pband" -gt 0 ] && PBAND="$_pband" ;; esac
+    case "$_earfcn" in [0-9]*) EARFCN="$_earfcn" ;; esac
+    case "$_pci" in [0-9]*) PCI="$_pci" ;; esac
+
+    _ca_band="$(echo "$SPD_DATA" | cut -d',' -f2 | cut -d'-' -f1)"
+    _ca_earfcn="$(echo "$SPD_DATA" | cut -d',' -f3 | cut -d'-' -f1)"
+    _ca_pci="$(echo "$SPD_DATA" | cut -d',' -f4 | cut -d'-' -f1)"
+    case "$_ca_band" in
+        [0-9]*)
+            if [ "$_ca_band" -gt 0 ]; then
+                S1BAND="$_ca_band"
+                case "$_ca_earfcn" in [0-9]*) S1EARFCN="$_ca_earfcn" ;; esac
+                case "$_ca_pci" in [0-9]*) S1PCI="$_ca_pci" ;; esac
+            fi
+            ;;
+    esac
+fi
+
+_lt72a_band_label() {
+    case "$1" in
+        1) echo "B1 (2100 MHz)" ;;
+        3) echo "B3 (1800 MHz)" ;;
+        7) echo "B7 (2600 MHz)" ;;
+        8) echo "B8 (900 MHz)" ;;
+        20) echo "B20 (800 MHz)" ;;
+        28) echo "B28 (700 MHz)" ;;
+        38) echo "B38 (2600 MHz)" ;;
+        40) echo "B40 (2300 MHz)" ;;
+        41) echo "B41 (2500 MHz)" ;;
+        *) echo "B$1" ;;
+    esac
+}
+
+if [ -n "$PBAND" ]; then
+    if [ -n "$S1BAND" ]; then
+        MODE="LTE-A / $(_lt72a_band_label "$PBAND") / $(_lt72a_band_label "$S1BAND")"
+    else
+        MODE="LTE / $(_lt72a_band_label "$PBAND")"
+    fi
+fi
+
+# Refresh CSQ & registration cleanly if top-level query hit a URC
+if [ -z "$CSQ" ] || [ "$CSQ" = "-1" ]; then
+    _csq="$(_at 'AT+CSQ' '+CSQ:' | awk -F'[:, ]+' '/\+CSQ:/ {print $2; exit}')"
+    case "$_csq" in
+        [0-9]*)
+            if [ "$_csq" -ge 0 ] && [ "$_csq" -le 31 ]; then
+                CSQ="$_csq"
+                CSQ_PER=$((CSQ * 100 / 31))
+            fi
+            ;;
+    esac
+fi
+
+_cereg="$(_at 'AT+CEREG?' '+CEREG:' | grep '+CEREG:' | tail -n 1 | tr -d '\r" ')"
+if [ -n "$_cereg" ]; then
+    _vals="${_cereg#+CEREG:}"
+    _reg="$(echo "$_vals" | cut -d',' -f2)"
+    _tac="$(echo "$_vals" | cut -d',' -f3)"
+    _cid="$(echo "$_vals" | cut -d',' -f4)"
+    case "$_reg" in [0-9]) REG="$_reg" ;; esac
+    if [ -n "$_tac" ]; then
+        T_HEX="$_tac"
+        T_DEC="$(printf '%d' "0x$_tac" 2>/dev/null || echo '-')"
+        TAC_HEX="$_tac"
+        TAC_DEC="$T_DEC"
+    fi
+    if [ -n "$_cid" ]; then
+        CID_HEX="$_cid"
+        CID_DEC="$(printf '%d' "0x$_cid" 2>/dev/null || echo '-')"
+    fi
+fi
+
+# Ensure operator name & MCC/MNC populated cleanly
+if [ -z "$COPS" ] || [ "$COPS" = "-" ]; then
+    _cops_a="$(_at 'AT+COPS=3,0;+COPS?' '+COPS:' | awk -F'"' '/\+COPS:/ {print $2; exit}' | tr -d '\r')"
+    [ -n "$_cops_a" ] && COPS="$_cops_a"
+fi
+if [ -z "$COPS_MCC" ] || [ "$COPS_MCC" = "-" ]; then
+    _cops_n="$(_at 'AT+COPS=3,2;+COPS?' '+COPS:' | awk -F'"' '/\+COPS:/ {print $2; exit}' | tr -d '\r')"
+    case "$_cops_n" in
+        [0-9][0-9][0-9][0-9][0-9]*)
+            COPS_MCC="$(echo "$_cops_n" | cut -c1-3)"
+            COPS_MNC="$(echo "$_cops_n" | cut -c4-6)"
+            if [ -f "$RES/mccmnc.dat" ]; then
+                LOC="$(awk -F';' "/^${_cops_n};/ {print \$2; exit}" "$RES/mccmnc.dat" | tr -d '\r')"
+            fi
+            ;;
+    esac
+fi
+
+# If CSQ is 0/unavailable at very weak LTE RSRP, derive signal percentage from RSRP (-120..-70 dBm)
+if [ -z "$CSQ_PER" ] || [ "$CSQ_PER" = "0" ]; then
+    case "$RSRP" in
+        -[0-9]*)
+            if [ "$RSRP" -ge -70 ]; then CSQ_PER=100
+            elif [ "$RSRP" -le -120 ]; then CSQ_PER=5
+            else CSQ_PER=$(( (RSRP + 120) * 100 / 50 ))
+            fi
+            ;;
+    esac
+fi

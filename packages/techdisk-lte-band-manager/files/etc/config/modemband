@@ -1,0 +1,5 @@
+config modemband
+	option iface 'LTE'
+	option saved_bands '3 8 40'
+	option wanrestart '0'
+	option modemrestart '0'

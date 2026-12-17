@@ -1,0 +1,166 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# TechDisk WRT - Lightweight LTE signal and connection LED monitor (TOZED LT72-A)
+# Dynamically discovers supported sysfs LEDs without unsafe raw GPIO access.
+# Uses non-blocking flock (-n) to prevent AT collisions, handles CSQ=99 with
+# AT+ZRSSI? RSRP fallback, and writes sysfs only when LED state changes.
+
+. /usr/lib/lt72a-modem.sh
+
+IFACE="LTE"
+INTERVAL=15
+LAST_BARS="-1"
+LAST_LINK="-1"
+
+# Dynamically discover supported modem and signal LEDs under /sys/class/leds
+detect_led() {
+    for candidate in "$@"; do
+        if [ -d "/sys/class/leds/$candidate" ] && [ -w "/sys/class/leds/$candidate/brightness" ]; then
+            echo "$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
+
+LINK_UP_LED="$(detect_led blue:modem green:modem || true)"
+LINK_DOWN_LED="$(detect_led red:modem amber:modem || true)"
+
+SIG_LEDS=""
+for n in 1 2 3 4 5; do
+    l="$(detect_led "blue:signal${n}" "green:signal${n}" || true)"
+    [ -n "$l" ] && SIG_LEDS="${SIG_LEDS:+$SIG_LEDS }$l"
+done
+
+if [ -z "$LINK_UP_LED" ] && [ -z "$LINK_DOWN_LED" ] && [ -z "$SIG_LEDS" ]; then
+    logger -t modem-leds "No supported modem/signal LEDs found in /sys/class/leds; exiting cleanly."
+    exit 0
+fi
+
+# Ensure manual control on discovered LTE LEDs only (never touch power or wifi LEDs)
+for led in $SIG_LEDS $LINK_UP_LED $LINK_DOWN_LED; do
+    [ -w "/sys/class/leds/$led/trigger" ] && echo none > "/sys/class/leds/$led/trigger" 2>/dev/null
+done
+
+set_link_leds() {
+    _st="$1"
+    [ "$_st" = "$LAST_LINK" ] && return
+    if [ "$_st" = "1" ]; then
+        [ -n "$LINK_UP_LED" ] && echo 1 > "/sys/class/leds/$LINK_UP_LED/brightness" 2>/dev/null
+        [ -n "$LINK_DOWN_LED" ] && echo 0 > "/sys/class/leds/$LINK_DOWN_LED/brightness" 2>/dev/null
+    else
+        [ -n "$LINK_UP_LED" ] && echo 0 > "/sys/class/leds/$LINK_UP_LED/brightness" 2>/dev/null
+        [ -n "$LINK_DOWN_LED" ] && echo 1 > "/sys/class/leds/$LINK_DOWN_LED/brightness" 2>/dev/null
+    fi
+    LAST_LINK="$_st"
+}
+
+set_signal_leds() {
+    _bars="$1"
+    [ -z "$SIG_LEDS" ] && return
+    [ "$_bars" = "$LAST_BARS" ] && return
+    _idx=0
+    for led in $SIG_LEDS; do
+        if [ "$_idx" -lt "$_bars" ]; then
+            echo 1 > "/sys/class/leds/$led/brightness" 2>/dev/null
+        else
+            echo 0 > "/sys/class/leds/$led/brightness" 2>/dev/null
+        fi
+        _idx=$((_idx + 1))
+    done
+    LAST_BARS="$_bars"
+}
+
+rsrp_to_bars() {
+    _r="$1"
+    case "$_r" in
+        -[0-9]*|[0-9]*)
+            if [ "$_r" -ge -75 ]; then echo 5
+            elif [ "$_r" -ge -85 ]; then echo 4
+            elif [ "$_r" -ge -95 ]; then echo 3
+            elif [ "$_r" -ge -105 ]; then echo 2
+            elif [ "$_r" -ge -125 ]; then echo 1
+            else echo 0
+            fi
+            ;;
+        *) echo 0 ;;
+    esac
+}
+
+csq_to_bars() {
+    _c="$1"
+    case "$_c" in
+        ''|*[!0-9]*) echo -1 ;;
+        99|0) echo 0 ;;
+        *)
+            if [ "$_c" -gt 31 ]; then echo 0
+            elif [ "$_c" -le 6 ]; then echo 1
+            elif [ "$_c" -le 12 ]; then echo 2
+            elif [ "$_c" -le 18 ]; then echo 3
+            elif [ "$_c" -le 24 ]; then echo 4
+            else echo 5
+            fi
+            ;;
+    esac
+}
+
+detect_lte_netdev() {
+    _l3="$(ubus call "network.interface.$IFACE" status 2>/dev/null | jsonfilter -e '@.l3_device' 2>/dev/null || true)"
+    if [ -n "$_l3" ] && [ -d "/sys/class/net/$_l3" ]; then
+        echo "$_l3"
+        return 0
+    fi
+    if [ -d /sys/class/net/usb0 ]; then
+        echo "usb0"
+        return 0
+    fi
+    return 1
+}
+
+while true; do
+    netdev="$(detect_lte_netdev || true)"
+    if [ -n "$netdev" ]; then
+        carrier="$(cat "/sys/class/net/$netdev/carrier" 2>/dev/null || echo 0)"
+    else
+        carrier="0"
+    fi
+
+    if [ "$carrier" != "1" ]; then
+        set_link_leds 0
+        set_signal_leds 0
+        sleep "$INTERVAL"
+        continue
+    fi
+
+    set_link_leds 1
+
+    # Query verified LT72-A AT port under non-blocking flock; skip silently on unsupported modems
+    at_port="$(lt72a_detect_at_port 1.11 2>/dev/null || true)"
+    if [ -n "$at_port" ] && [ -c "$at_port" ]; then
+        raw="$(lt72a_at_trylock "$at_port" "AT+CSQ" 2>/dev/null)"
+        rc=$?
+        if [ "$rc" -eq 0 ]; then
+            csq="$(printf '%s\n' "$raw" | awk -F'[:, ]+' '/\+CSQ:/ {print $2; exit}')"
+            target_bars="$(csq_to_bars "$csq")"
+            # If CSQ is 0/99/unavailable, derive signal bars from LTE RSRP (AT+ZRSSI?)
+            if [ "$target_bars" -le 0 ]; then
+                zraw="$(lt72a_at_trylock "$at_port" "AT+ZRSSI?" 2>/dev/null || true)"
+                rsrp="$(printf '%s\n' "$zraw" | awk -F'[:, ]+' '/\+ZRSSI:/ {print $2; exit}')"
+                if [ -n "$rsrp" ]; then
+                    target_bars="$(rsrp_to_bars "$rsrp")"
+                else
+                    target_bars=0
+                fi
+            fi
+            [ "$target_bars" -lt 0 ] && target_bars=0
+
+            # Smooth signal drop by at most 1 bar per tick; rise immediately
+            if [ "$LAST_BARS" -ge 0 ] && [ "$target_bars" -lt "$LAST_BARS" ]; then
+                target_bars=$((LAST_BARS - 1))
+            fi
+            set_signal_leds "$target_bars"
+        fi
+    fi
+
+    sleep "$INTERVAL"
+done

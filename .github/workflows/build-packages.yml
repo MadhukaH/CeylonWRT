@@ -1,0 +1,84 @@
+name: Build SDK Packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      device:
+        description: "Approved target device profile"
+        type: choice
+        required: true
+        default: "tozed_zlt-s12-pro"
+        options:
+          - tozed_zlt-s12-pro
+      openwrt_release:
+        description: "Approved OpenWrt release"
+        type: choice
+        required: true
+        default: "25.12.6"
+        options:
+          - "25.12.6"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sdk-packages-${{ inputs.device }}-${{ inputs.openwrt_release }}
+  cancel-in-progress: false
+
+jobs:
+  build-sdk-apks:
+    name: Build Native APK Packages (OpenWrt SDK)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      REQ_DEVICE: ${{ inputs.device }}
+      REQ_RELEASE: ${{ inputs.openwrt_release }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install OpenWrt SDK prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential libncurses-dev gawk git unzip zstd wget curl \
+            python3 file rsync jq patch ca-certificates gnupg gettext libelf-dev \
+            libssl-dev zlib1g-dev swig time
+
+      - name: Validate environment and static QA
+        run: |
+          bash scripts/security-audit.sh
+          bash scripts/validate-env.sh sdk
+
+      - name: Cache OpenWrt SDK archive
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: build/dl
+          key: openwrt-sdk-${{ inputs.openwrt_release }}-${{ inputs.device }}-${{ hashFiles('config/release.conf') }}
+
+      - name: Download and verify matching OpenWrt SDK
+        run: bash scripts/fetch-openwrt.sh sdk "${REQ_DEVICE}" "${REQ_RELEASE}"
+
+      - name: Compile native APK packages via SDK
+        run: bash scripts/build-sdk-packages.sh "${REQ_DEVICE}" "${REQ_RELEASE}"
+
+      - name: Upload SDK-built native APK bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sdk-packages-${{ inputs.openwrt_release }}-${{ inputs.device }}
+          path: build/sdk-packages/
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Write SDK build summary
+        run: |
+          {
+            echo "## TechDisk WRT — SDK Native APK Build Summary"
+            echo "- **OpenWrt Release:** \`${REQ_RELEASE}\`"
+            echo "- **Target Device:** \`${REQ_DEVICE}\`"
+            echo ""
+            echo "### Built APK Checksums"
+            echo '```'
+            cat build/sdk-packages/SHA256SUMS
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

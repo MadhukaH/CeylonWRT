@@ -1,0 +1,26 @@
+name: Hardware Compatibility Report
+description: Report hardware revision, flash layout, LED, or Wi-Fi findings for a router unit.
+title: "[Hardware]: "
+labels: ["hardware", "compatibility"]
+body:
+  - type: input
+    id: board
+    attributes:
+      label: Board Name (`/tmp/sysinfo/board_name`)
+      placeholder: e.g. tozed,zlt-s12-pro
+    validations:
+      required: true
+  - type: textarea
+    id: specs
+    attributes:
+      label: Flash Layout & Radio Summary
+      placeholder: Include `/proc/mtd` sizes (no MACs or dumps), Wi-Fi chipsets, and LED names under `/sys/class/leds`.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Observations
+      placeholder: Describe any differences from the reference TOZED ZLT S12 PRO hardware.
+    validations:
+      required: true

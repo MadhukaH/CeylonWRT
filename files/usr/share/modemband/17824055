@@ -1,0 +1,177 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# TechDisk WRT - TOZED LT72-A (Unisoc SL8563, USB 1782:4055) modemband handler
+# Verified against AT+SPLBAND=0 (+SPLBAND: tdd49_64,tdd33_48,fdd17_32,fdd1_16,fdd65_80)
+# Features: dynamic AT port detection, flock serialization, exact bitwise decode,
+# safe default restoration (never all-zero), automatic UCI persistence on change.
+
+. /usr/lib/lt72a-modem.sh
+
+_DEFAULT_LTE_BANDS="3 8 40"
+_SUPPORTED_LTE_BANDS="3 8 40"
+_DEVICE="$(lt72a_detect_at_port 1.11 2>/dev/null || echo /dev/ttyUSB3)"
+
+getinfo() {
+    echo "TOZED LT72-A (Unisoc SL8563)"
+}
+
+getsupportedbands() {
+    echo "$_SUPPORTED_LTE_BANDS"
+}
+
+_lt72a_normalize_bands() {
+    _raw="$1"
+    _norm=""
+    for _b in $(echo "$_raw" | tr ',' ' ' | tr -s ' '); do
+        case " $_SUPPORTED_LTE_BANDS " in
+            *" $_b "*)
+                case " $_norm " in
+                    *" $_b "*) ;;
+                    *) _norm="$_norm $_b" ;;
+                esac
+                ;;
+            *)
+                # Invalid / unsupported band token rejected
+                return 1
+                ;;
+        esac
+    done
+    _norm="$(echo "$_norm" | tr ' ' '\n' | grep -v '^$' | sort -n | tr '\n' ' ' | sed 's/[[:space:]]*$//')"
+    [ -n "$_norm" ] || return 1
+    echo "$_norm"
+    return 0
+}
+
+getbands() {
+    _port="$(lt72a_detect_at_port 1.11 2>/dev/null || echo "$_DEVICE")"
+    [ -c "$_port" ] || return 1
+
+    _line="$(lt72a_at "$_port" "AT+SPLBAND=0" "+SPLBAND:" | grep "+SPLBAND:" | tail -n 1 | tr -d '\r ')"
+    _vals="${_line#+SPLBAND:}"
+    [ -n "$_vals" ] || return 1
+
+    _oldifs="$IFS"
+    IFS=','
+    set -- $_vals
+    IFS="$_oldifs"
+
+    _tdd49_64="${1:-0}"
+    _tdd33_48="${2:-0}"
+    _fdd17_32="${3:-0}"
+    _fdd1_16="${4:-0}"
+    _fdd65_80="${5:-0}"
+
+    # Verify all 5 mask fields are numeric
+    case "${_tdd49_64}${_tdd33_48}${_fdd17_32}${_fdd1_16}${_fdd65_80}" in
+        ''|*[!0-9]*) return 1 ;;
+    esac
+
+    _out=""
+    # FDD 1-16
+    _i=0
+    while [ "$_i" -lt 16 ]; do
+        _bit=$((1 << _i))
+        [ $((_fdd1_16 & _bit)) -ne 0 ] && _out="$_out $((_i + 1))"
+        _i=$((_i + 1))
+    done
+    # FDD 17-32
+    _i=0
+    while [ "$_i" -lt 16 ]; do
+        _bit=$((1 << _i))
+        [ $((_fdd17_32 & _bit)) -ne 0 ] && _out="$_out $((_i + 17))"
+        _i=$((_i + 1))
+    done
+    # TDD 33-48
+    _i=0
+    while [ "$_i" -lt 16 ]; do
+        _bit=$((1 << _i))
+        [ $((_tdd33_48 & _bit)) -ne 0 ] && _out="$_out $((_i + 33))"
+        _i=$((_i + 1))
+    done
+    # TDD 49-64
+    _i=0
+    while [ "$_i" -lt 16 ]; do
+        _bit=$((1 << _i))
+        [ $((_tdd49_64 & _bit)) -ne 0 ] && _out="$_out $((_i + 49))"
+        _i=$((_i + 1))
+    done
+    # FDD 65-80
+    _i=0
+    while [ "$_i" -lt 16 ]; do
+        _bit=$((1 << _i))
+        [ $((_fdd65_80 & _bit)) -ne 0 ] && _out="$_out $((_i + 65))"
+        _i=$((_i + 1))
+    done
+
+    echo "$_out" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//'
+}
+
+setbands() {
+    _req="$1"
+    [ "$_req" = "default" ] && _req="$_DEFAULT_LTE_BANDS"
+
+    _clean="$(_lt72a_normalize_bands "$_req")" || {
+        logger -t modemband "Rejected invalid or empty LTE band selection: '$1'"
+        return 1
+    }
+
+    _tdd49_64=0
+    _tdd33_48=0
+    _fdd17_32=0
+    _fdd1_16=0
+    _fdd65_80=0
+
+    for _band in $_clean; do
+        case "$_band" in
+            [1-9]|1[0-6])
+                _fdd1_16=$((_fdd1_16 | (1 << (_band - 1)))) ;;
+            1[7-9]|2[0-9]|3[0-2])
+                _fdd17_32=$((_fdd17_32 | (1 << (_band - 17)))) ;;
+            3[3-9]|4[0-8])
+                _tdd33_48=$((_tdd33_48 | (1 << (_band - 33)))) ;;
+            49|5[0-9]|6[0-4])
+                _tdd49_64=$((_tdd49_64 | (1 << (_band - 49)))) ;;
+            6[5-9]|7[0-9]|80)
+                _fdd65_80=$((_fdd65_80 | (1 << (_band - 65)))) ;;
+        esac
+    done
+
+    # Hard safety guard: never send an all-zero band mask
+    if [ $((_tdd49_64 + _tdd33_48 + _fdd17_32 + _fdd1_16 + _fdd65_80)) -eq 0 ]; then
+        logger -t modemband "Safety block: computed all-zero LTE band mask for '$_clean'"
+        return 1
+    fi
+
+    _port="$(lt72a_detect_at_port 1.11 2>/dev/null || echo "$_DEVICE")"
+    [ -c "$_port" ] || {
+        logger -t modemband "AT port not available for setbands"
+        return 1
+    }
+
+    mkdir -p /var/lock 2>/dev/null
+    timeout 20 flock -x "$LT72A_AT_LOCK" sh -c "
+        sms_tool -d '$_port' at 'AT+SPLBAND=1,$_tdd49_64,$_tdd33_48,$_fdd17_32,$_fdd1_16,$_fdd65_80' >/dev/null 2>&1
+        sms_tool -d '$_port' at 'AT+CFUN=0' >/dev/null 2>&1
+        sleep 1
+        sms_tool -d '$_port' at 'AT+CFUN=1' >/dev/null 2>&1
+    "
+
+    sleep 2
+    _applied="$(getbands 2>/dev/null || true)"
+    if [ "$_applied" != "$_clean" ]; then
+        logger -t modemband "Band apply verification mismatch: wanted='$_clean' got='$_applied'"
+        return 1
+    fi
+
+    # Persist to /etc/config/modemband ONLY when selection changed and not in restore mode
+    if [ "${MODEMBAND_NO_SAVE:-0}" != "1" ]; then
+        _prev="$(uci -q get modemband.@modemband[0].saved_bands 2>/dev/null || true)"
+        if [ "$_prev" != "$_clean" ]; then
+            uci set modemband.@modemband[0].saved_bands="$_clean"
+            uci commit modemband
+            logger -t modemband "Saved persistent LTE bands to UCI: '$_clean'"
+        fi
+    fi
+
+    logger -t modemband "Applied and verified LTE bands: '$_clean'"
+    return 0
+}

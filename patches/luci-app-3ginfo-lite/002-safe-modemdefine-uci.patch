@@ -1,0 +1,22 @@
+--- a/luci-app-3ginfo-lite/htdocs/luci-static/resources/view/modem/3gdetail.js
++++ b/luci-app-3ginfo-lite/htdocs/luci-static/resources/view/modem/3gdetail.js
+@@ -202,8 +202,8 @@
+ }
+ 
+ function active_select() {
+-	uci.load('modemdefine').then(function() {
+-		var modemz = (uci.get('modemdefine', '@modemdefine[1]', 'comm_port'));
++	L.resolveDefault(uci.load('modemdefine'), null).then(function() {
++		var modemz = uci.get('modemdefine', '@modemdefine[1]', 'comm_port');
+ 		if (!modemz) {
+ 			document.getElementById("modc").disabled = true;
+ 		}
+@@ -270,7 +270,7 @@
+ 		},
+ 
+ 		load: function() {
+-			return uci.load('modemdefine');
++			return L.resolveDefault(uci.load('modemdefine'), null);
+ 		},
+ 
+ 		render: function(content) {

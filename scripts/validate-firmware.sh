@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
+# TechDisk WRT - Post-Build Firmware Size, Metadata, Permissions & SquashFS Validator
+
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/common.sh
+source "${SCRIPT_DIR}/lib/common.sh"
+
+IMAGE_PATH="${1:-}"
+DEVICE_ARG="${2:-}"
+RELEASE_ARG="${3:-}"
+
+[ -f "$IMAGE_PATH" ] || die "Usage: validate-firmware.sh <sysupgrade.bin> [device] [release]"
+load_project_config "$DEVICE_ARG" "$RELEASE_ARG"
+
+# 1. Hard flash ceiling and JFFS2 overlay headroom check (64 KiB erase-block aligned)
+IMG_BYTES="$(stat -c '%s' "$IMAGE_PATH")"
+IMG_KIB=$(( (IMG_BYTES + 1023) / 1024 ))
+ALIGNED_KIB=$(( ((IMG_KIB + ERASE_BLOCK_KIB - 1) / ERASE_BLOCK_KIB) * ERASE_BLOCK_KIB ))
+EST_OVERLAY_KIB=$(( FIRMWARE_PARTITION_KIB - ALIGNED_KIB ))
+
+log_info "Image size: ${IMG_BYTES} bytes (${IMG_KIB} KiB, 64 KiB aligned ${ALIGNED_KIB} KiB)"
+log_info "Partition ceiling: ${FIRMWARE_PARTITION_KIB} KiB | Projected writable overlay: ${EST_OVERLAY_KIB} KiB"
+
+if [ "$IMG_BYTES" -gt "$FIRMWARE_MAX_BYTES" ]; then
+    die "FAIL: Image (${IMG_BYTES} B) exceeds hard mtd4 partition limit (${FIRMWARE_MAX_BYTES} B)!"
+fi
+
+if [ "$EST_OVERLAY_KIB" -lt "$MIN_OVERLAY_KIB" ]; then
+    die "FAIL: Projected writable overlay (${EST_OVERLAY_KIB} KiB) is below minimum (${MIN_OVERLAY_KIB} KiB)!"
+fi
+
+if [ "$EST_OVERLAY_KIB" -lt "$PREFERRED_OVERLAY_KIB" ]; then
+    log_warn "Projected writable overlay (${EST_OVERLAY_KIB} KiB) is below preferred target (${PREFERRED_OVERLAY_KIB} KiB)."
+else
+    log_ok "Size & overlay headroom PASS (${EST_OVERLAY_KIB} KiB >= ${PREFERRED_OVERLAY_KIB} KiB preferred)."
+fi
+
+# 2. Verify OpenWrt fwtool metadata contains exact supported board_name
+FWTOOL_BIN="${WORK_DIR}/imagebuilder/staging_dir/host/bin/fwtool"
+if [ -x "$FWTOOL_BIN" ]; then
+    META_JSON="$("$FWTOOL_BIN" -i /dev/stdout "$IMAGE_PATH" 2>/dev/null || true)"
+    if ! printf '%s' "$META_JSON" | jq -e --arg b "$DEVICE_BOARD_NAME" '.supported_devices | index($b) != null' >/dev/null 2>&1; then
+        die "FAIL: Firmware metadata does not declare supported board '${DEVICE_BOARD_NAME}'!"
+    fi
+    log_ok "fwtool metadata verified for board '${DEVICE_BOARD_NAME}'."
+else
+    log_warn "fwtool binary not available; skipping fwtool metadata extraction."
+fi
+
+# 3. Inspect embedded SquashFS filesystem (presence, executable bits, absence of secrets)
+if command -v unsquashfs >/dev/null 2>&1; then
+    SQFS_OFFSET="$(python3 - "$IMAGE_PATH" <<'PY'
+import sys
+data = open(sys.argv[1], 'rb').read()
+pos = data.find(b'hsqs')
+print(pos if pos >= 0 else -1)
+PY
+)"
+    [ "$SQFS_OFFSET" -ge 0 ] || die "FAIL: SquashFS magic (hsqs) not found in firmware image!"
+
+    SQFS_TMP="${WORK_DIR}/sqfs-inspect"
+    assert_in_repo "$SQFS_TMP"
+    rm -rf "$SQFS_TMP"
+    mkdir -p "$SQFS_TMP"
+    tail -c "+$((SQFS_OFFSET + 1))" "$IMAGE_PATH" > "${SQFS_TMP}/rootfs.sqfs"
+    unsquashfs -ll "${SQFS_TMP}/rootfs.sqfs" > "${SQFS_TMP}/sqfs-list.txt"
+
+    REQUIRED_FILES=(
+        "usr/lib/lt72a-modem.sh"
+        "usr/bin/modemband.sh"
+        "usr/sbin/modemband-restore"
+        "usr/sbin/modem-watchdog"
+        "usr/sbin/modem-leds-monitor"
+        "usr/sbin/wifi-led-monitor"
+        "etc/init.d/modemband-restore"
+        "etc/init.d/modem-watchdog"
+        "etc/init.d/modem-leds"
+        "etc/init.d/wifi-led"
+        "etc/hotplug.d/tty/95-modemband-restore"
+        "etc/uci-defaults/99-techdisk-defaults"
+        "usr/share/modemband/17824055"
+        "usr/share/3ginfo-lite/modem/usb/17824055"
+        "usr/share/3ginfo-lite/3ginfo.sh"
+        "etc/techdisk-release"
+    )
+    for req in "${REQUIRED_FILES[@]}"; do
+        if ! grep -Fq "squashfs-root/${req}" "${SQFS_TMP}/sqfs-list.txt"; then
+            die "FAIL: Required file missing from SquashFS: /${req}"
+        fi
+    done
+
+    # Verify executable permission bits inside SquashFS for all runtime scripts
+    EXEC_FILES=(
+        "usr/bin/modemband.sh"
+        "usr/sbin/modemband-restore"
+        "usr/sbin/modem-watchdog"
+        "usr/sbin/modem-leds-monitor"
+        "usr/sbin/wifi-led-monitor"
+        "etc/init.d/modemband-restore"
+        "etc/init.d/modem-watchdog"
+        "etc/init.d/modem-leds"
+        "etc/init.d/wifi-led"
+        "etc/hotplug.d/tty/95-modemband-restore"
+        "etc/uci-defaults/99-techdisk-defaults"
+        "usr/share/modemband/17824055"
+        "usr/share/3ginfo-lite/3ginfo.sh"
+    )
+    for ex in "${EXEC_FILES[@]}"; do
+        mode_str="$(awk -v p="squashfs-root/${ex}" '$NF == p {print $1; exit}' "${SQFS_TMP}/sqfs-list.txt")"
+        case "$mode_str" in
+            -rwx*x*) ;;
+            *) die "FAIL: Missing executable permission inside SquashFS for /${ex} (mode='${mode_str}')" ;;
+        esac
+    done
+
+    # Verify forbidden sensitive files are absent from SquashFS
+    FORBIDDEN_PATHS=(
+        "etc/auth/.github_token"
+        "etc/dropbear/dropbear_ed25519_host_key"
+        "etc/dropbear/dropbear_rsa_host_key"
+        "etc/urandom.seed"
+    )
+    for forbid in "${FORBIDDEN_PATHS[@]}"; do
+        if grep -Fq "squashfs-root/${forbid}" "${SQFS_TMP}/sqfs-list.txt"; then
+            die "FAIL: Forbidden sensitive file found inside SquashFS: /${forbid}"
+        fi
+    done
+
+    cp -f "${SQFS_TMP}/sqfs-list.txt" "${DIST_DIR}/squashfs-listing.txt"
+    rm -rf "$SQFS_TMP"
+    log_ok "SquashFS inspection PASS (all required scripts present with executable bits, zero forbidden files)."
+else
+    log_warn "unsquashfs unavailable; SquashFS content verification skipped."
+fi

@@ -1,0 +1,151 @@
+name: Build Firmware
+
+on:
+  workflow_dispatch:
+    inputs:
+      device:
+        description: "Approved target device profile"
+        type: choice
+        required: true
+        default: "tozed_zlt-s12-pro"
+        options:
+          - tozed_zlt-s12-pro
+      openwrt_release:
+        description: "Approved OpenWrt release"
+        type: choice
+        required: true
+        default: "25.12.6"
+        options:
+          - "25.12.6"
+      firmware_version:
+        description: "Semantic firmware version (e.g. 1.0.0 or 1.0.0-rc1)"
+        type: string
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-firmware-${{ inputs.device }}-${{ inputs.openwrt_release }}
+  cancel-in-progress: false
+
+jobs:
+  pre-build-checks:
+    name: Pre-Build Validation & Security Gate
+    runs-on: ubuntu-24.04
+    env:
+      REQ_DEVICE: ${{ inputs.device }}
+      REQ_RELEASE: ${{ inputs.openwrt_release }}
+      REQ_VERSION: ${{ inputs.firmware_version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Validate inputs and static QA
+        run: |
+          source scripts/lib/common.sh
+          load_project_config "${REQ_DEVICE}" "${REQ_RELEASE}"
+          assert_valid_version "${REQ_VERSION}"
+          bash tests/static-qa.sh
+
+  build-sdk-packages:
+    name: Build Required Native APK Packages (SDK)
+    needs: pre-build-checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      REQ_DEVICE: ${{ inputs.device }}
+      REQ_RELEASE: ${{ inputs.openwrt_release }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install SDK prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential libncurses-dev gawk git unzip zstd wget curl \
+            python3 file rsync jq patch ca-certificates gnupg gettext libelf-dev \
+            libssl-dev zlib1g-dev swig time
+
+      - name: Cache OpenWrt SDK archive
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: build/dl
+          key: openwrt-sdk-${{ inputs.openwrt_release }}-${{ inputs.device }}-${{ hashFiles('config/release.conf') }}
+
+      - name: Fetch SDK and compile native APK packages
+        run: |
+          bash scripts/validate-env.sh sdk
+          bash scripts/fetch-openwrt.sh sdk "${REQ_DEVICE}" "${REQ_RELEASE}"
+          bash scripts/build-sdk-packages.sh "${REQ_DEVICE}" "${REQ_RELEASE}"
+
+      - name: Upload SDK APK bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sdk-packages-for-build
+          path: build/sdk-packages/
+          retention-days: 7
+          if-no-files-found: error
+
+  build-image:
+    name: Build & Validate Firmware Image (ImageBuilder)
+    needs: build-sdk-packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      REQ_DEVICE: ${{ inputs.device }}
+      REQ_RELEASE: ${{ inputs.openwrt_release }}
+      REQ_VERSION: ${{ inputs.firmware_version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install ImageBuilder & SquashFS validation prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential libncurses-dev gawk git unzip zstd wget curl \
+            python3 file rsync jq patch squashfs-tools ca-certificates gnupg
+
+      - name: Download SDK-built APK bundle
+        uses: actions/download-artifact@95815c38cf2ff2164869cbab79da8d1f422bc89e # v4.2.1
+        with:
+          name: sdk-packages-for-build
+          path: build/sdk-packages
+
+      - name: Cache ImageBuilder and pinned third-party downloads
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: build/dl
+          key: openwrt-ib-${{ inputs.openwrt_release }}-${{ inputs.device }}-${{ hashFiles('config/release.conf', 'config/third-party.lock') }}
+
+      - name: Fetch ImageBuilder, stage packages & patches, build and validate firmware
+        run: |
+          bash scripts/validate-env.sh imagebuilder
+          bash scripts/fetch-openwrt.sh imagebuilder "${REQ_DEVICE}" "${REQ_RELEASE}"
+          bash scripts/prepare-packages.sh "${REQ_DEVICE}" "${REQ_RELEASE}" build/sdk-packages
+          TECHDISK_BUILD_VERSION="${REQ_VERSION}" bash scripts/apply-patches.sh "${REQ_DEVICE}" "${REQ_RELEASE}"
+          bash scripts/build-firmware.sh "${REQ_DEVICE}" "${REQ_RELEASE}" "${REQ_VERSION}"
+
+      - name: Upload firmware release artifact bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: techdisk-wrt-v${{ inputs.firmware_version }}-${{ inputs.device }}
+          path: dist/
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Generate build summary
+        run: |
+          {
+            echo "## TechDisk WRT v${REQ_VERSION} — Firmware Build Summary"
+            echo ""
+            cat dist/release-notes.md
+            echo ""
+            echo "### Asset SHA-256 Checksums"
+            echo '```'
+            cat dist/SHA256SUMS
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

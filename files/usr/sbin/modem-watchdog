@@ -1,0 +1,112 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# TechDisk WRT - Targeted one-shot LTE modem recovery for TOZED LT72-A (Unisoc SL8563, NCM)
+# Never restarts the full network stack, never disconnects LAN/SSH/Wi-Fi,
+# never reboots the router, and exits cleanly once LTE is up or max retries reached.
+
+. /usr/lib/lt72a-modem.sh
+
+IFACE="LTE"
+MAX_ENUM_WAIT=30
+MAX_ATTEMPTS=3
+RETRY_DELAY=20
+
+# Wait briefly for boot modemband-restore if currently holding its lock
+mkdir -p /var/lock 2>/dev/null
+if [ -e "$LT72A_RESTORE_LOCK" ]; then
+    timeout 30 flock -x "$LT72A_RESTORE_LOCK" true 2>/dev/null || true
+fi
+
+# Verify LTE interface exists in netifd
+if ! ubus call "network.interface.$IFACE" status >/dev/null 2>&1; then
+    logger -t modem-watchdog "Interface '$IFACE' not configured in netifd; exiting."
+    exit 0
+fi
+
+# Stage 1: Wait for USB 1782:4055 enumeration (differentiate cold-boot delay vs unsupported modem)
+waited=0
+usbdir=""
+ncm_dev=""
+while [ "$waited" -lt "$MAX_ENUM_WAIT" ]; do
+    usbdir="$(lt72a_find_usb_dir 2>/dev/null || true)"
+    ncm_dev="$(uci -q get "network.$IFACE.device" 2>/dev/null || true)"
+    [ -z "$ncm_dev" ] && ncm_dev="$(lt72a_detect_ncm_port 2>/dev/null || echo /dev/ttyUSB0)"
+    if [ -n "$usbdir" ] && [ -c "$ncm_dev" ]; then
+        break
+    fi
+    sleep 3
+    waited=$((waited + 3))
+done
+
+if [ -z "$usbdir" ]; then
+    logger -t modem-watchdog "Unsupported or absent modem: USB 1782:4055 not enumerated after ${MAX_ENUM_WAIT}s; exiting safely."
+    exit 0
+fi
+
+if [ ! -c "$ncm_dev" ]; then
+    logger -t modem-watchdog "Serial interface '$ncm_dev' missing for USB 1782:4055; exiting safely."
+    exit 0
+fi
+
+# Stage 2: Check SIM & registration status via dedicated AT port (under flock)
+at_port="$(lt72a_detect_at_port 1.11 2>/dev/null || true)"
+if [ -n "$at_port" ] && [ -c "$at_port" ]; then
+    cpin="$(lt72a_at "$at_port" "AT+CPIN?" "CPIN\|CME ERROR" 2>/dev/null | tr -d '\r')"
+    case "$cpin" in
+        *"+CPIN: READY"*) ;;
+        *"CME ERROR: 10"*|*"SIM not inserted"*)
+            logger -t modem-watchdog "SIM absent ($cpin); skipping LTE recovery."
+            exit 0
+            ;;
+        *"SIM PIN"*|*"SIM PUK"*)
+            logger -t modem-watchdog "SIM locked ($cpin); skipping automatic recovery."
+            exit 0
+            ;;
+        *)
+            logger -t modem-watchdog "SIM status unclear ('$cpin'); proceeding cautiously."
+            ;;
+    esac
+
+    cereg="$(lt72a_at "$at_port" "AT+CEREG?" "+CEREG:" 2>/dev/null | grep "+CEREG:" | tail -n 1 | tr -d '\r')"
+    reg_stat="$(echo "$cereg" | awk -F',' '{gsub(/[[:space:]]/,"",$2); print $2}')"
+    case "$reg_stat" in
+        1|5)
+            logger -t modem-watchdog "LTE SIM registered (CEREG stat=$reg_stat)."
+            ;;
+        *)
+            logger -t modem-watchdog "LTE SIM not yet registered (CEREG='$cereg'); waiting 10s before interface check."
+            sleep 10
+            ;;
+    esac
+fi
+
+# Stage 3: Targeted LTE interface recovery (max 3 attempts; never restart full network stack)
+attempt=0
+while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
+    st="$(ubus call "network.interface.$IFACE" status 2>/dev/null || true)"
+    is_up="$(echo "$st" | jsonfilter -e '@.up' 2>/dev/null || echo false)"
+    l3dev="$(echo "$st" | jsonfilter -e '@.l3_device' 2>/dev/null || true)"
+    avail="$(echo "$st" | jsonfilter -e '@.available' 2>/dev/null || echo false)"
+
+    if [ "$is_up" = "true" ] && [ -n "$l3dev" ] && [ -d "/sys/class/net/$l3dev" ]; then
+        logger -t modem-watchdog "LTE interface '$IFACE' is UP on $l3dev (data plan status is not treated as hardware failure). Exiting."
+        exit 0
+    fi
+
+    attempt=$((attempt + 1))
+    if [ "$attempt" -gt "$MAX_ATTEMPTS" ]; then
+        logger -t modem-watchdog "LTE interface '$IFACE' still down after $MAX_ATTEMPTS targeted attempts (up=$is_up, avail=$avail, l3=$l3dev). Exiting without network restart or reboot."
+        exit 1
+    fi
+
+    logger -t modem-watchdog "Attempt $attempt/$MAX_ATTEMPTS: LTE down (up=$is_up, avail=$avail, l3=$l3dev); running targeted LTE recovery."
+    if [ "$avail" != "true" ] && [ -c "$ncm_dev" ]; then
+        # Notify netifd that protocol device is available before targeted ifup
+        . /lib/netifd/netifd-proto.sh 2>/dev/null || true
+        type proto_set_available >/dev/null 2>&1 && proto_set_available "$IFACE" 1 2>/dev/null || true
+    fi
+    /sbin/ifdown "$IFACE" >/dev/null 2>&1 || true
+    sleep 2
+    /sbin/ifup "$IFACE" >/dev/null 2>&1 || true
+    sleep "$RETRY_DELAY"
+done

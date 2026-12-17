@@ -1,0 +1,163 @@
+# ============================================================
+# TechDisk WRT - Public Repository .gitignore
+# Keeps the public repository lightweight, reproducible, and
+# free of build outputs, private reports, backups, and secrets.
+#
+# Policy: Never globally exclude *.pem, *.pub, *.json, *.txt,
+# *.conf, *.md, or *.sha256 so public verification keys,
+# lockfiles, checksum manifests, and docs remain eligible.
+# ============================================================
+
+# Firmware build outputs
+*.bin
+*.img
+*.img.gz
+*.squashfs
+*.ubi
+*.ubifs
+*.itb
+*.elf
+*.dtb
+*.o
+*.a
+*.so
+*.ko
+
+# Downloaded packages & package indexes
+*.ipk
+*.apk
+*.adb
+*.deb
+*.rpm
+
+# Downloaded archives
+*.tar
+*.tar.gz
+*.tar.xz
+*.tar.zst
+*.tgz
+*.zip
+*.7z
+*.rar
+
+# Build directories
+/build/
+/build_dir/
+/output/
+/dist/
+/tmp/
+/temp/
+/downloads/
+/dl/
+/cache/
+/.cache/
+/staging/
+/staging_dir/
+/toolchain/
+/artifacts/
+/release-artifacts/
+/work/
+
+# Extracted OpenWrt development tools
+/openwrt-imagebuilder-*/
+/openwrt-sdk-*/
+/imagebuilder/
+/sdk/
+
+# Temporary package downloads (preserves packages/ source, Makefiles & public keys)
+/packages/downloads/
+/packages/cache/
+/packages/build/
+
+# Private engineering materials & backups
+/private/
+/backups/
+/router-backup/
+/audit/
+/local-reports/
+/reference-backups/
+/engineering-reports/
+/private-manifests/
+/recovery/dumps/
+
+# Private project context & internal reports
+PROJECT_HANDOVER.md
+PHASE_A_FINAL_REPORT.md
+PHASE_B_FINAL_REPORT.md
+PHASE_*_REPORT*.md
+PUBLIC_REPO_FILES.sha256
+
+# Secrets and credentials (targeted; preserves public *.pem/*.pub verification keys)
+.env
+.env.*
+!.env.example
+*.key
+*private*.pem
+*.pfx
+*.p12
+*.jks
+*.password
+*.secret
+.github_token
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+authorized_keys
+known_hosts
+known_hosts*
+shadow
+credentials.json
+secrets.json
+
+# Router hardware dumps & device-specific identity files
+mtd*.bin
+factory.bin
+eeprom*.bin
+board.json
+urandom.seed
+*.uci
+backup-*.tar.gz
+
+# Logs and debugging
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.rej
+*~
+*.swp
+*.swo
+*.stackdump
+*.pid
+*.trace
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE and AI agent local files
+.idea/
+.vscode/
+.antigravity/
+.gemini/
+.cursor/
+.history/
+*.code-workspace
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/

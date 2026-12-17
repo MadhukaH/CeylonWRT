@@ -1,0 +1,19 @@
+name: Installation Help
+description: Ask for help with verifying, installing, or configuring TechDisk WRT.
+title: "[Help]: "
+labels: ["question", "installation"]
+body:
+  - type: input
+    id: current_fw
+    attributes:
+      label: Current Firmware on Router
+      placeholder: e.g. OpenWrt 24.10.8 / OpenWrt 25.12.6 / OEM Stock
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question or Issue
+      placeholder: Describe what step in INSTALLATION.md or RECOVERY.md you need help with (redact personal details).
+    validations:
+      required: true

@@ -1,0 +1,40 @@
+name: Bug Report
+description: Report a reproducible defect in TechDisk WRT scripts, builds, or firmware behavior.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please redact all passwords, SSH keys, IMEI, IMSI, ICCID, and MAC addresses before submitting.
+  - type: input
+    id: version
+    attributes:
+      label: TechDisk WRT Version / Commit SHA
+      placeholder: e.g. v1.0.0 or commit SHA
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Target Router Model
+      options:
+        - TOZED ZLT S12 PRO (tozed,zlt-s12-pro)
+        - Other (specify below)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description & Steps to Reproduce
+      placeholder: Describe what happened, what you expected, and step-by-step reproduction.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Sanitized Logs
+      render: shell
+      placeholder: Paste sanitized logread / build log snippets (no IMEI, MAC, or credentials).
+    validations:
+      required: false

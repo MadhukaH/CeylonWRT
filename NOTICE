@@ -1,0 +1,20 @@
+TechDisk WRT – Home LTE Edition
+Copyright (C) 2026 TechDisk
+https://github.com/MadhukaH/TechDisk-WRT
+
+Original TechDisk WRT scripts, configurations, patches, and build automation
+are licensed under the GNU General Public License, Version 2.0 only
+(SPDX-License-Identifier: GPL-2.0-only). See the LICENSE file for full terms.
+
+This project builds on and integrates upstream open-source software, including
+OpenWrt, the Linux kernel, LuCI, Argon Theme, collectd, sms-tool, ttyd, and
+community modem utilities. Each upstream component remains copyright of its
+respective authors and governed by its original license. See
+THIRD_PARTY_LICENSES.md and SOURCE_AVAILABILITY.md for complete attribution,
+pinned source revisions, and corresponding-source details.
+
+TRADEMARK & NON-ENDORSEMENT NOTICE:
+TechDisk WRT is an independent open-source firmware project. It is NOT
+affiliated with, sponsored by, or officially endorsed by the OpenWrt project,
+TOZED, Unisoc/Spreadtrum, MediaTek, DiluWRT, or any telecommunications carrier.
+All product names and trademarks belong to their respective owners.

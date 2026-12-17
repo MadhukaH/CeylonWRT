@@ -1,0 +1,30 @@
+name: Modem Compatibility Report
+description: Report LTE modem detection, band selection, or telemetry behavior on a router unit.
+title: "[Modem]: "
+labels: ["modem", "compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy Reminder:** NEVER post your IMEI, IMSI, ICCID, or SIM credentials.
+  - type: input
+    id: vidpid
+    attributes:
+      label: Modem USB VID:PID
+      placeholder: e.g. 1782:4055 (TOZED LT72-A)
+    validations:
+      required: true
+  - type: input
+    id: protocol
+    attributes:
+      label: Detected Protocol & Interfaces
+      placeholder: e.g. cdc_ncm (usb0), ttyUSB0 (NCM), ttyUSB3 (AT)
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Observed Behavior
+      placeholder: Describe 3ginfo-lite, modemband, band persistence, watchdog, and signal LED results.
+    validations:
+      required: true

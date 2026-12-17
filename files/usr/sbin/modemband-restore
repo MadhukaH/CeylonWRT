@@ -1,0 +1,101 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# TechDisk WRT - Persistent LTE band restoration for TOZED LT72-A (Unisoc SL8563)
+# One-shot script: compares active modem bands with UCI saved_bands, restores only on mismatch,
+# verifies with a fresh query, and exits cleanly with zero lingering background process.
+
+. /usr/lib/lt72a-modem.sh
+
+DEFAULT_BANDS="3 8 40"
+SUPPORTED_BANDS="3 8 40"
+MAX_WAIT=60
+MAX_RETRIES=3
+
+normalize_bands() {
+    _in="$1"
+    _res=""
+    for _b in $(echo "$_in" | tr ',' ' ' | tr -s ' '); do
+        case " $SUPPORTED_BANDS " in
+            *" $_b "*)
+                case " $_res " in
+                    *" $_b "*) ;;
+                    *) _res="$_res $_b" ;;
+                esac
+                ;;
+            *) return 1 ;;
+        esac
+    done
+    _res="$(echo "$_res" | tr ' ' '\n' | grep -v '^$' | sort -n | tr '\n' ' ' | sed 's/[[:space:]]*$//')"
+    [ -n "$_res" ] || return 1
+    echo "$_res"
+}
+
+run_restore() {
+    raw_saved="$(uci -q get modemband.@modemband[0].saved_bands 2>/dev/null || true)"
+    [ -z "$raw_saved" ] && raw_saved="$DEFAULT_BANDS"
+
+    target="$(normalize_bands "$raw_saved")" || {
+        logger -t modemband-restore "Invalid saved_bands '$raw_saved'; falling back to '$DEFAULT_BANDS'"
+        target="$DEFAULT_BANDS"
+    }
+
+    # Bounded wait for USB 1782:4055 enumeration and AT port readiness
+    waited=0
+    port=""
+    while [ "$waited" -lt "$MAX_WAIT" ]; do
+        port="$(lt72a_detect_at_port 1.11 2>/dev/null || true)"
+        if [ -n "$port" ] && [ -c "$port" ]; then
+            if lt72a_at "$port" "AT+SPLBAND=0" "+SPLBAND:" >/dev/null 2>&1; then
+                break
+            fi
+        fi
+        sleep 3
+        waited=$((waited + 3))
+    done
+
+    if [ -z "$port" ] || [ ! -c "$port" ]; then
+        logger -t modemband-restore "LT72-A (1782:4055) AT port not ready after ${MAX_WAIT}s; exiting safely."
+        return 0
+    fi
+
+    current="$(/usr/bin/modemband.sh getbands 2>/dev/null | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+    if [ "$current" = "$target" ]; then
+        logger -t modemband-restore "Active LTE bands ('$current') already match saved config; no action needed."
+        return 0
+    fi
+
+    logger -t modemband-restore "Band mismatch detected (active='$current', saved='$target'); restoring."
+    attempt=1
+    while [ "$attempt" -le "$MAX_RETRIES" ]; do
+        MODEMBAND_NO_SAVE=1 /usr/bin/modemband.sh setbands "$target" >/dev/null 2>&1
+        sleep 5
+        verified="$(/usr/bin/modemband.sh getbands 2>/dev/null | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+        if [ "$verified" = "$target" ]; then
+            logger -t modemband-restore "Restored and verified LTE bands ('$verified') on attempt $attempt."
+            # Reconnect ONLY the LTE interface if it dropped during CFUN cycle
+            lte_up="$(ubus call network.interface.LTE status 2>/dev/null | jsonfilter -e '@.up' 2>/dev/null || echo false)"
+            if [ "$lte_up" != "true" ]; then
+                logger -t modemband-restore "LTE interface down after band apply; bringing up LTE only."
+                /sbin/ifup LTE >/dev/null 2>&1 || true
+            fi
+            return 0
+        fi
+        logger -t modemband-restore "Attempt $attempt/$MAX_RETRIES failed (active='$verified', wanted='$target')."
+        attempt=$((attempt + 1))
+        sleep 5
+    done
+
+    logger -t modemband-restore "Failed to restore LTE bands '$target' after $MAX_RETRIES attempts."
+    return 1
+}
+
+# Prevent concurrent execution from boot init and tty hotplug
+mkdir -p /var/lock 2>/dev/null
+exec 9>"$LT72A_RESTORE_LOCK"
+if ! flock -n 9; then
+    logger -t modemband-restore "Another restore instance is already running; skipping."
+    exit 0
+fi
+
+run_restore
+exit $?

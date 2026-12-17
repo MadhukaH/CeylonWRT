@@ -1,0 +1,23 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# TechDisk WRT - Hotplug trigger for LT72-A USB serial enumeration (1782:4055)
+# Triggers only on ttyUSB add for the LT72-A primary AT interface (:1.11).
+
+[ "$ACTION" = "add" ] || exit 0
+case "$DEVNAME" in
+    ttyUSB*) ;;
+    *) exit 0 ;;
+esac
+
+devpath="$(readlink -f "/sys/class/tty/$DEVNAME/device" 2>/dev/null)" || exit 0
+usbroot="${devpath%/*/*}"
+[ -f "$usbroot/idVendor" ] && [ -f "$usbroot/idProduct" ] || exit 0
+[ "$(cat "$usbroot/idVendor" 2>/dev/null)" = "1782" ] || exit 0
+[ "$(cat "$usbroot/idProduct" 2>/dev/null)" = "4055" ] || exit 0
+
+# Trigger once on the primary AT interface (:1.11); script uses non-blocking flock
+case "$devpath" in
+    *:1.11/*|*:1.11)
+        /usr/sbin/modemband-restore >/dev/null 2>&1 &
+        ;;
+esac

@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
+# TechDisk WRT - Stage Custom Files and Apply Verified Upstream Patches Safely
+#
+# Copies sanitized runtime files from files/ into staging/files/, enforces exact
+# POSIX permissions (Windows-to-Linux safe), extracts upstream targets via
+# ImageBuilder's signed packages.adb (`apk add --root --no-scripts`), verifies
+# exact hashes, applies zero-fuzz unified patches, and fails safely on divergence.
+
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/common.sh
+source "${SCRIPT_DIR}/lib/common.sh"
+
+DEVICE_ARG="${1:-}"
+RELEASE_ARG="${2:-}"
+
+load_project_config "$DEVICE_ARG" "$RELEASE_ARG"
+
+IB_DIR="${WORK_DIR}/imagebuilder"
+OUT_FILES="${STAGING_DIR}/files"
+EXTRACT_TMP="${WORK_DIR}/patch-extract"
+
+[ -f "${IB_DIR}/packages/packages.adb" ] || die "Signed packages.adb missing. Run scripts/prepare-packages.sh first."
+
+assert_in_repo "$OUT_FILES"
+assert_in_repo "$EXTRACT_TMP"
+rm -rf "$OUT_FILES" "$EXTRACT_TMP"
+mkdir -p "$OUT_FILES" "$EXTRACT_TMP"
+
+# 1. Copy TechDisk WRT custom runtime scripts & defaults
+cp -a "${REPO_ROOT}/files/." "${OUT_FILES}/"
+
+# Enforce LF line endings on all staged text files
+find "$OUT_FILES" -type f -exec grep -Iq . {} \; -print0 | while IFS= read -r -d '' f; do
+    if grep -q $'\r' "$f"; then
+        die "CRLF line endings detected in staged file: ${f}"
+    fi
+done
+
+# Enforce exact POSIX permissions (defense against Windows 100644 checkout mode)
+chmod 0644 "${OUT_FILES}/usr/lib/lt72a-modem.sh"
+chmod 0644 "${OUT_FILES}/usr/share/3ginfo-lite/modem/usb/17824055"
+while IFS= read -r rel; do
+    case "$rel" in
+        files/*)
+            target="${OUT_FILES}/${rel#files/}"
+            [ -f "$target" ] || die "Expected executable file missing from staging: ${rel}"
+            chmod 0755 "$target"
+            ;;
+    esac
+done < <(grep -Ev '^[[:space:]]*(#|$)' "${REPO_ROOT}/config/executable-files.txt")
+
+# Helper: extract files from a verified package using ImageBuilder's signed packages.adb
+extract_pkg_member() {
+    local pkg_name="$1"
+    local member_rel="$2"
+    local dest_root="$3"
+    local apk_bin="${IB_DIR}/staging_dir/host/bin/apk"
+
+    [ -x "$apk_bin" ] || die "ImageBuilder host apk binary not found at ${apk_bin}."
+
+    local pkg_root="${EXTRACT_TMP}/${pkg_name}"
+    if [ ! -d "$pkg_root" ]; then
+        mkdir -p "$pkg_root"
+        "$apk_bin" add \
+            --root "$pkg_root" \
+            --arch "$ARCH_PACKAGES" \
+            --initdb \
+            --no-scripts \
+            --no-network \
+            --keys-dir "${IB_DIR}/keys" \
+            --repository "${IB_DIR}/packages/packages.adb" \
+            "$pkg_name" >/dev/null
+    fi
+
+    local src="${pkg_root}/${member_rel}"
+    [ -f "$src" ] || die "Expected member '${member_rel}' missing inside verified package '${pkg_name}'."
+    mkdir -p "${dest_root}/$(dirname "$member_rel")"
+    cp -f "$src" "${dest_root}/${member_rel}"
+}
+
+# 2. Patch 3ginfo.sh from verified luci-app-3ginfo-lite APK (fail-safe zero-fuzz)
+log_info "Extracting and patching usr/share/3ginfo-lite/3ginfo.sh ..."
+extract_pkg_member "luci-app-3ginfo-lite" "usr/share/3ginfo-lite/3ginfo.sh" "$OUT_FILES"
+verify_sha256 "${OUT_FILES}/usr/share/3ginfo-lite/3ginfo.sh" \
+    "73d61f5201ff54063b8fde50f5ca651e18b9b7c9256de82a53fd6f52a3f46bf4"
+patch --directory="$OUT_FILES" --strip=1 --fuzz=0 \
+    < "${REPO_ROOT}/patches/luci-app-3ginfo-lite/001-flock-sms-tool.patch"
+verify_sha256 "${OUT_FILES}/usr/share/3ginfo-lite/3ginfo.sh" \
+    "219789770b0aa3f129b94b2a9d747f74f8d55b74c43e78952a0d9da8f336f66e"
+chmod 0755 "${OUT_FILES}/usr/share/3ginfo-lite/3ginfo.sh"
+sh -n "${OUT_FILES}/usr/share/3ginfo-lite/3ginfo.sh"
+
+# Harden 3gdetail.js optional modemdefine loading cleanly
+log_info "Extracting and hardening www/luci-static/resources/view/modem/3gdetail.js ..."
+extract_pkg_member "luci-app-3ginfo-lite" "www/luci-static/resources/view/modem/3gdetail.js" "$OUT_FILES"
+python3 - "${OUT_FILES}/www/luci-static/resources/view/modem/3gdetail.js" <<'PY'
+import sys, pathlib
+p = pathlib.Path(sys.argv[1])
+s = p.read_text(encoding='utf-8')
+target = "uci.load('modemdefine')"
+replacement = "L.resolveDefault(uci.load('modemdefine'),null)"
+if target not in s:
+    sys.exit("Unexpected upstream change: uci.load('modemdefine') not found in 3gdetail.js")
+if replacement not in s:
+    s = s.replace(target, replacement)
+    p.write_text(s, encoding='utf-8', newline='\n')
+PY
+chmod 0644 "${OUT_FILES}/www/luci-static/resources/view/modem/3gdetail.js"
+log_ok "Patched 3ginfo.sh and hardened 3gdetail.js."
+
+# 3. Patch luci-app-modemband.json (LTE-only clean menu, fail-safe zero-fuzz)
+log_info "Extracting and patching usr/share/luci/menu.d/luci-app-modemband.json ..."
+extract_pkg_member "luci-app-modemband" "usr/share/luci/menu.d/luci-app-modemband.json" "$OUT_FILES"
+sed -i 's/\r$//' "${OUT_FILES}/usr/share/luci/menu.d/luci-app-modemband.json"
+patch --directory="$OUT_FILES" --strip=1 --fuzz=0 \
+    < "${REPO_ROOT}/patches/luci-app-modemband/001-lte-only-menu.patch"
+jq empty "${OUT_FILES}/usr/share/luci/menu.d/luci-app-modemband.json"
+chmod 0644 "${OUT_FILES}/usr/share/luci/menu.d/luci-app-modemband.json"
+log_ok "Patched and validated luci-app-modemband.json."
+
+# 4. Write build metadata marker inside /etc/techdisk-release (preserves genuine /etc/openwrt_release)
+mkdir -p "${OUT_FILES}/etc"
+cat > "${OUT_FILES}/etc/techdisk-release" <<EOF
+TECHDISK_NAME="${PROJECT_NAME}"
+TECHDISK_EDITION="${PROJECT_EDITION}"
+TECHDISK_VERSION="${TECHDISK_BUILD_VERSION:-${PROJECT_VERSION}}"
+TECHDISK_OPENWRT_BASE="${OPENWRT_RELEASE}"
+TECHDISK_DEVICE="${DEVICE_PROFILE}"
+TECHDISK_REPO="${PROJECT_REPO_URL}"
+EOF
+chmod 0644 "${OUT_FILES}/etc/techdisk-release"
+
+log_ok "Custom files and verified upstream patches staged at ${OUT_FILES}."

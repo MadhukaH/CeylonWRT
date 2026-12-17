@@ -1,0 +1,76 @@
+# TechDisk WRT - Curated Package Manifest (OpenWrt 25.12.6, APK)
+# Target: ramips/mt7621 | Profile: tozed_zlt-s12-pro | Arch: mipsel_24kc
+#
+# Notes:
+# - Default profile packages already provide: apk-mbedtls, base-files, ca-bundle,
+#   dnsmasq, dropbear, firewall4, fstools, kmod-crypto-hw-eip93,
+#   kmod-gpio-button-hotplug, kmod-leds-gpio, kmod-nft-offload, kmod-mt7603,
+#   kmod-mt76x2, kmod-usb3, comgt-ncm, libc, libgcc, libustream-mbedtls, logd,
+#   mtd, netifd, nftables, odhcp6c, odhcpd-ipv6only, procd-ujail, uci,
+#   uclient-fetch, urandom-seed, urngd, wpad-basic-mbedtls (-uboot-envtools).
+# - Excluded intentionally: dnsmasq-full, kmod-usb-storage, kmod-usb-storage-uas,
+#   kmod-nft-tproxy, kmod-nft-socket, luci-compat, luci-lua-runtime, lua,
+#   passwall/xray/openclash/vpn, samba, ftp, mwan3, sqm, zram, extroot, adguard.
+# - Argon v3.2.2 is pure ucode/JS (no luci-compat / lua required) and depends on
+#   wget-ssl, flock, coreutils, coreutils-timeout (all present in 25.12.6 feeds).
+# - techdisk-lte-band-manager (GPL-2.0-only, PROVIDES:=modemband) replaces
+#   obsy/modemband to guarantee clean open-source redistribution compliance.
+
+# --- Slim Unused Default Profile Packages ---
+-ppp
+-ppp-mod-pppoe
+-uboot-envtools
+
+# --- LTE Modem Drivers & Tools (Official OpenWrt 25.12.6 Feeds) ---
+kmod-usb-net-cdc-ncm
+kmod-usb-net-huawei-cdc-ncm
+kmod-usb-serial
+kmod-usb-serial-option
+comgt
+comgt-ncm
+luci-proto-ncm
+sms-tool
+
+# --- Core LuCI Web Interface & Terminal (Official OpenWrt 25.12.6 Feeds) ---
+luci
+luci-base
+luci-mod-dashboard
+luci-app-ttyd
+ttyd
+uhttpd
+rpcd
+flock
+coreutils
+coreutils-timeout
+wget-ssl
+curl
+
+# --- Lightweight System Monitoring (RAM-Only /tmp/rrd) ---
+# luci-app-statistics & rrdtool1 come from official 25.12.6 feeds.
+# collectd & collectd-mod-* are built via matching OpenWrt 25.12.6 SDK in CI
+# because upstream 25.12.6 buildbot omitted collectd due to an unrelated
+# collectd-mod-mqtt (mosquitto.h) configure failure.
+# Note: collectd-mod-iwinfo and collectd-mod-network are included solely to
+# satisfy luci-app-statistics APK dependencies without --force, and remain
+# disabled in /etc/config/luci_statistics for minimal CPU/RAM usage.
+luci-app-statistics
+rrdtool1
+collectd
+collectd-mod-cpu
+collectd-mod-memory
+collectd-mod-interface
+collectd-mod-load
+collectd-mod-uptime
+collectd-mod-rrdtool
+collectd-mod-iwinfo
+collectd-mod-network
+
+# --- Verified Native APK Third-Party Packages (Pinned SHA-256) ---
+luci-theme-argon
+luci-app-argon-config
+luci-app-modemband
+luci-app-3ginfo-lite
+
+# --- SDK-Built Native APK Packages (Original & Patched Pinned Sources) ---
+techdisk-lte-band-manager
+luci-app-atcommands

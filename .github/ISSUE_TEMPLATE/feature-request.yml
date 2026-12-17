@@ -1,0 +1,23 @@
+name: Feature Request
+description: Propose a lightweight improvement aligned with Home LTE Edition goals.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        TechDisk WRT – Home LTE Edition intentionally stays lightweight for 16 MiB SPI NOR flash (no VPN/proxy suites, Samba, FTP, Docker, or Extroot).
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      placeholder: Clearly explain the proposed feature and user benefit.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Flash, RAM & Security Impact
+      placeholder: Estimate package size, runtime memory/CPU impact, and any security implications.
+    validations:
+      required: false

@@ -1,0 +1,35 @@
+# TechDisk WRT - Public Repository Publication Allowlist
+# Only paths matching these prefixes/files are permitted in the public repository.
+# Checked automatically by scripts/security-audit.sh and .github/workflows/security-check.yml
+
+.gitignore
+.gitattributes
+.github/
+branding/
+config/
+devices/
+docs/
+files/
+licenses/
+manifests/
+packages/
+patches/
+scripts/
+tests/
+BUILDING.md
+CHANGELOG.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+INSTALLATION.md
+LICENSE
+NOTICE
+README.md
+README_SI.md
+RECOVERY.md
+ROADMAP.md
+SECURITY.md
+SOURCE_AVAILABILITY.md
+SUPPORTED_DEVICES.md
+THIRD_PARTY_LICENSES.md
+TROUBLESHOOTING.md
+VERSION

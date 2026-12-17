@@ -1,0 +1,110 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# TechDisk WRT - Shared helper library for TOZED LT72-A (Unisoc SL8563, USB 1782:4055)
+# Provides dynamic USB serial port discovery and flock-based AT command serialization.
+# Compatible with OpenWrt BusyBox ash. Never modifies IMEI, calibration, or SIM identity.
+
+LT72A_VID="1782"
+LT72A_PID="4055"
+LT72A_AT_LOCK="/var/lock/lt72a-at.lock"
+LT72A_RESTORE_LOCK="/var/lock/modemband-restore.lock"
+
+lt72a_find_usb_dir() {
+    for d in /sys/bus/usb/devices/*; do
+        [ -f "$d/idVendor" ] && [ -f "$d/idProduct" ] || continue
+        if [ "$(cat "$d/idVendor" 2>/dev/null)" = "$LT72A_VID" ] && \
+           [ "$(cat "$d/idProduct" 2>/dev/null)" = "$LT72A_PID" ]; then
+            echo "$d"
+            return 0
+        fi
+    done
+    return 1
+}
+
+# Dynamically discover an AT port belonging to USB 1782:4055.
+# Optional arg $1: preferred USB interface suffix ("1.11" or "1.13")
+lt72a_detect_at_port() {
+    pref="${1:-1.11}"
+    usbdir="$(lt72a_find_usb_dir)" || return 1
+    ncm_dev="$(uci -q get network.LTE.device 2>/dev/null || true)"
+
+    if [ "$pref" = "1.13" ]; then
+        order="1.13 1.11"
+    else
+        order="1.11 1.13"
+    fi
+
+    for sfx in $order; do
+        for t in "$usbdir"/*:"$sfx"/ttyUSB*; do
+            [ -e "$t" ] || continue
+            dev="/dev/$(basename "$t")"
+            [ -c "$dev" ] && [ "$dev" != "$ncm_dev" ] && {
+                echo "$dev"
+                return 0
+            }
+        done
+    done
+
+    # Fallback: any ttyUSB on this USB device other than the NCM control port
+    for t in "$usbdir"/*/ttyUSB*; do
+        [ -e "$t" ] || continue
+        dev="/dev/$(basename "$t")"
+        [ -c "$dev" ] && [ "$dev" != "$ncm_dev" ] && {
+            echo "$dev"
+            return 0
+        }
+    done
+
+    return 1
+}
+
+# Dynamically discover the NCM control ttyUSB port (:1.8) for USB 1782:4055.
+lt72a_detect_ncm_port() {
+    usbdir="$(lt72a_find_usb_dir)" || return 1
+    for t in "$usbdir"/*:1.8/ttyUSB*; do
+        [ -e "$t" ] || continue
+        dev="/dev/$(basename "$t")"
+        [ -c "$dev" ] && {
+            echo "$dev"
+            return 0
+        }
+    done
+    return 1
+}
+
+# Execute an AT command under blocking flock (max 8s wait) with 1 retry on URC collision.
+# Usage: lt72a_at <port> <at_cmd> [expected_grep_pattern]
+lt72a_at() {
+    _port="$1"
+    _cmd="$2"
+    _expect="${3:-}"
+    [ -c "$_port" ] || return 1
+
+    mkdir -p /var/lock 2>/dev/null
+    _attempt=0
+    _out=""
+    while [ "$_attempt" -lt 2 ]; do
+        _out="$(timeout 8 flock -x "$LT72A_AT_LOCK" sms_tool -d "$_port" at "$_cmd" 2>/dev/null)"
+        if [ -z "$_expect" ]; then
+            [ -n "$_out" ] && { printf '%s\n' "$_out"; return 0; }
+        else
+            if printf '%s\n' "$_out" | grep -q "$_expect"; then
+                printf '%s\n' "$_out"
+                return 0
+            fi
+        fi
+        _attempt=$((_attempt + 1))
+        sleep 1
+    done
+    printf '%s\n' "$_out"
+    return 1
+}
+
+# Execute an AT command under non-blocking flock (returns immediately if busy)
+lt72a_at_trylock() {
+    _port="$1"
+    _cmd="$2"
+    [ -c "$_port" ] || return 1
+    mkdir -p /var/lock 2>/dev/null
+    flock -n "$LT72A_AT_LOCK" sms_tool -d "$_port" at "$_cmd" 2>/dev/null
+}

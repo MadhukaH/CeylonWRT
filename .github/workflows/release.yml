@@ -1,0 +1,111 @@
+name: Controlled Draft Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag (e.g. v1.0.0)"
+        type: string
+        required: true
+      build_run_id:
+        description: "Verified Build Firmware workflow run ID"
+        type: string
+        required: true
+      artifact_name:
+        description: "Exact firmware artifact name from the verified build run"
+        type: string
+        required: true
+      confirm_verified_release:
+        description: "Type I-CONFIRM-VERIFIED-RELEASE to create a DRAFT GitHub Release"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify-release-gate:
+    name: Verify Release Inputs & Checksums
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    env:
+      REL_TAG: ${{ inputs.release_tag }}
+      RUN_ID: ${{ inputs.build_run_id }}
+      ART_NAME: ${{ inputs.artifact_name }}
+      CONFIRM: ${{ inputs.confirm_verified_release }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Validate release inputs and confirmation guard
+        run: |
+          set -euo pipefail
+          if [ "${CONFIRM}" != "I-CONFIRM-VERIFIED-RELEASE" ]; then
+            echo "[ERROR] Confirmation string mismatch. Aborting release."
+            exit 1
+          fi
+          if ! printf '%s' "${REL_TAG}" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?$'; then
+            echo "[ERROR] Invalid release tag format: ${REL_TAG}"
+            exit 1
+          fi
+          if ! printf '%s' "${RUN_ID}" | grep -Eq '^[0-9]+$'; then
+            echo "[ERROR] Invalid numeric workflow run ID: ${RUN_ID}"
+            exit 1
+          fi
+          bash scripts/security-audit.sh
+
+      - name: Download and verify firmware build artifact checksums
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+          gh run download "${RUN_ID}" --name "${ART_NAME}" --dir release-assets
+          (cd release-assets && sha256sum -c SHA256SUMS)
+          test -f release-assets/build-info.json
+          test -f release-assets/release-notes.md
+          test -f release-assets/corresponding-source.tar.gz
+
+      - name: Stage verified assets for draft release job
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verified-release-assets-${{ inputs.release_tag }}
+          path: release-assets/
+          retention-days: 3
+          if-no-files-found: error
+
+  publish-draft-release:
+    name: Create Draft GitHub Release
+    needs: verify-release-gate
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      REL_TAG: ${{ inputs.release_tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download verified release assets
+        uses: actions/download-artifact@95815c38cf2ff2164869cbab79da8d1f422bc89e # v4.2.1
+        with:
+          name: verified-release-assets-${{ inputs.release_tag }}
+          path: release-assets
+
+      - name: Re-verify SHA256SUMS before draft release upload
+        run: |
+          set -euo pipefail
+          (cd release-assets && sha256sum -c SHA256SUMS)
+
+      - name: Create DRAFT GitHub Release (manual review required before publishing)
+        run: |
+          set -euo pipefail
+          gh release create "${REL_TAG}" \
+            --draft \
+            --title "TechDisk WRT ${REL_TAG} — Home LTE Edition" \
+            --notes-file release-assets/release-notes.md \
+            release-assets/*.bin \
+            release-assets/SHA256SUMS \
+            release-assets/package-manifest.txt \
+            release-assets/build-info.json \
+            release-assets/release-notes.md \
+            release-assets/corresponding-source.tar.gz
