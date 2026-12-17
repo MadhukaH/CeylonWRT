@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 test('local CeylonWRT assets and factory identity are present', () => {
-  for (const name of ['ceylonwrt-logo.png', 'ceylonwrt-icon.png']) {
+  for (const name of ['ceylonwrt-logo.png', 'ceylonwrt-logo-on-dark.png', 'ceylonwrt-icon.png']) {
     const image = fs.readFileSync(path.join(root, 'files/www/luci-static/techdisk', name));
     assert.equal(image.subarray(1, 4).toString(), 'PNG');
     assert.ok(image.length < 256 * 1024);
@@ -26,7 +26,14 @@ test('build and release artifact names agree', () => {
 
 test('login background uses a valid separate image declaration', () => {
   const css = read('branding/techdisk.css');
-  assert.match(css, /background-image:\s*linear-gradient\([^\n]+url\("\/luci-static\/techdisk\/login-background\.jpg"\)/);
+  assert.ok(css.includes('ceylonwrt-logo-on-dark.png'));
+  for (const name of ['login-mobile.webp', 'login-desktop.webp']) {
+    assert.ok(css.includes(name));
+    const image = fs.readFileSync(path.join(root, 'files/www/luci-static/techdisk', name));
+    assert.equal(image.subarray(0, 4).toString(), 'RIFF');
+    assert.equal(image.subarray(8, 12).toString(), 'WEBP');
+  }
+
   assert.doesNotMatch(css, /background:\s*#[0-9a-f]+\s+linear-gradient/i);
 });
 test('signed-in styling is staged with a transparent dark-mode mark', () => {

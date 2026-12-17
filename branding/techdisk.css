@@ -12,186 +12,58 @@
   --dark-control-focus: #d7a332;
 }
 
+/* The supplied artwork includes the CeylonWRT wordmark. */
 .login-page,
 .login-page[data-login-style="centered"] {
-  box-sizing: border-box;
-  min-height: 100vh;
-  min-height: 100dvh;
-  justify-content: center;
   align-items: flex-start;
-  padding: clamp(1.5rem, 5vh, 4rem) clamp(1.5rem, 7vw, 8rem);
-  background-color: #111039;
-  background-image: linear-gradient(90deg, rgba(8, 13, 36, .45), rgba(8, 13, 36, .06) 70%), url("/luci-static/techdisk/login-background.jpg");
+  padding: clamp(1.25rem, 3vw, 4rem);
+  background-color: #051224;
+  background-image: url("/luci-static/techdisk/login-desktop.webp");
   background-position: center;
-  background-size: cover;
+  background-size: 100% auto;
   background-repeat: no-repeat;
 }
-.login-page[data-login-style="centered"] { align-items: center; }
-.login-page .argon-background-layer { display: none !important; }
 .login-page .login-container,
 .login-page[data-login-style="centered"] .login-container {
-  --login-inset: clamp(1.5rem, 3vw, 2.25rem);
-  --login-text: #132b3d;
-  --overlay-text: #132b3d;
-  --placeholder-color: #657689;
-  --login-input-border: #c7d1db;
-  --control-focus: #245b79;
-  --focus-ring: #245b79;
-  --primary-button-bg: #173c54;
-  --primary-button-text: #fff;
-  box-sizing: border-box;
-  width: min(100%, 27rem);
-  min-height: 0;
+  width: min(100%, 38vw, 26rem);
   margin: 0;
-  padding: var(--login-inset);
-  color: #132b3d;
-  color-scheme: light;
-  background: #fff;
-  border: 1px solid rgba(255, 255, 255, .7);
-  border-top: 3px solid var(--ceylon-gold);
-  border-radius: 16px;
-  box-shadow: 0 18px 55px rgba(5, 12, 32, .24);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
-.login-page .login-form,
-.login-page[data-login-style="centered"] .login-form {
-  flex: 0 0 auto;
-  align-items: stretch;
-  padding: 0;
-  min-width: 0;
-}
-.login-page .login-form .brand,
-.login-page[data-login-style="centered"] .login-form .brand {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  padding: 0 0 1.35rem;
-  border-bottom: 1px solid #e4e9ee;
-}
-.login-page .login-form .brand .icon {
+.login-page[data-login-style="centered"] .login-container { margin: auto 0; }
+.login-page .login-form .brand .icon,
+.login-page[data-login-style="centered"] .login-form .brand .icon {
   width: min(100%, 13.5rem);
   height: auto;
   max-height: 4rem;
   object-fit: contain;
-  object-position: left center;
 }
-.login-page .login-form .brand-text { display: none; }
-.login-page .ceylon-login-eyebrow,
-.login-page .ceylon-login-title,
-.login-page .ceylon-login-caption {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  text-align: start;
+.login-page .login-form .brand .brand-text { display: none; }
+:root[data-argon-mode="dark"] .login-page .login-form .brand .icon {
+  content: url("/luci-static/techdisk/ceylonwrt-logo-on-dark.png");
 }
-.login-page .ceylon-login-eyebrow {
-  margin-top: 1.5rem;
-  color: #805b00;
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  line-height: 1.4;
-  text-transform: uppercase;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-argon-mode="light"]):not([data-argon-mode="dark"]) .login-page .login-form .brand .icon {
+    content: url("/luci-static/techdisk/ceylonwrt-logo-on-dark.png");
+  }
 }
-.login-page .ceylon-login-title {
-  margin-top: .35rem;
-  color: #132b3d;
-  font-size: 1.9rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -.035em;
-}
-.login-page .ceylon-login-caption {
-  margin-top: .4rem;
-  color: #526579;
-  font-size: .94rem;
-  line-height: 1.5;
-}
-.login-page .login-form .form-login,
-.login-page[data-login-style="centered"] .login-form .form-login {
-  width: 100%;
-  min-width: 0;
-  gap: 1rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-}
-.login-page .login-form .form-login .input-container { gap: .9rem; }
-.login-page .login-form .form-login .input-group {
-  display: flex;
-  flex-direction: column;
-  gap: .4rem;
-}
-.login-page .login-form .form-login .input-group::before { content: none; }
-.login-page .ceylon-field-label {
-  display: block;
-  margin: 0;
-  color: #253d50;
-  font-size: .85rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-.login-page .login-form .form-login .input-group input {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 46px;
-  padding: .65rem .85rem;
-  color: #132b3d;
-  background: #f8fafc;
-  border: 1px solid #c7d1db;
-  border-radius: 8px;
-  box-shadow: none;
-  font-size: 1rem;
-}
-.login-page .login-form .form-login .input-group input:focus-visible {
-  border-color: #245b79;
-  outline: 2px solid #245b79;
-  outline-offset: 2px;
-  background: #fff;
-}
-.login-page .login-form .form-login .input-group .border { display: none; }
-.login-page .login-form .form-login .cbi-button-apply {
-  width: 100% !important;
-  min-height: 46px;
-  margin: .15rem 0 0;
-  padding: .65rem 1rem;
-  color: #fff;
-  background: #173c54;
-  border: 1px solid #173c54;
-  border-radius: 8px;
-  font-size: .95rem;
-  font-weight: 600;
-  letter-spacing: .01em;
-  box-shadow: none;
-}
-.login-page .login-form .form-login .cbi-button-apply:hover { background: #24536e; }
-.login-page .login-form .form-login .cbi-button-apply:focus-visible,
-.login-page .login-form .brand:focus-visible,
-.login-page footer a:focus-visible {
-  outline: 2px solid #245b79;
-  outline-offset: 3px;
-}
-.login-page footer {
-  margin: 1.5rem 0 0;
-  padding: 1rem 0 0;
-  border-top: 1px solid #e4e9ee;
-  color: #526579;
-  font-size: .72rem;
-  line-height: 1.5;
-  text-align: start;
-}
-.login-page footer .login-footer-links { justify-content: flex-start; gap: .25rem .8rem; }
-.login-page footer a { color: inherit; }
 
-@media (max-width: 600px) {
+@media (max-width: 960px), (orientation: portrait) {
   .login-page,
   .login-page[data-login-style="centered"] {
     align-items: center;
-    padding: 1.25rem;
-    background-position: 68% center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: max(47vw, 27vh) 1.25rem 1.25rem;
+    padding-top: calc(max(47vw, 27svh) + 1rem);
+    background-image: url("/luci-static/techdisk/login-mobile.webp");
+    background-position: center top;
+    background-size: cover;
   }
   .login-page .login-container,
-  .login-page[data-login-style="centered"] .login-container { margin: 0; }
+  .login-page[data-login-style="centered"] .login-container {
+    width: min(100%, 26rem);
+    margin: auto 0;
+    min-height: 0;
+  }
 }
 
 .techdisk-about { max-width: 58rem; }

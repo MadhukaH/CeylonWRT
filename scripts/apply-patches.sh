@@ -128,7 +128,6 @@ extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argo
 
 # Apply CeylonWRT to the actual Argon login and navigation templates.
 extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argon/sysauth.ut" "$OUT_FILES"
-extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argon/login_form.ut" "$OUT_FILES"
 extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argon/header.ut" "$OUT_FILES"
 python3 "${REPO_ROOT}/branding/customize-login.py" "$OUT_FILES"
 python3 - "$OUT_FILES" <<'PY'

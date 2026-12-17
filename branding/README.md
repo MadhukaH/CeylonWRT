@@ -1,13 +1,10 @@
 # CeylonWRT branding
 
 The Home LTE Edition uses the supplied lion wordmark and icon in the LuCI
-interface. The login page uses a locally served background image. The design uses
-visible field labels and a responsive panel while retaining the Argon
-authentication form. Template customization is applied by customize-login.py
-during image preparation. Assets live
-under files/www/luci-static/techdisk/. The existing internal directory and
-package names are retained for compatibility.
-
+interface. The login page retains the native Argon layout and authentication
+form, with locally served desktop and mobile artwork containing the CeylonWRT wordmark.
+Assets live under files/www/luci-static/techdisk/. The existing internal
+directory and package names are retained for compatibility.
 During image preparation, scripts/apply-patches.sh extracts the pinned Argon
 stylesheet and templates, preserves upstream notices, and applies the local
 branding. Template changes are checked before replacement. The login page

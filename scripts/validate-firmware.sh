@@ -93,6 +93,9 @@ PY
         "www/luci-static/resources/view/techdisk/about.js"
         "www/luci-static/techdisk/favicon.svg"
         "www/luci-static/techdisk/ceylonwrt-logo.png"
+        "www/luci-static/techdisk/ceylonwrt-logo-on-dark.png"
+        "www/luci-static/techdisk/login-mobile.webp"
+        "www/luci-static/techdisk/login-desktop.webp"
         "www/luci-static/techdisk/ceylonwrt-icon.png"
         "www/luci-static/techdisk/login-background.jpg"
         "www/luci-static/argon/img/argon.svg"
@@ -115,8 +118,7 @@ PY
     # Check the staged login customization and authentication fields survived packaging.
     LOGIN_TEMPLATE="$(unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/ucode/luci/template/themes/argon/sysauth.ut)"
     LOGIN_FORM="$(unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/ucode/luci/template/themes/argon/login_form.ut)"
-    grep -Fq 'ceylon-login-eyebrow' <<< "$LOGIN_TEMPLATE" || die "FAIL: CeylonWRT login heading missing."
-    grep -Fq 'ceylon-field-label' <<< "$LOGIN_FORM" || die "FAIL: Visible login labels missing."
+    grep -Fq 'ceylonwrt-logo.png' <<< "$LOGIN_TEMPLATE" || die "FAIL: CeylonWRT login logo missing."
     grep -Fq 'name="luci_password"' <<< "$LOGIN_FORM" || die "FAIL: Login password field missing."
     unset LOGIN_TEMPLATE LOGIN_FORM
     # Verify executable permission bits inside SquashFS for all runtime scripts
