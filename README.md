@@ -48,7 +48,7 @@ See [SUPPORTED_DEVICES.md](SUPPORTED_DEVICES.md) for hardware compatibility chec
 | **Primary Internet** | LTE SIM (`LTE` interface, `metric 2`, auto-start enabled) |
 | **Country / Timezone** | `LK` / `Asia/Colombo` (`IST-5:30`) |
 | **Default SSIDs** | `CeylonWRT_2.4G` (HT20) & `CeylonWRT_5G` (VHT80, Ch 36), WPS disabled |
-| **First-Boot Wi-Fi State** | **Both APs DISABLED** until administrator sets private WPA2-PSK AES/CCMP credentials over Ethernet |
+| **First-Boot Wi-Fi State** | Both APs enabled with a device-local random WPA2-PSK AES/CCMP passphrase |
 | **Root Password** | **Unset** (never ships a shared static password — set a strong password on first login) |
 | **Management Exposure** | Dropbear SSH, `ttyd`, and LuCI restricted to LAN; `firewall4` blocks WAN input |
 

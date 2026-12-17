@@ -1,7 +1,7 @@
 # Troubleshooting Guide
 
 ## No Wi-Fi Visible After First Boot or Factory Reset
-**Expected Behavior:** For first-boot security, both `CeylonWRT_2.4G` and `CeylonWRT_5G` APs start **disabled** until you connect via Ethernet (`192.168.2.1`), set a root password, and configure private WPA2-PSK AES/CCMP passphrases under **Network → Wireless**.
+**Expected behavior:** Both APs start enabled with a device-local random WPA2 passphrase. Connect via Ethernet to `192.168.2.1` and check **Network → Wireless** for the SSIDs, security keys and enabled state. Check system logs for Wi-Fi provisioning errors.
 
 ## LTE Interface Down Right After Cold Power-Cycle
 The internal TOZED LT72-A (`1782:4055`) modem typically takes ~20 seconds to complete USB enumeration after a cold boot.

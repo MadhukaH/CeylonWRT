@@ -7,7 +7,7 @@ CeylonWRT – Home LTE Edition is currently **under candidate development** (`v1
 ## Built-In Security Guarantees
 
 - **No Shared Passwords:** Firmware never ships with hardcoded root or Wi-Fi passwords.
-- **Disabled First-Boot Wi-Fi:** Both `CeylonWRT_2.4G` and `CeylonWRT_5G` APs start disabled until the administrator sets private WPA2-PSK AES/CCMP credentials over Ethernet (`192.168.2.1`).
+- **Protected First-Boot Wi-Fi:** Both APs start enabled with a device-local random WPA2-PSK AES/CCMP passphrase. The same passphrase is used for both bands and is regenerated after a factory reset. Change it under **Network → Wireless** if desired.
 - **LAN-Only Management:** Dropbear SSH, `ttyd`, and LuCI are protected from WAN exposure via `firewall4` (`input=REJECT`, `forward=REJECT`).
 - **Web Management:** First-boot defaults request HTTPS redirection. A self-signed certificate is generated on the device. Verify certificate generation and WAN isolation during hardware testing.
 - **Verified Inputs:** Official OpenWrt archives and third-party packages are pinned by exact SHA-256 digests and verified before build.

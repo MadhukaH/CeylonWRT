@@ -44,7 +44,5 @@ Wait 2–3 minutes without unplugging power until `blue:power` turns solid and t
 
 1. Connect via trusted **Ethernet** and open `https://192.168.2.1` in your browser. The router generates a self-signed certificate on first boot. Verify the device identity before accepting a browser warning.
 2. **Set a strong administrator (root) password** immediately (no default password is shipped).
-3. Navigate to **Network → Wireless**:
-   - Configure a strong private **WPA2-PSK (AES/CCMP)** passphrase for `CeylonWRT_2.4G` and `CeylonWRT_5G`.
-   - Enable the wireless APs only after setting your private passphrases.
+3. Both Wi-Fi APs start enabled with a device-local random WPA2 passphrase. Open **Network → Wireless**, edit each SSID to view or change its key, and store the key securely.
 4. Insert your active LTE SIM card, verify `Modem → 3ginfo-lite` and `Modem → Preferred LTE Bands` (`B3`, `B8`, `B40`), and confirm internet connectivity.

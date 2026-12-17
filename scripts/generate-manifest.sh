@@ -93,7 +93,7 @@ cat > "${DIST_DIR}/release-notes.md" <<EOF
 ## Important First-Boot Security Notice
 - Connect via trusted Ethernet to \`https://192.168.2.1\` on first boot. The device generates a self-signed certificate.
 - Set a strong administrator password immediately.
-- Both \`CeylonWRT_2.4G\` and \`CeylonWRT_5G\` wireless APs start **disabled** until you configure private WPA2-PSK AES/CCMP passphrases.
+- Both \`CeylonWRT_2.4G\` and \`CeylonWRT_5G\` APs start enabled with a device-local random WPA2-PSK AES/CCMP passphrase. View or change it under **Network → Wireless**.
 - Verify \`SHA256SUMS\` and run \`sysupgrade -T\` before flashing. Never force-flash.
 
 ## Source & Licensing

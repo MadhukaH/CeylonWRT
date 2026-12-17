@@ -14,8 +14,8 @@ test('local CeylonWRT assets and factory identity are present', () => {
   assert.match(read('files/etc/banner'), /CeylonWRT/);
   const defaults = read('files/etc/uci-defaults/99-techdisk-defaults');
   assert.ok(defaults.includes("hostname='CeylonWRT'"));
-  assert.ok(defaults.includes("ssid='CeylonWRT_2.4G'"));
-  assert.ok(defaults.includes("ssid='CeylonWRT_5G'"));
+  assert.ok(defaults.includes("ssid CeylonWRT_2.4G"));
+  assert.ok(defaults.includes("ssid CeylonWRT_5G"));
 });
 test('build and release artifact names agree', () => {
   assert.ok(read('.github/workflows/build-firmware.yml').includes('name: ceylonwrt-v'));

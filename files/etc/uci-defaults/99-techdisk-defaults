@@ -7,13 +7,33 @@
 # - Executes on fresh first boot and after factory reset (OpenWrt uci-defaults).
 # - Does NOT overwrite existing user configuration during sysupgrade -c.
 # - Never sets hardcoded/shared root or Wi-Fi passwords.
-# - Keeps both Wi-Fi APs disabled until the administrator sets private credentials.
+# - Enables Wi-Fi with a randomly generated, device-local WPA2 passphrase.
 # - Preserves device-specific factory MAC addresses and Wi-Fi calibration EEPROMs.
 
 . /lib/functions.sh
 
 # Guard against overwriting an already-provisioned user configuration
 [ "$(uci -q get techdisk.meta.initialized 2>/dev/null)" = "1" ] && exit 0
+
+# Generate a device-local passphrase before changing any settings.
+generate_wifi_psk() {
+    local psk
+    # Wait for the kernel random generator to be initialized.
+    dd if=/dev/random of=/dev/null bs=1 count=1 2>/dev/null || return 1
+    IFS= read -r psk < /proc/sys/kernel/random/uuid || return 1
+    case "$psk" in
+        *[!0-9a-f-]*) return 1 ;;
+        ????????-????-4???-[89ab]???-????????????) printf "%s\n" "$psk" ;;
+        *) return 1 ;;
+    esac
+}
+WIFI_PSK=
+if [ -f /etc/config/wireless ]; then
+    if ! WIFI_PSK="$(generate_wifi_psk)"; then
+        logger -t ceylonwrt-defaults "Unable to generate Wi-Fi credentials"
+        exit 1
+    fi
+fi
 
 # ------------------------------------------------------------
 # 1. System Identity, Timezone & RAM-Bounded Logging
@@ -81,7 +101,7 @@ config_foreach configure_wan_zone zone
 uci commit firewall
 
 # ------------------------------------------------------------
-# 4. Wireless Defaults (Secure First-Boot: Both APs Disabled)
+# 4. Wireless Defaults (WPA2-PSK AES/CCMP)
 # ------------------------------------------------------------
 configure_radio() {
     local cfg="$1"
@@ -100,32 +120,46 @@ configure_radio() {
     fi
 }
 
+wifi_set() {
+    if ! uci set "wireless.$1.$2=$3"; then
+        WIFI_CONFIG_FAILED=1
+        return 1
+    fi
+}
+
 configure_ap_iface() {
     local cfg="$1"
     local device band
     config_get device "$cfg" device
     config_get band "$device" band
 
-    uci set wireless."$cfg".mode='ap'
-    uci set wireless."$cfg".network='lan'
-    uci set wireless."$cfg".encryption='psk2+ccmp'
-    uci -q delete wireless."$cfg".key
-    uci set wireless."$cfg".wps_pushbutton='0'
-    # Keep AP disabled until administrator sets a private passphrase over Ethernet
-    uci set wireless."$cfg".disabled='1'
-
+    # Stage a secured AP before enabling it.
+    wifi_set "$cfg" disabled 1 || return 1
+    wifi_set "$cfg" mode ap || return 1
+    wifi_set "$cfg" network lan || return 1
+    wifi_set "$cfg" encryption psk2+ccmp || return 1
+    wifi_set "$cfg" wps_pushbutton 0 || return 1
+    wifi_set "$cfg" key "$WIFI_PSK" || return 1
     if [ "$band" = "5g" ]; then
-        uci set wireless."$cfg".ssid='CeylonWRT_5G'
+        wifi_set "$cfg" ssid CeylonWRT_5G || return 1
     else
-        uci set wireless."$cfg".ssid='CeylonWRT_2.4G'
+        wifi_set "$cfg" ssid CeylonWRT_2.4G || return 1
     fi
+    wifi_set "$cfg" disabled 0 || return 1
 }
 
 if [ -f /etc/config/wireless ]; then
+    WIFI_CONFIG_FAILED=0
     config_load wireless
     config_foreach configure_radio wifi-device
     config_foreach configure_ap_iface wifi-iface
-    uci commit wireless
+    if [ "$WIFI_CONFIG_FAILED" -ne 0 ]; then
+        uci -q revert wireless
+        logger -t ceylonwrt-defaults "Wi-Fi provisioning failed"
+        exit 1
+    fi
+    uci commit wireless || exit 1
+    unset WIFI_PSK WIFI_CONFIG_FAILED
 fi
 
 # ------------------------------------------------------------
