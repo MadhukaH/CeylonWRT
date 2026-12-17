@@ -1,0 +1,98 @@
+/* Compact Argon styling for signed-in LuCI pages. Loaded after admin.css. */
+:root {
+  --page-gutter: 1rem;
+  --section-inset: .9rem;
+  --section-gap: .75rem;
+  --field-gap: .75rem;
+  --control-gap: .45rem;
+  --action-gap: .6rem;
+  --radius-card: .55rem;
+  --radius-menu: .4rem;
+  --radius-control: .35rem;
+}
+.main-left { --sidebar-width: 13.5rem; }
+.main-left .sidenav-header {
+  padding: .9rem 1rem;
+  text-align: start;
+}
+.main-left .sidenav-header .brand {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0;
+  color: var(--text-strong);
+  font: 600 1.2rem/1.25 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: -.035em;
+  text-align: start;
+}
+.main-left .sidenav-header .brand::before,
+.main-right header .brand::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 1.85rem;
+  margin: 0;
+  border-radius: 0;
+  vertical-align: middle;
+  background: transparent url("/luci-static/techdisk/ceylonwrt-icon.png") center / contain no-repeat;
+}
+.main-right header .brand::before { margin-inline-end: .45rem; }
+:root[data-argon-mode="dark"] .main-left .sidenav-header .brand::before,
+:root[data-argon-mode="dark"] .main-right header .brand::before {
+  background-image: url("/luci-static/techdisk/ceylonwrt-icon-dark.svg");
+}
+.main-left .nav > li > :is(a, button):first-child {
+  padding-block: .52rem;
+  font-size: .925rem;
+}
+.main-left .nav li.slide .slide-menu li a { padding-block: .4rem; }
+.main-right > #maincontent > .container { gap: var(--section-gap); }
+.main-right > #maincontent .cbi-section,
+.main-right > #maincontent .cbi-section-node {
+  border-radius: var(--radius-card);
+}
+.main-right > #maincontent .cbi-value {
+  min-width: 0;
+  line-height: 2rem;
+}
+.main-right > #maincontent .cbi-value-title { padding-block: .35rem; }
+.main-right > #maincontent h2,
+.main-right > #maincontent h3 { letter-spacing: -.02em; }
+#view > .Dashboard {
+  --dashboard-gap: .75rem;
+}
+#view > .Dashboard .dashboard-kpi-row > .cbi-section {
+  min-width: min(100%, 12rem);
+  padding: .65rem var(--section-inset);
+  gap: .65rem;
+}
+#view > .Dashboard .dashboard-kpi-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: .6rem;
+}
+#view > .Dashboard .dashboard-kpi-icon::after { inset: .65rem; }
+#view > .Dashboard .dashboard-kpi-value {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+#view > .Dashboard .dashboard-charts > .cbi-section {
+  min-width: min(100%, 15rem);
+}
+#view > .Dashboard .dashboard-charts > .cbi-section > h3:first-child {
+  padding: .65rem var(--section-inset);
+  font-size: 1rem;
+}
+#view > .Dashboard .dashboard-bars,
+#view > .Dashboard .dashboard-lines {
+  --dashboard-plot-h: 150px;
+}
+.techdisk-about .td-heading img { background: transparent; border-radius: 0; }
+:root[data-argon-mode="dark"] .techdisk-about .td-heading img {
+  content: url("/luci-static/techdisk/ceylonwrt-icon-dark.svg");
+}
+@media (max-width: 760px) {
+  .main-left { --sidebar-width: min(15rem, 85vw); }
+  .main-left .nav > li > :is(a, button):first-child { min-height: 2.65rem; }
+}

@@ -81,38 +81,6 @@
   border-radius: 8px;
 }
 .login-page footer { color: #425669; padding: 1rem var(--login-inset) 1.5rem; }
-.sidenav-header .brand::before,
-.main-right header .brand::before {
-  content: "";
-  display: inline-block;
-  width: 2rem;
-  height: 2rem;
-  margin-inline-end: .55rem;
-  vertical-align: middle;
-  border-radius: 8px;
-  background: #fff url("/luci-static/techdisk/ceylonwrt-icon.png") center / 88% no-repeat;
-}
-.main-right main .cbi-section,
-.main-right main .cbi-section-node,
-.main-right main .table {
-  border-radius: var(--ceylon-radius);
-}
-.main-right main .cbi-section {
-  padding: 1.15rem;
-  margin-block: 1rem;
-}
-.main-right main h2,
-.main-right main h3 { letter-spacing: -.025em; }
-.main-right main .cbi-button,
-.main-right main .btn { border-radius: 8px; }
-.main-right main .cbi-input-text,
-.main-right main .cbi-input-password,
-.main-right main select,
-.main-right main textarea { border-radius: 7px; }
-:where(.main-right, .main-left) :focus-visible {
-  outline: 2px solid #c28b10;
-  outline-offset: 2px;
-}
 .techdisk-about { max-width: 58rem; }
 .techdisk-about .td-heading {
   display: flex;
@@ -124,8 +92,8 @@
   width: 3.5rem;
   height: 3.5rem;
   object-fit: contain;
-  background: #fff;
-  border-radius: 10px;
+  background: transparent;
+  border-radius: 0;
 }
 .techdisk-about .td-heading h2,
 .techdisk-about .td-heading p { margin: 0; }
@@ -146,7 +114,6 @@
   }
   .techdisk-about .td-details { grid-template-columns: 1fr; gap: .3rem; }
   .techdisk-about .td-details dd { margin-block-end: .6rem; }
-  .main-right main .cbi-section { padding: .75rem; }
 }
 
 .login-page .ceylon-login-title,

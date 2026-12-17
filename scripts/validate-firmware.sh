@@ -97,6 +97,8 @@ PY
         "www/luci-static/techdisk/login-background.jpg"
         "www/luci-static/argon/img/argon.svg"
         "www/luci-static/argon/css/base.css"
+        "www/luci-static/argon/css/admin.css"
+        "www/luci-static/techdisk/ceylonwrt-icon-dark.svg"
         "usr/share/ucode/luci/template/themes/argon/head_meta.ut"
         "usr/share/ucode/luci/template/themes/argon/sysauth.ut"
         "usr/share/ucode/luci/template/themes/argon/header.ut"

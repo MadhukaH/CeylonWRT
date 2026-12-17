@@ -101,7 +101,7 @@ if [ -f "$logo" ] && [ -f "$favicon" ]; then
         ERRORS=$((ERRORS + 1))
     fi
 fi
-if grep -Eq 'https?://|@import' "${REPO_ROOT}/branding/techdisk.css"; then
+if grep -Eq 'https?://|@import' "${REPO_ROOT}/branding/techdisk.css" "${REPO_ROOT}/branding/techdisk-admin.css"; then
     log_error "Branding CSS must use local assets."
     ERRORS=$((ERRORS + 1))
 fi

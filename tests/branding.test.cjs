@@ -29,3 +29,11 @@ test('login background uses a valid separate image declaration', () => {
   assert.match(css, /background-image:\s*linear-gradient\([^\n]+url\("\/luci-static\/techdisk\/login-background\.jpg"\)/);
   assert.doesNotMatch(css, /background:\s*#[0-9a-f]+\s+linear-gradient/i);
 });
+test('signed-in styling is staged with a transparent dark-mode mark', () => {
+  const css = read('branding/techdisk-admin.css');
+  assert.match(css, /background: transparent url\("\/luci-static\/techdisk\/ceylonwrt-icon\.png"\)/);
+  assert.match(css, /data-argon-mode="dark"/);
+  assert.match(css, /\.dashboard-kpi-row/);
+  assert.match(read('scripts/apply-patches.sh'), /branding\/techdisk-admin\.css/);
+  assert.match(read('files/www/luci-static/techdisk/ceylonwrt-icon-dark.svg'), /<feColorMatrix/);
+});
