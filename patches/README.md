@@ -1,4 +1,4 @@
-# TechDisk WRT — Upstream Compatibility Patches
+# CeylonWRT — Upstream Compatibility Patches
 
 All modifications to third-party packages are maintained as explicit unified source patches rather than blind full-file replacements. `scripts/apply-patches.sh` validates upstream hashes and fails safely (`patch --fuzz=0`) if an upstream file changes unexpectedly.
 

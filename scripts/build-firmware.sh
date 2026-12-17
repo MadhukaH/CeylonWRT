@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Deterministic Firmware Image Build Orchestrator (ImageBuilder)
+# CeylonWRT - Deterministic Firmware Image Build Orchestrator (ImageBuilder)
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -43,7 +43,7 @@ mkdir -p "$DIST_DIR"
         PROFILE="${DEVICE_PROFILE}" \
         PACKAGES="${PACKAGES_LIST}" \
         FILES="${STAGED_FILES}" \
-        EXTRA_IMAGE_NAME="techdisk-wrt-v${BUILD_VERSION}"
+        EXTRA_IMAGE_NAME="ceylonwrt-v${BUILD_VERSION}"
 )
 
 # Locate generated sysupgrade image
@@ -54,7 +54,7 @@ BUILT_BIN="$(find "${IB_DIR}/bin/targets/${TARGET_NAME}/${SUBTARGET_NAME}" \
 BUILT_MANIFEST="$(find "${IB_DIR}/bin/targets/${TARGET_NAME}/${SUBTARGET_NAME}" \
     -maxdepth 1 -type f -name '*.manifest' | head -n 1 || true)"
 
-RELEASE_BIN_NAME="TechDisk-WRT-v${BUILD_VERSION}-${DEVICE_SHORT_TAG}-sysupgrade.bin"
+RELEASE_BIN_NAME="CeylonWRT-v${BUILD_VERSION}-${DEVICE_SHORT_TAG}-sysupgrade.bin"
 cp -f "$BUILT_BIN" "${DIST_DIR}/${RELEASE_BIN_NAME}"
 if [ -n "$BUILT_MANIFEST" ] && [ -f "$BUILT_MANIFEST" ]; then
     cp -f "$BUILT_MANIFEST" "${DIST_DIR}/package-manifest.txt"

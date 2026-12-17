@@ -1,6 +1,6 @@
-# Building TechDisk WRT
+# Building CeylonWRT
 
-TechDisk WRT supports reproducible, zero-secret builds via **GitHub Actions** (recommended) or any standard **Linux x86_64** machine (Ubuntu 24.04 LTS recommended).
+CeylonWRT supports reproducible, zero-secret builds via **GitHub Actions** (recommended) or any standard **Linux x86_64** machine (Ubuntu 24.04 LTS recommended).
 
 ## Build Architecture
 

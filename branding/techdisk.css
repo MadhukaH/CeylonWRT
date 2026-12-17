@@ -1,28 +1,121 @@
-/* TechDisk WRT branding. Loaded after the pinned Argon base stylesheet. */
-.login-page .argon-background-media {
-  background: linear-gradient(135deg, #12384b, #176b83) !important;
+/* CeylonWRT interface styling for the pinned Argon theme. */
+:root {
+  --ceylon-gold: #d99a00;
+  --ceylon-ink: #102537;
+  --ceylon-radius: 12px;
+  --light-primary: #244d69;
+  --light-accent-fill: #23465e;
+  --dark-primary: #7197b5;
+  --dark-accent-fill: #36556e;
+  --dark-link-color: #a9cde6;
+  --dark-focus-ring: #f4c054;
+  --dark-control-focus: #d7a332;
 }
-.login-page .argon-background-media img,
-.login-page .argon-background-media video,
-.login-page .argon-background-controls {
-  display: none !important;
+.login-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(1rem, 5vw, 5rem);
+  background: #111039 linear-gradient(90deg, rgba(11,16,45,.5), rgba(11,16,45,.05)),
+    url("/luci-static/techdisk/login-background.jpg") center center / cover no-repeat;
+}
+.login-page .argon-background-layer { display: none !important; }
+.login-page .login-container,
+.login-page[data-login-style="centered"] .login-container {
+  --login-inset: clamp(1.5rem, 3vw, 2.5rem);
+  --login-text: #102537;
+  --overlay-text: #102537;
+  --placeholder-color: #526578;
+  --login-input-border: #c3ccd5;
+  --control-focus: #a16e00;
+  --focus-ring: #a16e00;
+  --primary-button-bg: #17344a;
+  --primary-button-text: #fff;
+  position: relative;
+  width: min(100%, 27rem);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 18px;
+  box-shadow: 0 20px 65px rgba(5,12,32,.32);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.login-page .login-form .brand,
+.login-page[data-login-style="centered"] .login-form .brand {
+  display: flex;
+  justify-content: flex-start;
+  padding: 2rem var(--login-inset) 0;
 }
 .login-page .login-form .brand .icon {
-  border-radius: 0.75rem;
+  width: min(100%, 17rem);
+  height: auto;
+  max-height: 5.7rem;
+  object-fit: contain;
+  object-position: left center;
 }
+.login-page .login-form .brand-text { display: none; }
+.login-page .login-form .form-login,
+.login-page[data-login-style="centered"] .login-form .form-login {
+  gap: 1.25rem;
+  margin: 0;
+  padding: 1.75rem var(--login-inset) 1rem;
+}
+.login-page .login-form .form-login .input-group input {
+  color: #102537;
+  background: #f7f9fb;
+  border: 1px solid #c3ccd5;
+  border-radius: 8px;
+  min-height: 46px;
+  box-shadow: none;
+}
+.login-page .login-form .form-login .input-group .border { display: none; }
+.login-page .login-form .form-login .input-group input:focus-visible {
+  outline: 2px solid #a16e00;
+  outline-offset: 2px;
+}
+.login-page .login-form .form-login .cbi-button-apply {
+  letter-spacing: .025em;
+  border-radius: 8px;
+}
+.login-page footer { color: #425669; padding: 1rem var(--login-inset) 1.5rem; }
 .sidenav-header .brand::before,
 .main-right header .brand::before {
   content: "";
   display: inline-block;
-  width: 1.65rem;
-  height: 1.65rem;
-  margin-inline-end: 0.55rem;
+  width: 2rem;
+  height: 2rem;
+  margin-inline-end: .55rem;
   vertical-align: middle;
-  background: url("/luci-static/techdisk/favicon.svg") center / contain no-repeat;
+  border-radius: 8px;
+  background: #fff url("/luci-static/techdisk/ceylonwrt-icon.png") center / 88% no-repeat;
 }
-.techdisk-about {
-  max-width: 58rem;
+.main-right main .cbi-section,
+.main-right main .cbi-section-node,
+.main-right main .table {
+  border-radius: var(--ceylon-radius);
 }
+.main-right main .cbi-section {
+  padding: 1.15rem;
+  margin-block: 1rem;
+}
+.main-right main h2,
+.main-right main h3 { letter-spacing: -.025em; }
+.main-right main .cbi-button,
+.main-right main .btn { border-radius: 8px; }
+.main-right main .cbi-input-text,
+.main-right main .cbi-input-password,
+.main-right main select,
+.main-right main textarea { border-radius: 7px; }
+:where(.main-right, .main-left) :focus-visible {
+  outline: 2px solid #c28b10;
+  outline-offset: 2px;
+}
+.techdisk-about { max-width: 58rem; }
 .techdisk-about .td-heading {
   display: flex;
   align-items: center;
@@ -32,20 +125,46 @@
 .techdisk-about .td-heading img {
   width: 3.5rem;
   height: 3.5rem;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 10px;
 }
 .techdisk-about .td-heading h2,
-.techdisk-about .td-heading p {
-  margin: 0;
-}
+.techdisk-about .td-heading p { margin: 0; }
 .techdisk-about .td-details {
   display: grid;
   grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
-  gap: 0.65rem 1rem;
+  gap: .65rem 1rem;
   overflow-wrap: anywhere;
 }
 .techdisk-about .td-details dt { font-weight: 600; }
 .techdisk-about .td-details dd { margin: 0; }
-@media (max-width: 480px) {
-  .techdisk-about .td-details { grid-template-columns: 1fr; gap: 0.3rem; }
-  .techdisk-about .td-details dd { margin-block-end: 0.6rem; }
+@media (max-width: 600px) {
+  .login-page,
+  .login-page[data-login-style="centered"] {
+    align-items: center;
+    padding: 1rem;
+    background-position: 68% center;
+  }
+  .techdisk-about .td-details { grid-template-columns: 1fr; gap: .3rem; }
+  .techdisk-about .td-details dd { margin-block-end: .6rem; }
+  .main-right main .cbi-section { padding: .75rem; }
+}
+
+.login-page .ceylon-login-title,
+.login-page .ceylon-login-caption {
+  align-self: stretch;
+  padding-inline: var(--login-inset);
+  margin: 0;
+  color: #102537;
+}
+.login-page .ceylon-login-title {
+  margin-block-start: 1.5rem;
+  font-size: 1.55rem;
+  line-height: 1.25;
+}
+.login-page .ceylon-login-caption {
+  margin-block-start: .35rem;
+  color: #526578;
+  font-size: .9rem;
 }

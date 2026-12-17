@@ -14,4 +14,4 @@
 | **Internal LTE Modem** | TOZED LT72-A (Unisoc SL8563, USB `1782:4055`, CDC NCM) |
 | **Protected RO Partitions** | `mtd0` `u-boot` (192 KiB), `mtd1` `u-boot-env` (32 KiB), `mtd2` `tozed-conf` (32 KiB), `mtd3` `factory` (64 KiB) |
 
-> **Hardware Safety Note:** `mtd0`–`mtd3` are hardware read-only in the official OpenWrt Device Tree. TechDisk WRT never modifies the bootloader, OEM config, Wi-Fi RF calibration EEPROMs, hardware MAC address, or LTE modem firmware/IMEI.
+> **Hardware Safety Note:** `mtd0`–`mtd3` are hardware read-only in the official OpenWrt Device Tree. CeylonWRT never modifies the bootloader, OEM config, Wi-Fi RF calibration EEPROMs, hardware MAC address, or LTE modem firmware/IMEI.

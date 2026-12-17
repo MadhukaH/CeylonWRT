@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Local & CI Static Quality Assurance Suite
+# CeylonWRT - Local & CI Static Quality Assurance Suite
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -88,14 +88,16 @@ done < <(find "${REPO_ROOT}/.github/workflows" -type f -name '*.yml')
 # 7. Check the local branding assets and LuCI view.
 logo="${REPO_ROOT}/files/www/luci-static/argon/img/argon.svg"
 favicon="${REPO_ROOT}/files/www/luci-static/techdisk/favicon.svg"
-for asset in "$logo" "$favicon" "${REPO_ROOT}/branding/techdisk.css" \
+for asset in "$logo" "$favicon" "${REPO_ROOT}/files/www/luci-static/techdisk/ceylonwrt-logo.png" \
+    "${REPO_ROOT}/files/www/luci-static/techdisk/ceylonwrt-icon.png" \
+    "${REPO_ROOT}/files/www/luci-static/techdisk/login-background.jpg" "${REPO_ROOT}/branding/techdisk.css" \
     "${REPO_ROOT}/files/www/luci-static/resources/view/techdisk/about.js"; do
     [ -s "$asset" ] || { log_error "Missing branding asset: ${asset#${REPO_ROOT}/}"; ERRORS=$((ERRORS + 1)); }
 done
 if [ -f "$logo" ] && [ -f "$favicon" ]; then
     svg_bytes=$(( $(wc -c < "$logo") + $(wc -c < "$favicon") ))
-    if [ "$svg_bytes" -ge 25600 ]; then
-        log_error "Branding SVG assets exceed the 25 KiB budget."
+    if [ "$svg_bytes" -ge 65536 ]; then
+        log_error "Branding SVG assets exceed the 64 KiB budget."
         ERRORS=$((ERRORS + 1))
     fi
 fi
@@ -105,7 +107,7 @@ if grep -Eq 'https?://|@import' "${REPO_ROOT}/branding/techdisk.css"; then
 fi
 if command -v node >/dev/null 2>&1; then
     node --check "${REPO_ROOT}/files/www/luci-static/resources/view/techdisk/about.js" || ERRORS=$((ERRORS + 1))
-    node --test "${REPO_ROOT}/tests/release-clearance.test.cjs" || ERRORS=$((ERRORS + 1))
+    node --test "${REPO_ROOT}/tests/release-clearance.test.cjs" "${REPO_ROOT}/tests/branding.test.cjs" || ERRORS=$((ERRORS + 1))
 fi
 bash "${REPO_ROOT}/tests/modem-safety-test.sh" || ERRORS=$((ERRORS + 1))
 

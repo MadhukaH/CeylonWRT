@@ -1,6 +1,6 @@
 {
   "admin/system/techdisk": {
-    "title": "About TechDisk WRT",
+    "title": "About CeylonWRT",
     "order": 95,
     "action": {
       "type": "view",

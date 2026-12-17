@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Build Host Environment Validator (Linux x86_64)
+# CeylonWRT - Build Host Environment Validator (Linux x86_64)
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

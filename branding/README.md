@@ -1,20 +1,18 @@
-# TechDisk WRT Branding
+# CeylonWRT branding
 
-The Home LTE Edition uses an original SVG mark, a matching favicon and a teal
-Argon palette. The SVG assets are under `files/www/luci-static/` and are served
-locally by LuCI. The mark is also used on the login page.
+The Home LTE Edition uses the supplied lion wordmark and icon in the LuCI
+interface. The login page uses a locally served background image. Assets live
+under files/www/luci-static/techdisk/. The existing internal directory and
+package names are retained for compatibility.
 
-During image preparation, `scripts/apply-patches.sh` extracts the SHA-256-pinned
-Argon stylesheet and head template, preserves their upstream notices, and adds
-the local stylesheet and favicon. The script stops if the expected title
-template changes. The theme's online wallpaper is disabled in factory defaults.
+During image preparation, scripts/apply-patches.sh extracts the pinned Argon
+stylesheet and templates, preserves upstream notices, and applies the local
+branding. Template changes are checked before replacement. The login page
+does not load an online wallpaper.
 
-The About TechDisk WRT page is under **System** in LuCI. It reads the installed
-TechDisk release marker and live system board information. The SSH login banner
-uses `/etc/banner` and an interactive profile script for live OpenWrt, kernel and
-hardware information.
+The About CeylonWRT page under System displays the installed release marker,
+live board information and developer links. The shell banner is supplied by
+/etc/banner, with live system information from the interactive profile script.
+BusyBox and OpenWrt retain their upstream identification.
 
-The repository link on the About page opens only when selected. Branding has
-no remote fonts, analytics, advertisements or activation requests. Visual
-behavior and theme integration still require a candidate build and browser
-verification.
+Visual behavior and theme integration require verification in a candidate build.

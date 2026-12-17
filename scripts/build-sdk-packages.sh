@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Build Native APK Packages via Matching OpenWrt 25.12.6 SDK
+# CeylonWRT - Build Native APK Packages via Matching OpenWrt 25.12.6 SDK
 #
 # Builds native APKv3 packages cleanly from verified public/original sources:
 # 1. techdisk-lte-band-manager (clean-room GPL-2.0-only, PROVIDES:=modemband)

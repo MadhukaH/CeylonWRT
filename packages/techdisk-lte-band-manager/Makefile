@@ -14,7 +14,7 @@ include $(INCLUDE_DIR)/package.mk
 define Package/techdisk-lte-band-manager
   SECTION:=net
   CATEGORY:=Network
-  TITLE:=TechDisk WRT Independent LTE Band Manager
+  TITLE:=CeylonWRT Independent LTE Band Manager
   URL:=https://github.com/MadhukaH/TechDisk-WRT
   PKGARCH:=all
   DEPENDS:=+sms-tool +flock +coreutils-timeout
@@ -22,7 +22,7 @@ define Package/techdisk-lte-band-manager
 endef
 
 define Package/techdisk-lte-band-manager/description
-  Independent GPL-2.0-only LTE band management engine for TechDisk WRT.
+  Independent GPL-2.0-only LTE band management engine for CeylonWRT.
   Provides the /usr/bin/modemband.sh CLI and JSON interface for LuCI
   band selection with safe bitwise mask validation and LT72-A support.
 endef

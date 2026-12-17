@@ -1,4 +1,4 @@
-# TechDisk WRT - Public Repository Publication Allowlist
+# CeylonWRT - Public Repository Publication Allowlist
 # Only paths matching these prefixes/files are permitted in the public repository.
 # Checked automatically by scripts/security-audit.sh and .github/workflows/security-check.yml
 

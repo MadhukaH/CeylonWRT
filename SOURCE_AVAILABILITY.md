@@ -2,11 +2,11 @@
 
 Public binary distribution requires a completed corresponding-source review. The current build bundle contains TechDisk source and build instructions. It does not yet establish complete corresponding-source coverage for every bundled upstream component.
 
-## 1. TechDisk WRT Original Code, Patches & Build Scripts
+## 1. CeylonWRT Original Code, Patches & Build Scripts
 
 Every controlled firmware build produced by `.github/workflows/build-firmware.yml` and `scripts/generate-manifest.sh` generates and attaches:
 
-- `corresponding-source.tar.gz` — complete snapshot of all TechDisk WRT original scripts (`files/`), unified upstream patches (`patches/`), declarative configurations (`config/`, `devices/`), pinned lockfile (`config/third-party.lock`), build automation (`scripts/`), and license documentation.
+- `corresponding-source.tar.gz` — complete snapshot of all CeylonWRT original scripts (`files/`), unified upstream patches (`patches/`), declarative configurations (`config/`, `devices/`), pinned lockfile (`config/third-party.lock`), build automation (`scripts/`), and license documentation.
 - `package-manifest.txt` — exact list and version of every package embedded inside the firmware SquashFS image.
 - `build-info.json` — exact Git commit SHA, OpenWrt release revision (`v25.12.6`, `r33311-981c978eff`), kernel version (`6.12.112`), and SHA-256 checksums.
 
@@ -29,4 +29,4 @@ The release workflow requires an approved review record for the exact build comm
 
 ## 3. Source Requests
 
-If any archived upstream source tarballs are required for compliance verification alongside an official TechDisk WRT release, open an issue at https://github.com/MadhukaH/TechDisk-WRT/issues referencing the exact release tag and `build-info.json`.
+If any archived upstream source tarballs are required for compliance verification alongside an official CeylonWRT release, open an issue at https://github.com/MadhukaH/TechDisk-WRT/issues referencing the exact release tag and `build-info.json`.

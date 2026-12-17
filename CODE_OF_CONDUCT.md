@@ -2,7 +2,7 @@
 
 ## Our Pledge
 
-We as members, contributors, and maintainers of **TechDisk WRT** pledge to make participation in our community a harassment-free experience for everyone, regardless of experience level, background, identity, or location.
+We as members, contributors, and maintainers of **CeylonWRT** pledge to make participation in our community a harassment-free experience for everyone, regardless of experience level, background, identity, or location.
 
 ## Our Standards
 

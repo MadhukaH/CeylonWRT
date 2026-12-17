@@ -1,4 +1,4 @@
-# TechDisk WRT - Executable File Mode Manifest (0755 on Linux / Git 100755)
+# CeylonWRT - Executable File Mode Manifest (0755 on Linux / Git 100755)
 # Used to enforce Windows-to-Linux executable permissions during Phase C commit,
 # CI staging (scripts/apply-patches.sh), and post-build SquashFS verification.
 

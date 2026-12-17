@@ -1,13 +1,13 @@
 # Installation Guide
 
-> **Pre-Release Notice:** TechDisk WRT v1.0.0 is currently under development. Follow this procedure only once an officially tested and checksum-verified firmware release has been published.
+> **Pre-Release Notice:** CeylonWRT v1.0.0 is currently under development. Follow this procedure only once an officially tested and checksum-verified firmware release has been published.
 
 ## Prerequisites
 
 1. A verified **TOZED ZLT S12 PRO** (`tozed,zlt-s12-pro`) already running OpenWrt (`24.10.x` or `25.12.x`).
    - *Note:* Converting a brand-new router from vendor stock OEM firmware to OpenWrt requires initial bootloader/initramfs installation per official OpenWrt hardware documentation and is outside the scope of `sysupgrade`.
 2. A wired **Ethernet connection** between your computer and any LAN port on the router.
-3. A verified `TechDisk-WRT-v<version>-S12-PRO-sysupgrade.bin` image and matching `SHA256SUMS`.
+3. A verified `CeylonWRT-v<version>-S12-PRO-sysupgrade.bin` image and matching `SHA256SUMS`.
 
 ## Step 1 — Verify Image Integrity
 
@@ -28,15 +28,15 @@ ssh root@<current-router-ip> "sysupgrade -b -" > pre-techdisk-backup.tar.gz
 
 Upload the verified image to `/tmp/` on the router and run OpenWrt's non-destructive board check:
 ```bash
-sysupgrade -T /tmp/TechDisk-WRT-v1.0.0-S12-PRO-sysupgrade.bin
+sysupgrade -T /tmp/CeylonWRT-v1.0.0-S12-PRO-sysupgrade.bin
 ```
 If `sysupgrade -T` reports an error or board mismatch, **STOP immediately**. Never use `sysupgrade -F` (force flash).
 
-## Step 4 — Clean Flash (Recommended When Migrating to TechDisk WRT)
+## Step 4 — Clean Flash (Recommended When Migrating to CeylonWRT)
 
 When migrating from stock OpenWrt or another OpenWrt-based build, perform a **clean flash without keeping legacy settings** (`sysupgrade -n`) so `/etc/uci-defaults/99-techdisk-defaults` initializes cleanly:
 ```bash
-sysupgrade -n /tmp/TechDisk-WRT-v1.0.0-S12-PRO-sysupgrade.bin
+sysupgrade -n /tmp/CeylonWRT-v1.0.0-S12-PRO-sysupgrade.bin
 ```
 Wait 2–3 minutes without unplugging power until `blue:power` turns solid and the Ethernet interface re-acquires a DHCP lease in `192.168.2.0/24`.
 
@@ -45,6 +45,6 @@ Wait 2–3 minutes without unplugging power until `blue:power` turns solid and t
 1. Connect via trusted **Ethernet** and open `https://192.168.2.1` in your browser. The router generates a self-signed certificate on first boot. Verify the device identity before accepting a browser warning.
 2. **Set a strong administrator (root) password** immediately (no default password is shipped).
 3. Navigate to **Network → Wireless**:
-   - Configure a strong private **WPA2-PSK (AES/CCMP)** passphrase for `TechDisk_2.4G` and `TechDisk_5G`.
+   - Configure a strong private **WPA2-PSK (AES/CCMP)** passphrase for `CeylonWRT_2.4G` and `CeylonWRT_5G`.
    - Enable the wireless APs only after setting your private passphrases.
 4. Insert your active LTE SIM card, verify `Modem → 3ginfo-lite` and `Modem → Preferred LTE Bands` (`B3`, `B8`, `B40`), and confirm internet connectivity.

@@ -132,7 +132,7 @@ jobs:
       - name: Upload firmware release artifact bundle
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: techdisk-wrt-v${{ inputs.firmware_version }}-${{ inputs.device }}
+          name: ceylonwrt-v${{ inputs.firmware_version }}-${{ inputs.device }}
           path: dist/
           retention-days: 30
           if-no-files-found: error
@@ -140,7 +140,7 @@ jobs:
       - name: Generate build summary
         run: |
           {
-            echo "## TechDisk WRT v${REQ_VERSION} — Firmware Build Summary"
+            echo "## CeylonWRT v${REQ_VERSION} — Firmware Build Summary"
             echo ""
             cat dist/release-notes.md
             echo ""

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Shared Build Automation Helper Library
+# CeylonWRT - Shared Build Automation Helper Library
 
 set -euo pipefail
 

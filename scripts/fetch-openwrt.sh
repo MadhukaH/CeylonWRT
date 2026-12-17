@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Download and Cryptographically Verify Official OpenWrt ImageBuilder or SDK
+# CeylonWRT - Download and Cryptographically Verify Official OpenWrt ImageBuilder or SDK
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: GPL-2.0-only
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+test('local CeylonWRT assets and factory identity are present', () => {
+  for (const name of ['ceylonwrt-logo.png', 'ceylonwrt-icon.png']) {
+    const image = fs.readFileSync(path.join(root, 'files/www/luci-static/techdisk', name));
+    assert.equal(image.subarray(1, 4).toString(), 'PNG');
+    assert.ok(image.length < 256 * 1024);
+  }
+  assert.match(read('files/etc/banner'), /CeylonWRT/);
+  const defaults = read('files/etc/uci-defaults/99-techdisk-defaults');
+  assert.ok(defaults.includes("hostname='CeylonWRT'"));
+  assert.ok(defaults.includes("ssid='CeylonWRT_2.4G'"));
+  assert.ok(defaults.includes("ssid='CeylonWRT_5G'"));
+});
+test('build and release artifact names agree', () => {
+  assert.ok(read('.github/workflows/build-firmware.yml').includes('name: ceylonwrt-v'));
+  assert.ok(read('.github/workflows/release.yml').includes('expected_artifact="ceylonwrt-'));
+  assert.ok(read('scripts/build-firmware.sh').includes('RELEASE_BIN_NAME="CeylonWRT-v'));
+  assert.ok(read('scripts/generate-manifest.sh').includes('RELEASE_BIN_NAME="CeylonWRT-v'));
+});

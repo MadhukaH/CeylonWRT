@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Public Repository Security, Allowlist & Hygiene Auditor
+# CeylonWRT - Public Repository Security, Allowlist & Hygiene Auditor
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

@@ -1,6 +1,6 @@
-# Contributing to TechDisk WRT
+# Contributing to CeylonWRT
 
-Thank you for your interest in contributing to **TechDisk WRT – Home LTE Edition**.
+Thank you for your interest in contributing to **CeylonWRT – Home LTE Edition**.
 
 ## Principles
 
@@ -23,4 +23,4 @@ Thank you for your interest in contributing to **TechDisk WRT – Home LTE Editi
 2. Run local static checks (`bash tests/static-qa.sh`) on Linux or Git Bash.
 3. Open a Pull Request using the PR template and clearly describe what was statically validated vs physically tested on hardware.
 
-All original contributions to TechDisk WRT are accepted under **GPL-2.0-only**.
+All original contributions to CeylonWRT are accepted under **GPL-2.0-only**.

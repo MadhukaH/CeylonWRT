@@ -1,6 +1,6 @@
 {
   "luci-app-techdisk": {
-    "description": "Read TechDisk WRT information",
+    "description": "Read CeylonWRT information",
     "read": {
       "ubus": {
         "system": ["board"]

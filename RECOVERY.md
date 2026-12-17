@@ -10,7 +10,7 @@ In the official OpenWrt Device Tree for `tozed,zlt-s12-pro`, critical low-level 
 | `mtd1` (`u-boot-env`) | `32 KiB` | Read-Only | Bootloader environment |
 | `mtd2` (`tozed-conf`) | `32 KiB` | Read-Only | OEM vendor configuration |
 | `mtd3` (`factory`) | `64 KiB` | Read-Only | Wi-Fi 2.4G/5G RF EEPROMs & hardware MAC |
-| `mtd4` (`firmware`) | `16,064 KiB` | Read-Write | OpenWrt / TechDisk WRT `sysupgrade` container |
+| `mtd4` (`firmware`) | `16,064 KiB` | Read-Write | OpenWrt / CeylonWRT `sysupgrade` container |
 
 Standard `sysupgrade` writes exclusively to `mtd4` and never modifies `mtd0`–`mtd3` or internal LTE modem NVRAM/IMEI.
 
@@ -25,7 +25,7 @@ Use Failsafe if a firewall rule, LAN IP change, or `/overlay` script locks you o
 ## Tier 2 — Hardware Factory Reset
 
 While booted normally, hold the physical **Reset** button for ~10 seconds until the LEDs signal reset. OpenWrt wipes `/overlay` and reboots cleanly into immutable `/rom` + `/etc/uci-defaults/99-techdisk-defaults`.
-*(Note: Physical factory-reset verification of a built OpenWrt `25.12.6` TechDisk WRT image is pending Phase H hardware testing.)*
+*(Note: Physical factory-reset verification of a built OpenWrt `25.12.6` CeylonWRT image is pending Phase H hardware testing.)*
 
 ## Tier 3 — Serial UART + TFTP `initramfs` Recovery (`NOT TESTED`)
 

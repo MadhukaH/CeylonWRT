@@ -1,4 +1,4 @@
-# TechDisk WRT - Curated Package Manifest (OpenWrt 25.12.6, APK)
+# CeylonWRT - Curated Package Manifest (OpenWrt 25.12.6, APK)
 # Target: ramips/mt7621 | Profile: tozed_zlt-s12-pro | Arch: mipsel_24kc
 #
 # Notes:

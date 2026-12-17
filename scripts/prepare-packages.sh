@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Download, Verify & Stage Native APKv3 Packages for ImageBuilder
+# CeylonWRT - Download, Verify & Stage Native APKv3 Packages for ImageBuilder
 #
 # OpenWrt 25.12.6 APKv3 Signing & Trust Model (verified in target/imagebuilder/files/Makefile):
 # - Individual OpenWrt .apk archives built by `apk mkpkg` are unsigned ADB containers;

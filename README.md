@@ -1,4 +1,4 @@
-# TechDisk WRT — Home LTE Edition
+# CeylonWRT — Home LTE Edition
 
 **Smarter Connectivity. Open Possibilities.**
 
@@ -11,11 +11,11 @@
 
 ## Overview
 
-**TechDisk WRT – Home LTE Edition** is an independent, lightweight, open-source custom OpenWrt firmware project designed for reliable everyday household LTE internet on the **TOZED ZLT S12 PRO** router (`ramips/mt7621`).
+**CeylonWRT – Home LTE Edition** is an independent, lightweight, open-source custom OpenWrt firmware project designed for reliable everyday household LTE internet on the **TOZED ZLT S12 PRO** router (`ramips/mt7621`).
 
-Unlike runtime overlay setups that break after a factory reset, TechDisk WRT embeds its web interface, LTE modem tooling, band-lock persistence, targeted cold-boot recovery, dual-band smart Wi-Fi LED monitor, LTE signal LED monitor, and lightweight RAM-only statistics directly into the immutable SquashFS (`/rom`) filesystem.
+Unlike runtime overlay setups that break after a factory reset, CeylonWRT embeds its web interface, LTE modem tooling, band-lock persistence, targeted cold-boot recovery, dual-band smart Wi-Fi LED monitor, LTE signal LED monitor, and lightweight RAM-only statistics directly into the immutable SquashFS (`/rom`) filesystem.
 
-TechDisk WRT is **100% independently buildable** from official OpenWrt and public open-source repositories — with **zero** DiluWRT authentication tokens, zero private repositories, zero telemetry, and zero internet dependency for local router administration.
+CeylonWRT is **100% independently buildable** from official OpenWrt and public open-source repositories — with **zero** DiluWRT authentication tokens, zero private repositories, zero telemetry, and zero internet dependency for local router administration.
 
 ## Supported Hardware
 
@@ -43,11 +43,11 @@ See [SUPPORTED_DEVICES.md](SUPPORTED_DEVICES.md) for hardware compatibility chec
 
 | Setting | Factory Default |
 |---|---|
-| **Hostname** | `TechDisk-WRT` |
+| **Hostname** | `CeylonWRT` |
 | **LAN Management IP** | `192.168.2.1` (`255.255.255.0`, DHCP enabled) |
 | **Primary Internet** | LTE SIM (`LTE` interface, `metric 2`, auto-start enabled) |
 | **Country / Timezone** | `LK` / `Asia/Colombo` (`IST-5:30`) |
-| **Default SSIDs** | `TechDisk_2.4G` (HT20) & `TechDisk_5G` (VHT80, Ch 36), WPS disabled |
+| **Default SSIDs** | `CeylonWRT_2.4G` (HT20) & `CeylonWRT_5G` (VHT80, Ch 36), WPS disabled |
 | **First-Boot Wi-Fi State** | **Both APs DISABLED** until administrator sets private WPA2-PSK AES/CCMP credentials over Ethernet |
 | **Root Password** | **Unset** (never ships a shared static password — set a strong password on first login) |
 | **Management Exposure** | Dropbear SSH, `ttyd`, and LuCI restricted to LAN; `firewall4` blocks WAN input |
@@ -76,5 +76,5 @@ See [SUPPORTED_DEVICES.md](SUPPORTED_DEVICES.md) for hardware compatibility chec
 
 - Contributions welcome — read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - Report security issues privately via [SECURITY.md](SECURITY.md).
-- Original TechDisk WRT code is licensed under **GPL-2.0-only** ([LICENSE](LICENSE)). See [NOTICE](NOTICE), [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md), and [SOURCE_AVAILABILITY.md](SOURCE_AVAILABILITY.md) for full open-source credits and compliance details.
+- Original CeylonWRT code is licensed under **GPL-2.0-only** ([LICENSE](LICENSE)). See [NOTICE](NOTICE), [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md), and [SOURCE_AVAILABILITY.md](SOURCE_AVAILABILITY.md) for full open-source credits and compliance details.
 - Repository: https://github.com/MadhukaH/TechDisk-WRT

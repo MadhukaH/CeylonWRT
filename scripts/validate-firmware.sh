@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Post-Build Firmware Size, Metadata, Permissions & SquashFS Validator
+# CeylonWRT - Post-Build Firmware Size, Metadata, Permissions & SquashFS Validator
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -92,9 +92,14 @@ PY
         "usr/share/rpcd/acl.d/luci-app-techdisk.json"
         "www/luci-static/resources/view/techdisk/about.js"
         "www/luci-static/techdisk/favicon.svg"
+        "www/luci-static/techdisk/ceylonwrt-logo.png"
+        "www/luci-static/techdisk/ceylonwrt-icon.png"
+        "www/luci-static/techdisk/login-background.jpg"
         "www/luci-static/argon/img/argon.svg"
         "www/luci-static/argon/css/base.css"
         "usr/share/ucode/luci/template/themes/argon/head_meta.ut"
+        "usr/share/ucode/luci/template/themes/argon/sysauth.ut"
+        "usr/share/ucode/luci/template/themes/argon/header.ut"
         "usr/sbin/px5g"
         "lib/libustream-ssl.so"
     )

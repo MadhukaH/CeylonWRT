@@ -73,7 +73,7 @@ jobs:
       - name: Write SDK build summary
         run: |
           {
-            echo "## TechDisk WRT — SDK Native APK Build Summary"
+            echo "## CeylonWRT — SDK Native APK Build Summary"
             echo "- **OpenWrt Release:** \`${REQ_RELEASE}\`"
             echo "- **Target Device:** \`${REQ_DEVICE}\`"
             echo ""

@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Shared helper library for TOZED LT72-A (Unisoc SL8563, USB 1782:4055)
+# CeylonWRT - Shared helper library for TOZED LT72-A (Unisoc SL8563, USB 1782:4055)
 # Provides dynamic USB serial port discovery and flock-based AT command serialization.
 # Compatible with OpenWrt BusyBox ash. Never modifies IMEI, calibration, or SIM identity.
 

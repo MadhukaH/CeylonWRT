@@ -2,12 +2,12 @@
 
 ## Supported Versions
 
-TechDisk WRT – Home LTE Edition is currently **under candidate development** (`v1.0.0`). Security updates will track actively supported OpenWrt stable releases (currently targeting **OpenWrt 25.12.6**). End-of-life OpenWrt branches such as `24.10.x` are not used for production releases.
+CeylonWRT – Home LTE Edition is currently **under candidate development** (`v1.0.0`). Security updates will track actively supported OpenWrt stable releases (currently targeting **OpenWrt 25.12.6**). End-of-life OpenWrt branches such as `24.10.x` are not used for production releases.
 
 ## Built-In Security Guarantees
 
 - **No Shared Passwords:** Firmware never ships with hardcoded root or Wi-Fi passwords.
-- **Disabled First-Boot Wi-Fi:** Both `TechDisk_2.4G` and `TechDisk_5G` APs start disabled until the administrator sets private WPA2-PSK AES/CCMP credentials over Ethernet (`192.168.2.1`).
+- **Disabled First-Boot Wi-Fi:** Both `CeylonWRT_2.4G` and `CeylonWRT_5G` APs start disabled until the administrator sets private WPA2-PSK AES/CCMP credentials over Ethernet (`192.168.2.1`).
 - **LAN-Only Management:** Dropbear SSH, `ttyd`, and LuCI are protected from WAN exposure via `firewall4` (`input=REJECT`, `forward=REJECT`).
 - **Web Management:** First-boot defaults request HTTPS redirection. A self-signed certificate is generated on the device. Verify certificate generation and WAN isolation during hardware testing.
 - **Verified Inputs:** Official OpenWrt archives and third-party packages are pinned by exact SHA-256 digests and verified before build.

@@ -39,7 +39,7 @@ jobs:
               print(f"[OK] YAML valid: {p}")
           PY
 
-      - name: Run TechDisk WRT static QA suite
+      - name: Run CeylonWRT static QA suite
         run: bash tests/static-qa.sh
 
       - name: Run ShellCheck on Bash automation scripts

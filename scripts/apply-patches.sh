@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Stage Custom Files and Apply Verified Upstream Patches Safely
+# CeylonWRT - Stage Custom Files and Apply Verified Upstream Patches Safely
 #
 # Copies runtime files, enforces permissions, extracts SHA-256-pinned APK
 # members, applies patches and branding, and fails on unexpected upstream files.
@@ -26,7 +26,7 @@ assert_in_repo "$EXTRACT_TMP"
 rm -rf "$OUT_FILES" "$EXTRACT_TMP"
 mkdir -p "$OUT_FILES" "$EXTRACT_TMP"
 
-# 1. Copy TechDisk WRT custom runtime scripts & defaults
+# 1. Copy CeylonWRT custom runtime scripts & defaults
 cp -a "${REPO_ROOT}/files/." "${OUT_FILES}/"
 
 # Enforce LF line endings on all staged text files
@@ -121,14 +121,44 @@ chmod 0644 "${OUT_FILES}/usr/share/luci/menu.d/luci-app-modemband.json"
 log_ok "Patched and validated luci-app-modemband.json."
 
 # Preserve the pinned Argon templates and stylesheet, then add local branding.
-log_info "Applying TechDisk WRT branding to the pinned Argon theme ..."
+log_info "Applying CeylonWRT branding to the pinned Argon theme ..."
 extract_pkg_member "luci-theme-argon" "www/luci-static/argon/css/base.css" "$OUT_FILES"
 extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argon/head_meta.ut" "$OUT_FILES"
+
+# Apply CeylonWRT to the actual Argon login and navigation templates.
+extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argon/sysauth.ut" "$OUT_FILES"
+extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argon/header.ut" "$OUT_FILES"
+python3 - "$OUT_FILES" <<'PY'
+import pathlib, re, sys
+root = pathlib.Path(sys.argv[1]) / 'usr/share/ucode/luci/template/themes/argon'
+login = root / 'sysauth.ut'
+text = login.read_text(encoding='utf-8')
+text, count = re.subn(r'(?:let|const) logo_url = [^;]+;', 'const logo_url = "/luci-static/techdisk/ceylonwrt-logo.png";', text)
+if count != 1 or "{% include('themes/' + theme + '/login_background', { cfg: cfg }) %}" not in text:
+    sys.exit('Unexpected Argon login template')
+text = text.replace("{% include('themes/' + theme + '/login_background', { cfg: cfg }) %}", '')
+if '<!-- Logo End -->' not in text:
+    sys.exit('Unexpected Argon login branding')
+text = text.replace('<!-- Logo End -->', "<!-- Logo End -->\n<h1 class=\"ceylon-login-title\">{{ _('Log in') }}</h1>\n<p class=\"ceylon-login-caption\">{{ _('Sign in to manage your router.') }}</p>")
+text = text.replace('data-fallback="{{ media }}/img/argon.svg"', 'data-fallback="/luci-static/techdisk/ceylonwrt-icon.png"')
+if 'class="icon" alt=""' not in text:
+    sys.exit('Unexpected Argon logo accessibility markup')
+text = text.replace('class="icon" alt=""', 'class="icon" alt="CeylonWRT"')
+login.write_text(text, encoding='utf-8', newline='\n')
+header = root / 'header.ut'
+text = header.read_text(encoding='utf-8')
+pattern = r'(<a class="brand"[^>]*>){{ hostname }}</a>'
+text, count = re.subn(pattern, r'\1CeylonWRT</a>', text)
+if count != 2:
+    sys.exit('Unexpected Argon navigation template')
+header.write_text(text, encoding='utf-8', newline='\n')
+PY
+
 cat "${REPO_ROOT}/branding/techdisk.css" >> "${OUT_FILES}/www/luci-static/argon/css/base.css"
 head_meta="${OUT_FILES}/usr/share/ucode/luci/template/themes/argon/head_meta.ut"
 grep -Fq ' - LuCI</title>' "$head_meta" || die "Unexpected Argon title template."
-sed -i 's/ - LuCI<\/title>/ - TechDisk WRT<\/title>/' "$head_meta"
-printf '\n<link rel="icon" type="image/svg+xml" href="/luci-static/techdisk/favicon.svg">\n' >> "$head_meta"
+sed -i 's/ - LuCI<\/title>/ - CeylonWRT<\/title>/' "$head_meta"
+printf '\n<link rel="icon" type="image/png" href="/luci-static/techdisk/ceylonwrt-icon.png">\n' >> "$head_meta"
 chmod 0644 "${OUT_FILES}/www/luci-static/argon/css/base.css" "$head_meta"
 
 # 4. Write build metadata marker inside /etc/techdisk-release (preserves genuine /etc/openwrt_release)

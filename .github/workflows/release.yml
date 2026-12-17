@@ -55,7 +55,7 @@ jobs:
             echo "[ERROR] Invalid numeric workflow run ID: ${RUN_ID}"
             exit 1
           fi
-          expected_artifact="techdisk-wrt-${REL_TAG}-tozed_zlt-s12-pro"
+          expected_artifact="ceylonwrt-${REL_TAG}-tozed_zlt-s12-pro"
           [ "$ART_NAME" = "$expected_artifact" ] || { echo '[ERROR] Artifact name does not match release tag.'; exit 1; }
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" > "${RUNNER_TEMP}/run-info.json"
           jq -e '.path == ".github/workflows/build-firmware.yml" and .conclusion == "success" and .event == "workflow_dispatch"' "${RUNNER_TEMP}/run-info.json" >/dev/null
@@ -113,7 +113,7 @@ jobs:
           gh release create "${REL_TAG}" \
             --draft \
             --target "$(jq -r .git_commit release-assets/build-info.json)" \
-            --title "TechDisk WRT ${REL_TAG} — Home LTE Edition" \
+            --title "CeylonWRT ${REL_TAG} — Home LTE Edition" \
             --notes-file release-assets/release-notes.md \
             release-assets/*.bin \
             release-assets/SHA256SUMS \

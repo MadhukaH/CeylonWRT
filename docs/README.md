@@ -1,4 +1,4 @@
-# TechDisk WRT Documentation Index
+# CeylonWRT Documentation Index
 
 Core guides live at the repository root for quick GitHub browsing, while extended guides and future Phase D screenshots/Sinhala sub-guides are organized under `docs/`:
 

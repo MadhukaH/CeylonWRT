@@ -1,4 +1,4 @@
-# TechDisk WRT — Home LTE Edition (සිංහල මාර්ගෝපදේශය)
+# CeylonWRT — Home LTE Edition (සිංහල මාර්ගෝපදේශය)
 
 **Smarter Connectivity. Open Possibilities.**
 
@@ -11,9 +11,9 @@
 
 ## හැඳින්වීම
 
-**TechDisk WRT – Home LTE Edition** යනු **TOZED ZLT S12 PRO** (`ramips/mt7621`) රවුටරය සඳහා දෛනික ගෘහස්ථ LTE අන්තර්ජාල භාවිතය ඉලක්ක කර ගනිමින් නිර්මාණය කරන ස්වාධීන, සැහැල්ලු, විවෘත මූලාශ්‍ර (open-source) OpenWrt firmware ව්‍යාපෘතියකි.
+**CeylonWRT – Home LTE Edition** යනු **TOZED ZLT S12 PRO** (`ramips/mt7621`) රවුටරය සඳහා දෛනික ගෘහස්ථ LTE අන්තර්ජාල භාවිතය ඉලක්ක කර ගනිමින් නිර්මාණය කරන ස්වාධීන, සැහැල්ලු, විවෘත මූලාශ්‍ර (open-source) OpenWrt firmware ව්‍යාපෘතියකි.
 
-සාමාන්‍යයෙන් `/overlay` තුළ ස්ථාපනය කරන පැකේජ සහ ස්ක්‍රිප්ට් factory reset කිරීමකින් පසු මැකී යයි. TechDisk WRT හි සියලුම මූලික පහසුකම් — LuCI Argon අතුරුමුහුණත, LTE modem මෙවලම්, band-lock ප්‍රතිසාධනය, ස්වයංක්‍රීය LTE recovery, smart LED පාලනය සහ සැහැල්ලු පද්ධති නිරීක්ෂණය — ස්ථිර SquashFS (`/rom`) තුළටම ඇතුළත් කිරීමට සැලසුම් කර ඇත.
+සාමාන්‍යයෙන් `/overlay` තුළ ස්ථාපනය කරන පැකේජ සහ ස්ක්‍රිප්ට් factory reset කිරීමකින් පසු මැකී යයි. CeylonWRT හි සියලුම මූලික පහසුකම් — LuCI Argon අතුරුමුහුණත, LTE modem මෙවලම්, band-lock ප්‍රතිසාධනය, ස්වයංක්‍රීය LTE recovery, smart LED පාලනය සහ සැහැල්ලු පද්ධති නිරීක්ෂණය — ස්ථිර SquashFS (`/rom`) තුළටම ඇතුළත් කිරීමට සැලසුම් කර ඇත.
 
 මෙම ව්‍යාපෘතිය නිල OpenWrt සහ පොදු open-source මූලාශ්‍රවලින් සම්පූර්ණයෙන්ම ස්වාධීනව build කළ හැකි අතර, කිසිදු පෞද්ගලික GitHub token එකක්, දැන්වීම්, හෝ අනවසර telemetry අඩංගු නොවේ.
 
@@ -40,13 +40,13 @@
 
 - **කළමනාකරණ IP ලිපිනය:** `192.168.2.1` (Ethernet කේබලයක් හරහා සම්බන්ධ වන්න).
 - **පරිපාලක මුරපදය (Root Password):** පොදු මුරපදයක් ඇතුළත් කර නොමැත. පළමු පිවිසුමේදීම ශක්තිමත් පෞද්ගලික මුරපදයක් සකසන්න.
-- **Wi-Fi ආරක්ෂාව:** පළමු ආරම්භයේදී `TechDisk_2.4G` සහ `TechDisk_5G` යන AP දෙකම **අක්‍රිය (disabled)** කර ඇත. Ethernet හරහා LuCI වෙත පිවිස WPA2-PSK AES/CCMP මුරපදයක් සැකසූ පසු Wi-Fi සක්‍රිය කරන්න.
+- **Wi-Fi ආරක්ෂාව:** පළමු ආරම්භයේදී `CeylonWRT_2.4G` සහ `CeylonWRT_5G` යන AP දෙකම **අක්‍රිය (disabled)** කර ඇත. Ethernet හරහා LuCI වෙත පිවිස WPA2-PSK AES/CCMP මුරපදයක් සැකසූ පසු Wi-Fi සක්‍රිය කරන්න.
 - **කලාපය සහ වේලාව:** ශ්‍රී ලංකාව (`LK` / `Asia/Colombo`), WPS අක්‍රියයි.
 - **LTE සැකසුම:** ප්‍රධාන අන්තර්ජාල සබඳතාව ලෙස `LTE` (metric `2`) ස්වයංක්‍රීයව සකස් වේ.
 
 ## Factory Reset ක්‍රියාකාරිත්වය
 
-Factory reset කිරීමේදී පරිශීලක මුරපද සහ පෞද්ගලික සැකසුම් මැකී ගොස් TechDisk WRT මූලික ආරක්ෂිත සැකසුම් නැවත ක්‍රියාත්මක වන අතර, ස්ථිර `/rom` තුළ අඩංගු සියලුම built-in පහසුකම් ආරක්ෂා වීමට සැලසුම් කර ඇත. *(භෞතික රවුටරයේ factory-reset පරීක්ෂණය ඉදිරි Phase H හිදී සිදු කෙරේ.)*
+Factory reset කිරීමේදී පරිශීලක මුරපද සහ පෞද්ගලික සැකසුම් මැකී ගොස් CeylonWRT මූලික ආරක්ෂිත සැකසුම් නැවත ක්‍රියාත්මක වන අතර, ස්ථිර `/rom` තුළ අඩංගු සියලුම built-in පහසුකම් ආරක්ෂා වීමට සැලසුම් කර ඇත. *(භෞතික රවුටරයේ factory-reset පරීක්ෂණය ඉදිරි Phase H හිදී සිදු කෙරේ.)*
 
 ## Build කිරීම සහ Recovery
 
@@ -62,5 +62,5 @@ Factory reset කිරීමේදී පරිශීලක මුරපද ස
 
 - මෙම ව්‍යාපෘතිය දැනට සංවර්ධන අදියරේ පවතී; `25.12.6` firmware build සහ භෞතික දෘඩාංග පරීක්ෂණ තවම අවසන් කර නොමැත.
 - UART/TFTP භෞතික recovery ක්‍රියාවලිය තවමත් පරීක්ෂා කර නොමැත (`NOT TESTED`).
-- TechDisk WRT මුල් කේතය **GPL-2.0-only** ([LICENSE](LICENSE)) යටතේ බලපත්‍රගත කර ඇත. තෙවන පාර්ශවීය බලපත්‍ර තොරතුරු සඳහා [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) සහ [SOURCE_AVAILABILITY.md](SOURCE_AVAILABILITY.md) බලන්න.
+- CeylonWRT මුල් කේතය **GPL-2.0-only** ([LICENSE](LICENSE)) යටතේ බලපත්‍රගත කර ඇත. තෙවන පාර්ශවීය බලපත්‍ර තොරතුරු සඳහා [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) සහ [SOURCE_AVAILABILITY.md](SOURCE_AVAILABILITY.md) බලන්න.
 - GitHub ව්‍යාපෘතිය: https://github.com/MadhukaH/TechDisk-WRT

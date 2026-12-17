@@ -19,7 +19,7 @@
 # 1. System Identity, Timezone & RAM-Bounded Logging
 # ------------------------------------------------------------
 uci -q batch <<'EOF'
-set system.@system[0].hostname='TechDisk-WRT'
+set system.@system[0].hostname='CeylonWRT'
 set system.@system[0].zonename='Asia/Colombo'
 set system.@system[0].timezone='IST-5:30'
 set system.@system[0].log_size='128'
@@ -115,9 +115,9 @@ configure_ap_iface() {
     uci set wireless."$cfg".disabled='1'
 
     if [ "$band" = "5g" ]; then
-        uci set wireless."$cfg".ssid='TechDisk_5G'
+        uci set wireless."$cfg".ssid='CeylonWRT_5G'
     else
-        uci set wireless."$cfg".ssid='TechDisk_2.4G'
+        uci set wireless."$cfg".ssid='CeylonWRT_2.4G'
     fi
 }
 

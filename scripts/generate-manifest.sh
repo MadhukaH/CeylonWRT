@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Generate Release Manifests, Checksums, Notes & Corresponding Source
+# CeylonWRT - Generate Release Manifests, Checksums, Notes & Corresponding Source
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,7 +15,7 @@ load_project_config "$DEVICE_ARG" "$RELEASE_ARG"
 BUILD_VERSION="${BUILD_VERSION:-${PROJECT_VERSION}}"
 assert_valid_version "$BUILD_VERSION"
 
-RELEASE_BIN_NAME="TechDisk-WRT-v${BUILD_VERSION}-${DEVICE_SHORT_TAG}-sysupgrade.bin"
+RELEASE_BIN_NAME="CeylonWRT-v${BUILD_VERSION}-${DEVICE_SHORT_TAG}-sysupgrade.bin"
 RELEASE_BIN_PATH="${DIST_DIR}/${RELEASE_BIN_NAME}"
 [ -f "$RELEASE_BIN_PATH" ] || die "Built firmware image missing: ${RELEASE_BIN_PATH}"
 
@@ -93,7 +93,7 @@ cat > "${DIST_DIR}/release-notes.md" <<EOF
 ## Important First-Boot Security Notice
 - Connect via trusted Ethernet to \`https://192.168.2.1\` on first boot. The device generates a self-signed certificate.
 - Set a strong administrator password immediately.
-- Both \`TechDisk_2.4G\` and \`TechDisk_5G\` wireless APs start **disabled** until you configure private WPA2-PSK AES/CCMP passphrases.
+- Both \`CeylonWRT_2.4G\` and \`CeylonWRT_5G\` wireless APs start **disabled** until you configure private WPA2-PSK AES/CCMP passphrases.
 - Verify \`SHA256SUMS\` and run \`sysupgrade -T\` before flashing. Never force-flash.
 
 ## Source & Licensing
