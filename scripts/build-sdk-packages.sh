@@ -4,7 +4,7 @@
 #
 # Builds native APKv3 packages cleanly from verified public/original sources:
 # 1. techdisk-lte-band-manager (clean-room GPL-2.0-only, PROVIDES:=modemband)
-# 2. luci-app-atcommands (patched from pinned 4IceG/luci-app-atcommands commit)
+# 2. LuCI modem apps and Argon from pinned source commits
 # 3. collectd + required 8 lightweight plugins (pinned openwrt/packages commit;
 #    omits broken collectd-mod-mqtt which failed on upstream buildbot)
 
@@ -28,6 +28,34 @@ assert_in_repo "$OUT_APK_DIR"
 assert_in_repo "$SRC_DIR"
 rm -rf "$OUT_APK_DIR" "$SRC_DIR"
 mkdir -p "$OUT_APK_DIR" "$SRC_DIR"
+SDK_SOURCE_DIR="${WORK_DIR}/sdk-source"
+assert_in_repo "$SDK_SOURCE_DIR"
+rm -rf "$SDK_SOURCE_DIR"
+mkdir -p "$SDK_SOURCE_DIR"
+
+# Keep the exact upstream source snapshots alongside the SDK output. The
+# project archive carries the patches applied during the build.
+fetch_sdk_source() {
+    local name="$1" url="$2" commit="$3" dir="${SRC_DIR}/$1"
+    git init -q "$dir"
+    git -C "$dir" remote add origin "$url"
+    git -C "$dir" fetch --depth 1 origin "$commit"
+    git -C "$dir" checkout -q FETCH_HEAD
+    [ "$(git -C "$dir" rev-parse HEAD)" = "$commit" ] || die "Source commit mismatch: $name"
+    mkdir -p "${SDK_SOURCE_DIR}/$name"
+    git -C "$dir" archive HEAD | tar -x -C "${SDK_SOURCE_DIR}/$name"
+}
+
+fetch_sdk_source 3ginfo-lite "$THREEGINFO_SRC_REPO" "$THREEGINFO_SRC_COMMIT"
+fetch_sdk_source modemband "$LUCI_MODEMBAND_SRC_REPO" "$LUCI_MODEMBAND_SRC_COMMIT"
+fetch_sdk_source argon "$ARGON_SRC_REPO" "$ARGON_COMMIT"
+rm -rf "${SDK_DIR}/package/luci-app-3ginfo-lite" "${SDK_DIR}/package/luci-app-modemband" \
+    "${SDK_DIR}/package/luci-theme-argon" "${SDK_DIR}/package/luci-app-argon-config"
+cp -a "${SDK_SOURCE_DIR}/3ginfo-lite/luci-app-3ginfo-lite" "${SDK_DIR}/package/"
+cp -a "${SDK_SOURCE_DIR}/modemband/luci-app-modemband" "${SDK_DIR}/package/"
+cp -a "${SDK_SOURCE_DIR}/argon" "${SDK_DIR}/package/luci-theme-argon"
+cp -a "${SDK_SOURCE_DIR}/argon/compat/luci-app-argon-config" "${SDK_DIR}/package/"
+rm -rf "${SDK_DIR}/package/luci-theme-argon/compat"
 
 # 1. Stage clean-room TechDisk LTE Band Manager package (GPL-2.0-only)
 log_info "Staging clean-room techdisk-lte-band-manager package ..."
@@ -41,6 +69,8 @@ git init -q "${SRC_DIR}/luci-app-atcommands"
 git -C "${SRC_DIR}/luci-app-atcommands" remote add origin "$ATCOMMANDS_SRC_REPO"
 git -C "${SRC_DIR}/luci-app-atcommands" fetch --depth 1 origin "$ATCOMMANDS_SRC_COMMIT"
 git -C "${SRC_DIR}/luci-app-atcommands" checkout -q FETCH_HEAD
+mkdir -p "${SDK_SOURCE_DIR}/atcommands"
+git -C "${SRC_DIR}/luci-app-atcommands" archive HEAD | tar -x -C "${SDK_SOURCE_DIR}/atcommands"
 
 sed -i 's/\r$//' \
     "${SRC_DIR}/luci-app-atcommands/luci-app-atcommands/root/usr/share/luci/menu.d/luci-app-atcommands.json" \
@@ -70,6 +100,8 @@ git -C "${SRC_DIR}/openwrt-packages" remote add origin "$OPENWRT_PACKAGES_REPO"
 git -C "${SRC_DIR}/openwrt-packages" fetch --depth 1 --filter=blob:none origin "$OPENWRT_PACKAGES_COMMIT"
 git -C "${SRC_DIR}/openwrt-packages" sparse-checkout set utils/collectd
 git -C "${SRC_DIR}/openwrt-packages" checkout -q FETCH_HEAD
+mkdir -p "${SDK_SOURCE_DIR}/collectd-recipe"
+git -C "${SRC_DIR}/openwrt-packages" archive HEAD utils/collectd | tar -x -C "${SDK_SOURCE_DIR}/collectd-recipe"
 
 rm -rf "${SDK_DIR}/feeds/packages/utils/collectd"
 cp -a "${SRC_DIR}/openwrt-packages/utils/collectd" "${SDK_DIR}/feeds/packages/utils/collectd"
@@ -84,6 +116,10 @@ CONFIG_ALL_NONSHARED=n
 CONFIG_ALL=n
 CONFIG_PACKAGE_techdisk-lte-band-manager=m
 CONFIG_PACKAGE_luci-app-atcommands=m
+CONFIG_PACKAGE_luci-app-3ginfo-lite=m
+CONFIG_PACKAGE_luci-app-modemband=m
+CONFIG_PACKAGE_luci-theme-argon=m
+CONFIG_PACKAGE_luci-app-argon-config=m
 CONFIG_PACKAGE_collectd=m
 CONFIG_PACKAGE_collectd-mod-cpu=m
 CONFIG_PACKAGE_collectd-mod-memory=m
@@ -101,13 +137,20 @@ EOF
     make package/techdisk-lte-band-manager/compile -j"$(nproc)" V=s
     log_info "Building luci-app-atcommands via SDK ..."
     make package/luci-app-atcommands/compile -j"$(nproc)" V=s
+    log_info "Building pinned modem and Argon LuCI packages via SDK ..."
+    make package/luci-app-3ginfo-lite/compile -j"$(nproc)" V=s
+    make package/luci-app-modemband/compile -j"$(nproc)" V=s
+    make package/luci-theme-argon/compile -j"$(nproc)" V=s
+    make package/luci-app-argon-config/compile -j"$(nproc)" V=s
     log_info "Building collectd and selected plugins via SDK ..."
     make package/feeds/packages/collectd/compile -j"$(nproc)" V=s
 )
 
 # 5. Collect built native APKv3 packages and verify ADBd header + SHA256SUMS
 find "${SDK_DIR}/bin/packages/${ARCH_PACKAGES}" -type f \
-    \( -name 'techdisk-lte-band-manager-*.apk' -o -name 'luci-app-atcommands-*.apk' -o -name 'collectd-*.apk' \) \
+    \( -name 'techdisk-lte-band-manager-*.apk' -o -name 'luci-app-atcommands-*.apk' \
+       -o -name 'luci-app-3ginfo-lite-*.apk' -o -name 'luci-app-modemband-*.apk' \
+       -o -name 'luci-theme-argon-*.apk' -o -name 'luci-app-argon-config-*.apk' -o -name 'collectd-*.apk' \) \
     -exec cp -v {} "${OUT_APK_DIR}/" \;
 
 APK_COUNT="$(find "$OUT_APK_DIR" -maxdepth 1 -name '*.apk' | wc -l)"
@@ -118,9 +161,22 @@ for f in "${OUT_APK_DIR}"/*.apk; do
     [ "$magic" = "ADBd" ] || die "SDK output $(basename "$f") is not a valid APKv3 (ADBd) package!"
 done
 
+collectd_tar="${SDK_DIR}/dl/collectd-${COLLECTD_VERSION}.tar.bz2"
+[ -f "$collectd_tar" ] || die "Collectd source archive missing from SDK download cache."
+verify_sha256 "$collectd_tar" "$COLLECTD_SOURCE_SHA256"
+cp "$collectd_tar" "${SDK_SOURCE_DIR}/"
+for feed in base packages luci; do
+    if [ -e "${SDK_DIR}/feeds/$feed/.git" ]; then
+        revision="$(git -C "${SDK_DIR}/feeds/$feed" rev-parse HEAD)"
+    else
+        revision="unversioned-sdk-feed"
+    fi
+    printf '%s %s\n' "$feed" "$revision" >> "${SDK_SOURCE_DIR}/feed-revisions.txt"
+done
+tar -czf "${OUT_APK_DIR}/sdk-source.tar.gz" -C "$SDK_SOURCE_DIR" .
 (
     cd "$OUT_APK_DIR"
-    sha256sum *.apk > SHA256SUMS
+    sha256sum *.apk sdk-source.tar.gz > SHA256SUMS
 )
 
 log_ok "SDK built ${APK_COUNT} native APKv3 packages into ${OUT_APK_DIR}"

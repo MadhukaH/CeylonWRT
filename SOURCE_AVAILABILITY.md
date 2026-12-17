@@ -25,6 +25,8 @@ The following sources are reference inputs. Exact correspondence with every bina
 
 The pinned 3ginfo-lite recipe reports 1.0.76-r20250609 and the selected APK is 1.0.77-r20260215. The pinned modemband recipe reports 1.0.31-r20260215 and the selected APK is 1.0.32-r20260508. Confirm the exact sources and build inputs for those APKs before distributing firmware publicly. The current archive also omits full upstream OpenWrt and package sources. SDK feed updates can move independently of the pinned recipes.
 
+New candidates build 3ginfo-lite, modemband and Argon from the pinned source commits. Their snapshots, the atcommands source, the collectd recipe and its source tarball are included in `sdk-source.tar.gz`. Feed revisions are recorded in that archive where available. The earlier APK mismatch still applies to RC9. Full OpenWrt dependency source coverage and license notices require review before release clearance.
+
 The release workflow requires an approved review record for the exact build commit in `config/release-clearance.json`. Keep the status pending until a maintainer has reviewed the full package inventory, licenses, notices and corresponding-source delivery. Record the review in a nonempty document under `docs/` and reference it in the clearance file on the release workflow branch.
 
 ## 3. Source Requests

@@ -30,6 +30,9 @@ GIT_SHA="$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || echo 'uncommitted')
 # 1. Generate corresponding-source.tar.gz for GPL-2.0-only / GPL-3.0 compliance
 SRC_ARCHIVE="${DIST_DIR}/corresponding-source.tar.gz"
 log_info "Creating corresponding source archive (${SRC_ARCHIVE}) ..."
+SDK_SOURCE_ARCHIVE="${WORK_DIR}/sdk-packages/sdk-source.tar.gz"
+[ -f "$SDK_SOURCE_ARCHIVE" ] || die "SDK source archive missing."
+cp "$SDK_SOURCE_ARCHIVE" "${DIST_DIR}/sdk-source.tar.gz"
 tar --create --gzip --file "$SRC_ARCHIVE" \
     --directory "$REPO_ROOT" \
     --exclude='.git' \
@@ -104,7 +107,7 @@ EOF
 (
     cd "$DIST_DIR"
     rm -f SHA256SUMS
-    assets=("$RELEASE_BIN_NAME" build-info.json release-notes.md corresponding-source.tar.gz)
+    assets=("$RELEASE_BIN_NAME" build-info.json release-notes.md corresponding-source.tar.gz sdk-source.tar.gz)
     [ ! -f package-manifest.txt ] || assets+=(package-manifest.txt)
     [ ! -f squashfs-listing.txt ] || assets+=(squashfs-listing.txt)
     sha256sum "${assets[@]}" > SHA256SUMS

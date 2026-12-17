@@ -6,38 +6,15 @@
 # unambiguous open-source redistribution compliance.
 
 # ------------------------------------------------------------
-# 1. Native APK Upstream Releases (Verified SHA-256)
+# 1. LuCI source commits built with the matching OpenWrt SDK
 # ------------------------------------------------------------
 
-# jerrykuku/luci-theme-argon v3.2.2 (Apache-2.0 / MIT)
 ARGON_VERSION="3.2.2"
-ARGON_TAG="v3.2.2"
+ARGON_SRC_REPO="https://github.com/jerrykuku/luci-theme-argon.git"
 ARGON_COMMIT="435760b1b4ae223a56acb6814718271e82d12964"
-ARGON_THEME_APK="luci-theme-argon-3.2.2-r1.apk"
-ARGON_THEME_URL="https://github.com/jerrykuku/luci-theme-argon/releases/download/v3.2.2/luci-theme-argon-3.2.2-r1.apk"
-ARGON_THEME_SHA256="acd55dc750842c408e707972c5bf5d7680122898f1a03028eecd95f169478dbc"
-ARGON_CONFIG_APK="luci-app-argon-config-3.2.2-r1.apk"
-ARGON_CONFIG_URL="https://github.com/jerrykuku/luci-theme-argon/releases/download/v3.2.2/luci-app-argon-config-3.2.2-r1.apk"
-ARGON_CONFIG_SHA256="2a3a2274c4c48b34b5d0df086fe3dd76a8b924f56eec92da8f3686c803ae5bc5"
-
-# 4IceG/Modem-extras-apk pinned commit (signed with IceG-apkpub.pem)
-ICEG_APK_REPO_COMMIT="2e49ffffb6649f1b66d7a2d74161a375eec89e0d"
-ICEG_APK_BASE_URL="https://raw.githubusercontent.com/4IceG/Modem-extras-apk/${ICEG_APK_REPO_COMMIT}/myapk"
-
-ICEG_APK_PUBKEY_FILE="IceG-apkpub.pem"
-ICEG_APK_PUBKEY_URL="${ICEG_APK_BASE_URL}/IceG-apkpub.pem"
-ICEG_APK_PUBKEY_SHA256="76ee77d09474b09743d12ada75200746fa3028204e9537451c0b6bbac001a5c9"
-
-THREEGINFO_APK="luci-app-3ginfo-lite-1.0.77-r20260215.apk"
-THREEGINFO_URL="${ICEG_APK_BASE_URL}/${THREEGINFO_APK}"
-THREEGINFO_SHA256="556f4e24da5a3d3b2cdc0efec65334ee35eab6d4e142d2b211a0b68931c21296"
-THREEGINFO_SRC_REPO="https://github.com/4IceG/luci-app-3ginfo-lite"
+THREEGINFO_SRC_REPO="https://github.com/4IceG/luci-app-3ginfo-lite.git"
 THREEGINFO_SRC_COMMIT="060026c1c7f25876e930638ab82f4e8fa85112f4"
-
-LUCI_MODEMBAND_APK="luci-app-modemband-1.0.32-r20260508.apk"
-LUCI_MODEMBAND_URL="${ICEG_APK_BASE_URL}/${LUCI_MODEMBAND_APK}"
-LUCI_MODEMBAND_SHA256="af86131366e3ccb34570d4c494b7f388acbaf1809d629216235d507486627797"
-LUCI_MODEMBAND_SRC_REPO="https://github.com/4IceG/luci-app-modemband"
+LUCI_MODEMBAND_SRC_REPO="https://github.com/4IceG/luci-app-modemband.git"
 LUCI_MODEMBAND_SRC_COMMIT="9d2477269726be7b40f4b9f526f1ca25c6b748ff"
 
 # ------------------------------------------------------------

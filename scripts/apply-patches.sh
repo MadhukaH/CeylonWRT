@@ -49,8 +49,7 @@ while IFS= read -r rel; do
     esac
 done < <(grep -Ev '^[[:space:]]*(#|$)' "${REPO_ROOT}/config/executable-files.txt")
 
-# Extract only exact, SHA-256-pinned third-party APKs. The final image still uses
-# ImageBuilder's signed index. Extraction avoids installing package dependencies.
+# Extract SDK-built APKs verified by prepare-packages.sh.
 extract_pkg_member() {
     local pkg_name="$1"
     local member_rel="$2"
@@ -62,16 +61,13 @@ extract_pkg_member() {
     local pkg_root="${EXTRACT_TMP}/${pkg_name}"
     if [ ! -d "$pkg_root" ]; then
         mkdir -p "$pkg_root"
-        local apk_file apk_sha
         case "$pkg_name" in
-            luci-app-3ginfo-lite) apk_file="$THREEGINFO_APK"; apk_sha="$THREEGINFO_SHA256" ;;
-            luci-app-modemband) apk_file="$LUCI_MODEMBAND_APK"; apk_sha="$LUCI_MODEMBAND_SHA256" ;;
-            luci-theme-argon) apk_file="$ARGON_THEME_APK"; apk_sha="$ARGON_THEME_SHA256" ;;
-            *) die "Package is not approved for extraction: ${pkg_name}" ;;
+            luci-app-3ginfo-lite|luci-app-modemband|luci-theme-argon) ;;
+            *) die "Package is not approved for extraction: $pkg_name" ;;
         esac
-        verify_sha256 "${IB_DIR}/packages/${apk_file}" "$apk_sha"
-        "$apk_bin" extract --allow-untrusted --no-chown --destination "$pkg_root" \
-            "${IB_DIR}/packages/${apk_file}"
+        local candidates=("${IB_DIR}/packages/${pkg_name}-"*.apk)
+        [ "${#candidates[@]}" -eq 1 ] && [ -f "${candidates[0]}" ] || die "Expected one SDK APK for $pkg_name."
+        "$apk_bin" extract --allow-untrusted --no-chown --destination "$pkg_root" "${candidates[0]}"
     fi
 
     local src="${pkg_root}/${member_rel}"
@@ -84,11 +80,11 @@ extract_pkg_member() {
 log_info "Extracting and patching usr/share/3ginfo-lite/3ginfo.sh ..."
 extract_pkg_member "luci-app-3ginfo-lite" "usr/share/3ginfo-lite/3ginfo.sh" "$OUT_FILES"
 verify_sha256 "${OUT_FILES}/usr/share/3ginfo-lite/3ginfo.sh" \
-    "73d61f5201ff54063b8fde50f5ca651e18b9b7c9256de82a53fd6f52a3f46bf4"
+    "def07bcd95ba5b0bc70f5bab2135c4438554865f19c6bef3a1187d17cfcd55ec"
 patch --directory="$OUT_FILES" --strip=1 --fuzz=0 \
     < "${REPO_ROOT}/patches/luci-app-3ginfo-lite/001-flock-sms-tool.patch"
 verify_sha256 "${OUT_FILES}/usr/share/3ginfo-lite/3ginfo.sh" \
-    "219789770b0aa3f129b94b2a9d747f74f8d55b74c43e78952a0d9da8f336f66e"
+    "198d04ad5ec45ade4788e107d1659ffb2ec02695ceca736ffe0c427447988863"
 chmod 0755 "${OUT_FILES}/usr/share/3ginfo-lite/3ginfo.sh"
 sh -n "${OUT_FILES}/usr/share/3ginfo-lite/3ginfo.sh"
 

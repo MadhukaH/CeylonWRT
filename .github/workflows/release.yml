@@ -73,6 +73,7 @@ jobs:
           test -f release-assets/squashfs-listing.txt
           test -f release-assets/release-notes.md
           test -f release-assets/corresponding-source.tar.gz
+          test -f release-assets/sdk-source.tar.gz
           jq -e --arg sha "$(jq -r .head_sha "${RUNNER_TEMP}/run-info.json")" --arg version "${REL_TAG#v}" \
             '.git_commit == $sha and .version == $version and .device_profile == "tozed_zlt-s12-pro"' \
             release-assets/build-info.json >/dev/null
@@ -121,4 +122,5 @@ jobs:
             release-assets/squashfs-listing.txt \
             release-assets/build-info.json \
             release-assets/release-notes.md \
-            release-assets/corresponding-source.tar.gz
+            release-assets/corresponding-source.tar.gz \
+            release-assets/sdk-source.tar.gz
