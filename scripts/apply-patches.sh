@@ -128,24 +128,12 @@ extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argo
 
 # Apply CeylonWRT to the actual Argon login and navigation templates.
 extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argon/sysauth.ut" "$OUT_FILES"
+extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argon/login_form.ut" "$OUT_FILES"
 extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argon/header.ut" "$OUT_FILES"
+python3 "${REPO_ROOT}/branding/customize-login.py" "$OUT_FILES"
 python3 - "$OUT_FILES" <<'PY'
 import pathlib, re, sys
 root = pathlib.Path(sys.argv[1]) / 'usr/share/ucode/luci/template/themes/argon'
-login = root / 'sysauth.ut'
-text = login.read_text(encoding='utf-8')
-text, count = re.subn(r'(?:let|const) logo_url = [^;]+;', 'const logo_url = "/luci-static/techdisk/ceylonwrt-logo.png";', text)
-if count != 1 or "{% include('themes/' + theme + '/login_background', { cfg: cfg }) %}" not in text:
-    sys.exit('Unexpected Argon login template')
-text = text.replace("{% include('themes/' + theme + '/login_background', { cfg: cfg }) %}", '')
-if '<!-- Logo End -->' not in text:
-    sys.exit('Unexpected Argon login branding')
-text = text.replace('<!-- Logo End -->', "<!-- Logo End -->\n<h1 class=\"ceylon-login-title\">{{ _('Log in') }}</h1>\n<p class=\"ceylon-login-caption\">{{ _('Sign in to manage your router.') }}</p>")
-text = text.replace('data-fallback="{{ media }}/img/argon.svg"', 'data-fallback="/luci-static/techdisk/ceylonwrt-icon.png"')
-if 'class="icon" alt=""' not in text:
-    sys.exit('Unexpected Argon logo accessibility markup')
-text = text.replace('class="icon" alt=""', 'class="icon" alt="CeylonWRT"')
-login.write_text(text, encoding='utf-8', newline='\n')
 header = root / 'header.ut'
 text = header.read_text(encoding='utf-8')
 pattern = r'(<a class="brand"[^>]*>){{ hostname }}</a>'

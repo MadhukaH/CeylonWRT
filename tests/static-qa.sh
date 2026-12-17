@@ -109,6 +109,12 @@ if command -v node >/dev/null 2>&1; then
     node --check "${REPO_ROOT}/files/www/luci-static/resources/view/techdisk/about.js" || ERRORS=$((ERRORS + 1))
     node --test "${REPO_ROOT}/tests/release-clearance.test.cjs" "${REPO_ROOT}/tests/branding.test.cjs" || ERRORS=$((ERRORS + 1))
 fi
+if command -v python3 >/dev/null 2>&1 && python3 --version >/dev/null 2>&1; then
+    python3 "${REPO_ROOT}/tests/login-design-test.py" || ERRORS=$((ERRORS + 1))
+else
+    log_info "Python login design tests skipped because python3 is unavailable."
+fi
+
 bash "${REPO_ROOT}/tests/wifi-defaults-test.sh" || ERRORS=$((ERRORS + 1))
 bash "${REPO_ROOT}/tests/modem-safety-test.sh" || ERRORS=$((ERRORS + 1))
 
