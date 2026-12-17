@@ -18,8 +18,6 @@
   justify-content: center;
   align-items: flex-start;
   padding: clamp(1rem, 5vw, 5rem);
-  background: #111039 linear-gradient(90deg, rgba(11,16,45,.5), rgba(11,16,45,.05)),
-    url("/luci-static/techdisk/login-background.jpg") center center / cover no-repeat;
 }
 .login-page .argon-background-layer { display: none !important; }
 .login-page .login-container,
@@ -167,4 +165,25 @@
   margin-block-start: .35rem;
   color: #526578;
   font-size: .9rem;
+}
+
+/* CeylonWRT login background and layout correction. */
+.login-page {
+  background-color: #111039;
+  background-image: linear-gradient(90deg, rgba(11,16,45,.5), rgba(11,16,45,.05)), url("/luci-static/techdisk/login-background.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.login-page[data-login-style="centered"] {
+  align-items: flex-start;
+  padding: clamp(1rem, 5vw, 5rem);
+}
+.login-page .ceylon-login-title {
+  border: 0;
+  padding-block: 0;
+}
+@media (max-width: 600px) {
+  .login-page[data-login-style="centered"] { align-items: center; padding: 1rem; }
+  .login-page { background-position: 68% center; }
 }

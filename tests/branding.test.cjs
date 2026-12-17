@@ -23,3 +23,9 @@ test('build and release artifact names agree', () => {
   assert.ok(read('scripts/build-firmware.sh').includes('RELEASE_BIN_NAME="CeylonWRT-v'));
   assert.ok(read('scripts/generate-manifest.sh').includes('RELEASE_BIN_NAME="CeylonWRT-v'));
 });
+
+test('login background uses a valid separate image declaration', () => {
+  const css = read('branding/techdisk.css');
+  assert.match(css, /background-image:\s*linear-gradient\([^\n]+url\("\/luci-static\/techdisk\/login-background\.jpg"\)/);
+  assert.doesNotMatch(css, /background:\s*#[0-9a-f]+\s+linear-gradient/i);
+});
