@@ -46,7 +46,7 @@ if [ -x "$FWTOOL_BIN" ]; then
     fi
     log_ok "fwtool metadata verified for board '${DEVICE_BOARD_NAME}'."
 else
-    log_warn "fwtool binary not available; skipping fwtool metadata extraction."
+    die "fwtool binary not available; board metadata verification is required."
 fi
 
 # 3. Inspect embedded SquashFS filesystem (presence, executable bits, absence of secrets)
@@ -132,5 +132,5 @@ PY
     rm -rf "$SQFS_TMP"
     log_ok "SquashFS inspection PASS (all required scripts present with executable bits, zero forbidden files)."
 else
-    log_warn "unsquashfs unavailable; SquashFS content verification skipped."
+    die "unsquashfs is required for firmware content verification."
 fi

@@ -58,6 +58,9 @@ RELEASE_BIN_NAME="TechDisk-WRT-v${BUILD_VERSION}-${DEVICE_SHORT_TAG}-sysupgrade.
 cp -f "$BUILT_BIN" "${DIST_DIR}/${RELEASE_BIN_NAME}"
 if [ -n "$BUILT_MANIFEST" ] && [ -f "$BUILT_MANIFEST" ]; then
     cp -f "$BUILT_MANIFEST" "${DIST_DIR}/package-manifest.txt"
+else
+    (cd "$IB_DIR" && make -s manifest PROFILE="$DEVICE_PROFILE" PACKAGES="$PACKAGES_LIST") > "${DIST_DIR}/package-manifest.txt"
+    [ -s "${DIST_DIR}/package-manifest.txt" ] || die "Package manifest generation failed."
 fi
 
 log_ok "Firmware image created: ${DIST_DIR}/${RELEASE_BIN_NAME}"

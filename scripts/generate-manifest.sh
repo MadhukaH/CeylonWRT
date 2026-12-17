@@ -36,8 +36,8 @@ tar --create --gzip --file "$SRC_ARCHIVE" \
     --exclude='build' \
     --exclude='dist' \
     --exclude='staging' \
-    config devices files packages patches scripts tests branding docs licenses manifests \
-    LICENSE NOTICE THIRD_PARTY_LICENSES.md SOURCE_AVAILABILITY.md VERSION README.md
+    .github .gitattributes .gitignore config devices files packages patches scripts tests branding docs licenses manifests \
+    LICENSE NOTICE THIRD_PARTY_LICENSES.md SOURCE_AVAILABILITY.md VERSION README.md BUILDING.md
 
 # 2. Generate build-info.json
 jq -n \
@@ -104,9 +104,10 @@ EOF
 (
     cd "$DIST_DIR"
     rm -f SHA256SUMS
-    sha256sum "$RELEASE_BIN_NAME" \
-        $( [ -f package-manifest.txt ] && printf '%s ' package-manifest.txt ) \
-        build-info.json release-notes.md corresponding-source.tar.gz > SHA256SUMS
+    assets=("$RELEASE_BIN_NAME" build-info.json release-notes.md corresponding-source.tar.gz)
+    [ ! -f package-manifest.txt ] || assets+=(package-manifest.txt)
+    [ ! -f squashfs-listing.txt ] || assets+=(squashfs-listing.txt)
+    sha256sum "${assets[@]}" > SHA256SUMS
 )
 
 log_ok "Release manifests and SHA256SUMS generated in ${DIST_DIR}"

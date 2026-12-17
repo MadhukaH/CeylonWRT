@@ -1,6 +1,6 @@
 # Source Code Availability & Corresponding Source Distribution
 
-TechDisk WRT complies with GPL-2.0-only, GPL-3.0-only, Apache-2.0, and MIT source-distribution obligations for all firmware images distributed through official releases.
+Public binary distribution requires a completed corresponding-source review. The current build bundle contains TechDisk source and build instructions. It does not yet establish complete corresponding-source coverage for every bundled upstream component.
 
 ## 1. TechDisk WRT Original Code, Patches & Build Scripts
 
@@ -22,6 +22,8 @@ All upstream packages built into TechDisk WRT are reproducible from exact pinned
   - `luci-app-atcommands`: https://github.com/4IceG/luci-app-atcommands (commit `5bc400c523c9331b19761d3ef95624e244161eb3`)
   - `luci-app-modemband`: https://github.com/4IceG/luci-app-modemband (commit `9d2477269726be7b40f4b9f526f1ca25c6b748ff`)
   - `Modem-extras-apk`: https://github.com/4IceG/Modem-extras-apk (commit `2e49ffffb6649f1b66d7a2d74161a375eec89e0d`)
+
+The pinned 3ginfo-lite and modemband source recipes report versions older than the selected APKs. Confirm the exact sources and build inputs for those APKs before distributing firmware publicly. The current archive also omits full upstream OpenWrt and package sources.
 
 ## 3. Source Requests
 

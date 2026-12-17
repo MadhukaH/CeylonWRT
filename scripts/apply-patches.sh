@@ -51,7 +51,8 @@ while IFS= read -r rel; do
     esac
 done < <(grep -Ev '^[[:space:]]*(#|$)' "${REPO_ROOT}/config/executable-files.txt")
 
-# Helper: extract files from a verified package using ImageBuilder's signed packages.adb
+# Extract only exact, SHA-256-pinned third-party APKs. The final image still uses
+# ImageBuilder's signed index. Extraction avoids installing package dependencies.
 extract_pkg_member() {
     local pkg_name="$1"
     local member_rel="$2"
@@ -63,15 +64,15 @@ extract_pkg_member() {
     local pkg_root="${EXTRACT_TMP}/${pkg_name}"
     if [ ! -d "$pkg_root" ]; then
         mkdir -p "$pkg_root"
-        "$apk_bin" add \
-            --root "$pkg_root" \
-            --arch "$ARCH_PACKAGES" \
-            --initdb \
-            --no-scripts \
-            --no-network \
-            --keys-dir "${IB_DIR}/keys" \
-            --repository "${IB_DIR}/packages/packages.adb" \
-            "$pkg_name" >/dev/null
+        local apk_file apk_sha
+        case "$pkg_name" in
+            luci-app-3ginfo-lite) apk_file="$THREEGINFO_APK"; apk_sha="$THREEGINFO_SHA256" ;;
+            luci-app-modemband) apk_file="$LUCI_MODEMBAND_APK"; apk_sha="$LUCI_MODEMBAND_SHA256" ;;
+            *) die "Package is not approved for extraction: ${pkg_name}" ;;
+        esac
+        verify_sha256 "${IB_DIR}/packages/${apk_file}" "$apk_sha"
+        "$apk_bin" extract --allow-untrusted --no-chown --destination "$pkg_root" \
+            "${IB_DIR}/packages/${apk_file}"
     fi
 
     local src="${pkg_root}/${member_rel}"

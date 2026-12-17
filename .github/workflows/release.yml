@@ -55,6 +55,10 @@ jobs:
             echo "[ERROR] Invalid numeric workflow run ID: ${RUN_ID}"
             exit 1
           fi
+          expected_artifact="techdisk-wrt-${REL_TAG}-tozed_zlt-s12-pro"
+          [ "$ART_NAME" = "$expected_artifact" ] || { echo '[ERROR] Artifact name does not match release tag.'; exit 1; }
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" > "${RUNNER_TEMP}/run-info.json"
+          jq -e '.path == ".github/workflows/build-firmware.yml" and .conclusion == "success" and .event == "workflow_dispatch"' "${RUNNER_TEMP}/run-info.json" >/dev/null
           bash scripts/security-audit.sh
 
       - name: Download and verify firmware build artifact checksums
@@ -64,8 +68,13 @@ jobs:
           gh run download "${RUN_ID}" --name "${ART_NAME}" --dir release-assets
           (cd release-assets && sha256sum -c SHA256SUMS)
           test -f release-assets/build-info.json
+          test -f release-assets/package-manifest.txt
+          test -f release-assets/squashfs-listing.txt
           test -f release-assets/release-notes.md
           test -f release-assets/corresponding-source.tar.gz
+          jq -e --arg sha "$(jq -r .head_sha "${RUNNER_TEMP}/run-info.json")" --arg version "${REL_TAG#v}" \
+            '.git_commit == $sha and .version == $version and .device_profile == "tozed_zlt-s12-pro"' \
+            release-assets/build-info.json >/dev/null
 
       - name: Stage verified assets for draft release job
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -84,6 +93,7 @@ jobs:
     env:
       REL_TAG: ${{ inputs.release_tag }}
       GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - name: Download verified release assets
         uses: actions/download-artifact@95815c38cf2ff2164869cbab79da8d1f422bc89e # v4.2.1
@@ -101,11 +111,13 @@ jobs:
           set -euo pipefail
           gh release create "${REL_TAG}" \
             --draft \
+            --target "$(jq -r .git_commit release-assets/build-info.json)" \
             --title "TechDisk WRT ${REL_TAG} — Home LTE Edition" \
             --notes-file release-assets/release-notes.md \
             release-assets/*.bin \
             release-assets/SHA256SUMS \
             release-assets/package-manifest.txt \
+            release-assets/squashfs-listing.txt \
             release-assets/build-info.json \
             release-assets/release-notes.md \
             release-assets/corresponding-source.tar.gz

@@ -30,7 +30,12 @@ ncm_dev=""
 while [ "$waited" -lt "$MAX_ENUM_WAIT" ]; do
     usbdir="$(lt72a_find_usb_dir 2>/dev/null || true)"
     ncm_dev="$(uci -q get "network.$IFACE.device" 2>/dev/null || true)"
-    [ -z "$ncm_dev" ] && ncm_dev="$(lt72a_detect_ncm_port 2>/dev/null || echo /dev/ttyUSB0)"
+    if [ "$ncm_dev" = /dev/lt72a-ncm ]; then
+        detected_ncm="$(lt72a_detect_ncm_port 2>/dev/null || true)"
+        if [ -n "$detected_ncm" ] && [ ! -c "$ncm_dev" ]; then
+            ln -sfn "$detected_ncm" "$ncm_dev"
+        fi
+    fi
     if [ -n "$usbdir" ] && [ -c "$ncm_dev" ]; then
         break
     fi

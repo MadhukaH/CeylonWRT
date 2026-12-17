@@ -74,7 +74,11 @@ done
 
 # 4. Generate & sign ImageBuilder's local packages/packages.adb index cleanly
 log_info "Generating signed local APK index (packages/packages.adb) via ImageBuilder ..."
+make -C "$IB_DIR" _check_keys
+if [ ! -s "${IB_KEYS_DIR}/local-private-key.pem" ] || [ ! -s "${IB_KEYS_DIR}/local-public-key.pem" ]; then
+    die "ImageBuilder signing keys were not generated."
+fi
 make -C "$IB_DIR" package_index
-[ -f "${IB_PKG_DIR}/packages.adb" ] || die "Failed to generate signed local packages/packages.adb!"
+[ -s "${IB_PKG_DIR}/packages.adb" ] || die "Failed to generate signed local packages/packages.adb!"
 
 log_ok "All verified native APKv3 packages staged and indexed cleanly in ${IB_PKG_DIR}."

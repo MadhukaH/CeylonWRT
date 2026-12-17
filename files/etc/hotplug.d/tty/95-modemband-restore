@@ -3,17 +3,33 @@
 # TechDisk WRT - Hotplug trigger for LT72-A USB serial enumeration (1782:4055)
 # Triggers only on ttyUSB add for the LT72-A primary AT interface (:1.11).
 
-[ "$ACTION" = "add" ] || exit 0
 case "$DEVNAME" in
     ttyUSB*) ;;
     *) exit 0 ;;
 esac
 
+if [ "$ACTION" = "remove" ]; then
+    if [ "$(readlink /dev/lt72a-ncm 2>/dev/null)" = "/dev/$DEVNAME" ]; then
+        rm -f /dev/lt72a-ncm
+    fi
+    exit 0
+fi
+[ "$ACTION" = "add" ] || exit 0
+
 devpath="$(readlink -f "/sys/class/tty/$DEVNAME/device" 2>/dev/null)" || exit 0
-usbroot="${devpath%/*/*}"
+usbroot="$devpath"
+while [ "$usbroot" != / ] && [ ! -f "$usbroot/idVendor" ]; do
+    usbroot="${usbroot%/*}"
+    [ -n "$usbroot" ] || exit 0
+done
 [ -f "$usbroot/idVendor" ] && [ -f "$usbroot/idProduct" ] || exit 0
 [ "$(cat "$usbroot/idVendor" 2>/dev/null)" = "1782" ] || exit 0
 [ "$(cat "$usbroot/idProduct" 2>/dev/null)" = "4055" ] || exit 0
+
+# Give netifd a stable control-device name across USB enumeration changes.
+case "$devpath" in
+    *:1.8/*|*:1.8) ln -sfn "/dev/$DEVNAME" /dev/lt72a-ncm ;;
+esac
 
 # Trigger once on the primary AT interface (:1.11); script uses non-blocking flock
 case "$devpath" in

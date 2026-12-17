@@ -42,7 +42,7 @@ uci -q delete network.wwan
 uci -q batch <<'EOF'
 set network.LTE=interface
 set network.LTE.proto='ncm'
-set network.LTE.device='/dev/ttyUSB0'
+set network.LTE.device='/dev/lt72a-ncm'
 set network.LTE.pdptype='ipv4'
 set network.LTE.metric='2'
 set network.LTE.auto='1'
