@@ -91,7 +91,7 @@ cat > "${DIST_DIR}/release-notes.md" <<EOF
 - **Build Timestamp (UTC):** ${BUILD_TIMESTAMP}
 
 ## Important First-Boot Security Notice
-- Connect via Ethernet to \`192.168.2.1\` on first boot.
+- Connect via trusted Ethernet to \`https://192.168.2.1\` on first boot. The device generates a self-signed certificate.
 - Set a strong administrator password immediately.
 - Both \`TechDisk_2.4G\` and \`TechDisk_5G\` wireless APs start **disabled** until you configure private WPA2-PSK AES/CCMP passphrases.
 - Verify \`SHA256SUMS\` and run \`sysupgrade -T\` before flashing. Never force-flash.

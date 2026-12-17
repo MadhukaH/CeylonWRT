@@ -42,7 +42,7 @@ Wait 2–3 minutes without unplugging power until `blue:power` turns solid and t
 
 ## Step 5 — Mandatory First-Boot Security Setup
 
-1. Connect via **Ethernet** and open `http://192.168.2.1` in your browser.
+1. Connect via trusted **Ethernet** and open `https://192.168.2.1` in your browser. The router generates a self-signed certificate on first boot. Verify the device identity before accepting a browser warning.
 2. **Set a strong administrator (root) password** immediately (no default password is shipped).
 3. Navigate to **Network → Wireless**:
    - Configure a strong private **WPA2-PSK (AES/CCMP)** passphrase for `TechDisk_2.4G` and `TechDisk_5G`.

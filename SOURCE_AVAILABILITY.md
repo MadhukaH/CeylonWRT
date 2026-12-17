@@ -12,7 +12,7 @@ Every controlled firmware build produced by `.github/workflows/build-firmware.ym
 
 ## 2. Upstream Corresponding Sources
 
-All upstream packages built into TechDisk WRT are reproducible from exact pinned public sources:
+The following sources are reference inputs. Exact correspondence with every binary remains under review.
 
 - **OpenWrt `25.12.6` Base & Kernel `6.12.112`:** https://downloads.openwrt.org/releases/25.12.6/ and https://github.com/openwrt/openwrt/tree/v25.12.6
 - **OpenWrt Packages (`collectd` `5.12.3`):** https://github.com/openwrt/packages/tree/eea195a6e57b8a2558d287c54f43dc0e1bbd8092/utils/collectd
@@ -23,7 +23,9 @@ All upstream packages built into TechDisk WRT are reproducible from exact pinned
   - `luci-app-modemband`: https://github.com/4IceG/luci-app-modemband (commit `9d2477269726be7b40f4b9f526f1ca25c6b748ff`)
   - `Modem-extras-apk`: https://github.com/4IceG/Modem-extras-apk (commit `2e49ffffb6649f1b66d7a2d74161a375eec89e0d`)
 
-The pinned 3ginfo-lite and modemband source recipes report versions older than the selected APKs. Confirm the exact sources and build inputs for those APKs before distributing firmware publicly. The current archive also omits full upstream OpenWrt and package sources.
+The pinned 3ginfo-lite recipe reports 1.0.76-r20250609 and the selected APK is 1.0.77-r20260215. The pinned modemband recipe reports 1.0.31-r20260215 and the selected APK is 1.0.32-r20260508. Confirm the exact sources and build inputs for those APKs before distributing firmware publicly. The current archive also omits full upstream OpenWrt and package sources. SDK feed updates can move independently of the pinned recipes.
+
+The release workflow requires an approved review record for the exact build commit in `config/release-clearance.json`. Keep the status pending until a maintainer has reviewed the full package inventory, licenses, notices and corresponding-source delivery. Record the review in a nonempty document under `docs/` and reference it in the clearance file on the release workflow branch.
 
 ## 3. Source Requests
 

@@ -38,6 +38,7 @@ luci-mod-dashboard
 luci-app-ttyd
 ttyd
 uhttpd
+px5g-mbedtls
 rpcd
 flock
 coreutils

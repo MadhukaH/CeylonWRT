@@ -148,12 +148,15 @@ setbands() {
     }
 
     mkdir -p /var/lock 2>/dev/null
-    timeout 20 flock -x "$LT72A_AT_LOCK" sh -c "
-        sms_tool -d '$_port' at 'AT+SPLBAND=1,$_tdd49_64,$_tdd33_48,$_fdd17_32,$_fdd1_16,$_fdd65_80' >/dev/null 2>&1
-        sms_tool -d '$_port' at 'AT+CFUN=0' >/dev/null 2>&1
-        sleep 1
-        sms_tool -d '$_port' at 'AT+CFUN=1' >/dev/null 2>&1
-    "
+    if ! timeout 20 flock -x "$LT72A_AT_LOCK" sh -c '
+        sms_tool -d "$1" at "$2" >/dev/null 2>&1 &&
+        sms_tool -d "$1" at "AT+CFUN=0" >/dev/null 2>&1 &&
+        sleep 1 &&
+        sms_tool -d "$1" at "AT+CFUN=1" >/dev/null 2>&1
+    ' sh "$_port" "AT+SPLBAND=1,$_tdd49_64,$_tdd33_48,$_fdd17_32,$_fdd1_16,$_fdd65_80"; then
+        logger -t modemband "Band command or modem restart failed; verify modem state before retrying."
+        return 1
+    fi
 
     sleep 2
     _applied="$(getbands 2>/dev/null || true)"

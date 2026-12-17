@@ -25,5 +25,5 @@ TechDisk WRT – Home LTE Edition builds upon OpenWrt and independent open-sourc
 
 ## License Resolution Summary
 
-- **Resolved `obsy/modemband` Ambiguity:** Upstream `obsy/modemband` lacked an explicit `LICENSE` file or `PKG_LICENSE` header. TechDisk WRT therefore **does not bundle `obsy/modemband`**; instead, it ships its own clean-room `GPL-2.0-only` package (`packages/techdisk-lte-band-manager/`, `PROVIDES:=modemband`), eliminating all unresolved third-party redistribution blockers.
+- **Resolved `obsy/modemband` Ambiguity:** TechDisk WRT replaces `obsy/modemband` with its own `GPL-2.0-only` package (`packages/techdisk-lte-band-manager/`, `PROVIDES:=modemband`). Other component source and license review remains open. See [SOURCE_AVAILABILITY.md](SOURCE_AVAILABILITY.md).
 - **Aggregate Distribution:** Combining `GPL-2.0-only` shell scripts with standalone `GPL-3.0-only` LuCI web packages (`luci-app-3ginfo-lite`, `luci-app-atcommands`) on the same filesystem constitutes aggregate distribution of independent user-space tools with zero static/dynamic linking between them.

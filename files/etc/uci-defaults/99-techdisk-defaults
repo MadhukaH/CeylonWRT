@@ -144,6 +144,7 @@ fi
 
 if [ -f /etc/config/uhttpd ]; then
     uci set uhttpd.main.rfc1918_filter='1'
+    uci set uhttpd.main.redirect_https='1'
     uci commit uhttpd
 fi
 

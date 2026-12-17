@@ -105,7 +105,9 @@ if grep -Eq 'https?://|@import' "${REPO_ROOT}/branding/techdisk.css"; then
 fi
 if command -v node >/dev/null 2>&1; then
     node --check "${REPO_ROOT}/files/www/luci-static/resources/view/techdisk/about.js" || ERRORS=$((ERRORS + 1))
+    node --test "${REPO_ROOT}/tests/release-clearance.test.cjs" || ERRORS=$((ERRORS + 1))
 fi
+bash "${REPO_ROOT}/tests/modem-safety-test.sh" || ERRORS=$((ERRORS + 1))
 
 [ "$ERRORS" -eq 0 ] || die "Static QA suite FAILED with ${ERRORS} error(s)."
 log_ok "Static QA suite PASSED."

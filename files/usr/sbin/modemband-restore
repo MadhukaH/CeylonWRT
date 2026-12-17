@@ -42,10 +42,12 @@ run_restore() {
     # Bounded wait for USB 1782:4055 enumeration and AT port readiness
     waited=0
     port=""
+    ready=0
     while [ "$waited" -lt "$MAX_WAIT" ]; do
         port="$(lt72a_detect_at_port 1.11 2>/dev/null || true)"
         if [ -n "$port" ] && [ -c "$port" ]; then
             if lt72a_at "$port" "AT+SPLBAND=0" "+SPLBAND:" >/dev/null 2>&1; then
+                ready=1
                 break
             fi
         fi
@@ -53,12 +55,22 @@ run_restore() {
         waited=$((waited + 3))
     done
 
-    if [ -z "$port" ] || [ ! -c "$port" ]; then
+    if [ "$ready" != 1 ] || [ -z "$port" ] || [ ! -c "$port" ]; then
         logger -t modemband-restore "LT72-A (1782:4055) AT port not ready after ${MAX_WAIT}s; exiting safely."
         return 0
     fi
 
-    current="$(/usr/bin/modemband.sh getbands 2>/dev/null | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+    if ! current="$(/usr/bin/modemband.sh getbands 2>/dev/null)"; then
+        logger -t modemband-restore "Cannot read active LTE bands; skipping restore."
+        return 1
+    fi
+    current="$(printf '%s\n' "$current" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+    case "$current" in
+        ''|*[!0-9\ ]*)
+            logger -t modemband-restore "Invalid active LTE band response; skipping restore."
+            return 1
+            ;;
+    esac
     if [ "$current" = "$target" ]; then
         logger -t modemband-restore "Active LTE bands ('$current') already match saved config; no action needed."
         return 0
@@ -67,7 +79,10 @@ run_restore() {
     logger -t modemband-restore "Band mismatch detected (active='$current', saved='$target'); restoring."
     attempt=1
     while [ "$attempt" -le "$MAX_RETRIES" ]; do
-        MODEMBAND_NO_SAVE=1 /usr/bin/modemband.sh setbands "$target" >/dev/null 2>&1
+        if ! MODEMBAND_NO_SAVE=1 /usr/bin/modemband.sh setbands "$target" >/dev/null 2>&1; then
+            logger -t modemband-restore "Band apply failed; stopping automatic retries."
+            return 1
+        fi
         sleep 5
         verified="$(/usr/bin/modemband.sh getbands 2>/dev/null | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
         if [ "$verified" = "$target" ]; then

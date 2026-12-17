@@ -95,6 +95,8 @@ PY
         "www/luci-static/argon/img/argon.svg"
         "www/luci-static/argon/css/base.css"
         "usr/share/ucode/luci/template/themes/argon/head_meta.ut"
+        "usr/sbin/px5g"
+        "lib/libustream-ssl.so"
     )
     for req in "${REQUIRED_FILES[@]}"; do
         if ! awk -v p="squashfs-root/${req}" '$NF == p { found=1 } END { exit !found }' "${SQFS_TMP}/sqfs-list.txt"; then

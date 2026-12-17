@@ -59,6 +59,7 @@ jobs:
           [ "$ART_NAME" = "$expected_artifact" ] || { echo '[ERROR] Artifact name does not match release tag.'; exit 1; }
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" > "${RUNNER_TEMP}/run-info.json"
           jq -e '.path == ".github/workflows/build-firmware.yml" and .conclusion == "success" and .event == "workflow_dispatch"' "${RUNNER_TEMP}/run-info.json" >/dev/null
+          node scripts/check-release-clearance.cjs "$(jq -r .head_sha "${RUNNER_TEMP}/run-info.json")"
           bash scripts/security-audit.sh
 
       - name: Download and verify firmware build artifact checksums
