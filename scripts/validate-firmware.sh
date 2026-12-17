@@ -40,8 +40,10 @@ fi
 # 2. Verify OpenWrt fwtool metadata contains exact supported board_name
 FWTOOL_BIN="${WORK_DIR}/imagebuilder/staging_dir/host/bin/fwtool"
 if [ -x "$FWTOOL_BIN" ]; then
-    META_JSON="$("$FWTOOL_BIN" -i /dev/stdout "$IMAGE_PATH" 2>/dev/null || true)"
-    if ! printf '%s' "$META_JSON" | jq -e --arg b "$DEVICE_BOARD_NAME" '.supported_devices | index($b) != null' >/dev/null 2>&1; then
+    META_JSON="$("$FWTOOL_BIN" -i - "$IMAGE_PATH")" || die "Could not extract firmware metadata."
+    # OpenWrt selects new_supported_devices for compatibility versions above 1.0.
+    if ! printf '%s' "$META_JSON" | jq -e --arg b "$DEVICE_BOARD_NAME" \
+        '(if (.compat_version // "1.0") == "1.0" then .supported_devices else .new_supported_devices end) | index($b) != null' >/dev/null 2>&1; then
         die "FAIL: Firmware metadata does not declare supported board '${DEVICE_BOARD_NAME}'!"
     fi
     log_ok "fwtool metadata verified for board '${DEVICE_BOARD_NAME}'."
