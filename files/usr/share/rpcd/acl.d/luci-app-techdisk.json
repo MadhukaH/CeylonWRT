@@ -1,0 +1,13 @@
+{
+  "luci-app-techdisk": {
+    "description": "Read TechDisk WRT information",
+    "read": {
+      "ubus": {
+        "system": ["board"]
+      },
+      "file": {
+        "/etc/techdisk-release": ["read"]
+      }
+    }
+  }
+}

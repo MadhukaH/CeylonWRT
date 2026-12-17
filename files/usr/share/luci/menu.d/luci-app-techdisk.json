@@ -1,0 +1,13 @@
+{
+  "admin/system/techdisk": {
+    "title": "About TechDisk WRT",
+    "order": 95,
+    "action": {
+      "type": "view",
+      "path": "techdisk/about"
+    },
+    "depends": {
+      "acl": ["luci-app-techdisk"]
+    }
+  }
+}

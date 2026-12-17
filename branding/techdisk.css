@@ -1,0 +1,51 @@
+/* TechDisk WRT branding. Loaded after the pinned Argon base stylesheet. */
+.login-page .argon-background-media {
+  background: linear-gradient(135deg, #12384b, #176b83) !important;
+}
+.login-page .argon-background-media img,
+.login-page .argon-background-media video,
+.login-page .argon-background-controls {
+  display: none !important;
+}
+.login-page .login-form .brand .icon {
+  border-radius: 0.75rem;
+}
+.sidenav-header .brand::before,
+.main-right header .brand::before {
+  content: "";
+  display: inline-block;
+  width: 1.65rem;
+  height: 1.65rem;
+  margin-inline-end: 0.55rem;
+  vertical-align: middle;
+  background: url("/luci-static/techdisk/favicon.svg") center / contain no-repeat;
+}
+.techdisk-about {
+  max-width: 58rem;
+}
+.techdisk-about .td-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.techdisk-about .td-heading img {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.techdisk-about .td-heading h2,
+.techdisk-about .td-heading p {
+  margin: 0;
+}
+.techdisk-about .td-details {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
+  gap: 0.65rem 1rem;
+  overflow-wrap: anywhere;
+}
+.techdisk-about .td-details dt { font-weight: 600; }
+.techdisk-about .td-details dd { margin: 0; }
+@media (max-width: 480px) {
+  .techdisk-about .td-details { grid-template-columns: 1fr; gap: 0.3rem; }
+  .techdisk-about .td-details dd { margin-block-end: 0.6rem; }
+}

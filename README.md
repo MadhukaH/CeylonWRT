@@ -2,7 +2,7 @@
 
 **Smarter Connectivity. Open Possibilities.**
 
-> **Project Status: UNDER ACTIVE DEVELOPMENT (`v1.0.0-dev`)**  
+> **Project Status: CANDIDATE DEVELOPMENT (`v1.0.0`)**
 > No official prebuilt firmware release has been published yet. Cloud build execution, OpenWrt `25.12.6` firmware validation, and physical hardware testing are scheduled for upcoming development phases. Do not flash unverified builds onto production routers.
 
 [සිංහල අනුවාදය (Sinhala README)](README_SI.md)

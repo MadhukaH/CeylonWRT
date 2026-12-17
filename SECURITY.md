@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-TechDisk WRT – Home LTE Edition is currently **under active development** (`v1.0.0-dev`). Security updates will track actively supported OpenWrt stable releases (currently targeting **OpenWrt 25.12.6**). End-of-life OpenWrt branches such as `24.10.x` are not used for production releases.
+TechDisk WRT – Home LTE Edition is currently **under candidate development** (`v1.0.0`). Security updates will track actively supported OpenWrt stable releases (currently targeting **OpenWrt 25.12.6**). End-of-life OpenWrt branches such as `24.10.x` are not used for production releases.
 
 ## Built-In Security Guarantees
 

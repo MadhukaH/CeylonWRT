@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>TechDisk WRT</title>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#12384b"/>
+  <path d="M12 25a28 28 0 0 1 40 0M19 31a18 18 0 0 1 26 0M26 37a8 8 0 0 1 12 0" fill="none" stroke="#63d8db" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="32" cy="43" r="3" fill="#63d8db"/>
+  <path d="M17 50h30" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+</svg>

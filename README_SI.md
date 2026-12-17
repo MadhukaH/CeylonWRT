@@ -2,7 +2,7 @@
 
 **Smarter Connectivity. Open Possibilities.**
 
-> **ව්‍යාපෘති තත්ත්වය: සංවර්ධනය වෙමින් පවතී (`v1.0.0-dev`)**  
+> **ව්‍යාපෘති තත්ත්වය: Candidate සංවර්ධනය වෙමින් පවතී (`v1.0.0`)**
 > නිල firmware නිකුතුවක් (release) තවමත් ප්‍රකාශයට පත් කර නොමැත. OpenWrt `25.12.6` cloud build ක්‍රියාත්මක කිරීම සහ භෞතික රවුටරයේ පරීක්ෂණ ඉදිරි අදියරවලදී සිදු කෙරේ. පරීක්ෂා නොකළ firmware රවුටරයට flash නොකරන්න.
 
 [English Version (README.md)](README.md)

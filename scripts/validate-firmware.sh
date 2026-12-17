@@ -86,9 +86,18 @@ PY
         "usr/share/3ginfo-lite/modem/usb/17824055"
         "usr/share/3ginfo-lite/3ginfo.sh"
         "etc/techdisk-release"
+        "etc/banner"
+        "etc/profile.d/techdisk-info.sh"
+        "usr/share/luci/menu.d/luci-app-techdisk.json"
+        "usr/share/rpcd/acl.d/luci-app-techdisk.json"
+        "www/luci-static/resources/view/techdisk/about.js"
+        "www/luci-static/techdisk/favicon.svg"
+        "www/luci-static/argon/img/argon.svg"
+        "www/luci-static/argon/css/base.css"
+        "usr/share/ucode/luci/template/themes/argon/head_meta.ut"
     )
     for req in "${REQUIRED_FILES[@]}"; do
-        if ! grep -Fq "squashfs-root/${req}" "${SQFS_TMP}/sqfs-list.txt"; then
+        if ! awk -v p="squashfs-root/${req}" '$NF == p { found=1 } END { exit !found }' "${SQFS_TMP}/sqfs-list.txt"; then
             die "FAIL: Required file missing from SquashFS: /${req}"
         fi
     done

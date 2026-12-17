@@ -1,26 +1,20 @@
-# TechDisk WRT — Branding Architecture (Planned for Phase D)
+# TechDisk WRT Branding
 
-This directory holds the architecture and future visual assets for original **TechDisk WRT** branding. Final visual assets will be created in **Phase D**.
+The Home LTE Edition uses an original SVG mark, a matching favicon and a teal
+Argon palette. The SVG assets are under `files/www/luci-static/` and are served
+locally by LuCI. The mark is also used on the login page.
 
-## Brand Identity
+During image preparation, `scripts/apply-patches.sh` extracts the SHA-256-pinned
+Argon stylesheet and head template, preserves their upstream notices, and adds
+the local stylesheet and favicon. The script stops if the expected title
+template changes. The theme's online wallpaper is disabled in factory defaults.
 
-- **Project Name:** TechDisk WRT
-- **Edition:** Home LTE Edition
-- **Version:** `1.0.0`
-- **Developer / Maintainer:** TechDisk
-- **Tagline:** *Smarter Connectivity. Open Possibilities.*
-- **Repository:** https://github.com/MadhukaH/TechDisk-WRT
+The About TechDisk WRT page is under **System** in LuCI. It reads the installed
+TechDisk release marker and live system board information. The SSH login banner
+uses `/etc/banner` and an interactive profile script for live OpenWrt, kernel and
+hardware information.
 
-## Planned Phase D Deliverables
-
-- Original locally hosted SVG logo and favicon (no raster wallpaper bloat, target `< 25 KiB` total).
-- Custom LuCI Argon light/dark color tokens and clean login/sidebar styling.
-- Responsive mobile-friendly dashboard polish.
-- Custom `/etc/banner` SSH login banner displaying TechDisk WRT edition while preserving genuine OpenWrt release, kernel version, and hardware board details.
-- Dedicated LuCI **About TechDisk WRT** view listing firmware metadata, repository link, and upstream open-source attributions.
-
-## Strict Constraints
-
-- **100% Offline-Functional:** Zero remote fonts, zero external CDN links, zero remote wallpaper fetches.
-- **Zero Telemetry / Ads:** No analytics, tracking beacons, advertising, or hidden activation services.
-- **Honest Attribution:** Must never imply official endorsement by OpenWrt, TOZED, DiluWRT, or any telecommunications provider.
+The repository link on the About page opens only when selected. Branding has
+no remote fonts, analytics, advertisements or activation requests. Visual
+behavior and theme integration still require a candidate build and browser
+verification.

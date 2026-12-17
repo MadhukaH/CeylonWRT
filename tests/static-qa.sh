@@ -35,6 +35,7 @@ ROUTER_SCRIPTS=(
     "files/etc/init.d/wifi-led"
     "files/etc/hotplug.d/tty/95-modemband-restore"
     "files/etc/uci-defaults/99-techdisk-defaults"
+    "files/etc/profile.d/techdisk-info.sh"
     "files/usr/share/modemband/17824055"
     "files/usr/share/3ginfo-lite/modem/usb/17824055"
     "packages/techdisk-lte-band-manager/files/usr/bin/modemband.sh"
@@ -68,6 +69,8 @@ fi
 while IFS= read -r jf; do
     if command -v jq >/dev/null 2>&1; then
         jq empty "$jf" || { log_error "Invalid JSON: ${jf#${REPO_ROOT}/}"; ERRORS=$((ERRORS + 1)); }
+    elif command -v node >/dev/null 2>&1; then
+        node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$jf" || { log_error "Invalid JSON: ${jf#${REPO_ROOT}/}"; ERRORS=$((ERRORS + 1)); }
     elif command -v python3 >/dev/null 2>&1; then
         python3 -m json.tool "$jf" >/dev/null || { log_error "Invalid JSON: ${jf#${REPO_ROOT}/}"; ERRORS=$((ERRORS + 1)); }
     fi
@@ -81,6 +84,28 @@ while IFS= read -r wf; do
         ERRORS=$((ERRORS + 1))
     fi
 done < <(find "${REPO_ROOT}/.github/workflows" -type f -name '*.yml')
+
+# 7. Check the local branding assets and LuCI view.
+logo="${REPO_ROOT}/files/www/luci-static/argon/img/argon.svg"
+favicon="${REPO_ROOT}/files/www/luci-static/techdisk/favicon.svg"
+for asset in "$logo" "$favicon" "${REPO_ROOT}/branding/techdisk.css" \
+    "${REPO_ROOT}/files/www/luci-static/resources/view/techdisk/about.js"; do
+    [ -s "$asset" ] || { log_error "Missing branding asset: ${asset#${REPO_ROOT}/}"; ERRORS=$((ERRORS + 1)); }
+done
+if [ -f "$logo" ] && [ -f "$favicon" ]; then
+    svg_bytes=$(( $(wc -c < "$logo") + $(wc -c < "$favicon") ))
+    if [ "$svg_bytes" -ge 25600 ]; then
+        log_error "Branding SVG assets exceed the 25 KiB budget."
+        ERRORS=$((ERRORS + 1))
+    fi
+fi
+if grep -Eq 'https?://|@import' "${REPO_ROOT}/branding/techdisk.css"; then
+    log_error "Branding CSS must use local assets."
+    ERRORS=$((ERRORS + 1))
+fi
+if command -v node >/dev/null 2>&1; then
+    node --check "${REPO_ROOT}/files/www/luci-static/resources/view/techdisk/about.js" || ERRORS=$((ERRORS + 1))
+fi
 
 [ "$ERRORS" -eq 0 ] || die "Static QA suite FAILED with ${ERRORS} error(s)."
 log_ok "Static QA suite PASSED."

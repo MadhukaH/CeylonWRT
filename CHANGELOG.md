@@ -2,7 +2,13 @@
 
 All notable changes to **TechDisk WRT – Home LTE Edition** will be documented in this file.
 
-## [Unreleased] — v1.0.0-dev
+## [Unreleased] — v1.0.0 candidate
+
+### Added (Phases D–E)
+- Original TechDisk SVG branding, local Argon styling, SSH banner and LuCI About page.
+- Candidate build configuration and branding checks. Hardware and release validation remain pending.
+
+## Development history
 
 ### Added (Phase B — Open-Source Architecture & Cloud Build Foundation)
 - Evaluated OpenWrt `24.10.8` (EoL reference) vs OpenWrt `25.12.6` (actively supported production baseline, Linux `6.12.112`, native `apk`).

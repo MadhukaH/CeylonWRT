@@ -2,10 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # TechDisk WRT - Stage Custom Files and Apply Verified Upstream Patches Safely
 #
-# Copies sanitized runtime files from files/ into staging/files/, enforces exact
-# POSIX permissions (Windows-to-Linux safe), extracts upstream targets via
-# ImageBuilder's signed packages.adb (`apk add --root --no-scripts`), verifies
-# exact hashes, applies zero-fuzz unified patches, and fails safely on divergence.
+# Copies runtime files, enforces permissions, extracts SHA-256-pinned APK
+# members, applies patches and branding, and fails on unexpected upstream files.
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -68,6 +66,7 @@ extract_pkg_member() {
         case "$pkg_name" in
             luci-app-3ginfo-lite) apk_file="$THREEGINFO_APK"; apk_sha="$THREEGINFO_SHA256" ;;
             luci-app-modemband) apk_file="$LUCI_MODEMBAND_APK"; apk_sha="$LUCI_MODEMBAND_SHA256" ;;
+            luci-theme-argon) apk_file="$ARGON_THEME_APK"; apk_sha="$ARGON_THEME_SHA256" ;;
             *) die "Package is not approved for extraction: ${pkg_name}" ;;
         esac
         verify_sha256 "${IB_DIR}/packages/${apk_file}" "$apk_sha"
@@ -120,6 +119,17 @@ patch --directory="$OUT_FILES" --strip=1 --fuzz=0 \
 jq empty "${OUT_FILES}/usr/share/luci/menu.d/luci-app-modemband.json"
 chmod 0644 "${OUT_FILES}/usr/share/luci/menu.d/luci-app-modemband.json"
 log_ok "Patched and validated luci-app-modemband.json."
+
+# Preserve the pinned Argon templates and stylesheet, then add local branding.
+log_info "Applying TechDisk WRT branding to the pinned Argon theme ..."
+extract_pkg_member "luci-theme-argon" "www/luci-static/argon/css/base.css" "$OUT_FILES"
+extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argon/head_meta.ut" "$OUT_FILES"
+cat "${REPO_ROOT}/branding/techdisk.css" >> "${OUT_FILES}/www/luci-static/argon/css/base.css"
+head_meta="${OUT_FILES}/usr/share/ucode/luci/template/themes/argon/head_meta.ut"
+grep -Fq ' - LuCI</title>' "$head_meta" || die "Unexpected Argon title template."
+sed -i 's/ - LuCI<\/title>/ - TechDisk WRT<\/title>/' "$head_meta"
+printf '\n<link rel="icon" type="image/svg+xml" href="/luci-static/techdisk/favicon.svg">\n' >> "$head_meta"
+chmod 0644 "${OUT_FILES}/www/luci-static/argon/css/base.css" "$head_meta"
 
 # 4. Write build metadata marker inside /etc/techdisk-release (preserves genuine /etc/openwrt_release)
 mkdir -p "${OUT_FILES}/etc"
