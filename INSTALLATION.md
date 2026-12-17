@@ -43,6 +43,8 @@ Wait 2–3 minutes without unplugging power until `blue:power` turns solid and t
 ## Step 5 — Mandatory First-Boot Security Setup
 
 1. Connect via trusted **Ethernet** and open `https://192.168.2.1` in your browser. The router generates a self-signed certificate on first boot. Verify the device identity before accepting a browser warning.
+
+   For a device-specific certificate trusted by your Windows user account, see [Local HTTPS on Windows](docs/LOCAL-HTTPS.md).
 2. **Set a strong administrator (root) password** immediately (no default password is shipped).
 3. Both Wi-Fi APs start enabled with a device-local random WPA2 passphrase. Open **Network → Wireless**, edit each SSID to view or change its key, and store the key securely.
 4. Insert your active LTE SIM card, verify `Modem → 3ginfo-lite` and `Modem → Preferred LTE Bands` (`B3`, `B8`, `B40`), and confirm internet connectivity.
