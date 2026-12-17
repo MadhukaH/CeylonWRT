@@ -27,18 +27,12 @@ define Package/techdisk-lte-band-manager/description
   band selection with safe bitwise mask validation and LT72-A support.
 endef
 
-define Package/techdisk-lte-band-manager/conffiles
-/etc/config/modemband
-endef
-
 define Build/Compile
 endef
 
 define Package/techdisk-lte-band-manager/install
 	$(INSTALL_DIR) $(1)/usr/bin
 	$(INSTALL_BIN) ./files/usr/bin/modemband.sh $(1)/usr/bin/modemband.sh
-	$(INSTALL_DIR) $(1)/etc/config
-	$(INSTALL_CONF) ./files/etc/config/modemband $(1)/etc/config/modemband
 endef
 
 $(eval $(call BuildPackage,techdisk-lte-band-manager))
