@@ -11,7 +11,7 @@ branding. Template changes are checked before replacement. The login page
 does not load an online wallpaper.
 
 The About CeylonWRT page under System displays the installed release marker,
-live board information and developer links. The shell banner is supplied by
+live board information and developer links. The ASCII login banner is supplied by
 /etc/banner, with live system information from the interactive profile script.
 BusyBox and OpenWrt retain their upstream identification.
 

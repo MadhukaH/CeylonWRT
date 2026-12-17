@@ -37,3 +37,13 @@ test('signed-in styling is staged with a transparent dark-mode mark', () => {
   assert.match(read('scripts/apply-patches.sh'), /branding\/techdisk-admin\.css/);
   assert.match(read('files/www/luci-static/techdisk/ceylonwrt-icon-dark.svg'), /<feColorMatrix/);
 });
+
+
+test('interactive login has a compact ASCII CeylonWRT banner', () => {
+  const banner = read('files/etc/banner').replaceAll(String.fromCharCode(13), '');
+  assert.match(banner, /CeylonWRT \| Home LTE Edition/);
+  assert.match(banner, /[_\\/|]/);
+  assert.ok([...banner].every(char => char === '\n' || (char.charCodeAt(0) >= 32 && char.charCodeAt(0) <= 126)));
+  assert.ok(banner.split('\n').every(line => line.length <= 80));
+  assert.ok(read('files/etc/profile.d/techdisk-info.sh').includes('case "$-" in'));
+});
