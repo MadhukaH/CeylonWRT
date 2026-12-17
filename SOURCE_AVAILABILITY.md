@@ -29,4 +29,4 @@ The release workflow requires an approved review record for the exact build comm
 
 ## 3. Source Requests
 
-If any archived upstream source tarballs are required for compliance verification alongside an official CeylonWRT release, open an issue at https://github.com/MadhukaH/TechDisk-WRT/issues referencing the exact release tag and `build-info.json`.
+If any archived upstream source tarballs are required for compliance verification alongside an official CeylonWRT release, open an issue at https://github.com/MadhukaH/CeylonWRT/issues referencing the exact release tag and `build-info.json`.

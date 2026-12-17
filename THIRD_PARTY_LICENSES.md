@@ -8,7 +8,7 @@ TechDisk WRT – Home LTE Edition builds upon OpenWrt and independent open-sourc
 
 | Component | Source URL | Pinned Revision / Version | Copyright Holder / Maintainer | Original License | Modified by TechDisk WRT? | Redistribution & Source Notes |
 |---|---|---|---|---|---|---|
-| **TechDisk WRT Original Code & LTE Band Manager** | https://github.com/MadhukaH/TechDisk-WRT | `v1.0.0-dev` (`packages/techdisk-lte-band-manager/`) | TechDisk | `GPL-2.0-only` | Original clean-room work (`PROVIDES:=modemband`, replaces `obsy/modemband`) | Full source in Git repo + `corresponding-source.tar.gz` |
+| **TechDisk WRT Original Code & LTE Band Manager** | https://github.com/MadhukaH/CeylonWRT | `v1.0.0-dev` (`packages/techdisk-lte-band-manager/`) | TechDisk | `GPL-2.0-only` | Original clean-room work (`PROVIDES:=modemband`, replaces `obsy/modemband`) | Full source in Git repo + `corresponding-source.tar.gz` |
 | **OpenWrt Base System & ImageBuilder** | https://github.com/openwrt/openwrt | `v25.12.6` (`r33311-981c978eff`) | OpenWrt Contributors | `GPL-2.0-only` (mixed per-package) | Unmodified kernel/DTS; curated package list & `uci-defaults` | Official OpenWrt 25.12.6 release sources & GPG-verified feeds |
 | **Linux Kernel** | https://www.kernel.org / OpenWrt `v25.12.6` | `6.12.112` | Linux Kernel Contributors | `GPL-2.0-only` | Unmodified official OpenWrt binary kernel | Official OpenWrt 25.12.6 kernel source archive |
 | **LuCI Web Interface & Dashboard** | https://github.com/openwrt/luci | `openwrt-25.12` (`26.345.78775~a82301f`) | The LuCI Team | `Apache-2.0` | Unmodified in `25.12.6` | Preserve `licenses/Apache-2.0.txt` notice |

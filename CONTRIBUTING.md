@@ -19,7 +19,7 @@ Thank you for your interest in contributing to **CeylonWRT – Home LTE Edition*
 
 ## Submitting Changes
 
-1. Fork https://github.com/MadhukaH/TechDisk-WRT and create a topic branch from `main`.
+1. Fork https://github.com/MadhukaH/CeylonWRT and create a topic branch from `main`.
 2. Run local static checks (`bash tests/static-qa.sh`) on Linux or Git Bash.
 3. Open a Pull Request using the PR template and clearly describe what was statically validated vs physically tested on hardware.
 

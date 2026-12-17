@@ -77,4 +77,4 @@ See [SUPPORTED_DEVICES.md](SUPPORTED_DEVICES.md) for hardware compatibility chec
 - Contributions welcome — read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - Report security issues privately via [SECURITY.md](SECURITY.md).
 - Original CeylonWRT code is licensed under **GPL-2.0-only** ([LICENSE](LICENSE)). See [NOTICE](NOTICE), [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md), and [SOURCE_AVAILABILITY.md](SOURCE_AVAILABILITY.md) for full open-source credits and compliance details.
-- Repository: https://github.com/MadhukaH/TechDisk-WRT
+- Repository: https://github.com/MadhukaH/CeylonWRT

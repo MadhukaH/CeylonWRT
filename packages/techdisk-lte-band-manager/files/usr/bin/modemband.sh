@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
-# Copyright (C) 2026 TechDisk (https://github.com/MadhukaH/TechDisk-WRT)
+# Copyright (C) 2026 TechDisk (https://github.com/MadhukaH/CeylonWRT)
 #
 # CeylonWRT - Independent Clean-Room LTE Band Manager (/usr/bin/modemband.sh)
 # Implements the CLI and JSON contract used by luci-app-modemband (MIT) and

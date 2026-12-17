@@ -47,7 +47,7 @@ return view.extend({
       E('div', { 'class': 'cbi-section' }, [details]),
       E('div', { 'class': 'cbi-section' }, [
         E('h3', {}, _('Project and acknowledgements')),
-        E('p', {}, E('a', { 'href': 'https://github.com/MadhukaH/TechDisk-WRT' }, 'CeylonWRT repository')),
+        E('p', {}, E('a', { 'href': 'https://github.com/MadhukaH/CeylonWRT' }, 'CeylonWRT repository')),
         E('p', {}, [_('Developed by '), E('a', { 'href': 'https://github.com/MadhukaH' }, 'MadhukaH')]),
         E('p', {}, E('a', { 'href': 'tel:0704006690' }, '070 400 6690')),
         E('p', {}, _('Built on OpenWrt and LuCI. The Argon theme and other components retain their respective licenses.'))

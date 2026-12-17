@@ -18,7 +18,7 @@ CeylonWRT – Home LTE Edition is currently **under candidate development** (`v1
 **Do NOT open a public GitHub issue for undisclosed security vulnerabilities.**
 
 Please report security concerns privately using GitHub **Private Vulnerability Reporting** (Security Advisories) at:
-https://github.com/MadhukaH/TechDisk-WRT/security/advisories
+https://github.com/MadhukaH/CeylonWRT/security/advisories
 
 Include:
 - Affected component, script, or workflow file.

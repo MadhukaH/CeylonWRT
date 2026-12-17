@@ -14,7 +14,7 @@ CeylonWRT supports reproducible, zero-secret builds via **GitHub Actions** (reco
 
 No local Linux VM, WSL2, or Docker installation is required.
 
-1. Open **Actions** on https://github.com/MadhukaH/TechDisk-WRT/actions.
+1. Open **Actions** on https://github.com/MadhukaH/CeylonWRT/actions.
 2. Select **Build Firmware** (`build-firmware.yml`) and click **Run workflow**.
 3. Choose approved inputs:
    - `device`: `tozed_zlt-s12-pro`
@@ -38,8 +38,8 @@ sudo apt-get install -y --no-install-recommends \
   python3 file rsync jq patch squashfs-tools ca-certificates gnupg \
   gettext libelf-dev libssl-dev zlib1g-dev swig time
 
-git clone https://github.com/MadhukaH/TechDisk-WRT.git
-cd TechDisk-WRT
+git clone https://github.com/MadhukaH/CeylonWRT.git
+cd CeylonWRT
 
 bash tests/static-qa.sh
 bash scripts/validate-env.sh sdk

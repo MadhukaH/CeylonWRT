@@ -63,4 +63,4 @@ Factory reset කිරීමේදී පරිශීලක මුරපද ස
 - මෙම ව්‍යාපෘතිය දැනට සංවර්ධන අදියරේ පවතී; `25.12.6` firmware build සහ භෞතික දෘඩාංග පරීක්ෂණ තවම අවසන් කර නොමැත.
 - UART/TFTP භෞතික recovery ක්‍රියාවලිය තවමත් පරීක්ෂා කර නොමැත (`NOT TESTED`).
 - CeylonWRT මුල් කේතය **GPL-2.0-only** ([LICENSE](LICENSE)) යටතේ බලපත්‍රගත කර ඇත. තෙවන පාර්ශවීය බලපත්‍ර තොරතුරු සඳහා [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) සහ [SOURCE_AVAILABILITY.md](SOURCE_AVAILABILITY.md) බලන්න.
-- GitHub ව්‍යාපෘතිය: https://github.com/MadhukaH/TechDisk-WRT
+- GitHub ව්‍යාපෘතිය: https://github.com/MadhukaH/CeylonWRT

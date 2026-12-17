@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-# Copyright (C) 2026 TechDisk (https://github.com/MadhukaH/TechDisk-WRT)
+# Copyright (C) 2026 TechDisk (https://github.com/MadhukaH/CeylonWRT)
 
 include $(TOPDIR)/rules.mk
 
@@ -7,7 +7,7 @@ PKG_NAME:=techdisk-lte-band-manager
 PKG_VERSION:=1.0.0
 PKG_RELEASE:=1
 PKG_LICENSE:=GPL-2.0-only
-PKG_MAINTAINER:=TechDisk <https://github.com/MadhukaH/TechDisk-WRT>
+PKG_MAINTAINER:=TechDisk <https://github.com/MadhukaH/CeylonWRT>
 
 include $(INCLUDE_DIR)/package.mk
 
@@ -15,7 +15,7 @@ define Package/techdisk-lte-band-manager
   SECTION:=net
   CATEGORY:=Network
   TITLE:=CeylonWRT Independent LTE Band Manager
-  URL:=https://github.com/MadhukaH/TechDisk-WRT
+  URL:=https://github.com/MadhukaH/CeylonWRT
   PKGARCH:=all
   DEPENDS:=+sms-tool +flock +coreutils-timeout
   PROVIDES:=modemband
