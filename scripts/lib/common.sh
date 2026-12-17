@@ -75,7 +75,9 @@ load_project_config() {
     export REPO_ROOT
     export WORK_DIR="${REPO_ROOT}/build"
     export DIST_DIR="${REPO_ROOT}/dist"
-    export STAGING_DIR="${REPO_ROOT}/staging"
+    # OpenWrt reserves STAGING_DIR for its own SDK/ImageBuilder paths.
+    unset STAGING_DIR STAGING_DIR_HOST STAGING_DIR_HOSTPKG
+    export TECHDISK_STAGE_DIR="${REPO_ROOT}/staging"
     export DL_DIR="${WORK_DIR}/dl"
 }
 

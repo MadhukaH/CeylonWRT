@@ -17,7 +17,7 @@ assert_valid_version "$BUILD_VERSION"
 export TECHDISK_BUILD_VERSION="$BUILD_VERSION"
 
 IB_DIR="${WORK_DIR}/imagebuilder"
-STAGED_FILES="${STAGING_DIR}/files"
+STAGED_FILES="${TECHDISK_STAGE_DIR}/files"
 
 [ -d "$IB_DIR" ] || die "ImageBuilder missing at ${IB_DIR}. Run scripts/fetch-openwrt.sh imagebuilder first."
 [ -d "$STAGED_FILES" ] || die "Staged files missing at ${STAGED_FILES}. Run scripts/apply-patches.sh first."

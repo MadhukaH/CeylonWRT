@@ -18,7 +18,7 @@ RELEASE_ARG="${2:-}"
 load_project_config "$DEVICE_ARG" "$RELEASE_ARG"
 
 IB_DIR="${WORK_DIR}/imagebuilder"
-OUT_FILES="${STAGING_DIR}/files"
+OUT_FILES="${TECHDISK_STAGE_DIR}/files"
 EXTRACT_TMP="${WORK_DIR}/patch-extract"
 
 [ -f "${IB_DIR}/packages/packages.adb" ] || die "Signed packages.adb missing. Run scripts/prepare-packages.sh first."
