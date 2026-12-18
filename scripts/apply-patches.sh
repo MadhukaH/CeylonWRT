@@ -121,6 +121,7 @@ log_info "Applying CeylonWRT branding to the pinned Argon theme ..."
 extract_pkg_member "luci-theme-argon" "www/luci-static/argon/css/base.css" "$OUT_FILES"
 extract_pkg_member "luci-theme-argon" "www/luci-static/argon/css/admin.css" "$OUT_FILES"
 extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argon/head_meta.ut" "$OUT_FILES"
+extract_pkg_member "luci-theme-argon" "www/luci-static/resources/argon/branding.js" "$OUT_FILES"
 
 # Apply CeylonWRT to the actual Argon login and navigation templates.
 extract_pkg_member "luci-theme-argon" "usr/share/ucode/luci/template/themes/argon/sysauth.ut" "$OUT_FILES"
@@ -143,7 +144,7 @@ cat "${REPO_ROOT}/branding/techdisk-admin.css" >> "${OUT_FILES}/www/luci-static/
 head_meta="${OUT_FILES}/usr/share/ucode/luci/template/themes/argon/head_meta.ut"
 grep -Fq ' - LuCI</title>' "$head_meta" || die "Unexpected Argon title template."
 sed -i 's/ - LuCI<\/title>/ - CeylonWRT<\/title>/' "$head_meta"
-printf '\n<link rel="icon" type="image/png" href="/luci-static/techdisk/ceylonwrt-icon.png">\n' >> "$head_meta"
+python3 "${REPO_ROOT}/branding/customize-icons.py" "$OUT_FILES"
 chmod 0644 "${OUT_FILES}/www/luci-static/argon/css/base.css" "${OUT_FILES}/www/luci-static/argon/css/admin.css" "$head_meta"
 
 # 4. Write build metadata marker inside /etc/techdisk-release (preserves genuine /etc/openwrt_release)

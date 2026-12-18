@@ -38,6 +38,18 @@
   background: transparent url("/luci-static/techdisk/ceylonwrt-icon.png") center / contain no-repeat;
 }
 .main-right header .brand::before { margin-inline-end: .45rem; }
+[data-page="admin-system-argon-config"] .argon-branding-row > img {
+  background: transparent;
+  border: 0;
+}
+:root[data-argon-mode="dark"] [data-page="admin-system-argon-config"] .argon-branding-row > img[src="/luci-static/techdisk/ceylonwrt-icon.png"] {
+  content: url("/luci-static/techdisk/ceylonwrt-icon-dark.svg");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-argon-mode="light"]) [data-page="admin-system-argon-config"] .argon-branding-row > img[src="/luci-static/techdisk/ceylonwrt-icon.png"] {
+    content: url("/luci-static/techdisk/ceylonwrt-icon-dark.svg");
+  }
+}
 :root[data-argon-mode="dark"] .main-left .sidenav-header .brand::before,
 :root[data-argon-mode="dark"] .main-right header .brand::before {
   background-image: url("/luci-static/techdisk/ceylonwrt-icon-dark.svg");

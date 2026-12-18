@@ -91,6 +91,7 @@ PY
         "usr/share/luci/menu.d/luci-app-techdisk.json"
         "usr/share/rpcd/acl.d/luci-app-techdisk.json"
         "www/luci-static/resources/view/techdisk/about.js"
+        "www/luci-static/resources/argon/branding.js"
         "www/luci-static/techdisk/favicon.svg"
         "www/luci-static/techdisk/ceylonwrt-logo.png"
         "www/luci-static/techdisk/ceylonwrt-logo-on-dark.png"
@@ -120,6 +121,12 @@ PY
     LOGIN_FORM="$(unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/ucode/luci/template/themes/argon/login_form.ut)"
     grep -Fq 'ceylonwrt-logo.png' <<< "$LOGIN_TEMPLATE" || die "FAIL: CeylonWRT login logo missing."
     grep -Fq 'name="luci_password"' <<< "$LOGIN_FORM" || die "FAIL: Login password field missing."
+    ICON_HEAD="$(unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/ucode/luci/template/themes/argon/head_meta.ut)"
+    ICON_UI="$(unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" www/luci-static/resources/argon/branding.js)"
+    grep -Fq 'href="/luci-static/techdisk/ceylonwrt-icon.png"' <<< "$ICON_HEAD" || die "FAIL: Default CeylonWRT favicon missing."
+    grep -Fq 'href="/luci-static/techdisk/ceylonwrt-icon-dark.svg" media="(prefers-color-scheme: dark)"' <<< "$ICON_HEAD" || die "FAIL: Dark CeylonWRT favicon missing."
+    grep -Fq "favicon: '/luci-static/techdisk/ceylonwrt-icon.png'" <<< "$ICON_UI" || die "FAIL: Default branding preview missing."
+    unset ICON_HEAD ICON_UI
     unset LOGIN_TEMPLATE LOGIN_FORM
     # Verify executable permission bits inside SquashFS for all runtime scripts
     EXEC_FILES=(
