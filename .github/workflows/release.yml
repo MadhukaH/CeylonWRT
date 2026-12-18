@@ -15,6 +15,10 @@ on:
         description: "Exact firmware artifact name from the verified build run"
         type: string
         required: true
+      source_review_run_id:
+        description: "Successful source evidence collection run ID for this build"
+        type: string
+        required: true
       confirm_verified_release:
         description: "Type I-CONFIRM-VERIFIED-RELEASE to create a DRAFT GitHub Release"
         type: string
@@ -34,6 +38,7 @@ jobs:
       REL_TAG: ${{ inputs.release_tag }}
       RUN_ID: ${{ inputs.build_run_id }}
       ART_NAME: ${{ inputs.artifact_name }}
+      SOURCE_RUN_ID: ${{ inputs.source_review_run_id }}
       CONFIRM: ${{ inputs.confirm_verified_release }}
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -55,6 +60,9 @@ jobs:
             echo "[ERROR] Invalid numeric workflow run ID: ${RUN_ID}"
             exit 1
           fi
+          [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]] || { echo 'Invalid source review run ID'; exit 1; }
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}" > "${RUNNER_TEMP}/source-run.json"
+          jq -e '.path == ".github/workflows/collect-source-evidence.yml" and .conclusion == "success" and .event == "workflow_dispatch"' "${RUNNER_TEMP}/source-run.json" >/dev/null
           expected_artifact="ceylonwrt-${REL_TAG}-tozed_zlt-s12-pro"
           [ "$ART_NAME" = "$expected_artifact" ] || { echo '[ERROR] Artifact name does not match release tag.'; exit 1; }
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" > "${RUNNER_TEMP}/run-info.json"
@@ -77,6 +85,36 @@ jobs:
           jq -e --arg sha "$(jq -r .head_sha "${RUNNER_TEMP}/run-info.json")" --arg version "${REL_TAG#v}" \
             '.git_commit == $sha and .version == $version and .device_profile == "tozed_zlt-s12-pro"' \
             release-assets/build-info.json >/dev/null
+
+      - name: Bundle verified SDK APKs from the same build
+        run: |
+          set -euo pipefail
+          mkdir -p sdk-assets package-bundle
+          gh run download "${RUN_ID}" --name sdk-packages-for-build --dir sdk-assets
+          (cd sdk-assets && sha256sum -c SHA256SUMS)
+          cmp sdk-assets/sdk-source.tar.gz release-assets/sdk-source.tar.gz
+          shopt -s nullglob
+          apks=(sdk-assets/*.apk)
+          ((${#apks[@]} > 0)) || { echo 'No SDK APKs found'; exit 1; }
+          for apk in "${apks[@]}"; do
+            [[ "$(head -c 4 "$apk" | tr -d '\0')" == ADBd ]] || { echo 'Invalid APK'; exit 1; }
+            cp "$apk" package-bundle/
+          done
+          (cd package-bundle && sha256sum ./*.apk > SHA256SUMS)
+          tar -czf release-assets/sdk-apks.tar.gz -C package-bundle .
+          (cd release-assets && sha256sum sdk-apks.tar.gz >> SHA256SUMS)
+
+      - name: Verify reviewed source bundle belongs to the firmware build
+        run: |
+          set -euo pipefail
+          mkdir -p source-artifact source-check
+          gh run download "$SOURCE_RUN_ID" --name rc14-source-review-candidate --dir source-artifact
+          tar -xzf source-artifact/source-review-candidate.tar.gz -C source-check
+          cmp source-check/sources/build-info.json release-assets/build-info.json
+          cmp source-check/sources/package-manifest.txt release-assets/package-manifest.txt
+          (cd source-check/sources && sha256sum -c SOURCE-SHA256SUMS)
+          cp source-artifact/source-review-candidate.tar.gz release-assets/corresponding-upstream-source.tar.gz
+          (cd release-assets && sha256sum corresponding-upstream-source.tar.gz >> SHA256SUMS)
 
       - name: Stage verified assets for draft release job
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -123,4 +161,6 @@ jobs:
             release-assets/build-info.json \
             release-assets/release-notes.md \
             release-assets/corresponding-source.tar.gz \
-            release-assets/sdk-source.tar.gz
+            release-assets/sdk-source.tar.gz \
+            release-assets/corresponding-upstream-source.tar.gz \
+            release-assets/sdk-apks.tar.gz
