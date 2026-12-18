@@ -40,17 +40,17 @@ gpg --homedir "$GPG_TMP" --batch --quiet --import "$GPG_KEY_PATH"
 
 # Verify imported key fingerprint matches pinned OpenWrt Build System fingerprint
 IMPORTED_FPRS="$(gpg --homedir "$GPG_TMP" --batch --with-colons --fingerprint | awk -F: '$1=="fpr"{print $10}')"
-if ! printf '%s\n' "$IMPORTED_FPRS" | grep -Fxq "$OPENWRT_GPG_PRIMARY_FPR"; then
+if ! grep -Fxq "$OPENWRT_GPG_PRIMARY_FPR" <<<"$IMPORTED_FPRS"; then
     die "Imported OpenWrt GPG primary fingerprint mismatch! Expected ${OPENWRT_GPG_PRIMARY_FPR}."
 fi
-if ! printf '%s\n' "$IMPORTED_FPRS" | grep -Fxq "$OPENWRT_GPG_SIGNING_SUBKEY_FPR"; then
+if ! grep -Fxq "$OPENWRT_GPG_SIGNING_SUBKEY_FPR" <<<"$IMPORTED_FPRS"; then
     die "Imported OpenWrt GPG signing subkey mismatch! Expected ${OPENWRT_GPG_SIGNING_SUBKEY_FPR}."
 fi
 
 VERIFY_OUT="$(gpg --homedir "$GPG_TMP" --batch --status-fd 1 --verify "$SIG_FILE" "$SUMS_FILE" 2>&1)" \
     || die "OpenPGP verification FAILED for ${SIG_FILE}!"
 
-if ! printf '%s\n' "$VERIFY_OUT" | grep -Fq "VALIDSIG ${OPENWRT_GPG_SIGNING_SUBKEY_FPR}"; then
+if ! grep -Fq "VALIDSIG ${OPENWRT_GPG_SIGNING_SUBKEY_FPR}" <<<"$VERIFY_OUT"; then
     die "OpenPGP signature was NOT created by expected OpenWrt signing subkey ${OPENWRT_GPG_SIGNING_SUBKEY_FPR}!"
 fi
 log_ok "OpenPGP VALIDSIG verified against OpenWrt ${OPENWRT_RELEASE} Build System key (${OPENWRT_GPG_SIGNING_SUBKEY_FPR})."

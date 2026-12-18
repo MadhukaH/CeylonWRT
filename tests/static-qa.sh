@@ -118,6 +118,8 @@ fi
 
 bash "${REPO_ROOT}/tests/wifi-defaults-test.sh" || ERRORS=$((ERRORS + 1))
 bash "${REPO_ROOT}/tests/modem-safety-test.sh" || ERRORS=$((ERRORS + 1))
+bash "${REPO_ROOT}/tests/security-audit-test.sh" || ERRORS=$((ERRORS + 1))
+bash "${REPO_ROOT}/tests/build-helpers-test.sh" || ERRORS=$((ERRORS + 1))
 
 [ "$ERRORS" -eq 0 ] || die "Static QA suite FAILED with ${ERRORS} error(s)."
 log_ok "Static QA suite PASSED."

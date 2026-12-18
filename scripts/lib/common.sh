@@ -42,7 +42,10 @@ assert_allowlisted() {
 # Validate semantic version format (e.g. 1.0.0 or 1.0.0-rc1)
 assert_valid_version() {
     local ver="$1"
-    if ! printf '%s' "$ver" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?$'; then
+    # bash's own regex matcher anchors on the whole string, so an embedded newline cannot
+    # sneak a second line past the check (grep would test each line separately).
+    local pattern='^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?$'
+    if ! [[ "$ver" =~ $pattern ]]; then
         die "Invalid firmware version '${ver}'. Expected semantic version (e.g. 1.0.0)."
     fi
 }

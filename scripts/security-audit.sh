@@ -63,7 +63,9 @@ while IFS= read -r f; do
     # Skip self (contains regex definitions)
     [ "$rel" = "scripts/security-audit.sh" ] && continue
 
-    if grep -Eq 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|BEGIN (OPENSSH|RSA|EC|PRIVATE) PRIVATE KEY' "$f"; then
+    # Private key blocks: legacy (RSA/EC/DSA/OPENSSH), PKCS#8 (plain and ENCRYPTED) and PGP.
+    # Tokens: GitHub (classic prefixes and fine-grained), AWS access key IDs, Slack tokens.
+    if grep -Eq 'gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[abprs]-[A-Za-z0-9-]{10,}|BEGIN ((OPENSSH|RSA|EC|DSA|ENCRYPTED|PGP) )?PRIVATE KEY' "$f"; then
         log_error "[SECRET/KEY] Potential token or private key detected in: ${rel}"
         FAILURES=$((FAILURES + 1))
     fi
