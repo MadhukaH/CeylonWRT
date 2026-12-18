@@ -29,9 +29,11 @@ async function download(item, dir) {
   const { filename, sha256 } = item;
   if (!/^[A-Za-z0-9+_.~-]+$/.test(filename) || !/^[a-f0-9]{64}$/.test(sha256)) throw Error('Invalid archive pin');
   const dest = path.join(dir, filename);
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  const mirrors = ['https://sources.cdn.openwrt.org/', 'https://sources.openwrt.org/'];
+  for (let attempt = 1; attempt <= 4; attempt++) {
     try {
-      const response = await fetch('https://sources.openwrt.org/' + encodeURIComponent(filename), { signal: AbortSignal.timeout(600000) });
+      const response = await fetch(mirrors[(attempt - 1) % mirrors.length] + encodeURIComponent(filename),
+        { signal: AbortSignal.timeout(180000) });
       if (!response.ok || !response.body) throw Error('HTTP ' + response.status);
       const digest = crypto.createHash('sha256');
       const meter = new Transform({ transform(chunk, _, cb) { digest.update(chunk); cb(null, chunk); } });
@@ -41,7 +43,7 @@ async function download(item, dir) {
       return;
     } catch (error) {
       fs.rmSync(dest + '.partial', { force: true });
-      if (attempt === 3) throw error;
+      if (attempt === 4) throw error;
       await new Promise(resolve => setTimeout(resolve, attempt * 2000));
     }
   }
@@ -86,10 +88,13 @@ async function main() {
     'toolchain/musl', 'toolchain/gcc'], path.join(output, 'target-build-recipes.tar'));
   const failures = [];
   const items = [...archives.values()];
-  for (let i = 0; i < items.length; i += 4) {
-    await Promise.all(items.slice(i, i + 4).map(async item => {
+  for (let i = 0; i < items.length; i += 8) {
+    await Promise.all(items.slice(i, i + 8).map(async item => {
       try { await download(item, path.join(output, 'downloads')); }
-      catch (error) { failures.push({ ...item, error: error.message }); }
+      catch (error) {
+        failures.push({ ...item, error: error.message });
+        console.error('Source verification failed:', item.filename, error.message);
+      }
     }));
   }
   fs.writeFileSync(path.join(output, 'recipe-comparison.json'), JSON.stringify({
