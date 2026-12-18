@@ -40,12 +40,19 @@ fi
 # ------------------------------------------------------------
 uci -q batch <<'EOF'
 set system.@system[0].hostname='CeylonWRT'
+set system.@system[0].description='CeylonWRT Home LTE Gateway'
 set system.@system[0].zonename='Asia/Colombo'
 set system.@system[0].timezone='IST-5:30'
 set system.@system[0].log_size='128'
 set system.ntp.enabled='1'
 set system.ntp.enable_server='0'
 EOF
+# Pass multiline notes as one argument so UCI batch parsing cannot split them.
+uci set 'system.@system[0].notes=Project: CeylonWRT
+Edition: Home LTE Edition
+Device: TOZED ZLT S12 PRO
+Modem: LT72-A
+Developer: MadhukaH' || exit 1
 uci commit system
 
 # ------------------------------------------------------------

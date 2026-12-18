@@ -54,6 +54,17 @@ test('About details stay in a responsive signed-in card', () => {
   assert.match(css, /overflow-wrap:\s*anywhere/);
 });
 
+test('factory system description and multiline notes are provisioned once', () => {
+  const defaults = read('files/etc/uci-defaults/99-techdisk-defaults');
+  const guard = defaults.indexOf('techdisk.meta.initialized');
+  const description = defaults.indexOf("system.@system[0].description='CeylonWRT Home LTE Gateway'");
+  const notes = defaults.indexOf("uci set 'system.@system[0].notes=Project: CeylonWRT\n" +
+    'Edition: Home LTE Edition\nDevice: TOZED ZLT S12 PRO\nModem: LT72-A\n' +
+    "Developer: MadhukaH' || exit 1");
+  const commit = defaults.indexOf('uci commit system');
+  assert.ok(guard >= 0 && guard < description && description < notes && notes < commit);
+});
+
 
 test('interactive login has a compact ASCII CeylonWRT banner', () => {
   const banner = read('files/etc/banner').replaceAll(String.fromCharCode(13), '');
