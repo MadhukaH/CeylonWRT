@@ -45,64 +45,64 @@
     "name": "collectd",
     "version": "5.12.3-r1",
     "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
-    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
-    "evidence": "Recipe fields match; provenance pending"
+    "source": "https://github.com/openwrt/packages/blob/eea195a6e57b8a2558d287c54f43dc0e1bbd8092/utils/collectd/Makefile",
+    "evidence": "Pinned SDK recipe and verified source archive; notices pending"
   },
   {
     "name": "collectd-mod-cpu",
     "version": "5.12.3-r1",
     "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
-    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
-    "evidence": "Recipe fields match; provenance pending"
+    "source": "https://github.com/openwrt/packages/blob/eea195a6e57b8a2558d287c54f43dc0e1bbd8092/utils/collectd/Makefile",
+    "evidence": "Pinned SDK recipe and verified source archive; notices pending"
   },
   {
     "name": "collectd-mod-interface",
     "version": "5.12.3-r1",
     "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
-    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
-    "evidence": "Recipe fields match; provenance pending"
+    "source": "https://github.com/openwrt/packages/blob/eea195a6e57b8a2558d287c54f43dc0e1bbd8092/utils/collectd/Makefile",
+    "evidence": "Pinned SDK recipe and verified source archive; notices pending"
   },
   {
     "name": "collectd-mod-iwinfo",
     "version": "5.12.3-r1",
     "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
-    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
-    "evidence": "Recipe fields match; provenance pending"
+    "source": "https://github.com/openwrt/packages/blob/eea195a6e57b8a2558d287c54f43dc0e1bbd8092/utils/collectd/Makefile",
+    "evidence": "Pinned SDK recipe and verified source archive; notices pending"
   },
   {
     "name": "collectd-mod-load",
     "version": "5.12.3-r1",
     "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
-    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
-    "evidence": "Recipe fields match; provenance pending"
+    "source": "https://github.com/openwrt/packages/blob/eea195a6e57b8a2558d287c54f43dc0e1bbd8092/utils/collectd/Makefile",
+    "evidence": "Pinned SDK recipe and verified source archive; notices pending"
   },
   {
     "name": "collectd-mod-memory",
     "version": "5.12.3-r1",
     "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
-    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
-    "evidence": "Recipe fields match; provenance pending"
+    "source": "https://github.com/openwrt/packages/blob/eea195a6e57b8a2558d287c54f43dc0e1bbd8092/utils/collectd/Makefile",
+    "evidence": "Pinned SDK recipe and verified source archive; notices pending"
   },
   {
     "name": "collectd-mod-network",
     "version": "5.12.3-r1",
     "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
-    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
-    "evidence": "Recipe fields match; provenance pending"
+    "source": "https://github.com/openwrt/packages/blob/eea195a6e57b8a2558d287c54f43dc0e1bbd8092/utils/collectd/Makefile",
+    "evidence": "Pinned SDK recipe and verified source archive; notices pending"
   },
   {
     "name": "collectd-mod-rrdtool",
     "version": "5.12.3-r1",
     "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
-    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
-    "evidence": "Recipe fields match; provenance pending"
+    "source": "https://github.com/openwrt/packages/blob/eea195a6e57b8a2558d287c54f43dc0e1bbd8092/utils/collectd/Makefile",
+    "evidence": "Pinned SDK recipe and verified source archive; notices pending"
   },
   {
     "name": "collectd-mod-uptime",
     "version": "5.12.3-r1",
     "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
-    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
-    "evidence": "Recipe fields match; provenance pending"
+    "source": "https://github.com/openwrt/packages/blob/eea195a6e57b8a2558d287c54f43dc0e1bbd8092/utils/collectd/Makefile",
+    "evidence": "Pinned SDK recipe and verified source archive; notices pending"
   },
   {
     "name": "comgt",

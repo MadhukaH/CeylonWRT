@@ -31,4 +31,8 @@ The release workflow requires an approved review record for the exact build comm
 
 ## 3. Source Requests
 
+### RC14 source review
+
+The [RC14 inventory](docs/RC14_LICENSE_INVENTORY.md) covers all 199 image packages. The pinned-source collection includes recipe snapshots and upstream archives verified by SHA-256. Binary provenance, component notices and redistribution terms still require review. See [Package Distribution](docs/PACKAGE_DISTRIBUTION.md) for the release and GHCR process.
+
 If any archived upstream source tarballs are required for compliance verification alongside an official CeylonWRT release, open an issue at https://github.com/MadhukaH/CeylonWRT/issues referencing the exact release tag and `build-info.json`.

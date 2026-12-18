@@ -53,7 +53,7 @@ async function main() {
   if (!mapFile || !work || !output) throw Error('Usage: collect-pinned-sources.cjs MAP WORK OUTPUT');
   const rows = JSON.parse(fs.readFileSync(mapFile, 'utf8'));
   if (rows.length !== 199 || new Set(rows.map(x => x.name)).size !== 199) throw Error('Invalid RC14 map');
-  for (const sub of ['recipes', 'downloads']) fs.mkdirSync(path.join(output, sub), { recursive: true });
+  for (const sub of ['recipes', 'downloads', 'notices']) fs.mkdirSync(path.join(output, sub), { recursive: true });
   fs.mkdirSync(work, { recursive: true });
   const repos = {};
   for (const [name, revision] of Object.entries(snapshots)) {
@@ -64,7 +64,7 @@ async function main() {
     git(dir, ['fetch', '--depth', '1500', 'origin', revision]);
     repos[name] = dir;
   }
-  const snapshotsByKey = new Map(), archives = new Map();
+  const snapshotsByKey = new Map(), noticesByRevision = new Map(), archives = new Map();
   for (const row of rows) {
     if (row.kind === 'sdk-source') continue;
     if (!repos[row.repo] || !/^[a-f0-9]{40}$/.test(row.revision) ||
@@ -77,6 +77,16 @@ async function main() {
       snapshotsByKey.set(key, file);
     }
     row.recipe_snapshot = snapshotsByKey.get(key);
+    const noticeKey = row.repo + '/' + row.revision;
+    if (!noticesByRevision.has(noticeKey)) {
+      const entries = git(repos[row.repo], ['ls-tree', '--name-only', row.revision]).split('\n')
+        .filter(name => /^(LICENSES?|COPYING|NOTICE|COPYRIGHT)$/.test(name));
+      if (!entries.length) throw Error('Missing repository license notices: ' + noticeKey);
+      const file = 'notices/' + hash(noticeKey) + '.tar';
+      archive(repos[row.repo], row.revision, entries, path.join(output, file));
+      noticesByRevision.set(noticeKey, file);
+    }
+    row.repository_notices = noticesByRevision.get(noticeKey);
     if (row.archive) {
       const previous = archives.get(row.archive.filename);
       if (previous && previous.sha256 !== row.archive.sha256) throw Error('Conflicting archive hashes');
