@@ -11,4 +11,5 @@ Core guides live at the repository root for quick GitHub browsing, while extende
 - **Patches & Branding Architecture:** [patches/README.md](../patches/README.md) | [branding/README.md](../branding/README.md)
 - **Licensing & Source Availability:** [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md) | [SOURCE_AVAILABILITY.md](../SOURCE_AVAILABILITY.md)
 - **RC14 Source Inventory:** [Package and license references](RC14_LICENSE_INVENTORY.md)
+- **RC14 Notice Review:** [Upstream notice findings](RC14_NOTICE_REVIEW.md)
 - **Package Distribution:** [GitHub Releases and GHCR](PACKAGE_DISTRIBUTION.md)

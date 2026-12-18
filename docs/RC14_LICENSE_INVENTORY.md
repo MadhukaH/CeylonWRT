@@ -4,7 +4,10 @@ This inventory covers all 199 entries in the RC14 image manifest. License labels
 
 Recipe links are pinned candidates. For 98 entries recipe version fields match the manifest. For 17 LuCI entries the manifest hash resolves to a source revision. For 63 kernel entries the reference is the RC14 target kernel recipe. Six toolchain/base entries and 15 SDK or project entries have separate references. Check patches, upstream archives and notices before redistribution.
 
-The [pinned-source collection](https://github.com/MadhukaH/CeylonWRT/actions/runs/50250967306) completed with 90 recipe snapshots and 63 unique upstream archives verified by SHA-256. The SDK source and project archive are included. The collection does not establish the original binary build provenance or complete the notice review.
+The [pinned-source collection](https://github.com/MadhukaH/CeylonWRT/actions/runs/50254867234) completed with 90 recipe snapshots and 63 unique upstream archives verified by SHA-256. The SDK source and project archive are included. The collection does not establish the original binary build provenance or complete the notice review.
+
+The [upstream notice review](RC14_NOTICE_REVIEW.md) records source-header findings
+and unresolved license questions.
 
 | Package | Image version | Declared license or reference | Candidate source | Evidence |
 | --- | --- | --- | --- | --- |
