@@ -4,6 +4,11 @@ TechDisk WRT – Home LTE Edition builds upon OpenWrt and independent open-sourc
 
 > **Binary Hardware Firmware Distinction:** While all TechDisk WRT scripts, OpenWrt core software, LuCI, and bundled user-space applications are open-source licensed, hardware Wi-Fi RF firmware blobs distributed via OpenWrt (`mt76` / `linux-firmware`) are governed by MediaTek's redistributable binary firmware license rather than an OSI open-source license.
 
+The [MediaTek/Ralink firmware notice](licenses/MediaTek-Ralink-firmware.txt)
+applies to the MT7603 and MT7662 binary files included in RC14.
+The [RC14 inventory](docs/RC14_LICENSE_INVENTORY.md) records package-level
+source references and outstanding review work.
+
 ## Component License Inventory (OpenWrt `25.12.6` Target Baseline)
 
 | Component | Source URL | Pinned Revision / Version | Copyright Holder / Maintainer | Original License | Modified by TechDisk WRT? | Redistribution & Source Notes |

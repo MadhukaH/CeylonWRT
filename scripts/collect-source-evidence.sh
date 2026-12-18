@@ -12,6 +12,9 @@ out="$REVIEW_ROOT/sources"
 node "$PROJECT_ROOT/scripts/collect-pinned-sources.cjs" "$PROJECT_ROOT/config/rc14-source-map.json" "$REVIEW_ROOT/git" "$out"
 cp "$ARTIFACT_DIR"/{build-info.json,package-manifest.txt,sdk-source.tar.gz,corresponding-source.tar.gz} "$out/"
 cp "$PROJECT_ROOT/docs/RC14_LICENSE_INVENTORY.md" "$out/"
+cp "$PROJECT_ROOT/licenses/MediaTek-Ralink-firmware.txt" "$out/"
+printf '%s  %s\n' '77c0eb6b7915fdb17b328c1eff3d2074bff2025e88603ac59e01ffc07ba0b541' \
+  "$out/MediaTek-Ralink-firmware.txt" | sha256sum -c -
 cat > "$out/REVIEW-STATUS.txt" <<'EOF'
 Candidate evidence only. Recipe matches and upstream hashes do not prove
 the provenance of the firmware's downloaded binary packages.

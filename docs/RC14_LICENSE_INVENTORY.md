@@ -71,10 +71,10 @@ The [pinned-source collection](https://github.com/MadhukaH/CeylonWRT/actions/run
 | kmod-mac80211 | 6.12.112.6.18.55-r2 | GPL-2.0-only (backports recipe) | [Recipe](https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mac80211/Makefile) | Target kernel reference; verify module notices |
 | kmod-mii | 6.12.112-r1 | GPL-2.0 (Linux kernel; file notices may vary) | [Recipe](https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netdevices.mk) | Target kernel reference; verify module notices |
 | kmod-mt76-core | 6.12.112.2026.03.19~39c960c3-r3 | BSD-3-Clause-Clear (recipe declaration) | [Recipe](https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mt76/Makefile) | Target kernel reference; verify module notices |
-| kmod-mt7603 | 6.12.112.2026.03.19~39c960c3-r3 | BSD-3-Clause-Clear (recipe declaration) | [Recipe](https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mt76/Makefile) | Target kernel reference; verify module notices |
+| kmod-mt7603 | 6.12.112.2026.03.19~39c960c3-r3 | BSD-3-Clause-Clear (driver recipe); Ralink binary firmware terms also apply | [Recipe](https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mt76/Makefile) | Target kernel reference; verify module notices |
 | kmod-mt76x02-common | 6.12.112.2026.03.19~39c960c3-r3 | BSD-3-Clause-Clear (recipe declaration) | [Recipe](https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mt76/Makefile) | Target kernel reference; verify module notices |
 | kmod-mt76x2 | 6.12.112.2026.03.19~39c960c3-r3 | BSD-3-Clause-Clear (recipe declaration) | [Recipe](https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mt76/Makefile) | Target kernel reference; verify module notices |
-| kmod-mt76x2-common | 6.12.112.2026.03.19~39c960c3-r3 | BSD-3-Clause-Clear (recipe declaration) | [Recipe](https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mt76/Makefile) | Target kernel reference; verify module notices |
+| kmod-mt76x2-common | 6.12.112.2026.03.19~39c960c3-r3 | BSD-3-Clause-Clear (driver recipe); Ralink binary firmware terms also apply | [Recipe](https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mt76/Makefile) | Target kernel reference; verify module notices |
 | kmod-nf-conntrack | 6.12.112-r1 | GPL-2.0 (Linux kernel; file notices may vary) | [Recipe](https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk) | Target kernel reference; verify module notices |
 | kmod-nf-conntrack6 | 6.12.112-r1 | GPL-2.0 (Linux kernel; file notices may vary) | [Recipe](https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk) | Target kernel reference; verify module notices |
 | kmod-nf-flow | 6.12.112-r1 | GPL-2.0 (Linux kernel; file notices may vary) | [Recipe](https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk) | Target kernel reference; verify module notices |
@@ -207,6 +207,10 @@ The [pinned-source collection](https://github.com/MadhukaH/CeylonWRT/actions/run
 | wpad-basic-mbedtls | 2025.08.26~ca266cc2-r9 | BSD-3-Clause | [Recipe](https://github.com/openwrt/openwrt/blob/f5f7a6ec6525a62c8e2f0cba3f358e3f899516f3/package/network/services/hostapd/Makefile) | Recipe fields match; provenance pending |
 | wwan | 2019.04.29-r6 | GPL-2.0 | [Recipe](https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/network/utils/wwan/Makefile) | Recipe fields match; provenance pending |
 | zlib | 1.3.2-r2 | Zlib | [Recipe](https://github.com/openwrt/openwrt/blob/44094dc1f869e3390c66358eb655c6c4a20e7afa/package/libs/zlib/Makefile) | Recipe fields match; provenance pending |
+
+## MediaTek firmware notice
+
+The MT7603 and MT7662 firmware files in the image come from the mt76 source tree. Their binary redistribution terms are recorded in the [pinned upstream notice](../licenses/MediaTek-Ralink-firmware.txt). The notice requires the copyright and disclaimer to accompany distribution. The release workflow includes the notice as a separate asset. The driver code has its own license terms.
 
 ## Release decision
 

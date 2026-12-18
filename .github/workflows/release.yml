@@ -115,7 +115,9 @@ jobs:
           cmp source-check/sources/package-manifest.txt release-assets/package-manifest.txt
           (cd source-check/sources && sha256sum -c SOURCE-SHA256SUMS)
           cp source-artifact/source-review-candidate.tar.gz release-assets/corresponding-upstream-source.tar.gz
+          cp source-check/sources/MediaTek-Ralink-firmware.txt release-assets/
           (cd release-assets && sha256sum corresponding-upstream-source.tar.gz >> SHA256SUMS)
+          (cd release-assets && sha256sum MediaTek-Ralink-firmware.txt >> SHA256SUMS)
 
       - name: Stage verified assets for draft release job
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -164,4 +166,5 @@ jobs:
             release-assets/corresponding-source.tar.gz \
             release-assets/sdk-source.tar.gz \
             release-assets/corresponding-upstream-source.tar.gz \
+            release-assets/MediaTek-Ralink-firmware.txt \
             release-assets/sdk-apks.tar.gz

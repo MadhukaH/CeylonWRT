@@ -34,7 +34,7 @@ jobs:
           jq -e --arg tag "$RELEASE_TAG" '.tag_name == $tag and .draft == false' release.json >/dev/null
           gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir release-assets
           (cd release-assets && sha256sum -c SHA256SUMS)
-          for asset in sdk-apks.tar.gz sdk-source.tar.gz corresponding-source.tar.gz corresponding-upstream-source.tar.gz build-info.json; do
+          for asset in sdk-apks.tar.gz sdk-source.tar.gz corresponding-source.tar.gz corresponding-upstream-source.tar.gz build-info.json MediaTek-Ralink-firmware.txt; do
             test -s "release-assets/$asset"
             grep -Eq "^[a-f0-9]{64}  ${asset//./\\.}$" release-assets/SHA256SUMS
           done
@@ -50,6 +50,7 @@ jobs:
           mkdir -p image-context/sources
           node scripts/unpack-sdk-apks.cjs release-assets/sdk-apks.tar.gz image-context/packages
           cp release-assets/{sdk-source.tar.gz,corresponding-source.tar.gz,corresponding-upstream-source.tar.gz,build-info.json} image-context/sources/
+          cp release-assets/MediaTek-Ralink-firmware.txt image-context/
           cp release-assets/SHA256SUMS image-context/release-SHA256SUMS
           evidence="$(jq -r .review_evidence config/release-clearance.json)"
           cp "$evidence" image-context/source-license-review.md
