@@ -100,64 +100,127 @@
 #view > .Dashboard .dashboard-lines {
   --dashboard-plot-h: 150px;
 }
-.techdisk-about .td-heading img { background: transparent; border-radius: 0; }
-#view .techdisk-about {
+.techdisk-about {
+  display: grid;
+  gap: 1rem;
   width: 100%;
-  max-width: 58rem;
+  max-width: 68rem;
   min-width: 0;
+  color: var(--text-color);
 }
-#view .techdisk-about .td-device-card {
-  display: block;
+.techdisk-about .td-device-card,
+.techdisk-about .td-project-card {
   box-sizing: border-box;
-  width: 100%;
   min-width: 0;
-  padding: 1.15rem;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: .85rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
 }
-#view .techdisk-about .td-heading {
+.techdisk-about .td-device-card { border-top: 3px solid #d99a13; }
+.techdisk-about .td-heading {
   display: flex;
   align-items: center;
-  gap: .8rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border-color, rgba(128, 128, 128, .25));
+  flex-wrap: wrap;
+  gap: .85rem;
+  padding-bottom: 1.2rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border-color);
 }
-#view .techdisk-about .td-heading img {
+.techdisk-about .td-heading img {
+  display: block;
+  width: 3.4rem;
+  height: 3.4rem;
   flex: 0 0 auto;
-  width: 3.25rem;
-  height: 3.25rem;
   object-fit: contain;
+  background: transparent;
+  border: 0;
 }
-#view .techdisk-about .td-heading h2,
-#view .techdisk-about .td-heading p {
+.techdisk-about .td-heading h2,
+.techdisk-about .td-heading p,
+.techdisk-about .td-section-title,
+.techdisk-about .td-credits {
   margin: 0;
   padding: 0;
   background: none;
   border: 0;
 }
-#view .techdisk-about .td-heading p { opacity: .75; }
-#view .techdisk-about .td-details {
-  display: grid;
-  grid-template-columns: minmax(6rem, 1fr) minmax(0, 3fr);
-  gap: 0 1rem;
-  margin: .5rem 0 0;
-  min-width: 0;
+.techdisk-about .td-heading h2 {
+  color: var(--text-strong);
+  font-size: 1.55rem;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -.035em;
 }
-#view .techdisk-about .td-details dt,
-#view .techdisk-about .td-details dd {
+.techdisk-about .td-heading p,
+.techdisk-about .td-credits { color: var(--text-color); opacity: .8; }
+.techdisk-about .td-version {
+  margin-inline-start: auto;
+  padding: .35rem .7rem;
+  border: 1px solid var(--border-color);
+  border-radius: 2rem;
+  background: var(--surface-raised);
+  color: var(--text-strong);
+  font-size: .8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.techdisk-about .td-section-title {
+  margin-bottom: .85rem;
+  color: var(--text-strong);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.techdisk-about .td-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: .65rem;
   min-width: 0;
   margin: 0;
-  padding: .55rem 0;
+}
+.techdisk-about .td-detail {
+  min-width: 0;
+  padding: .75rem .9rem;
+  border: 1px solid var(--border-color);
+  border-radius: .55rem;
+  background: var(--surface-raised);
+}
+.techdisk-about .td-detail dt,
+.techdisk-about .td-detail dd {
+  margin: 0;
+  padding: 0;
   overflow-wrap: anywhere;
 }
-#view .techdisk-about .td-details dt { font-weight: 600; }
-@media (max-width: 600px) {
-  #view .techdisk-about .td-details {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  #view .techdisk-about .td-details dt { padding: .55rem 0 0; }
-  #view .techdisk-about .td-details dd { padding: .15rem 0 .55rem; }
+.techdisk-about .td-detail dt { font-size: .8rem; color: var(--text-color); }
+.techdisk-about .td-detail dd {
+  margin-top: .25rem;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.techdisk-about .td-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin-bottom: .9rem;
+}
+.techdisk-about .td-project-links a { font-weight: 600; }
+.techdisk-about .td-credits {
+  padding-top: .8rem;
+  border-top: 1px solid var(--border-color);
+  font-size: .85rem;
+  line-height: 1.5;
 }
 :root[data-argon-mode="dark"] .techdisk-about .td-heading img {
   content: url("/luci-static/techdisk/ceylonwrt-icon-dark.svg");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-argon-mode="light"]) .techdisk-about .td-heading img {
+    content: url("/luci-static/techdisk/ceylonwrt-icon-dark.svg");
+  }
+}
+@media (max-width: 480px) {
+  .techdisk-about .td-version { margin-inline-start: 0; }
 }
 @media (max-width: 760px) {
   .main-left { --sidebar-width: min(15rem, 85vw); }

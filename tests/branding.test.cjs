@@ -45,12 +45,16 @@ test('signed-in styling is staged with a transparent dark-mode mark', () => {
   assert.match(read('files/www/luci-static/techdisk/ceylonwrt-icon-dark.svg'), /<feColorMatrix/);
 });
 
-test('About details stay in a responsive signed-in card', () => {
+test('About details and project information use responsive cards', () => {
   const about = read('files/www/luci-static/resources/view/techdisk/about.js');
   const css = read('branding/techdisk-admin.css');
-  assert.match(about, /cbi-section td-device-card/);
+  assert.match(about, /td-device-card/);
+  assert.match(about, /td-project-card/);
+  assert.match(about, /td-version/);
+  assert.match(about, /td-detail/);
   assert.match(css, /\.td-device-card\s*\{/);
   assert.match(css, /\.td-details\s*\{[^}]*display:\s*grid/s);
+  assert.match(css, /repeat\(auto-fit, minmax\(min\(100%, 24rem\)/);
   assert.match(css, /overflow-wrap:\s*anywhere/);
 });
 

@@ -24,8 +24,6 @@ return view.extend({
       if (match) metadata[match[1]] = match[2];
     });
     var rows = [
-      [_('Version'), metadata.TECHDISK_VERSION || _('Unknown')],
-      [_('Edition'), metadata.TECHDISK_EDITION || _('Home LTE Edition')],
       [_('OpenWrt'), (board.release && board.release.description) || _('Unknown')],
       [_('Kernel'), board.kernel || _('Unknown')],
       [_('Hardware'), board.model || _('Unknown')],
@@ -33,26 +31,34 @@ return view.extend({
     ];
     var details = E('dl', { 'class': 'td-details' });
     rows.forEach(function(row) {
-      details.appendChild(E('dt', {}, row[0]));
-      details.appendChild(E('dd', {}, row[1]));
+      details.appendChild(E('div', { 'class': 'td-detail' }, [
+        E('dt', {}, row[0]),
+        E('dd', {}, row[1])
+      ]));
     });
     return E('div', { 'class': 'techdisk-about' }, [
-      E('div', { 'class': 'cbi-section td-device-card' }, [
+      E('section', { 'class': 'td-device-card', 'aria-label': _('Device information') }, [
         E('div', { 'class': 'td-heading' }, [
           E('img', { 'src': '/luci-static/techdisk/ceylonwrt-icon.png', 'alt': '' }),
-          E('div', {}, [
+          E('div', { 'class': 'td-heading-text' }, [
             E('h2', {}, 'CeylonWRT'),
-            E('p', {}, _('Home LTE Edition'))
+            E('p', {}, metadata.TECHDISK_EDITION || _('Home LTE Edition'))
+          ]),
+          E('span', { 'class': 'td-version' }, [
+            E('span', {}, _('Version')), ' ', metadata.TECHDISK_VERSION || _('Unknown')
           ])
         ]),
+        E('h3', { 'class': 'td-section-title' }, _('Device information')),
         details
       ]),
-      E('div', { 'class': 'cbi-section' }, [
-        E('h3', {}, _('Project and acknowledgements')),
-        E('p', {}, E('a', { 'href': 'https://github.com/MadhukaH/CeylonWRT' }, 'CeylonWRT repository')),
-        E('p', {}, [_('Developed by '), E('a', { 'href': 'https://github.com/MadhukaH' }, 'MadhukaH')]),
-        E('p', {}, E('a', { 'href': 'tel:0704006690' }, '070 400 6690')),
-        E('p', {}, _('Built on OpenWrt and LuCI. The Argon theme and other components retain their respective licenses.'))
+      E('section', { 'class': 'td-project-card', 'aria-label': _('Project and acknowledgements') }, [
+        E('h3', { 'class': 'td-section-title' }, _('Project and acknowledgements')),
+        E('div', { 'class': 'td-project-links' }, [
+          E('a', { 'href': 'https://github.com/MadhukaH/CeylonWRT' }, _('CeylonWRT repository')),
+          E('a', { 'href': 'https://github.com/MadhukaH' }, _('Developer · MadhukaH')),
+          E('a', { 'href': 'tel:0704006690' }, '070 400 6690')
+        ]),
+        E('p', { 'class': 'td-credits' }, _('Built on OpenWrt and LuCI. The Argon theme and other components retain their respective licenses.'))
       ])
     ]);
   },
