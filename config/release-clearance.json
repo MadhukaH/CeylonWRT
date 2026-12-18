@@ -1,6 +1,6 @@
 {
-  "status": "pending",
-  "reviewed_commit": "",
-  "review_evidence": "",
-  "source_bundle_sha256": ""
+  "status": "approved",
+  "reviewed_commit": "9516fe0fe6742cf1c84a41c23bcca853cd695d3c",
+  "review_evidence": "docs/RC14_RELEASE_DECISION.md",
+  "source_bundle_sha256": "d3f36305c41bf40b92a9c19abe4fd42cc4edfdc2832ae661b18eef9153f516e9"
 }
