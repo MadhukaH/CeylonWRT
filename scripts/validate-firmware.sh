@@ -157,6 +157,10 @@ PY
         "etc/auth/.github_token"
         "etc/dropbear/dropbear_ed25519_host_key"
         "etc/dropbear/dropbear_rsa_host_key"
+        "etc/dropbear/dropbear_ecdsa_host_key"
+        "etc/dropbear/authorized_keys"
+        "etc/uhttpd.key"
+        "etc/uhttpd.crt"
         "etc/urandom.seed"
     )
     for forbid in "${FORBIDDEN_PATHS[@]}"; do
