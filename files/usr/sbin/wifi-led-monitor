@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Smart Dual-Band Wi-Fi LED monitor
+# CeylonWRT - Smart Dual-Band Wi-Fi LED monitor
 # Turns the system Wi-Fi LED ON when ANY local Wi-Fi AP (2.4 GHz or 5 GHz) is active,
 # and OFF when ALL local Wi-Fi APs are inactive.
 # Independent of STA/client wireless links, LTE, SIM, WAN, and Ethernet state.

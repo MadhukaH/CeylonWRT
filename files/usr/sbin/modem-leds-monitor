@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Lightweight LTE signal and connection LED monitor (TOZED LT72-A)
+# CeylonWRT - Lightweight LTE signal and connection LED monitor (TOZED LT72-A)
 # Dynamically discovers supported sysfs LEDs without unsafe raw GPIO access.
 # Uses non-blocking flock (-n) to prevent AT collisions, handles CSQ=99 with
 # AT+ZRSSI? RSRP fallback, and writes sysfs only when LED state changes.

@@ -139,7 +139,7 @@ Open (not fixed):
 | 9 | UCI defaults for `3ginfo` and `atcommands` use `/dev/ttyUSB3` | The modem handlers detect the AT port dynamically; verify on hardware that `ttyUSB3` is the AT port and not interface `:1.8` |
 | 10 | `techdisk.meta.version` is hard-coded `1.0.0` | Cosmetic and unused; the About page reads `/etc/techdisk-release` (`1.0.0-rc14`) |
 | 11 | Personal phone number on the About page | `files/www/luci-static/resources/view/techdisk/about.js` contains a `tel:` link. The maintainer should confirm that it is meant to be public in every image |
-| 12 | Copyright and legacy naming | `NOTICE`, `licenses/README.md` and the `config/third-party.lock` header still say "TechDisk WRT" and the copyright line names "TechDisk". Left unchanged on purpose: the maintainer must decide the legal holder name |
+| 12 | Copyright and legacy naming | **Decided by the maintainer on 2026-12-18: the project and copyright name is `CeylonWRT`, not TechDisk.** `NOTICE`, `licenses/README.md`, the `config/third-party.lock` header, the package maintainer and copyright lines and the script headers now say `CeylonWRT`. Internal identifiers keep the legacy `techdisk` prefix on purpose (`/etc/techdisk-release`, `/etc/config/techdisk` with `techdisk.meta.initialized`, `99-techdisk-defaults`, the `techdisk-lte-band-manager` package, the LuCI `techdisk` paths): renaming them needs a settings-migration step first, because `99-techdisk-defaults` exits only when it finds `techdisk.meta.initialized`, so a kept-settings upgrade would otherwise run the first-boot defaults again. The copyright holder is written as `CeylonWRT`; use a personal or legal name instead if one is wanted |
 | 13 | `ttyd` is plain HTTP on LAN port 7681 | Restricted to LAN and `/bin/login`, but with no root password set, anyone on the LAN can log in until a password is set. Same exposure as LuCI's first login; documented trade-off |
 | 14 | Settings migration | Flashing over another OpenWrt with settings kept makes the first-boot script overwrite them. Docs say use `sysupgrade -n` |
 | 15 | Wi-Fi key discovery | The random WPA2 key is only visible in LuCI over Ethernet; there is no label or first-boot display |
@@ -185,5 +185,5 @@ Recommended next milestone: **`v1.0.0-rc15`** containing the fixes above, built 
 - Push the local commits, open a pull request, create tags or releases, or change any GitHub setting.
 - Run any GitHub Actions workflow (including `publish-packages.yml` for `v1.0.0-rc14`) and change GHCR package visibility.
 - Access, flash or configure the router.
-- Remove or keep the personal contact details on the About page; decide the legal name in `NOTICE`.
+- Remove or keep the personal contact details on the About page (the legal name in `NOTICE` is decided: `CeylonWRT`).
 - Sign or attest release checksums.

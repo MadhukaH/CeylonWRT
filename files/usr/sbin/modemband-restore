@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Persistent LTE band restoration for TOZED LT72-A (Unisoc SL8563)
+# CeylonWRT - Persistent LTE band restoration for TOZED LT72-A (Unisoc SL8563)
 # One-shot script: compares active modem bands with UCI saved_bands, restores only on mismatch,
 # verifies with a fresh query, and exits cleanly with zero lingering background process.
 

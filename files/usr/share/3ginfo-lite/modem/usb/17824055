@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - TOZED LT72-A (Unisoc SL8563, USB 1782:4055) 3ginfo-lite modem handler
+# CeylonWRT - TOZED LT72-A (Unisoc SL8563, USB 1782:4055) 3ginfo-lite modem handler
 # Uses verified read-only AT commands under flock serialization.
 # Does not invent unsupported metrics or modify modem/SIM settings.
 
