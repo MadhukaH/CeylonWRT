@@ -29,13 +29,13 @@
         "revision": "f36e3e98df4472c65e1e53c87a92894af0ac58ce",
         "tree": "cc45e47193f4fda8be343e0f57c9060edc5d96a9",
         "archive": "variants/packages-cc45e47193f4fda8be343e0f57c9060edc5d96a9.tar",
-        "sha256": "cbe2f45da133c6e2276410bfdcefde45586727ba0d9a1f15c2036f8afc499aba"
+        "sha256": "f1fa08e2cfee9454c97011ebc1ebc796f8cc9e595010ef40970fdd66eec21072"
       },
       {
         "revision": "18e7c673a93011a5b0ddeb7b7bb3f99dc6ca7f62",
         "tree": "762e2c24db8b5cb15d99fa911572924bd7d1dc6c",
         "archive": "variants/packages-762e2c24db8b5cb15d99fa911572924bd7d1dc6c.tar",
-        "sha256": "bb783de1cafcf66499dbfb1ac9fa4446f00d365ef139faf88cb9647797048936"
+        "sha256": "36ace651eda21798824eb939e3bf30c7426a5b3e974be1c23a6f6401cafc557c"
       }
     ]
   },
@@ -115,13 +115,13 @@
         "revision": "d1269d63dae00a0d3611d740bcd1fc77a48f5876",
         "tree": "440293b45f42829d309f75bfc26fc0ffc21292a9",
         "archive": "variants/luci-440293b45f42829d309f75bfc26fc0ffc21292a9.tar",
-        "sha256": "785504df341ca007e8d66d49d6ca48bc186e17c23aab58f2d8c723903b50e863"
+        "sha256": "d751eb89a35f3a93cd230c91c014b8afc59409f9cbbda17ae4130c94180c9e91"
       },
       {
         "revision": "721369b8bf04f87974e9757c465f827df936ef69",
         "tree": "2e0e0ebe1e400f0fd6de02c87e09912dc1851667",
         "archive": "variants/luci-2e0e0ebe1e400f0fd6de02c87e09912dc1851667.tar",
-        "sha256": "99a2d88ad41068131628aff20dce3690c2f3336a1cb4d1b0782aebd008cc9007"
+        "sha256": "382548be15e2b75ff3728001081010ceaf126f42f90646990d82a0a81b438deb"
       }
     ]
   },
@@ -155,49 +155,49 @@
         "revision": "8b08b48df99c42918ab443dea29bd42652abed36",
         "tree": "c786df92698df677909c23b5501acb461e9cc76a",
         "archive": "variants/luci-c786df92698df677909c23b5501acb461e9cc76a.tar",
-        "sha256": "515a675f73347ce0487c90886740af32445c78b364ed15864028025f30afcf47"
+        "sha256": "8b328983e464708f10c0224c8aaa21b2a989daddd444b4eeb24f52720774614c"
       },
       {
         "revision": "f71e9cbd42db24c7743589804dacfdf5513ca883",
         "tree": "a2d9513e4ce3d27c4a86eec25c8f4410c3245eaf",
         "archive": "variants/luci-a2d9513e4ce3d27c4a86eec25c8f4410c3245eaf.tar",
-        "sha256": "ea029800e097236b3ff0ac13a73efb07ee43c94c57e5e91ccc8ab811ef78fc4c"
+        "sha256": "4e40ab390752d17a219ba8db74a9c11958600a64673e50971bba194ed09701b7"
       },
       {
         "revision": "9c7e472edb207cb18a46fd191471dcdfc2645da0",
         "tree": "bff165de7ab32aae2f21859f5ddb281d6fdbeaf4",
         "archive": "variants/luci-bff165de7ab32aae2f21859f5ddb281d6fdbeaf4.tar",
-        "sha256": "538074b4ab0fc9b6cb6ebb0b6604560f26e7ddaff2ec824203dbccfeb93a19d3"
+        "sha256": "42d33d72ca5a448a6f29669dc427c0dcbaadbff24033ba820fcc0e6a081a5940"
       },
       {
         "revision": "19057e3760da6b3263c8512609b91044ed27eb17",
         "tree": "f38e42dd56cd36d3b4933297e8ab2a28dc431887",
         "archive": "variants/luci-f38e42dd56cd36d3b4933297e8ab2a28dc431887.tar",
-        "sha256": "81646b5e54d5a747a1e0a5273113570f83674f7a7b540b01a5138483960dcdcb"
+        "sha256": "da0cf5cf807f090d81a041241ee1106962fd82e5c57e6ca1b3933495d274cfc6"
       },
       {
         "revision": "431787af0c63bf26ba30a51faf742f42dcd842e4",
         "tree": "17eb0c33112a3e935740bcdabff9f38e042d0ac3",
         "archive": "variants/luci-17eb0c33112a3e935740bcdabff9f38e042d0ac3.tar",
-        "sha256": "3ce26c68380c714241c9c0fc48c10d0ebc8acc1b17ea4ada6371906585820508"
+        "sha256": "32cfa75379f17f7b5d7579b177d7161cd7712f4a849deeea260c2c2cd3739de0"
       },
       {
         "revision": "3b7869e6dfa2404849036ef8767b240ce48383ac",
         "tree": "17f301169e0f3c0aab2c4ed0ed8a689d6dacc6d5",
         "archive": "variants/luci-17f301169e0f3c0aab2c4ed0ed8a689d6dacc6d5.tar",
-        "sha256": "1e4aec787b8dec8dfe2a4f855dfa7396b439b1e18aea1a2ca997ea3b37f36276"
+        "sha256": "f7a8258a83686fcddc925961c5d5e3e2de2cbd5f70648a30356accde3090ba17"
       },
       {
         "revision": "338b379d4d28742d4062b7c5224292a74a155b99",
         "tree": "bc58bae7682cfce35a5faa9eb62d78ed12869426",
         "archive": "variants/luci-bc58bae7682cfce35a5faa9eb62d78ed12869426.tar",
-        "sha256": "95f79b16ea2bf08f541304c5cf0fa49d003d783cecc8f6bbb76441e95220d656"
+        "sha256": "2bec0e71d0a807e5445acd0186fc0af933bb166d3bfb0884ea260b3305b682cc"
       },
       {
         "revision": "570b4bfe6f0af576cd192dfef098fe5f8eabb1df",
         "tree": "c2d733a4ff8ea17622a9339c2eaec668d8c74a11",
         "archive": "variants/luci-c2d733a4ff8ea17622a9339c2eaec668d8c74a11.tar",
-        "sha256": "0620e9ecf4cbf53c9230a768b354a662961405d4c7e5440f0333790c42095c5d"
+        "sha256": "c48ab14719552e39b0b006100a6d07672273434dc5e70ae430b04b02631961bd"
       }
     ]
   },
@@ -211,19 +211,19 @@
         "revision": "6b8701c7bfac8962df12bbbf63c271892fb66530",
         "tree": "00b5affecbb660d0be6892dd67fb24d7277b54f3",
         "archive": "variants/luci-00b5affecbb660d0be6892dd67fb24d7277b54f3.tar",
-        "sha256": "faf6afe2ce6c1c13274688d2443c6f11de3ad08a99552c48a9aa360a0c0ea089"
+        "sha256": "84c7705a7457c1c1bdd300804f67020a4d83e7da35560ec94e13d6049ffeb416"
       },
       {
         "revision": "2e0a445ed5bf1af00f8b453358fd544844c8fd73",
         "tree": "3e8e8d68fb98f6e8457eb8dd85fedd8c98d60bcb",
         "archive": "variants/luci-3e8e8d68fb98f6e8457eb8dd85fedd8c98d60bcb.tar",
-        "sha256": "63e01128dcbe91d208409780f4d762df590a6272897d45076afc2e7a7f93f71d"
+        "sha256": "0d538d71f326e21868e15d92ec851b8503d8e6f2151b2e1c2055852c7647319f"
       },
       {
         "revision": "9c7e472edb207cb18a46fd191471dcdfc2645da0",
         "tree": "f06961cfd4de26c7fc7ede15a26c7da94df05c32",
         "archive": "variants/luci-f06961cfd4de26c7fc7ede15a26c7da94df05c32.tar",
-        "sha256": "3caee3c15d48431571bf47c9c8aefdcb292c587bc8531342332b1a21dd150664"
+        "sha256": "4eef1f8bdd2d33617b05e70c02dbd845dcd13024d9b1c5cced9d27c24363c3f4"
       }
     ]
   },
@@ -237,13 +237,13 @@
         "revision": "5c5f4a8d1f4560b5c0ac90402f5f957b166c96a3",
         "tree": "3e00c32f8d05c5f110839a660592545c4efe1f04",
         "archive": "variants/luci-3e00c32f8d05c5f110839a660592545c4efe1f04.tar",
-        "sha256": "df4906cf8ca8b76e8b7ace635e59b4431a642131c6cb7b7716e9bca9ea3a5cf6"
+        "sha256": "3cfa43c9e9d57a8fca00b4a183a762c831ee3bf1fc63380fc612507999e1380d"
       },
       {
         "revision": "b3d661cd84760a0cdf084a25f21556a07e369d33",
         "tree": "f714d82ca2093f0f8dacd2708bd8e44753c50f6d",
         "archive": "variants/luci-f714d82ca2093f0f8dacd2708bd8e44753c50f6d.tar",
-        "sha256": "1db527273977cfd83ae93610e9ad6a1b575a88094382a174543e408e3aa618fc"
+        "sha256": "f21895056b8efff33d88caa4a1a8679a0f426dca25876724ddd039cd1ce03aa2"
       }
     ]
   },

@@ -57,6 +57,7 @@ def run(*args, **kwargs):
 
 def git(repo, *args, **kwargs):
     return run("git", "-c", "gc.auto=0", "-c", "maintenance.auto=false",
+               "-c", "core.autocrlf=false", "-c", "core.eol=lf",
                "-C", str(repo), *args, **kwargs)
 
 
