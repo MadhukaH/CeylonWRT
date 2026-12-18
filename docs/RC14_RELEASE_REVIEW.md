@@ -31,6 +31,13 @@ recipes, upstream archives, notices and build framework snapshots.
 The [Wi-Fi source comparison](RC14_WIFI_SOURCE_MATCH.json) checks the installed
 script hashes against the signed APK metadata and the selected source tree.
 
+The [assembly run](https://github.com/MadhukaH/CeylonWRT/actions/runs/50275675057)
+completed successfully. Its 268 source entries passed checksum verification.
+The output SHA-256 was
+`d3f36305c41bf40b92a9c19abe4fd42cc4edfdc2832ae661b18eef9153f516e9`,
+matching the independently assembled local bundle. The Actions artifact has
+limited retention.
+
 ## cgi-io
 
 The [package recipe](https://github.com/openwrt/packages/blob/f36e3e98df4472c65e1e53c87a92894af0ac58ce/net/cgi-io/Makefile)
