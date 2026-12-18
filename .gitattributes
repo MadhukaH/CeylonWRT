@@ -1,5 +1,5 @@
 # ============================================================
-# TechDisk WRT - .gitattributes
+# CeylonWRT - .gitattributes
 # Enforce Unix LF line endings on all Linux/OpenWrt firmware
 # files, shell scripts, patches, configs, and CI workflows.
 # ============================================================

@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Targeted one-shot LTE modem recovery for TOZED LT72-A (Unisoc SL8563, NCM)
+# CeylonWRT - Targeted one-shot LTE modem recovery for TOZED LT72-A (Unisoc SL8563, NCM)
 # Never restarts the full network stack, never disconnects LAN/SSH/Wi-Fi,
 # never reboots the router, and exits cleanly once LTE is up or max retries reached.
 

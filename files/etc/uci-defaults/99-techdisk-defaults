@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Home LTE Edition (v1.0.0)
+# CeylonWRT - Home LTE Edition (v1.0.0)
 # First-boot and factory-reset defaults provisioning script.
 #
 # Safety guarantees:
@@ -279,7 +279,7 @@ if [ -f /etc/config/atcommands ]; then
 fi
 
 # ------------------------------------------------------------
-# 9. Enable Built-In TechDisk WRT Services
+# 9. Enable Built-In CeylonWRT Services
 # ------------------------------------------------------------
 for svc in modemband-restore modem-watchdog modem-leds wifi-led; do
     [ -x "/etc/init.d/$svc" ] && /etc/init.d/"$svc" enable 2>/dev/null || true

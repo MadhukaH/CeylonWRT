@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-# Copyright (C) 2026 TechDisk (https://github.com/MadhukaH/CeylonWRT)
+# Copyright (C) 2026 CeylonWRT (https://github.com/MadhukaH/CeylonWRT)
 
 include $(TOPDIR)/rules.mk
 
@@ -7,7 +7,7 @@ PKG_NAME:=techdisk-lte-band-manager
 PKG_VERSION:=1.0.0
 PKG_RELEASE:=1
 PKG_LICENSE:=GPL-2.0-only
-PKG_MAINTAINER:=TechDisk <https://github.com/MadhukaH/CeylonWRT>
+PKG_MAINTAINER:=CeylonWRT <https://github.com/MadhukaH/CeylonWRT>
 
 include $(INCLUDE_DIR)/package.mk
 

@@ -1,4 +1,4 @@
-# TechDisk WRT - Pinned Third-Party & SDK Source Lockfile
+# CeylonWRT - Pinned Third-Party & SDK Source Lockfile
 # All external inputs are pinned to exact release tags, commits, and SHA-256 digests.
 # Zero floating branches. Zero private repositories. Zero authentication tokens.
 # Note: obsy/modemband has been replaced by our clean-room GPL-2.0-only

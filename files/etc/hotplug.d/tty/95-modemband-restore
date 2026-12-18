@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - Hotplug trigger for LT72-A USB serial enumeration (1782:4055)
+# CeylonWRT - Hotplug trigger for LT72-A USB serial enumeration (1782:4055)
 # Triggers only on ttyUSB add for the LT72-A primary AT interface (:1.11).
 
 case "$DEVNAME" in

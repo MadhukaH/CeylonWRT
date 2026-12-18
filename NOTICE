@@ -1,8 +1,8 @@
-TechDisk WRT – Home LTE Edition
-Copyright (C) 2026 TechDisk
+CeylonWRT – Home LTE Edition
+Copyright (C) 2026 CeylonWRT
 https://github.com/MadhukaH/CeylonWRT
 
-Original TechDisk WRT scripts, configurations, patches, and build automation
+Original CeylonWRT scripts, configurations, patches, and build automation
 are licensed under the GNU General Public License, Version 2.0 only
 (SPDX-License-Identifier: GPL-2.0-only). See the LICENSE file for full terms.
 
@@ -14,7 +14,7 @@ THIRD_PARTY_LICENSES.md and SOURCE_AVAILABILITY.md for complete attribution,
 pinned source revisions, and corresponding-source details.
 
 TRADEMARK & NON-ENDORSEMENT NOTICE:
-TechDisk WRT is an independent open-source firmware project. It is NOT
+CeylonWRT is an independent open-source firmware project. It is NOT
 affiliated with, sponsored by, or officially endorsed by the OpenWrt project,
 TOZED, Unisoc/Spreadtrum, MediaTek, DiluWRT, or any telecommunications carrier.
 All product names and trademarks belong to their respective owners.

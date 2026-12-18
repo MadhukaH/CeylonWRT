@@ -57,7 +57,7 @@ cp -a "${SDK_SOURCE_DIR}/argon" "${SDK_DIR}/package/luci-theme-argon"
 cp -a "${SDK_SOURCE_DIR}/argon/compat/luci-app-argon-config" "${SDK_DIR}/package/"
 rm -rf "${SDK_DIR}/package/luci-theme-argon/compat"
 
-# 1. Stage clean-room TechDisk LTE Band Manager package (GPL-2.0-only)
+# 1. Stage clean-room CeylonWRT LTE Band Manager package (GPL-2.0-only)
 log_info "Staging clean-room techdisk-lte-band-manager package ..."
 rm -rf "${SDK_DIR}/package/techdisk-lte-band-manager"
 cp -a "${REPO_ROOT}/packages/techdisk-lte-band-manager" "${SDK_DIR}/package/techdisk-lte-band-manager"
