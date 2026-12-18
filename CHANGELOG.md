@@ -17,6 +17,7 @@ These changes are **not** part of any published image. Several touch `files/`, s
 ### Added
 - Tests: `tests/security-audit-test.sh`, `tests/build-helpers-test.sh`, and radio-cycle and AT-port scenarios in `tests/modem-safety-test.sh`; all are wired into `tests/static-qa.sh`.
 - [docs/ENGINEERING_HANDOVER.md](docs/ENGINEERING_HANDOVER.md): architecture, commands, release process, known defects, acceptance status and the path from RC14 to a stable release.
+- [docs/HARDWARE_ACCEPTANCE.md](docs/HARDWARE_ACCEPTANCE.md): phased checklist, proposed acceptance criteria and result record for testing an image on a real router, and `scripts/router-acceptance-check.sh`, a read-only report (settings, Wi-Fi, LTE, services, exposure, credentials, built-in files) that never prints keys, hashes or identifiers. `tests/router-check-test.sh` proves it is read-only and runs it against a fake root.
 
 ### Documentation
 - Status wording in README, README_SI, ROADMAP, INSTALLATION, RECOVERY, SUPPORTED_DEVICES, SECURITY, SOURCE_AVAILABILITY and BUILDING now reflects the published RC14 Pre-release; the patch inventory and third-party package provenance were corrected.
