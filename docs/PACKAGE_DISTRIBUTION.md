@@ -23,9 +23,15 @@ The [assembly workflow](../.github/workflows/assemble-rc14-release-source.yml)
 uses the pinned original source-review artifact, verifies signed OpenWrt
 metadata and APK identities, and adds the selected recipe snapshots and build
 framework sources. It produces `rc14-release-source` with a checksum manifest.
-The [release review](RC14_RELEASE_REVIEW.md) describes the remaining decisions.
+The [release review](RC14_RELEASE_REVIEW.md) is the original checklist and the [release decision](RC14_RELEASE_DECISION.md) records the outcome.
 The controlled release accepts this assembly artifact only after an approved
 record matches the firmware commit and the bundle SHA-256.
 
 The original source-review artifact and the assembled workflow artifact have
 limited retention. Keep verified copies for long-term source delivery.
+
+## Publication status (checked 2026-12-18)
+
+- The `v1.0.0-rc14` GitHub Release is a published Pre-release and carries `sdk-apks.tar.gz` and the source bundles listed in its `SHA256SUMS`.
+- The GHCR publication workflow (`publish-packages.yml`) has **never been run**, so no `ghcr.io/madhukah/ceylonwrt-packages` image exists from it. Running it for `v1.0.0-rc14` and then making the package public in the GitHub package settings are maintainer actions that still need explicit approval.
+- The GHCR image is an OCI file archive of the SDK APKs and sources. It is not a signed OpenWrt APK feed and must not be described or used as one.

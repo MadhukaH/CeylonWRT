@@ -25,7 +25,7 @@ Use Failsafe if a firewall rule, LAN IP change, or `/overlay` script locks you o
 ## Tier 2 — Hardware Factory Reset
 
 While booted normally, hold the physical **Reset** button for ~10 seconds until the LEDs signal reset. OpenWrt wipes `/overlay` and reboots cleanly into immutable `/rom` + `/etc/uci-defaults/99-techdisk-defaults`.
-*(Note: Physical factory-reset verification of a built OpenWrt `25.12.6` CeylonWRT image is pending Phase H hardware testing.)*
+*(Note: the published `v1.0.0-rc14` image has not yet been factory-reset-tested on a physical router; that verification is pending Phase H hardware testing.)*
 
 ## Tier 3 — Serial UART + TFTP `initramfs` Recovery (`NOT TESTED`)
 

@@ -5,10 +5,12 @@ CeylonWRT supports reproducible, zero-secret builds via **GitHub Actions** (reco
 ## Build Architecture
 
 - **Primary Method:** Official OpenWrt `25.12.6` ImageBuilder (`ramips/mt7621`, `apk`).
-- **Secondary Method (Required Packages):** Matching OpenWrt `25.12.6` SDK builds native `mipsel_24kc` `.apk` packages for:
-  1. `luci-app-atcommands` (not present in `4IceG/Modem-extras-apk`, patched for RFC 8259 JSON compliance).
-  2. `collectd` + required lightweight plugins (missing from official `25.12.6` feeds due to an upstream `collectd-mod-mqtt` configure break; compiled cleanly without `mqtt`).
-- **Third-Party Native APKs:** Pinned official native `.apk` packages (`luci-theme-argon v3.2.2`, `luci-app-argon-config v3.2.2`, `luci-app-3ginfo-lite`, `luci-app-modemband`, `modemband`) verified by SHA-256 and APK public key.
+- **Secondary Method (SDK-built packages):** The matching OpenWrt `25.12.6` SDK builds native `mipsel_24kc` `.apk` packages from sources pinned in `config/third-party.lock` (see `scripts/build-sdk-packages.sh`):
+  1. `techdisk-lte-band-manager` — the clean-room GPL-2.0-only package that `PROVIDES` `modemband` (internal names keep the legacy `techdisk` prefix).
+  2. `luci-theme-argon` and `luci-app-argon-config` (Argon `v3.2.2`), `luci-app-3ginfo-lite` and `luci-app-modemband`, built from their pinned upstream source commits; project patches from `patches/` are applied afterwards by `scripts/apply-patches.sh`.
+  3. `luci-app-atcommands` (pinned source, patched for RFC 8259 JSON compliance).
+  4. `collectd` + required lightweight plugins (missing from official `25.12.6` feeds due to an upstream `collectd-mod-mqtt` configure break; compiled cleanly without `mqtt`).
+- **Integrity and provenance:** The ImageBuilder and SDK archives are verified against the GPG-signed OpenWrt `sha256sums` (pinned key and fingerprints in `config/release.conf` and `packages/keys/`) and pinned SHA-256 values. SDK package feeds are not pinned to the signed `feeds.buildinfo`, so the provenance of every installed package is reviewed after the build (see [docs/RC14_BINARY_PROVENANCE.md](docs/RC14_BINARY_PROVENANCE.md)). Builds are not claimed to be bit-for-bit reproducible.
 
 ## Option 1 — GitHub Actions Cloud Build (Recommended, Free on Public Repos)
 
@@ -23,7 +25,7 @@ No local Linux VM, WSL2, or Docker installation is required.
 4. The workflow automatically:
    - Runs static QA and security hygiene checks (`tests/static-qa.sh`).
    - Compiles required native `.apk` packages with the matching OpenWrt `25.12.6` SDK.
-   - Downloads and SHA-256-verifies the official OpenWrt `25.12.6` ImageBuilder and pinned third-party `.apk` packages.
+   - Downloads and verifies the official OpenWrt `25.12.6` ImageBuilder (GPG-signed checksums and pinned SHA-256) and stages the SDK-built `.apk` packages for it.
    - Stages `files/` and applies verified zero-fuzz unified patches (`patches/`).
    - Builds the firmware image, checks the `16,064 KiB` flash limit and overlay headroom, inspects SquashFS contents (`unsquashfs`), and uploads artifacts (`sysupgrade.bin`, `SHA256SUMS`, `package-manifest.txt`, `build-info.json`, `release-notes.md`, `corresponding-source.tar.gz`).
 

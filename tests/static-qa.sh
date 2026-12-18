@@ -39,6 +39,7 @@ ROUTER_SCRIPTS=(
     "files/usr/share/modemband/17824055"
     "files/usr/share/3ginfo-lite/modem/usb/17824055"
     "packages/techdisk-lte-band-manager/files/usr/bin/modemband.sh"
+    "scripts/router-acceptance-check.sh"
 )
 for rs in "${ROUTER_SCRIPTS[@]}"; do
     full="${REPO_ROOT}/${rs}"
@@ -118,6 +119,9 @@ fi
 
 bash "${REPO_ROOT}/tests/wifi-defaults-test.sh" || ERRORS=$((ERRORS + 1))
 bash "${REPO_ROOT}/tests/modem-safety-test.sh" || ERRORS=$((ERRORS + 1))
+bash "${REPO_ROOT}/tests/security-audit-test.sh" || ERRORS=$((ERRORS + 1))
+bash "${REPO_ROOT}/tests/build-helpers-test.sh" || ERRORS=$((ERRORS + 1))
+bash "${REPO_ROOT}/tests/router-check-test.sh" || ERRORS=$((ERRORS + 1))
 
 [ "$ERRORS" -eq 0 ] || die "Static QA suite FAILED with ${ERRORS} error(s)."
 log_ok "Static QA suite PASSED."

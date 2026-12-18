@@ -15,7 +15,7 @@
 | **Ethernet** | MediaTek MT7530 DSA 4-port Gigabit switch (`lan1`, `lan2`, `lan3`, `wan` bridged into `br-lan`) |
 | **Wireless** | 2.4 GHz MT7603E (`14c3:7603`) + 5 GHz MT7612E (`14c3:7662`) |
 | **Verified LTE Modem** | TOZED LT72-A (Unisoc / Spreadtrum SL8563, USB `1782:4055`, CDC NCM) |
-| **CeylonWRT Status** | **Under Development** (Reference hardware verified on OpenWrt `24.10.8`; OpenWrt `25.12.6` firmware build & hardware validation pending Phases C–H) |
+| **CeylonWRT Status** | **Pre-release** (`v1.0.0-rc14` published for OpenWrt `25.12.6`; reference hardware was verified on OpenWrt `24.10.8`; hardware acceptance of the `25.12.6` image is pending Phases G–H) |
 
 ## Hardware & Modem Variant Caveats
 

@@ -2,8 +2,8 @@
 
 **Smarter Connectivity. Open Possibilities.**
 
-> **ව්‍යාපෘති තත්ත්වය: Candidate සංවර්ධනය වෙමින් පවතී (`v1.0.0`)**
-> නිල firmware නිකුතුවක් (release) තවමත් ප්‍රකාශයට පත් කර නොමැත. OpenWrt `25.12.6` cloud build ක්‍රියාත්මක කිරීම සහ භෞතික රවුටරයේ පරීක්ෂණ ඉදිරි අදියරවලදී සිදු කෙරේ. පරීක්ෂා නොකළ firmware රවුටරයට flash නොකරන්න.
+> **ව්‍යාපෘති තත්ත්වය: Pre-release — `v1.0.0-rc14` ප්‍රකාශයට පත් කර ඇත; ස්ථායී (stable) `v1.0.0` තවමත් නිකුත් කර නොමැත**
+> [`v1.0.0-rc14`](https://github.com/MadhukaH/CeylonWRT/releases/tag/v1.0.0-rc14) යනු GitHub හි පොදු **Pre-release** එකකි. භෞතික රවුටරයේ පිළිගැනීමේ පරීක්ෂණ (factory reset, cold boot, සජීවී LTE, LED, පළමු HTTPS ආරම්භය) තවමත් අවසන් කර නොමැත. Flash කිරීමට පෙර `SHA256SUMS` සත්‍යාපනය කර [INSTALLATION.md](INSTALLATION.md) කියවන්න; නිෂ්පාදන රවුටරයකට පරීක්ෂා නොකළ firmware flash නොකරන්න.
 
 [English Version (README.md)](README.md)
 
@@ -60,7 +60,7 @@ Factory reset කිරීමේදී පරිශීලක මුරපද ස
 
 ## දන්නා සීමාවන් සහ බලපත්‍රය (Limitations & Licensing)
 
-- මෙම ව්‍යාපෘතිය දැනට සංවර්ධන අදියරේ පවතී; `25.12.6` firmware build සහ භෞතික දෘඩාංග පරීක්ෂණ තවම අවසන් කර නොමැත.
+- `25.12.6` firmware (`v1.0.0-rc14`) cloud build කර Pre-release ලෙස ප්‍රකාශයට පත් කර ඇත; නමුත් භෞතික දෘඩාංග පිළිගැනීමේ පරීක්ෂණ (Phase G/H) තවම අවසන් කර නොමැත.
 - UART/TFTP භෞතික recovery ක්‍රියාවලිය තවමත් පරීක්ෂා කර නොමැත (`NOT TESTED`).
 - CeylonWRT මුල් කේතය **GPL-2.0-only** ([LICENSE](LICENSE)) යටතේ බලපත්‍රගත කර ඇත. තෙවන පාර්ශවීය බලපත්‍ර තොරතුරු සඳහා [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) සහ [SOURCE_AVAILABILITY.md](SOURCE_AVAILABILITY.md) බලන්න.
 - GitHub ව්‍යාපෘතිය: https://github.com/MadhukaH/CeylonWRT
