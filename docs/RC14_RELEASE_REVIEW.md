@@ -49,6 +49,8 @@ to util.c have no separate license header. The [preserved notices](../licenses/c
 retain the upstream attributions. The recipe's license declaration does not
 establish the license of every upstream file. Obtain upstream clarification
 for the unmarked files before treating this discrepancy as resolved.
+The [upstream request](https://github.com/openwrt/packages/issues/31846) is
+open and asks for both license clarification and the package build reference.
 
 The pinned source canonicalizes the download path before checking the file
 ACL, as described by [CVE-2026-62947](https://github.com/openwrt/openwrt/security/advisories/GHSA-jw5r-xhf5-2xcq).

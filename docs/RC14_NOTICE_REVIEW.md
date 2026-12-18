@@ -50,3 +50,7 @@ The pinned source performs path normalization before the download ACL check.
 The [upstream advisory](https://github.com/openwrt/openwrt/security/advisories/GHSA-jw5r-xhf5-2xcq)
 describes the earlier issue. The signed binary matches the installed file.
 Its exact source build and runtime behavior remain unverified.
+
+The [upstream clarification request](https://github.com/openwrt/packages/issues/31846)
+asks for the terms of unmarked files and the package build's source reference.
+The issue is open. Its response has not yet been incorporated into this review.
