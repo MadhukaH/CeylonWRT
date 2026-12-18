@@ -1,5 +1,7 @@
 # RC14 release clearance review
 
+> **Update (2026-12-18):** This checklist is kept as the original review record. The outcome is in the [release decision](RC14_RELEASE_DECISION.md), which approves this candidate, and `config/release-clearance.json` is `approved` for this exact build. The "Pending" status below describes the state when the checklist was written.
+
 ## Status
 
 **Pending.** This review covers build

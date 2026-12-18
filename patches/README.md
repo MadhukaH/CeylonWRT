@@ -2,6 +2,13 @@
 
 All modifications to third-party packages are maintained as explicit unified source patches rather than blind full-file replacements. `scripts/apply-patches.sh` validates upstream hashes and fails safely (`patch --fuzz=0`) if an upstream file changes unexpectedly.
 
+## Build integration status (verified against the scripts, 2026-12-18)
+
+The inventory below is the original per-patch record; two details have moved on since it was written:
+
+- **Package sources.** `luci-app-3ginfo-lite`, `luci-app-modemband` and the Argon packages are now built by the OpenWrt SDK from the pinned commits in `config/third-party.lock` (`scripts/build-sdk-packages.sh`); they are no longer the pre-built `4IceG/Modem-extras-apk` packages. `scripts/apply-patches.sh` extracts files from those SDK-built `.apk` files, so the build pins `3ginfo.sh` at SHA-256 `def07bcd95ba5b0bc70f5bab2135c4438554865f19c6bef3a1187d17cfcd55ec` before and `198d04ad5ec45ade4788e107d1659ffb2ec02695ceca736ffe0c427447988863` after patch A. The older hashes quoted in section A describe the earlier upstream APK.
+- **Which patch files the build uses.** Patch A (`001-flock-sms-tool.patch`) and patch E are applied with `patch --fuzz=0` by `scripts/apply-patches.sh`; patch C is applied by `scripts/build-sdk-packages.sh`. Patch B (`002-safe-modemdefine-uci.patch`) is **not** referenced by any script: the same intent (guarding `uci.load('modemdefine')` in `3gdetail.js`) is implemented as an in-place replacement inside `scripts/apply-patches.sh`, which fails the build if the expected text is missing. The `.patch` file is kept as documentation of the change.
+
 ## Patch Inventory
 
 ### A. `luci-app-3ginfo-lite` — `001-flock-sms-tool.patch`

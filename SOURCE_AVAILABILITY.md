@@ -23,9 +23,15 @@ bundle and original artifact securely before expiry.
 
 The release workflow requires an approved review for the exact firmware
 commit and the exact source bundle SHA-256 in
-`config/release-clearance.json`. Keep the record pending until the source,
-notices and redistribution terms have been reviewed. The workflow rejects
-unreviewed bundles.
+`config/release-clearance.json`. For RC14 the record is `approved` on the
+evidence in [docs/RC14_RELEASE_DECISION.md](docs/RC14_RELEASE_DECISION.md); that
+review is evidence-based, gives no legal warranty and does not attest
+reproducibility or exact compiler inputs. The record is bound to the RC14 build
+commit and bundle, so any later build is rejected until its own source, notices
+and redistribution terms have been reviewed and the record is updated. The
+upstream `cgi-io` file-licence question
+([openwrt/packages#31846](https://github.com/openwrt/packages/issues/31846))
+had no maintainer answer at the last check (2026-12-18).
 
 ## Source requests
 

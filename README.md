@@ -2,8 +2,8 @@
 
 **Smarter Connectivity. Open Possibilities.**
 
-> **Project Status: CANDIDATE DEVELOPMENT (`v1.0.0`)**
-> No official prebuilt firmware release has been published yet. Cloud build execution, OpenWrt `25.12.6` firmware validation, and physical hardware testing are scheduled for upcoming development phases. Do not flash unverified builds onto production routers.
+> **Project Status: PRE-RELEASE — `v1.0.0-rc14` is published; a stable `v1.0.0` is not.**
+> [`v1.0.0-rc14`](https://github.com/MadhukaH/CeylonWRT/releases/tag/v1.0.0-rc14) is a public GitHub **Pre-release** built from an evidence-reviewed commit. Physical hardware acceptance (factory reset, cold boot, live LTE, LEDs, first-boot HTTPS) has **not** been completed for it, so treat it as a test build. Verify `SHA256SUMS` and read [INSTALLATION.md](INSTALLATION.md) before flashing, and never flash unverified builds onto production routers. The path to a stable release is described in [docs/ENGINEERING_HANDOVER.md](docs/ENGINEERING_HANDOVER.md).
 
 [සිංහල අනුවාදය (Sinhala README)](README_SI.md)
 
@@ -30,7 +30,9 @@ CeylonWRT is **100% independently buildable** from official OpenWrt and public o
 
 See [SUPPORTED_DEVICES.md](SUPPORTED_DEVICES.md) for hardware compatibility checks and multi-modem caveats.
 
-## Planned Built-In Features
+## Built-In Features
+
+These components are part of the `v1.0.0-rc14` image. Their behaviour on a physical router has not yet been formally accepted (see [Known Limitations](#known-limitations)).
 
 - **Modern Web Interface:** Argon Theme (`v3.2.2`, offline-safe defaults), Argon Config, LuCI Dashboard, and LAN-only `ttyd` Web Terminal.
 - **TOZED LT72-A LTE Management:** `3ginfo-lite` signal telemetry, AT Commands Terminal, and `modemband` LTE band selection (`B3` 1800 MHz, `B8` 900 MHz, `B40` 2300 MHz) with exact bitwise mask decoding and zero-mask safety guards.
@@ -67,7 +69,8 @@ See [SUPPORTED_DEVICES.md](SUPPORTED_DEVICES.md) for hardware compatibility chec
 
 ## Known Limitations
 
-- **Under Development:** OpenWrt `25.12.6` firmware builds and physical factory-reset verification have not yet been executed (planned in Phases C–H).
+- **Hardware acceptance pending:** The `v1.0.0-rc14` image has been built and inspected (SquashFS contents, package provenance, release review), but factory reset, cold-boot LTE recovery, LED behaviour and first-boot HTTPS have not been accepted on a physical router for OpenWrt `25.12.6` (Phases G–H).
+- **Not a stable release:** RC14 is a Pre-release. Fixes made after it are listed under *Unreleased* in [CHANGELOG.md](CHANGELOG.md) and require a new build, review and release clearance.
 - **Modem Hardware:** Custom LTE scripts target **TOZED LT72-A (`1782:4055`)**; other internal modem revisions safely skip LT72-A commands without breaking base routing.
 - **Physical UART/TFTP Recovery:** Official OpenWrt `25.12.6` `initramfs-kernel.bin` is verified available, but physical UART/TFTP recovery has not been exercised on hardware (`NOT TESTED`).
 - **Binary Wi-Fi Firmware:** MediaTek `mt76` Wi-Fi radio firmware blobs included via official OpenWrt `25.12.6` are governed by MediaTek's redistributable binary firmware license (see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)).

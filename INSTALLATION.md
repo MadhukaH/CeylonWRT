@@ -1,6 +1,6 @@
 # Installation Guide
 
-> **Pre-Release Notice:** CeylonWRT v1.0.0 is currently under development. Follow this procedure only once an officially tested and checksum-verified firmware release has been published.
+> **Pre-Release Notice:** The newest published image is `v1.0.0-rc14`, a GitHub **Pre-release**. Its physical hardware acceptance (factory reset, cold boot, live LTE, LEDs, first-boot HTTPS) has not been completed and the UART/TFTP recovery path is untested (see [RECOVERY.md](RECOVERY.md)). Flash it only on a router you can recover, only after the checksum and `sysupgrade -T` checks below pass, and never with `-F`.
 
 ## Prerequisites
 
@@ -21,7 +21,7 @@ Do **not** proceed if the SHA-256 digest does not match exactly.
 
 Before upgrading, save a full configuration backup via LuCI (**System → Backup / Flash Firmware → Generate archive**) or SSH:
 ```bash
-ssh root@<current-router-ip> "sysupgrade -b -" > pre-techdisk-backup.tar.gz
+ssh root@<current-router-ip> "sysupgrade -b -" > pre-ceylonwrt-backup.tar.gz
 ```
 
 ## Step 3 — Verify Board Compatibility on Router
