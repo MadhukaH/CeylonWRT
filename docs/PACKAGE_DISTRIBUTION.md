@@ -8,6 +8,9 @@ These APKs are SDK outputs. The bundle is not a signed OpenWrt package feed and 
 
 ## RC14 source evidence
 
+The source bundle also includes an index of upstream notice paths and hashes.
+The index helps locate notices and does not determine license compliance.
+
 The [RC14 inventory](RC14_LICENSE_INVENTORY.md) lists the 199 image packages and their available license and source references. It does not establish corresponding-source compliance. The manual **Collect RC14 source review evidence** workflow downloads the verified RC14 build artifact and collects pinned recipe snapshots and SHA-256-verified upstream archives from the [source map](../config/rc14-source-map.json). SDK and project sources come from the build artifact. The resulting Actions artifact is for review and expires after seven days.
 
 Review the recipe comparison, exact source hashes, build provenance, patches, copyright notices and license obligations for each component. Some packages have only recipe or SDK source references and require individual review. Version matches alone cannot establish binary provenance. Resolve missing or mismatched sources and supply all required corresponding source and notices before publishing. Record the completed review for the exact build commit and reviewed bundle SHA-256 in `config/release-clearance.json` and its referenced document. The release gate remains pending until that review is complete.

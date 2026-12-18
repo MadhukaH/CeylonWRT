@@ -10,6 +10,7 @@ jq -e '.git_commit == "9516fe0fe6742cf1c84a41c23bcca853cd695d3c" and .version ==
 mkdir -p "$REVIEW_ROOT/sources"
 out="$REVIEW_ROOT/sources"
 node "$PROJECT_ROOT/scripts/collect-pinned-sources.cjs" "$PROJECT_ROOT/config/rc14-source-map.json" "$REVIEW_ROOT/git" "$out"
+python3 "$PROJECT_ROOT/scripts/index-source-notices.py" "$out/downloads" "$out/upstream-notice-index.json"
 cp "$ARTIFACT_DIR"/{build-info.json,package-manifest.txt,sdk-source.tar.gz,corresponding-source.tar.gz} "$out/"
 cp "$PROJECT_ROOT/docs/RC14_LICENSE_INVENTORY.md" "$out/"
 cp "$PROJECT_ROOT/licenses/MediaTek-Ralink-firmware.txt" "$out/"

@@ -113,6 +113,7 @@ jobs:
           tar -xzf source-artifact/source-review-candidate.tar.gz -C source-check
           cmp source-check/sources/build-info.json release-assets/build-info.json
           cmp source-check/sources/package-manifest.txt release-assets/package-manifest.txt
+          test -s source-check/sources/upstream-notice-index.json
           (cd source-check/sources && sha256sum -c SOURCE-SHA256SUMS)
           cp source-artifact/source-review-candidate.tar.gz release-assets/corresponding-upstream-source.tar.gz
           cp source-check/sources/MediaTek-Ralink-firmware.txt release-assets/
