@@ -1,0 +1,296 @@
+[
+  {
+    "recipe": "package/system/apk/Makefile",
+    "repo": "openwrt",
+    "candidateRevision": "b2685cef6a33baf933b0936c586cbf04c3d60ca4",
+    "publishedRevision": "d16ede2d5b5f9c1a9c60fa0df0fb73cd911fe1ed",
+    "variants": [
+      {
+        "revision": "b2685cef6a33baf933b0936c586cbf04c3d60ca4",
+        "tree": "3fadc705b62a7626aae72d5f8941be11f0ebae30",
+        "archive": "variants/openwrt-3fadc705b62a7626aae72d5f8941be11f0ebae30.tar",
+        "sha256": "6fc9d117a8f5b47468421bb4761e32cf9aad29040751fbdb8e60d4f032696081"
+      },
+      {
+        "revision": "9243f9e181b38c90eedd64ca10042e5a239d4cee",
+        "tree": "a984b3664e4441f85b839be77125c7f06953f2ae",
+        "archive": "variants/openwrt-a984b3664e4441f85b839be77125c7f06953f2ae.tar",
+        "sha256": "715818d21230cb76b2ec46b831c3c91f1de87fc8fac12a895b21f76a2e5c6173"
+      }
+    ]
+  },
+  {
+    "recipe": "net/cgi-io/Makefile",
+    "repo": "packages",
+    "candidateRevision": "f36e3e98df4472c65e1e53c87a92894af0ac58ce",
+    "publishedRevision": "eea195a6e57b8a2558d287c54f43dc0e1bbd8092",
+    "variants": [
+      {
+        "revision": "f36e3e98df4472c65e1e53c87a92894af0ac58ce",
+        "tree": "cc45e47193f4fda8be343e0f57c9060edc5d96a9",
+        "archive": "variants/packages-cc45e47193f4fda8be343e0f57c9060edc5d96a9.tar",
+        "sha256": "cbe2f45da133c6e2276410bfdcefde45586727ba0d9a1f15c2036f8afc499aba"
+      },
+      {
+        "revision": "18e7c673a93011a5b0ddeb7b7bb3f99dc6ca7f62",
+        "tree": "762e2c24db8b5cb15d99fa911572924bd7d1dc6c",
+        "archive": "variants/packages-762e2c24db8b5cb15d99fa911572924bd7d1dc6c.tar",
+        "sha256": "bb783de1cafcf66499dbfb1ac9fa4446f00d365ef139faf88cb9647797048936"
+      }
+    ]
+  },
+  {
+    "recipe": "package/network/services/ppp/Makefile",
+    "repo": "openwrt",
+    "candidateRevision": "d4c036a9f364938232ea3f630f718d0e69301b8b",
+    "publishedRevision": "d16ede2d5b5f9c1a9c60fa0df0fb73cd911fe1ed",
+    "variants": [
+      {
+        "revision": "d4c036a9f364938232ea3f630f718d0e69301b8b",
+        "tree": "ee0ce990003a635429b3063cfee18e7707184ba7",
+        "archive": "variants/openwrt-ee0ce990003a635429b3063cfee18e7707184ba7.tar",
+        "sha256": "514a967d56704025a4eb20ac848e6bb2ab1784f9012c177cb0db10366edd26e7"
+      },
+      {
+        "revision": "b96479146011e778e634a4fb6dd27d1573aead4a",
+        "tree": "81281bec98b74abcbfba0ae129aba66743c458ed",
+        "archive": "variants/openwrt-81281bec98b74abcbfba0ae129aba66743c458ed.tar",
+        "sha256": "b9a6dab5214e671b19e7c858fadae80f020197751b2e3059234a94722c13c022"
+      }
+    ]
+  },
+  {
+    "recipe": "package/network/services/dropbear/Makefile",
+    "repo": "openwrt",
+    "candidateRevision": "6dead2869209f4ff9825f3169c129c5ef04f6273",
+    "publishedRevision": "d16ede2d5b5f9c1a9c60fa0df0fb73cd911fe1ed",
+    "variants": [
+      {
+        "revision": "6dead2869209f4ff9825f3169c129c5ef04f6273",
+        "tree": "57f4a1d9653f6f24dadf5f244399571f18642706",
+        "archive": "variants/openwrt-57f4a1d9653f6f24dadf5f244399571f18642706.tar",
+        "sha256": "01a7631e173dc240176be45c8bb80670cadea8939bc455101134673799994542"
+      }
+    ]
+  },
+  {
+    "recipe": "package/network/utils/iw/Makefile",
+    "repo": "openwrt",
+    "candidateRevision": "eed0ab3e4767564f54104388408aa83546f8dac4",
+    "publishedRevision": "d16ede2d5b5f9c1a9c60fa0df0fb73cd911fe1ed",
+    "variants": [
+      {
+        "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+        "tree": "b0ea32c1d5d5f3b969cdae0d4cc683dad6283ba6",
+        "archive": "variants/openwrt-b0ea32c1d5d5f3b969cdae0d4cc683dad6283ba6.tar",
+        "sha256": "af795329643d4cfda554b7c17170684dd9ae72509ad0ef9c411ac63c7e105490"
+      },
+      {
+        "revision": "eed0ab3e4767564f54104388408aa83546f8dac4",
+        "tree": "0dab35717bc285cfda7e01dfb964dd5ef2fd12ea",
+        "archive": "variants/openwrt-0dab35717bc285cfda7e01dfb964dd5ef2fd12ea.tar",
+        "sha256": "125eaacfc71b16634586589bad1c4e438547d39d7499e41a958aac5fd5d00d75"
+      },
+      {
+        "revision": "e87d78b14194fcc77661c01f5f3e036493119a7e",
+        "tree": "14ba1cd762fe894e1ab5be48ad785dc718644564",
+        "archive": "variants/openwrt-14ba1cd762fe894e1ab5be48ad785dc718644564.tar",
+        "sha256": "58eea12d7a554bf6b6aa2dfed5a7b8a7d6fbd43d9bc28e022470365551a18981"
+      },
+      {
+        "revision": "311deeb64403cf1d587606dee3f089fdf56a2fda",
+        "tree": "8f8c574da34e6e6c6fb75d8bf408b032ce1e3348",
+        "archive": "variants/openwrt-8f8c574da34e6e6c6fb75d8bf408b032ce1e3348.tar",
+        "sha256": "bd7d3da7b47baaa33bffc7612e1c6ed1b9dbe6664f60f3bbae28c8fa21386e6c"
+      }
+    ]
+  },
+  {
+    "recipe": "contrib/package/lucihttp/Makefile",
+    "repo": "luci",
+    "candidateRevision": "d1269d63dae00a0d3611d740bcd1fc77a48f5876",
+    "publishedRevision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "variants": [
+      {
+        "revision": "d1269d63dae00a0d3611d740bcd1fc77a48f5876",
+        "tree": "440293b45f42829d309f75bfc26fc0ffc21292a9",
+        "archive": "variants/luci-440293b45f42829d309f75bfc26fc0ffc21292a9.tar",
+        "sha256": "785504df341ca007e8d66d49d6ca48bc186e17c23aab58f2d8c723903b50e863"
+      },
+      {
+        "revision": "721369b8bf04f87974e9757c465f827df936ef69",
+        "tree": "2e0e0ebe1e400f0fd6de02c87e09912dc1851667",
+        "archive": "variants/luci-2e0e0ebe1e400f0fd6de02c87e09912dc1851667.tar",
+        "sha256": "99a2d88ad41068131628aff20dce3690c2f3336a1cb4d1b0782aebd008cc9007"
+      }
+    ]
+  },
+  {
+    "recipe": "package/system/mtd/Makefile",
+    "repo": "openwrt",
+    "candidateRevision": "693db5945b6ad0b2c0ff5bf46261f5d21a6b153d",
+    "publishedRevision": "d16ede2d5b5f9c1a9c60fa0df0fb73cd911fe1ed",
+    "variants": [
+      {
+        "revision": "693db5945b6ad0b2c0ff5bf46261f5d21a6b153d",
+        "tree": "7b79afb37025f48e9cc7c3b56a805bacda889135",
+        "archive": "variants/openwrt-7b79afb37025f48e9cc7c3b56a805bacda889135.tar",
+        "sha256": "ece828855eedfc46facb1971f5c389de0a9cfef946dc458688144a5bd3302263"
+      },
+      {
+        "revision": "8d8990a07eae43ee541d135b1c2204295a7cb7fd",
+        "tree": "d5cb24716f4f4a2aca8ca43283f3943c5249e397",
+        "archive": "variants/openwrt-d5cb24716f4f4a2aca8ca43283f3943c5249e397.tar",
+        "sha256": "0dc05634d4c475fce6779973d66bba16f57ced6b4a932af17be9c4a5b6a3cf83"
+      }
+    ]
+  },
+  {
+    "recipe": "libs/rpcd-mod-luci/Makefile",
+    "repo": "luci",
+    "candidateRevision": "8b08b48df99c42918ab443dea29bd42652abed36",
+    "publishedRevision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "variants": [
+      {
+        "revision": "8b08b48df99c42918ab443dea29bd42652abed36",
+        "tree": "c786df92698df677909c23b5501acb461e9cc76a",
+        "archive": "variants/luci-c786df92698df677909c23b5501acb461e9cc76a.tar",
+        "sha256": "515a675f73347ce0487c90886740af32445c78b364ed15864028025f30afcf47"
+      },
+      {
+        "revision": "f71e9cbd42db24c7743589804dacfdf5513ca883",
+        "tree": "a2d9513e4ce3d27c4a86eec25c8f4410c3245eaf",
+        "archive": "variants/luci-a2d9513e4ce3d27c4a86eec25c8f4410c3245eaf.tar",
+        "sha256": "ea029800e097236b3ff0ac13a73efb07ee43c94c57e5e91ccc8ab811ef78fc4c"
+      },
+      {
+        "revision": "9c7e472edb207cb18a46fd191471dcdfc2645da0",
+        "tree": "bff165de7ab32aae2f21859f5ddb281d6fdbeaf4",
+        "archive": "variants/luci-bff165de7ab32aae2f21859f5ddb281d6fdbeaf4.tar",
+        "sha256": "538074b4ab0fc9b6cb6ebb0b6604560f26e7ddaff2ec824203dbccfeb93a19d3"
+      },
+      {
+        "revision": "19057e3760da6b3263c8512609b91044ed27eb17",
+        "tree": "f38e42dd56cd36d3b4933297e8ab2a28dc431887",
+        "archive": "variants/luci-f38e42dd56cd36d3b4933297e8ab2a28dc431887.tar",
+        "sha256": "81646b5e54d5a747a1e0a5273113570f83674f7a7b540b01a5138483960dcdcb"
+      },
+      {
+        "revision": "431787af0c63bf26ba30a51faf742f42dcd842e4",
+        "tree": "17eb0c33112a3e935740bcdabff9f38e042d0ac3",
+        "archive": "variants/luci-17eb0c33112a3e935740bcdabff9f38e042d0ac3.tar",
+        "sha256": "3ce26c68380c714241c9c0fc48c10d0ebc8acc1b17ea4ada6371906585820508"
+      },
+      {
+        "revision": "3b7869e6dfa2404849036ef8767b240ce48383ac",
+        "tree": "17f301169e0f3c0aab2c4ed0ed8a689d6dacc6d5",
+        "archive": "variants/luci-17f301169e0f3c0aab2c4ed0ed8a689d6dacc6d5.tar",
+        "sha256": "1e4aec787b8dec8dfe2a4f855dfa7396b439b1e18aea1a2ca997ea3b37f36276"
+      },
+      {
+        "revision": "338b379d4d28742d4062b7c5224292a74a155b99",
+        "tree": "bc58bae7682cfce35a5faa9eb62d78ed12869426",
+        "archive": "variants/luci-bc58bae7682cfce35a5faa9eb62d78ed12869426.tar",
+        "sha256": "95f79b16ea2bf08f541304c5cf0fa49d003d783cecc8f6bbb76441e95220d656"
+      },
+      {
+        "revision": "570b4bfe6f0af576cd192dfef098fe5f8eabb1df",
+        "tree": "c2d733a4ff8ea17622a9339c2eaec668d8c74a11",
+        "archive": "variants/luci-c2d733a4ff8ea17622a9339c2eaec668d8c74a11.tar",
+        "sha256": "0620e9ecf4cbf53c9230a768b354a662961405d4c7e5440f0333790c42095c5d"
+      }
+    ]
+  },
+  {
+    "recipe": "libs/rpcd-mod-rrdns/Makefile",
+    "repo": "luci",
+    "candidateRevision": "2e0a445ed5bf1af00f8b453358fd544844c8fd73",
+    "publishedRevision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "variants": [
+      {
+        "revision": "6b8701c7bfac8962df12bbbf63c271892fb66530",
+        "tree": "00b5affecbb660d0be6892dd67fb24d7277b54f3",
+        "archive": "variants/luci-00b5affecbb660d0be6892dd67fb24d7277b54f3.tar",
+        "sha256": "faf6afe2ce6c1c13274688d2443c6f11de3ad08a99552c48a9aa360a0c0ea089"
+      },
+      {
+        "revision": "2e0a445ed5bf1af00f8b453358fd544844c8fd73",
+        "tree": "3e8e8d68fb98f6e8457eb8dd85fedd8c98d60bcb",
+        "archive": "variants/luci-3e8e8d68fb98f6e8457eb8dd85fedd8c98d60bcb.tar",
+        "sha256": "63e01128dcbe91d208409780f4d762df590a6272897d45076afc2e7a7f93f71d"
+      },
+      {
+        "revision": "9c7e472edb207cb18a46fd191471dcdfc2645da0",
+        "tree": "f06961cfd4de26c7fc7ede15a26c7da94df05c32",
+        "archive": "variants/luci-f06961cfd4de26c7fc7ede15a26c7da94df05c32.tar",
+        "sha256": "3caee3c15d48431571bf47c9c8aefdcb292c587bc8531342332b1a21dd150664"
+      }
+    ]
+  },
+  {
+    "recipe": "contrib/package/ucode-mod-html/Makefile",
+    "repo": "luci",
+    "candidateRevision": "5c5f4a8d1f4560b5c0ac90402f5f957b166c96a3",
+    "publishedRevision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "variants": [
+      {
+        "revision": "5c5f4a8d1f4560b5c0ac90402f5f957b166c96a3",
+        "tree": "3e00c32f8d05c5f110839a660592545c4efe1f04",
+        "archive": "variants/luci-3e00c32f8d05c5f110839a660592545c4efe1f04.tar",
+        "sha256": "df4906cf8ca8b76e8b7ace635e59b4431a642131c6cb7b7716e9bca9ea3a5cf6"
+      },
+      {
+        "revision": "b3d661cd84760a0cdf084a25f21556a07e369d33",
+        "tree": "f714d82ca2093f0f8dacd2708bd8e44753c50f6d",
+        "archive": "variants/luci-f714d82ca2093f0f8dacd2708bd8e44753c50f6d.tar",
+        "sha256": "1db527273977cfd83ae93610e9ad6a1b575a88094382a174543e408e3aa618fc"
+      }
+    ]
+  },
+  {
+    "recipe": "package/network/utils/uqmi/Makefile",
+    "repo": "openwrt",
+    "candidateRevision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "publishedRevision": "d16ede2d5b5f9c1a9c60fa0df0fb73cd911fe1ed",
+    "variants": [
+      {
+        "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+        "tree": "0f9b8ad4b9ea6bb9b1b8421842c10cdd957c086b",
+        "archive": "variants/openwrt-0f9b8ad4b9ea6bb9b1b8421842c10cdd957c086b.tar",
+        "sha256": "3462e65cfce8d5a76b2c517f595589d0420c7b2e49f20a299901c24ff58c672f"
+      },
+      {
+        "revision": "7ff854a197c765bd6922a93c3eada627e2dff987",
+        "tree": "f5b751ee18b9f42529f17000f88ff07e2c02e3b4",
+        "archive": "variants/openwrt-f5b751ee18b9f42529f17000f88ff07e2c02e3b4.tar",
+        "sha256": "200fe6110a3a1f8d9baea47a5b16cb974bcbbf8baceb8758e56012734739360f"
+      },
+      {
+        "revision": "8a18e84a887379db8954449a9fabe6df54084dea",
+        "tree": "47a2d6860f56265c1373fd97998f15e9a28c2649",
+        "archive": "variants/openwrt-47a2d6860f56265c1373fd97998f15e9a28c2649.tar",
+        "sha256": "f0d56b42fe969526f9b62cec50edc7ef8b19b2517645229a2bf98929e7826068"
+      },
+      {
+        "revision": "75824a752497c233f731a57d767b184bdd9bfcef",
+        "tree": "566193f76de59100351f63cb19ca6a6f99dd11be",
+        "archive": "variants/openwrt-566193f76de59100351f63cb19ca6a6f99dd11be.tar",
+        "sha256": "b63735e36b46ad7c8a3452510551ad10dc56179be754ce66015b67c63aa3866c"
+      }
+    ]
+  },
+  {
+    "recipe": "package/network/config/wifi-scripts/Makefile",
+    "repo": "openwrt",
+    "candidateRevision": "f4efe1d5a6abcdb755b458367ac669d5f9951b51",
+    "publishedRevision": "d16ede2d5b5f9c1a9c60fa0df0fb73cd911fe1ed",
+    "variants": [
+      {
+        "revision": "d71f610f42d5b159db5c9f855b309ec56a33ec27",
+        "tree": "d00ae5920c2512a3a84b806757b8d31f56ed51c4",
+        "archive": "variants/openwrt-d00ae5920c2512a3a84b806757b8d31f56ed51c4.tar",
+        "sha256": "da3b107d9c2700ec9747a741614e3a132f6d571a5d954efd65d11adb8b520416"
+      }
+    ]
+  }
+]

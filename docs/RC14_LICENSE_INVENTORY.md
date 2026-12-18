@@ -4,7 +4,7 @@ This inventory covers all 199 entries in the RC14 image manifest. License labels
 
 Recipe links are pinned candidates. For 98 entries recipe version fields match the manifest. For 17 LuCI entries the manifest hash resolves to a source revision. For 63 kernel entries the reference is the RC14 target kernel recipe. Six toolchain/base entries and 15 SDK or project entries have separate references. Check patches, upstream archives and notices before redistribution.
 
-The [pinned-source collection](https://github.com/MadhukaH/CeylonWRT/actions/runs/50254867234) completed with 90 recipe snapshots and 63 unique upstream archives verified by SHA-256. The SDK source and project archive are included. The collection does not establish the original binary build provenance or complete the notice review.
+The [pinned-source collection](https://github.com/MadhukaH/CeylonWRT/actions/runs/50254867234) completed with 90 recipe snapshots and 63 unique upstream archives verified by SHA-256. The SDK source and project archive are included. The [binary provenance review](RC14_BINARY_PROVENANCE.md) separately matches installed package identities and file contents. Exact upstream build-source commits remain unproven for official packages. Notice review remains open.
 
 The [upstream notice review](RC14_NOTICE_REVIEW.md) records source-header findings
 and unresolved license questions.
@@ -15,7 +15,7 @@ and unresolved license questions.
 | base-files | 1718~981c978eff | GPL-2.0 (target BOM reference) | [Recipe](https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/base-files/Makefile) | Target or toolchain recipe; verify build configuration and notices |
 | busybox | 1.37.0-r8 | GPL-2.0 | [Recipe](https://github.com/openwrt/openwrt/blob/b8e9f5fbd877d0e61e34ea412323f3ebf367edfc/package/utils/busybox/Makefile) | Recipe fields match; provenance pending |
 | ca-bundle | 20260816-r2 | GPL-2.0-or-later MPL-2.0 | [Recipe](https://github.com/openwrt/openwrt/blob/4a686570eb6495635279273f034caa2a0f37f36e/package/system/ca-certificates/Makefile) | Recipe fields match; provenance pending |
-| cgi-io | 2026.07.21~31cb3c89-r1 | GPL-2.0-or-later | [Recipe](https://github.com/openwrt/packages/blob/f36e3e98df4472c65e1e53c87a92894af0ac58ce/net/cgi-io/Makefile) | Recipe fields match; provenance pending |
+| cgi-io | 2026.07.21~31cb3c89-r1 | GPL-2.0-or-later (recipe), ISC and MIT (file notices) | [Recipe](https://github.com/openwrt/packages/blob/f36e3e98df4472c65e1e53c87a92894af0ac58ce/net/cgi-io/Makefile) | Recipe fields match; provenance pending |
 | chat | 2.5.2-r5 | BSD-4-Clause | [Recipe](https://github.com/openwrt/openwrt/blob/d4c036a9f364938232ea3f630f718d0e69301b8b/package/network/services/ppp/Makefile) | Recipe fields match; provenance pending |
 | collectd | 5.12.3-r1 | MIT AND GPL-2.0-or-later (recipe declaration) | [Recipe](https://github.com/openwrt/packages/blob/eea195a6e57b8a2558d287c54f43dc0e1bbd8092/utils/collectd/Makefile) | Pinned SDK recipe and verified source archive; notices pending |
 | collectd-mod-cpu | 5.12.3-r1 | MIT AND GPL-2.0-or-later (recipe declaration) | [Recipe](https://github.com/openwrt/packages/blob/eea195a6e57b8a2558d287c54f43dc0e1bbd8092/utils/collectd/Makefile) | Pinned SDK recipe and verified source archive; notices pending |

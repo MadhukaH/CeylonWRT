@@ -16,3 +16,16 @@ The [RC14 inventory](RC14_LICENSE_INVENTORY.md) lists the 199 image packages and
 Review the recipe comparison, exact source hashes, build provenance, patches, copyright notices and license obligations for each component. Some packages have only recipe or SDK source references and require individual review. Version matches alone cannot establish binary provenance. Resolve missing or mismatched sources and supply all required corresponding source and notices before publishing. Record the completed review for the exact build commit and reviewed bundle SHA-256 in `config/release-clearance.json` and its referenced document. The release gate remains pending until that review is complete.
 
 The candidate workflow is pinned to RC14. Future builds need their own pinned revisions and review. A successful collection run does not approve a release.
+
+## RC14 release source assembly
+
+The [assembly workflow](../.github/workflows/assemble-rc14-release-source.yml)
+uses the pinned original source-review artifact, verifies signed OpenWrt
+metadata and APK identities, and adds the selected recipe snapshots and build
+framework sources. It produces `rc14-release-source` with a checksum manifest.
+The [release review](RC14_RELEASE_REVIEW.md) describes the remaining decisions.
+The controlled release accepts this assembly artifact only after an approved
+record matches the firmware commit and the bundle SHA-256.
+
+The original source-review artifact and the assembled workflow artifact have
+limited retention. Keep verified copies for long-term source delivery.

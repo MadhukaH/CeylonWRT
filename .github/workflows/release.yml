@@ -62,7 +62,7 @@ jobs:
           fi
           [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]] || { echo 'Invalid source review run ID'; exit 1; }
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}" > "${RUNNER_TEMP}/source-run.json"
-          jq -e '.path == ".github/workflows/collect-source-evidence.yml" and .conclusion == "success" and .event == "workflow_dispatch"' "${RUNNER_TEMP}/source-run.json" >/dev/null
+          jq -e '.path == ".github/workflows/assemble-rc14-release-source.yml" and .conclusion == "success" and .event == "workflow_dispatch"' "${RUNNER_TEMP}/source-run.json" >/dev/null
           expected_artifact="ceylonwrt-${REL_TAG}-tozed_zlt-s12-pro"
           [ "$ART_NAME" = "$expected_artifact" ] || { echo '[ERROR] Artifact name does not match release tag.'; exit 1; }
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" > "${RUNNER_TEMP}/run-info.json"
@@ -108,17 +108,24 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p source-artifact source-check
-          gh run download "$SOURCE_RUN_ID" --name rc14-source-review-candidate --dir source-artifact
-          node scripts/check-release-clearance.cjs "$(jq -r .git_commit release-assets/build-info.json)" source-artifact/source-review-candidate.tar.gz
-          tar -xzf source-artifact/source-review-candidate.tar.gz -C source-check
+          gh run download "$SOURCE_RUN_ID" --name rc14-release-source --dir source-artifact
+          (cd source-artifact && sha256sum -c SHA256SUMS)
+          node scripts/check-release-clearance.cjs "$(jq -r .git_commit release-assets/build-info.json)" source-artifact/corresponding-upstream-source.tar.gz
+          python3 scripts/verify-rc14-release-source.py source-artifact/corresponding-upstream-source.tar.gz
+          tar -xzf source-artifact/corresponding-upstream-source.tar.gz -C source-check
           cmp source-check/sources/build-info.json release-assets/build-info.json
           cmp source-check/sources/package-manifest.txt release-assets/package-manifest.txt
           test -s source-check/sources/upstream-notice-index.json
+          test -s source-check/sources/signed-release-evidence/variant-catalog.json
+          test -s source-check/sources/signed-release-evidence/signed-source-comparison.json
           (cd source-check/sources && sha256sum -c SOURCE-SHA256SUMS)
-          cp source-artifact/source-review-candidate.tar.gz release-assets/corresponding-upstream-source.tar.gz
+          cp source-artifact/corresponding-upstream-source.tar.gz release-assets/corresponding-upstream-source.tar.gz
           cp source-check/sources/MediaTek-Ralink-firmware.txt release-assets/
+          evidence="$(jq -r .review_evidence config/release-clearance.json)"
+          cp "$evidence" release-assets/source-license-review.md
           (cd release-assets && sha256sum corresponding-upstream-source.tar.gz >> SHA256SUMS)
           (cd release-assets && sha256sum MediaTek-Ralink-firmware.txt >> SHA256SUMS)
+          (cd release-assets && sha256sum source-license-review.md >> SHA256SUMS)
 
       - name: Stage verified assets for draft release job
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -168,4 +175,5 @@ jobs:
             release-assets/sdk-source.tar.gz \
             release-assets/corresponding-upstream-source.tar.gz \
             release-assets/MediaTek-Ralink-firmware.txt \
+            release-assets/source-license-review.md \
             release-assets/sdk-apks.tar.gz

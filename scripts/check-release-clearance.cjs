@@ -4,6 +4,20 @@ const fs = require('fs');
 const path = require('path');
 const root = path.resolve(__dirname, '..');
 
+function fileSha256(filename) {
+  const hash = require('node:crypto').createHash('sha256');
+  const fd = fs.openSync(filename, 'r');
+  const buffer = Buffer.allocUnsafe(1024 * 1024);
+  try {
+    let count;
+    while ((count = fs.readSync(fd, buffer, 0, buffer.length, null)) > 0)
+      hash.update(buffer.subarray(0, count));
+    return hash.digest('hex');
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
 function validateClearance(record, commit, rootDir) {
   if (!/^[a-f0-9]{40}$/.test(commit || '')) throw Error('Invalid build commit');
   if (!record || record.status !== 'approved') throw Error('License clearance is pending');
@@ -25,8 +39,7 @@ if (require.main === module) {
     const record = JSON.parse(fs.readFileSync(path.join(root, 'config/release-clearance.json'), 'utf8'));
     validateClearance(record, process.argv[2], root);
     if (process.argv[3]) {
-      const digest = require('node:crypto').createHash('sha256')
-        .update(fs.readFileSync(process.argv[3])).digest('hex');
+      const digest = fileSha256(process.argv[3]);
       if (digest !== record.source_bundle_sha256) throw Error('Source bundle does not match reviewed SHA-256');
     }
     console.log('Release clearance matches the build commit.');
@@ -35,4 +48,4 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-module.exports = { validateClearance };
+module.exports = { validateClearance, fileSha256 };

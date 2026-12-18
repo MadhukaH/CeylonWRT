@@ -1,0 +1,3883 @@
+{
+  "scope": "RC14 installed package metadata and authenticated file contents",
+  "buildRun": "https://github.com/MadhukaH/CeylonWRT/actions/runs/50236049289",
+  "gitCommit": "9516fe0fe6742cf1c84a41c23bcca853cd695d3c",
+  "firmwareSha256": "d43ee372459370a52422fb460ff55d74bb480eb78252047434d53d7ff58942a8",
+  "firmwareArtifactZipSha256": "b987933936419ab706bec2d74cb0f3e614259e88d12df8ef2b9219d93eb6cac6",
+  "sdkArtifactZipSha256": "752bf34214368f956552b21dcd469600e2f26810e7afa8b890d4c42f225d649d",
+  "keyringSourceCommit": "f0670054fd3aa9616bcd8d0d0357a1a15c65b758",
+  "keyringArchiveSha256": "a8e0c09678109c576a54ed5101ac83131015533da899c10d9e276c200cf97b1b",
+  "indexBaseUrl": "https://downloads.openwrt.org/releases/25.12.6/",
+  "indexSnapshots": [
+    {
+      "path": "packages/mipsel_24kc/base/",
+      "sha256": "6caf5bc5a6cf05d047a6043891df5051e058f2130f48ece79a4723aa0364c69d",
+      "signatureVerified": true
+    },
+    {
+      "path": "packages/mipsel_24kc/luci/",
+      "sha256": "4433b02b79ef087de904563d5669080521e5082986fde834faf355f0abb9b896",
+      "signatureVerified": true
+    },
+    {
+      "path": "packages/mipsel_24kc/packages/",
+      "sha256": "d1aa3542be7666c9c4a2e6b5ea3fb495f0a954a52a4f6a1ebfac7df0da7a1b6a",
+      "signatureVerified": true
+    },
+    {
+      "path": "targets/ramips/mt7621/packages/",
+      "sha256": "4271f84cfa9ba5d1351d8bae95c0eebc560b6aa9409d851907743fe20da94b50",
+      "signatureVerified": true
+    },
+    {
+      "path": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+      "sha256": "ae1632db46a1e1aff788ab174838e3adb10d772b2c80c69d369fff0f47e5e368",
+      "signatureVerified": true
+    }
+  ],
+  "summary": {
+    "packages": 199,
+    "signedOpenWrtIndex": 184,
+    "sdkArtifact": 15,
+    "regularMatched": 1706,
+    "linksMatched": 186,
+    "replayedProjectOverlays": 11,
+    "serviceAccountFiles": 3,
+    "alternatives": 1,
+    "missing": 0,
+    "unclassified": 0
+  },
+  "packages": [
+    {
+      "name": "apk-mbedtls",
+      "version": "3.0.5-r3",
+      "installedIdentitySha256First160": "4ebd4c31669a323b269e8f75e6066f8ffdf2b94b",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "4ebd4c31669a323b269e8f75e6066f8ffdf2b94b11a2ae56b8c4e1356c40c272",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 5,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "base-files",
+      "version": "1718~981c978eff",
+      "installedIdentitySha256First160": "45195446083c0b6ae51cee87fc380328dfd99448",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "45195446083c0b6ae51cee87fc380328dfd994484611fc810543e4ee19bd7540",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 117,
+        "linksMatched": 6,
+        "changed": 4,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": [
+          {
+            "path": "etc/banner",
+            "classification": "replayed-project-overlay"
+          },
+          {
+            "path": "etc/group",
+            "classification": "service-account-initialization"
+          },
+          {
+            "path": "etc/passwd",
+            "classification": "service-account-initialization"
+          },
+          {
+            "path": "etc/shadow",
+            "classification": "service-account-initialization"
+          }
+        ]
+      }
+    },
+    {
+      "name": "busybox",
+      "version": "1.37.0-r8",
+      "installedIdentitySha256First160": "7efd9041a49b16defe35746ae8abd85219060382",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "7efd9041a49b16defe35746ae8abd85219060382a838068303d9a9739e6682af",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 13,
+        "linksMatched": 118,
+        "changed": 1,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": [
+          {
+            "path": "usr/bin/flock",
+            "classification": "util-linux-flock-alternative"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ca-bundle",
+      "version": "20260816-r2",
+      "installedIdentitySha256First160": "7ede8f7ba6148c519bcceeadbc4d320daa441f6d",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "7ede8f7ba6148c519bcceeadbc4d320daa441f6da94cd5bea44e27d743aaf5c1",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "cgi-io",
+      "version": "2026.07.21~31cb3c89-r1",
+      "installedIdentitySha256First160": "191b24c273481f86202b6fe00e7101c7727be7c2",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/packages/",
+        "metadataSha256": "191b24c273481f86202b6fe00e7101c7727be7c2526175d0180c3947c1cac372",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 4,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "chat",
+      "version": "2.5.2-r5",
+      "installedIdentitySha256First160": "5acf8622b97a77db7f288b756e68e60a44100642",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "5acf8622b97a77db7f288b756e68e60a4410064259a76430da3a3077c6d1eceb",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "collectd",
+      "version": "5.12.3-r1",
+      "installedIdentitySha256First160": "c08cd90f630e36c545da6553f7e7f7f0cb766efe",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "c08cd90f630e36c545da6553f7e7f7f0cb766efeb16c956f11c462bd87314e71",
+        "apkSha256": "6d366197c3be07dd92f84eab1e0f8b4f1b564185dffdd10248ef0b1ff9224b14"
+      },
+      "files": {
+        "regularMatched": 8,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "collectd-mod-cpu",
+      "version": "5.12.3-r1",
+      "installedIdentitySha256First160": "320548725194bcc4673a87732153b423779c1bd8",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "320548725194bcc4673a87732153b423779c1bd8de555a703260d2d4c46ec84b",
+        "apkSha256": "921bfec7ee718bf95cd2881880dee5ff83579a7f04e601374f1214d63c57edee"
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "collectd-mod-interface",
+      "version": "5.12.3-r1",
+      "installedIdentitySha256First160": "9951828580b8b359cac4571aae65fe0857e58614",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "9951828580b8b359cac4571aae65fe0857e58614d0454a33c06a9f8a24ad980a",
+        "apkSha256": "d80776ebce6aadf747ccb1169c823295999e4600b19300724bd0b3712bd91a71"
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "collectd-mod-iwinfo",
+      "version": "5.12.3-r1",
+      "installedIdentitySha256First160": "af2acc03a8ba7f7ac1143895833b5670ed9b3fdd",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "af2acc03a8ba7f7ac1143895833b5670ed9b3fdde39e3ee0d8a0c8477ceb62c3",
+        "apkSha256": "4834fd5e96d6d8a92ca40cc4fe8317a098ce5f452ee75be33aa966e0e525c7bb"
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "collectd-mod-load",
+      "version": "5.12.3-r1",
+      "installedIdentitySha256First160": "762bec682261654bec3dcda2279b6c1721f526a0",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "762bec682261654bec3dcda2279b6c1721f526a0bd7b11c7d546cb4a82addd1c",
+        "apkSha256": "2c5894cd15503be7f6cf9dfbe40697efec8b12eee0aeb2a4c560b526bf5b7c22"
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "collectd-mod-memory",
+      "version": "5.12.3-r1",
+      "installedIdentitySha256First160": "f5325bdd9f3f22c4c628dc529e39fdf96b40f69f",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "f5325bdd9f3f22c4c628dc529e39fdf96b40f69f6af7bef0dc3c29057aef4514",
+        "apkSha256": "b30469f9cce8096cc20cd84b553649d67a5cbb0845a11dc4eec16fc6f0215558"
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "collectd-mod-network",
+      "version": "5.12.3-r1",
+      "installedIdentitySha256First160": "7284ea96655dbc53efedcb05d485f056074c28dd",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "7284ea96655dbc53efedcb05d485f056074c28dd11558b1edfeb374e2eb166bc",
+        "apkSha256": "858aa2c11f5175316c5387d03c83bdb1546b3bf83da370a447a1c33de4829605"
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "collectd-mod-rrdtool",
+      "version": "5.12.3-r1",
+      "installedIdentitySha256First160": "a44449be5790c632436108de6ffdc78e16ac556c",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "a44449be5790c632436108de6ffdc78e16ac556c3844cffcbfe463c337e574a3",
+        "apkSha256": "3d456b36f5c6ee9f5f0ec0d37ae0183e4bc3543794f30a79b222ce7e9f4bccd6"
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "collectd-mod-uptime",
+      "version": "5.12.3-r1",
+      "installedIdentitySha256First160": "f6c59a74338fe7ece79772404440bfb3344d4344",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "f6c59a74338fe7ece79772404440bfb3344d434469fe819d7e303723c0f415d2",
+        "apkSha256": "da289c8d6200bfd083249d40b0d7b4dcb648df6c3354ad0099ec715a69bdaeab"
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "comgt",
+      "version": "0.32-r37",
+      "installedIdentitySha256First160": "b46a1c232776a97d8d935fae2dbccdf80d6c45fb",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "b46a1c232776a97d8d935fae2dbccdf80d6c45fbba4e5539d70e9c5753f0223a",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 14,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "comgt-ncm",
+      "version": "0.32-r37",
+      "installedIdentitySha256First160": "a262c68b98ab82fa5c0c5d30bd6185df45f8bdba",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "a262c68b98ab82fa5c0c5d30bd6185df45f8bdba16fb96954cc536702fd1b12a",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "coreutils",
+      "version": "9.9-r2",
+      "installedIdentitySha256First160": "c72e63442445d2a41db9cd96e5298d8cb8740444",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/packages/",
+        "metadataSha256": "c72e63442445d2a41db9cd96e5298d8cb8740444fbfd5b338bcb751b87e7e708",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 1,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "coreutils-timeout",
+      "version": "9.9-r2",
+      "installedIdentitySha256First160": "6e7326b77d0853d5958e700c71325116af77d87e",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/packages/",
+        "metadataSha256": "6e7326b77d0853d5958e700c71325116af77d87e1019dfd1f00701537916dff6",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "curl",
+      "version": "8.23.0-r1",
+      "installedIdentitySha256First160": "809022a36d680342dab3fe48afb287afaaaf36b9",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/packages/",
+        "metadataSha256": "809022a36d680342dab3fe48afb287afaaaf36b944c8b8a88cc60a6030a2a2ee",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "dnsmasq",
+      "version": "2.93-r5",
+      "installedIdentitySha256First160": "234d7ebdf0b57c753cc0e537415ef8d6de1e4f18",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "234d7ebdf0b57c753cc0e537415ef8d6de1e4f1885dcba9e65deccfa15fe3061",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 16,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "dropbear",
+      "version": "2025.89-r3",
+      "installedIdentitySha256First160": "82182d60b2ef3b44786e9a41e6ed744b3e99c018",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "82182d60b2ef3b44786e9a41e6ed744b3e99c0180193d97a36b96a63ca110819",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 10,
+        "linksMatched": 2,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "firewall4",
+      "version": "2025.03.17~b6e51575-r2",
+      "installedIdentitySha256First160": "5b1a78e7be66e0a2f63407f4db1130cca83e2263",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "5b1a78e7be66e0a2f63407f4db1130cca83e2263e689e0bb398346bb357397ab",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 25,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "flock",
+      "version": "2.41.5-r1",
+      "installedIdentitySha256First160": "742a559a2fdb9f87f77ef4b480a52997645cd030",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "742a559a2fdb9f87f77ef4b480a52997645cd030200bdef9b91f536d33c571bd",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "fstools",
+      "version": "2026.05.23~16718b6e-r1",
+      "installedIdentitySha256First160": "bfb5864f48637c33460261cc4e858395ec9ec7f0",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "bfb5864f48637c33460261cc4e858395ec9ec7f0056c0a41cdea656f72bb9ed8",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 4,
+        "linksMatched": 2,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "fwtool",
+      "version": "2025.10.03~04cd252e-r1",
+      "installedIdentitySha256First160": "42e872371d8975a1032011451534202c74583567",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "42e872371d8975a1032011451534202c74583567e82ebcc673fc0f3a88d5526f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "getrandom",
+      "version": "2025.10.30~6f78fa49-r1",
+      "installedIdentitySha256First160": "c9b4739e0ae04214104f3019f1cc1b2624a5fe45",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "c9b4739e0ae04214104f3019f1cc1b2624a5fe45ac9dd13f1662494a38b4e4d6",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "hostapd-common",
+      "version": "2025.08.26~ca266cc2-r9",
+      "installedIdentitySha256First160": "fd1841f9b0042a1eb3136af45b847cf614f34b2c",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "fd1841f9b0042a1eb3136af45b847cf614f34b2c1f6841b609b7d473a7f59adc",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 5,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "iw",
+      "version": "6.17-r1",
+      "installedIdentitySha256First160": "8f17834ee4c9b946d5c0a1f356d79dc2c6e6a8fb",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "8f17834ee4c9b946d5c0a1f356d79dc2c6e6a8fb1d4cf59391975e67497cb4ed",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "jansson4",
+      "version": "2.14.1-r1",
+      "installedIdentitySha256First160": "4e58fd391164eb12f8d87bcb8ab11ecc0857e51a",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "4e58fd391164eb12f8d87bcb8ab11ecc0857e51a8562b949df9aecd3c8c246b6",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "jshn",
+      "version": "2026.11.02~ff13b89e-r1",
+      "installedIdentitySha256First160": "9bdfb98894a32fe5001c467dd55a66e24815aae7",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "9bdfb98894a32fe5001c467dd55a66e24815aae7c1258e0c734e6227e11b343a",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "jsonfilter",
+      "version": "2026.03.16~b9034210-r1",
+      "installedIdentitySha256First160": "6a769fdb8dd11852cad985a52cf98df2c75187e1",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "6a769fdb8dd11852cad985a52cf98df2c75187e1e4c3156123540f947bd872dc",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kernel",
+      "version": "6.12.112~aa81475ddbdbcc69877f69037ae40cd8-r1",
+      "installedIdentitySha256First160": "999d99f849cd21bec0a384f769b5cd4f387497f7",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "999d99f849cd21bec0a384f769b5cd4f387497f7c6a2c1b0e93b614ee5a1220b",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-cfg80211",
+      "version": "6.12.112.6.18.55-r2",
+      "installedIdentitySha256First160": "25341d41c75e81a859ccc1f45b446a3117757ec0",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "25341d41c75e81a859ccc1f45b446a3117757ec07ee814170b320ec9af17e7a7",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-aead",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "1a662fe43a52fc5ac5be3de064f5664234670a3c",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "1a662fe43a52fc5ac5be3de064f5664234670a3ce8fcccffaa5498176785c78b",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-authenc",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "4e7f2c1e2574fcb0dfeb786a55f0b41a49b04620",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "4e7f2c1e2574fcb0dfeb786a55f0b41a49b04620a9f800890e8cbcb7f918d7ab",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 4,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-ccm",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "e1533a2a5a064acf0c0f827e810a1d9b3cfc2bce",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "e1533a2a5a064acf0c0f827e810a1d9b3cfc2bce1f40ff9839ef229ad69b2b89",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-cmac",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "5402ef5c0b97f4ba44fb496f26f022d3b3ccd54e",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "5402ef5c0b97f4ba44fb496f26f022d3b3ccd54e0d2306834e1b20fd0fbb89e2",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-crc32c",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "759552f7d95678fbb56b4fa9114f1c5513737ce1",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "759552f7d95678fbb56b4fa9114f1c5513737ce1c5d30f0d87414da924aa0e8c",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-ctr",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "bcab7b4a406f9c5fe5dc6e5fe7fc59da728f63c9",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "bcab7b4a406f9c5fe5dc6e5fe7fc59da728f63c91ac8e849cf916e65c871bf82",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-des",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "7a6b3ce01bd99394bdf2821eee14c98e7edfc5b5",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "7a6b3ce01bd99394bdf2821eee14c98e7edfc5b5e14ff5c45534041e3c043fb2",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 4,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-gcm",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "ab32c6242deeae55edc6c66e0e674b9dd9c846fa",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "ab32c6242deeae55edc6c66e0e674b9dd9c846fa27cfaa079201ffef12140720",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-geniv",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "2a575ae8c39a1121c4375b30e0a31efe5d64b148",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "2a575ae8c39a1121c4375b30e0a31efe5d64b1484b5574bee8d7e4f3f47f74c3",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-gf128",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "1274e4c5caf006f2dc49f9c5a618d4b5980f62c1",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "1274e4c5caf006f2dc49f9c5a618d4b5980f62c175c4f2f5be90cd99a97a5a5f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-ghash",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "34450f5993b99bb15eaeea51af5c5d99df3efb37",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "34450f5993b99bb15eaeea51af5c5d99df3efb373cc90648cdf92b1400325eb8",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-hash",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "50a4e4c40eb54ed24d30d45530fbc6f46e1b2f12",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "50a4e4c40eb54ed24d30d45530fbc6f46e1b2f12653948ea81fad3c0bb411511",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-hmac",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "e89dc0af159415399a5b2ae600dbf8ce0be7f50d",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "e89dc0af159415399a5b2ae600dbf8ce0be7f50dab2e4fac3189e3a60ba0347a",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-hw-eip93",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "3d8cd0fd9cfb4c67a39a1154319f00edb0605233",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "3d8cd0fd9cfb4c67a39a1154319f00edb0605233cc590a7fa1f00c977fb51dca",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-manager",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "c894adf03f91fe926606bc86f54209d22de8b71f",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "c894adf03f91fe926606bc86f54209d22de8b71f6b3bb3c3b82a689ab152a54c",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-md5",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "ed00c52ec1ef8c52f46ffe857eb308323bc234bf",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "ed00c52ec1ef8c52f46ffe857eb308323bc234bfe60db86169576442ef9a507b",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-null",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "42667ee33c1e54e5de5d268a86c1443049f9fbc7",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "42667ee33c1e54e5de5d268a86c1443049f9fbc725692ce7a16ef59e098f27a4",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-rng",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "4afd4e3bd15eda2d83e3f5c3c0715e5f3389c93b",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "4afd4e3bd15eda2d83e3f5c3c0715e5f3389c93bfecbd9c51dff719a6097c47c",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 5,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-seqiv",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "be3b4e0e122082390a6c3d0995c51331f2276fc6",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "be3b4e0e122082390a6c3d0995c51331f2276fc67c5f68e7c3cc58da3c8b717f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-sha1",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "fe59be663fac5a019dda85f387923357a1f1c599",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "fe59be663fac5a019dda85f387923357a1f1c599835f1713232afc4ee3ef37cf",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-sha256",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "b55f26af6bd5c292cf720c7eb6bdcb945c3b2df0",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "b55f26af6bd5c292cf720c7eb6bdcb945c3b2df04d316cd1e8a6490b04e74085",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-sha3",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "272798cbf0484127ce1c6510d5ecedc16f8e1a29",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "272798cbf0484127ce1c6510d5ecedc16f8e1a29774e3b8482dd99fa94a4200f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-crypto-sha512",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "d229604b73ec9df4e411dd53ef6acb4def637585",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "d229604b73ec9df4e411dd53ef6acb4def63758583cf58fdb238db078d3eee0a",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-gpio-button-hotplug",
+      "version": "6.12.112-r5",
+      "installedIdentitySha256First160": "ebecb020825a7185d27d630ede9a6de0c3f4d938",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "ebecb020825a7185d27d630ede9a6de0c3f4d938a1c59a167439f84d9e00440b",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-leds-gpio",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "87ee3cff765598bbe3b2a8b1d3fff24533deba08",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "87ee3cff765598bbe3b2a8b1d3fff24533deba0859b04c0775fc6e7206dea5b7",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-lib-crc32c",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "c65845dc3fa640174c97686b520a2e9aa8930bbf",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "c65845dc3fa640174c97686b520a2e9aa8930bbfca56594f2be65f0154d2cc65",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-mac80211",
+      "version": "6.12.112.6.18.55-r2",
+      "installedIdentitySha256First160": "4992de4be0745860d7f0b570d1e0feccb07b5fb7",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "4992de4be0745860d7f0b570d1e0feccb07b5fb7f1e7b0df3e175242e478d223",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-mii",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "a030c73da7462469563eb6f270851ae6ac22bc9e",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "a030c73da7462469563eb6f270851ae6ac22bc9eeceba73c715a6164e2c561ef",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-mt76-core",
+      "version": "6.12.112.2026.03.19~39c960c3-r3",
+      "installedIdentitySha256First160": "ca33357a5ee0bf3288b64dd92138da42648f5d91",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "ca33357a5ee0bf3288b64dd92138da42648f5d919a4469caf5e559a3c4ed42ed",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-mt7603",
+      "version": "6.12.112.2026.03.19~39c960c3-r3",
+      "installedIdentitySha256First160": "dac60f6f2d613dccea5aea85e3cea8ad216a6aac",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "dac60f6f2d613dccea5aea85e3cea8ad216a6aacae8cb7fc111695e3f0628458",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 5,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-mt76x02-common",
+      "version": "6.12.112.2026.03.19~39c960c3-r3",
+      "installedIdentitySha256First160": "2c6bbfc9080a7005178765e0118e59a7fd84bc54",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "2c6bbfc9080a7005178765e0118e59a7fd84bc54fd226772e44d550acbbfeeb4",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-mt76x2",
+      "version": "6.12.112.2026.03.19~39c960c3-r3",
+      "installedIdentitySha256First160": "1f81846d63d9647061a2d5fa588be8e42d5a147e",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "1f81846d63d9647061a2d5fa588be8e42d5a147eb89e60c3d5eb98f8c89ed7da",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-mt76x2-common",
+      "version": "6.12.112.2026.03.19~39c960c3-r3",
+      "installedIdentitySha256First160": "82304084efd32ab53804c0d4ad8c449a8dd6b80d",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "82304084efd32ab53804c0d4ad8c449a8dd6b80dcc93a73983571b09febd191d",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 4,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nf-conntrack",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "b9898028705e852d9490e9ea86f04fe4636e95ce",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "b9898028705e852d9490e9ea86f04fe4636e95ce4481df018272286efbc2fe9c",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 6,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nf-conntrack6",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "4b4f6b05f311cb22de778cd0cc348044f4b96fc5",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "4b4f6b05f311cb22de778cd0cc348044f4b96fc52dac6400ca2de40bd2636c6a",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 1,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nf-flow",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "9d8832d9d1c2a6dcebed99b63dc8c7a252e1035f",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "9d8832d9d1c2a6dcebed99b63dc8c7a252e1035f853e25225387909e0bc9308a",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nf-log",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "8d96d5fd5888a4f30d4485b7264f6e64a346b405",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "8d96d5fd5888a4f30d4485b7264f6e64a346b4053682abc2ba6bc8e20ac3d3e5",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nf-log6",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "d87dc0094036e0cdf25f24984573e077c2e4e51e",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "d87dc0094036e0cdf25f24984573e077c2e4e51e28de121b7b1c674b9926254c",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 1,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nf-nat",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "7436cd1e2fe4b5f9804db0131c3a70d2d5ab3c09",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "7436cd1e2fe4b5f9804db0131c3a70d2d5ab3c09ff71ed464d36c44ec7767bce",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nf-reject",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "5b330fd7a2d4c62fb13f3674294775e8e9fc7185",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "5b330fd7a2d4c62fb13f3674294775e8e9fc7185c0ccb0e7ac3d873082e2844d",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nf-reject6",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "84a4a30dd969425050e57d8f26d28de10b8596ba",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "84a4a30dd969425050e57d8f26d28de10b8596bae5a8afb984f8f8167b32297a",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nfnetlink",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "d4c33fb7ad457b5c0503d486c534d50e8cddc2df",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "d4c33fb7ad457b5c0503d486c534d50e8cddc2df717e353cc894f4295e9c1719",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nft-core",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "300a207b914066d544bd84ce3a407222dac3c9b2",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "300a207b914066d544bd84ce3a407222dac3c9b28cb02f007ec82535245fea7a",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 14,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nft-fib",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "670c35fd0ec43c5b4d20ba996aaa3fbf0264c604",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "670c35fd0ec43c5b4d20ba996aaa3fbf0264c60422adcf7d8c6b99837a3c524d",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 6,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nft-nat",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "2ae9da494ff2e87a787cfadc459f1c6fefaa8392",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "2ae9da494ff2e87a787cfadc459f1c6fefaa83922cc9768abf50729e1f99380f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 5,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nft-offload",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "ae09dc2700fdc4452c52d555e0daeeef28e164b3",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "ae09dc2700fdc4452c52d555e0daeeef28e164b3a5f5a4ba4425a63decad49be",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 4,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-nls-base",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "e19adc8e6d1759f64f973826a2315ce84eaef51b",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "e19adc8e6d1759f64f973826a2315ce84eaef51b5fd317cc5308cd53bbd7f6a9",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb-common",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "83d735ceb5100eefe126ec9ada6d7698a5dfbcee",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "83d735ceb5100eefe126ec9ada6d7698a5dfbcee756bda2c4df8a48314ac5746",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb-core",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "199eaadef89ce9a4929451ab0e39b536f58a0535",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "199eaadef89ce9a4929451ab0e39b536f58a0535b17695ac837080e354f09c6b",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb-net",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "0c7acb5e20bdb8ca87a3d59ff445f57e1ea6ca46",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "0c7acb5e20bdb8ca87a3d59ff445f57e1ea6ca4610ff98349a10656c97e2b29e",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb-net-cdc-ether",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "a4f7ac9f5dae4ab608ca5f87240ffa9195893f13",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "a4f7ac9f5dae4ab608ca5f87240ffa9195893f13d182209bc3b92a8a999ba1b7",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb-net-cdc-ncm",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "08f32b3ed7bf789f455e268556392352db86fed0",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "08f32b3ed7bf789f455e268556392352db86fed0c319f0f9229c30dc2426fa29",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb-net-huawei-cdc-ncm",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "7131b79adb68690b5572219aafde46d6b9da7346",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "7131b79adb68690b5572219aafde46d6b9da7346dcd39914de2bb4def9e92551",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb-net-qmi-wwan",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "d25e6d147a33cb5ea51183eaf14fe6e1a5f623d1",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "d25e6d147a33cb5ea51183eaf14fe6e1a5f623d105a1b4f2f1ca57244765f14c",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb-serial",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "1628554b9d8f7a037329d66c38c98cf7d925bb10",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "1628554b9d8f7a037329d66c38c98cf7d925bb1049f11f995bd4a79a13553ba9",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb-serial-option",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "51f73a41f869bb65a3e6c5fb4a7a853e0599798f",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "51f73a41f869bb65a3e6c5fb4a7a853e0599798f4208285b38cff59904f89653",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb-serial-wwan",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "a325c2e99c01652fd4fae2791935df9ef36c45e2",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "a325c2e99c01652fd4fae2791935df9ef36c45e2766c1e46f7a06e6430b4eaa6",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb-wdm",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "6e73f76b4bb40d01c704742d95686c336c29d94a",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "6e73f76b4bb40d01c704742d95686c336c29d94a825fc375978dfde9a7aebbab",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb-xhci-hcd",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "d50a9d49869b8be6b78d58a0a36c72114fd81a47",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "d50a9d49869b8be6b78d58a0a36c72114fd81a475e74578200430accbec5f12d",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb-xhci-mtk",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "c3ffa53c6c78e70e865e1b09d4d9e919230facdb",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "c3ffa53c6c78e70e865e1b09d4d9e919230facdbe5d35494564f841abb593aed",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "kmod-usb3",
+      "version": "6.12.112-r1",
+      "installedIdentitySha256First160": "6b76c5fbfbf832f4d22681e7abe6145be67a51d4",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+        "metadataSha256": "6b76c5fbfbf832f4d22681e7abe6145be67a51d46ac2296cc3dcc9827b0b6a8d",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 4,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libatomic1",
+      "version": "14.3.0-r5",
+      "installedIdentitySha256First160": "c04c164a68c7dbef1ce90004bef22b77535dd3e5",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "c04c164a68c7dbef1ce90004bef22b77535dd3e5d2afd10861e0a9e345789ca0",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libblobmsg-json20260213",
+      "version": "2026.11.02~ff13b89e-r1",
+      "installedIdentitySha256First160": "baa4b3756907cf7ff2606da0cb4d16b31159fb50",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "baa4b3756907cf7ff2606da0cb4d16b31159fb503628dd9d2a44a5b980868f4f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libc",
+      "version": "1.2.5-r5",
+      "installedIdentitySha256First160": "537a8b57146972066229b6a6e31d7c2a3b5b8e1d",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "537a8b57146972066229b6a6e31d7c2a3b5b8e1d8574efd5364e3bebfd7c6e5c",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 2,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libcap",
+      "version": "2.69-r1",
+      "installedIdentitySha256First160": "df22d7759d13061fa4c6307b8013c2544ca192cd",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "df22d7759d13061fa4c6307b8013c2544ca192cd07237c93a843d7031b0e46eb",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 2,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libcurl4",
+      "version": "8.23.0-r1",
+      "installedIdentitySha256First160": "6b0ca2955490f6a150c9286f34e32e864b1f0107",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/packages/",
+        "metadataSha256": "6b0ca2955490f6a150c9286f34e32e864b1f01079175f3b32957911854b0c9ef",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libgcc1",
+      "version": "14.3.0-r5",
+      "installedIdentitySha256First160": "86c55fb8f76ba9da30202e237a16f435f7a6037e",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "86c55fb8f76ba9da30202e237a16f435f7a6037ecd3c177b181f28d947419deb",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libiwinfo-data",
+      "version": "2026.12.16~fddb8642-r1",
+      "installedIdentitySha256First160": "a0d86970bdc8cee95e526d398a5e003c3df05ce7",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "a0d86970bdc8cee95e526d398a5e003c3df05ce7d86b8e8ffcec799342709191",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libiwinfo20230701",
+      "version": "2026.12.16~fddb8642-r1",
+      "installedIdentitySha256First160": "4c0f5a1157a7a8d53d403606749427d3aeacac35",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "4c0f5a1157a7a8d53d403606749427d3aeacac351cefb5152a61d684f52c8884",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libjson-c5",
+      "version": "0.18-r1",
+      "installedIdentitySha256First160": "1eca71730fc2e10515ab332fdd234893ce51c375",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "1eca71730fc2e10515ab332fdd234893ce51c375c86bcf07bbebb430bd137ff2",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libjson-script20260213",
+      "version": "2026.11.02~ff13b89e-r1",
+      "installedIdentitySha256First160": "bfe06d83c048a8f70c767e8a41ab3684963cb288",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "bfe06d83c048a8f70c767e8a41ab3684963cb288ca08833129870901a2333f21",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libltdl7",
+      "version": "2.5.4-r1",
+      "installedIdentitySha256First160": "0db7368d65773a9d4062e564217dec422563c0b3",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "0db7368d65773a9d4062e564217dec422563c0b38b340d330a5d7872ec0dce17",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "liblucihttp-ucode",
+      "version": "2023.03.15~9b5b683f-r1",
+      "installedIdentitySha256First160": "ed81a0bab680f44ce66df47f04aba24b0b6edf65",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "ed81a0bab680f44ce66df47f04aba24b0b6edf65460925cdf21892669a086836",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "liblucihttp0",
+      "version": "2023.03.15~9b5b683f-r1",
+      "installedIdentitySha256First160": "d70a1e15f6e84671883877d3bbad86217615c43b",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "d70a1e15f6e84671883877d3bbad86217615c43b330eed67e5b0bf7f41460e0e",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libmbedtls21",
+      "version": "3.6.8-r1",
+      "installedIdentitySha256First160": "65fc3570780c78d4d4dd53773c39fa2ecc5a1362",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "65fc3570780c78d4d4dd53773c39fa2ecc5a1362a9799e6cacfa7d4de852cf0e",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 4,
+        "linksMatched": 3,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libmnl0",
+      "version": "1.0.5-r1",
+      "installedIdentitySha256First160": "eedec9c245ce41cafa80dc80a1c1be1ce34b7b4b",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "eedec9c245ce41cafa80dc80a1c1be1ce34b7b4bd2193971236f90b688d6eae8",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libnftnl11",
+      "version": "1.3.1-r1",
+      "installedIdentitySha256First160": "8837072dc38ca94fd41600e3e01bc4e7211fcb46",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "8837072dc38ca94fd41600e3e01bc4e7211fcb4664ebb66808b1960cabff14a7",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libnghttp2-14",
+      "version": "1.70.0-r1",
+      "installedIdentitySha256First160": "dc9d200b8680b9e1703eab9f53441c646d677339",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/packages/",
+        "metadataSha256": "dc9d200b8680b9e1703eab9f53441c646d677339e8005f35a8c2af9b41ffce6f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libnl-tiny1",
+      "version": "2025.12.02~40493a65-r1",
+      "installedIdentitySha256First160": "5d3b13049a3a38e8b2aa03b95639378e49956b33",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "5d3b13049a3a38e8b2aa03b95639378e49956b33a0e4a21e12a10bdf1b848af3",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libopenssl3",
+      "version": "3.5.10-r1",
+      "installedIdentitySha256First160": "988f38f8d2dce45ff4a319e47b1c1f4d160c5173",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "988f38f8d2dce45ff4a319e47b1c1f4d160c51737a66f52d35f48216db8c280e",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libpcre2",
+      "version": "10.47-r1",
+      "installedIdentitySha256First160": "ad7cc1269775f71fa60ae5187e55b4cf388a0f20",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "ad7cc1269775f71fa60ae5187e55b4cf388a0f20950878d239482dbcdf2b489b",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 4,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libpthread",
+      "version": "1.2.5-r5",
+      "installedIdentitySha256First160": "352f34734afdf5acb01cb0afcd03571544f0ce2f",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "352f34734afdf5acb01cb0afcd03571544f0ce2f623ebd9482ed48c962f9b01b",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 1,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "librrd1",
+      "version": "1.0.50-r7",
+      "installedIdentitySha256First160": "3066c63cb555066af61d5c08cc269accfc713bca",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/packages/",
+        "metadataSha256": "3066c63cb555066af61d5c08cc269accfc713bcad7f62487c64aecf9e0dc93bb",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "librt",
+      "version": "1.2.5-r5",
+      "installedIdentitySha256First160": "689b6125f645ae0f48c6ee8d8b76c843389b94fd",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "689b6125f645ae0f48c6ee8d8b76c843389b94fd3b35b4119b182a510cf7f25b",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 1,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libubox20260213",
+      "version": "2026.11.02~ff13b89e-r1",
+      "installedIdentitySha256First160": "8fa7c6d134cd789a01bb10fbd495d1917f2cece4",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "8fa7c6d134cd789a01bb10fbd495d1917f2cece49827728d384bf770bbb33513",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libubus20251202",
+      "version": "2026.06.28~24864e78-r2",
+      "installedIdentitySha256First160": "24a92a61059b6905791ef3b1bb0b8d13d126d497",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "24a92a61059b6905791ef3b1bb0b8d13d126d4970aec0a2c22422684c68aa84f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libuci20250120",
+      "version": "2025.12.02~66127cd7-r1",
+      "installedIdentitySha256First160": "526bc0037e520b6b0c2acce373440a568caf36f1",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "526bc0037e520b6b0c2acce373440a568caf36f17bcc23c4445e6ba0da1907a3",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libuclient20201210",
+      "version": "2026.06.07~daad21fa-r2",
+      "installedIdentitySha256First160": "9d923badf690449a2eb1f8f40910a5c5c63a9eeb",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "9d923badf690449a2eb1f8f40910a5c5c63a9eebff8bda7f478edc3ede66ebdb",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libucode20230711",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentitySha256First160": "e11ffa19c233969cedd33ff7f6a8ae72aa7af48e",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "e11ffa19c233969cedd33ff7f6a8ae72aa7af48e98136cfc422f673ffec95331",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libudebug",
+      "version": "2026.01.16~875e1a7a",
+      "installedIdentitySha256First160": "719449d0a3e43e264d9424add594c8705b0ff95d",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "719449d0a3e43e264d9424add594c8705b0ff95d282f0d84774f4c707aad0012",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libustream-mbedtls20201210",
+      "version": "2026.03.01~99f1c0db-r2",
+      "installedIdentitySha256First160": "3cb686d60ddbc04acc58f852756935d67c23c010",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "3cb686d60ddbc04acc58f852756935d67c23c010d0e872e06ad9aac31186c2eb",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libuv1",
+      "version": "1.48.0-r1",
+      "installedIdentitySha256First160": "53a1144daab3e6242457ba1d92bbb7fb7484d942",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/packages/",
+        "metadataSha256": "53a1144daab3e6242457ba1d92bbb7fb7484d942ac62607aee74b65a4f0066e2",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 2,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "libwebsockets-full",
+      "version": "4.4.1-r1",
+      "installedIdentitySha256First160": "7674b80578619f9d7cda21a6c3a8c9dd2ae8a637",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/packages/",
+        "metadataSha256": "7674b80578619f9d7cda21a6c3a8c9dd2ae8a637badcb41b0f2b518c64a6d927",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 4,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "logd",
+      "version": "2025.10.30~6f78fa49-r1",
+      "installedIdentitySha256First160": "8d5cee2b8dfee12c00e1614813ebe6bb69368de3",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "8d5cee2b8dfee12c00e1614813ebe6bb69368de3c0e7a1267d8eb1f35e3c1db4",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 7,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "9e32d3557279512d40940382f4ea0f36b1c5c419",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "9e32d3557279512d40940382f4ea0f36b1c5c4198a8c398223c68c4302d5295f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 1,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-app-3ginfo-lite",
+      "version": "1.0.76-r20250609",
+      "installedIdentitySha256First160": "11ba701232364fba047c8a0b72461849009fcee7",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "11ba701232364fba047c8a0b72461849009fcee7aa7fdbfd300f3c175b139faf",
+        "apkSha256": "e35f5daac2540316e64dbc6ca76e7e963be87153c4d24668dbe61a473023b47f"
+      },
+      "files": {
+        "regularMatched": 89,
+        "linksMatched": 0,
+        "changed": 2,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": [
+          {
+            "path": "usr/share/3ginfo-lite/3ginfo.sh",
+            "classification": "replayed-project-overlay"
+          },
+          {
+            "path": "www/luci-static/resources/view/modem/3gdetail.js",
+            "classification": "replayed-project-overlay"
+          }
+        ]
+      }
+    },
+    {
+      "name": "luci-app-argon-config",
+      "version": "3.2.2-r20261214",
+      "installedIdentitySha256First160": "9b2621f4e9c003d84f32e935cdd3931c160ef500",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "9b2621f4e9c003d84f32e935cdd3931c160ef500442ceaab2729a9f27d9b5074",
+        "apkSha256": "397e59a390ebe5a3de1d0f013c220558e6713b3f530f67d74041fee99f95fd61"
+      },
+      "files": {
+        "regularMatched": 1,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-app-atcommands",
+      "version": "1.0.9-r20241111",
+      "installedIdentitySha256First160": "a994d07db4af29f443c536b982db64116ec36b3c",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "a994d07db4af29f443c536b982db64116ec36b3c74243b21c15955e0e919fe92",
+        "apkSha256": "c0c1fbb11e1e0bfc7588ccd5ce3cebcc7b2b83f4790e06d4c9ba39cf6b1aad90"
+      },
+      "files": {
+        "regularMatched": 12,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-app-firewall",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "0a20d340700d701c596b37ac08e68b6a706c4f40",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "0a20d340700d701c596b37ac08e68b6a706c4f40528d20b22c3734e8bce75268",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 11,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-app-modemband",
+      "version": "1.0.31-r20260215",
+      "installedIdentitySha256First160": "3b56cc800bffb76aeeae305f9dff274eb715b464",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "3b56cc800bffb76aeeae305f9dff274eb715b4643458134d806726ae1720ec20",
+        "apkSha256": "326a1c8a93981ddea1f077e8e0ce4cc07295ddde6f0407370d836e17d3afe6a5"
+      },
+      "files": {
+        "regularMatched": 19,
+        "linksMatched": 0,
+        "changed": 1,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": [
+          {
+            "path": "usr/share/luci/menu.d/luci-app-modemband.json",
+            "classification": "replayed-project-overlay"
+          }
+        ]
+      }
+    },
+    {
+      "name": "luci-app-package-manager",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "9b47cf2de8a9aa82ddb45472c9f16aa9bbe59a34",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "9b47cf2de8a9aa82ddb45472c9f16aa9bbe59a345f4c319d054ab82639654390",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 5,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-app-statistics",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "6ee3c504a6ae2d69cdcb47a2154a1f52b26b0b40",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "6ee3c504a6ae2d69cdcb47a2154a1f52b26b0b40939b8cd28256c8aaa84cef2c",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 129,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-app-ttyd",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "af0f0dbfa9cd1cc42ed58ab8f91007ee32cb9d50",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "af0f0dbfa9cd1cc42ed58ab8f91007ee32cb9d5053d939dc7e1b5243127b2088",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 5,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-base",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "9febef66d3b2aa0dc018686323a43d750b749b74",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "9febef66d3b2aa0dc018686323a43d750b749b741c96fa242854a1fc82cda514",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 79,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-lib-uqr",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "ea27027a524755a67d1750199e34425d29a4c0a3",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "ea27027a524755a67d1750199e34425d29a4c0a324d77b347c24fa1dd46a41b1",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-light",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "e23471a94a4f84025426af9a775ae8bd00737b3f",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "e23471a94a4f84025426af9a775ae8bd00737b3f9ba0865ba7911383065ebf67",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 1,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-mod-admin-full",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "bf0369a1879edafe2b38a1aa80bc7b163220ff6e",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "bf0369a1879edafe2b38a1aa80bc7b163220ff6e49751dc3699b9babb2e0445c",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 1,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-mod-dashboard",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "7bc57ff48fe80401778799017c42b2ef19d731b1",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "7bc57ff48fe80401778799017c42b2ef19d731b1d5e551499f3f077e232722a5",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 27,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-mod-network",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "3e84e417bd3c098656ac40dd1678892a28807d67",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "3e84e417bd3c098656ac40dd1678892a28807d67d0fa0d0b9158e203bfe014d2",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 18,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-mod-status",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "087deab92ba402f07412a6b8f280f62f00b58967",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "087deab92ba402f07412a6b8f280f62f00b5896795af00ade6ac0dd490f81039",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 34,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-mod-system",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "4af873f70cefdca3dd806fee9adb6c15e807448f",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "4af873f70cefdca3dd806fee9adb6c15e807448f28181b65b1a1dbd55c019c58",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 23,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-proto-ipv6",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "46268902d04f3f8792a308aba13ee9e61d22dbd5",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "46268902d04f3f8792a308aba13ee9e61d22dbd58cb956b666301a49a41a6b9d",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 9,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-proto-ncm",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "0b06c22de5083b6c06d0b129b49c8101808ec1df",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "0b06c22de5083b6c06d0b129b49c8101808ec1df7cf9fe27e9416c12f2a9a964",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-proto-ppp",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "06ec5b5436ee094b4bd2bc57b489dc70b46ebe4d",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "06ec5b5436ee094b4bd2bc57b489dc70b46ebe4d2a07ac689b8a2419c7f0c8f0",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 6,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "luci-theme-argon",
+      "version": "3.2.2-r20261214",
+      "installedIdentitySha256First160": "8524d5bb7aeabee752e7cdbae887a1a9addb1853",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "8524d5bb7aeabee752e7cdbae887a1a9addb18536781859de249799bd577da14",
+        "apkSha256": "cd626a32948c4bec588004cf3adb547247bca2f2d5b26e8350ac78139f3121e4"
+      },
+      "files": {
+        "regularMatched": 99,
+        "linksMatched": 0,
+        "changed": 7,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": [
+          {
+            "path": "usr/share/ucode/luci/template/themes/argon/head_meta.ut",
+            "classification": "replayed-project-overlay"
+          },
+          {
+            "path": "usr/share/ucode/luci/template/themes/argon/header.ut",
+            "classification": "replayed-project-overlay"
+          },
+          {
+            "path": "usr/share/ucode/luci/template/themes/argon/sysauth.ut",
+            "classification": "replayed-project-overlay"
+          },
+          {
+            "path": "www/luci-static/argon/css/admin.css",
+            "classification": "replayed-project-overlay"
+          },
+          {
+            "path": "www/luci-static/argon/css/base.css",
+            "classification": "replayed-project-overlay"
+          },
+          {
+            "path": "www/luci-static/argon/img/argon.svg",
+            "classification": "replayed-project-overlay"
+          },
+          {
+            "path": "www/luci-static/resources/argon/branding.js",
+            "classification": "replayed-project-overlay"
+          }
+        ]
+      }
+    },
+    {
+      "name": "luci-theme-bootstrap",
+      "version": "26.345.78775~a82301f",
+      "installedIdentitySha256First160": "85b9b5d08f9ec429230435b574805cac72a1f99c",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "85b9b5d08f9ec429230435b574805cac72a1f99cb8a63f04c6d99daa5f3841a0",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 11,
+        "linksMatched": 4,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "mtd",
+      "version": "27",
+      "installedIdentitySha256First160": "1a747495a35517bfe03218ed4c63e9a09fe8ee6d",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "1a747495a35517bfe03218ed4c63e9a09fe8ee6d7a54d31dfd5577458facbdab",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "netifd",
+      "version": "2026.02.26~cbb83a18-r2",
+      "installedIdentitySha256First160": "0d00426ddfce7423bc3508f657ce5d7c08e6796d",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "0d00426ddfce7423bc3508f657ce5d7c08e6796d1a9aba13a43d2500713a7bf6",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 22,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "nftables-json",
+      "version": "1.1.6-r2",
+      "installedIdentitySha256First160": "199e1553314b3dcc93bb45fbd785b06d9a8c0219",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "199e1553314b3dcc93bb45fbd785b06d9a8c0219ef60c7e5f8d0bfa6e954683d",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 2,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "odhcp6c",
+      "version": "2026.06.27~10a52220-r3",
+      "installedIdentitySha256First160": "09dd45642fc54bdd68484d9da644b1997eb8be6b",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "09dd45642fc54bdd68484d9da644b1997eb8be6b1685a07c4cbc5f5b84e28678",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 8,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "odhcpd-ipv6only",
+      "version": "2026.12.14~f2d9ebda-r1",
+      "installedIdentitySha256First160": "c9a33f32898fd8bfab93af200b50ab392e6d6f43",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "c9a33f32898fd8bfab93af200b50ab392e6d6f4397dad7d17268a5051f6fdab5",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 5,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "openwrt-keyring",
+      "version": "2025.12.10~f0670054-r1",
+      "installedIdentitySha256First160": "c9001a33deed48413ac95451173db89e22eed25b",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "c9001a33deed48413ac95451173db89e22eed25b72f0ff84bc9bc77dcdd67351",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "procd",
+      "version": "2026.03.13~58eb263d-r2",
+      "installedIdentitySha256First160": "91de36d53ce711ce8b704d90a633cb245e2a3da1",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "91de36d53ce711ce8b704d90a633cb245e2a3da1d4bc8fc75498d14344771eb2",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 13,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "procd-seccomp",
+      "version": "2026.03.13~58eb263d-r2",
+      "installedIdentitySha256First160": "cb7af55db818151bb96882da61a0a13bf9095119",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "cb7af55db818151bb96882da61a0a13bf9095119f99b893c34179071dd15c05f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 4,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "procd-ujail",
+      "version": "2026.03.13~58eb263d-r2",
+      "installedIdentitySha256First160": "7bad3f7a9c5aeffd6c0ae0d621fa113390df8a14",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "7bad3f7a9c5aeffd6c0ae0d621fa113390df8a14023acf2e5a29b78697c1e37f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "px5g-mbedtls",
+      "version": "13",
+      "installedIdentitySha256First160": "f250913afe3c72b8e8d6e8f62ba42387e595de31",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "f250913afe3c72b8e8d6e8f62ba42387e595de3113edacfc04c6f0aba0acd094",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "rpcd",
+      "version": "2026.10.04~d99f703e-r1",
+      "installedIdentitySha256First160": "56e11120e991ef131787c8d16feb3574ce99d1f4",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "56e11120e991ef131787c8d16feb3574ce99d1f48b61710e3c849b8e2cdddfdc",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 8,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "rpcd-mod-file",
+      "version": "2026.10.04~d99f703e-r1",
+      "installedIdentitySha256First160": "dcd8ec6748b0ddb74bd217a8ae5d23061ed285dd",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "dcd8ec6748b0ddb74bd217a8ae5d23061ed285ddab0bf3b5f4cb281b9d32f12f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "rpcd-mod-iwinfo",
+      "version": "2026.10.04~d99f703e-r1",
+      "installedIdentitySha256First160": "213a997d8d99c97f085b719c8ae8a95f172baa78",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "213a997d8d99c97f085b719c8ae8a95f172baa78d59603c6550ef994943f2792",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "rpcd-mod-luci",
+      "version": "20240305-r1",
+      "installedIdentitySha256First160": "62b6a3f793a769f5f150d35705e909fdc8d6e5e1",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "62b6a3f793a769f5f150d35705e909fdc8d6e5e114971a17503f6bbd2ee4ed6c",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "rpcd-mod-rrdns",
+      "version": "20170710",
+      "installedIdentitySha256First160": "ab7471c7be9dec574e36fe3e18e7c2df4758d59a",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "ab7471c7be9dec574e36fe3e18e7c2df4758d59a12de58995c9ee747ed7f556a",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "rpcd-mod-ucode",
+      "version": "2026.10.04~d99f703e-r1",
+      "installedIdentitySha256First160": "b394499baec24712376f34aa85ff909ecc34b571",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "b394499baec24712376f34aa85ff909ecc34b57157a6f3d465cbb63905256b30",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "rrdtool1",
+      "version": "1.0.50-r7",
+      "installedIdentitySha256First160": "0ed8765bb19fe40107ec09605f1cb747ef6b497f",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/packages/",
+        "metadataSha256": "0ed8765bb19fe40107ec09605f1cb747ef6b497fe88660fd3f87eef3d35369a9",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "sms-tool",
+      "version": "2025.08.23~491ffdb0-r1",
+      "installedIdentitySha256First160": "3e97dcdcda5d77aa483bb8d6055df262cc6b7796",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/packages/",
+        "metadataSha256": "3e97dcdcda5d77aa483bb8d6055df262cc6b77962c636141b9418bb34051ede2",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "techdisk-lte-band-manager",
+      "version": "1.0.0-r1",
+      "installedIdentitySha256First160": "813a1db7c20dde476e87833c5351cf22414f1d27",
+      "source": {
+        "kind": "sdk-build-artifact",
+        "metadataSha256": "813a1db7c20dde476e87833c5351cf22414f1d2771e72d3b9e74fe9ec85bfbd6",
+        "apkSha256": "5c8bc118bb12c0b11c4efc7798ac6d2d915751ef4ec893d77a0061d874405931"
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ttyd",
+      "version": "1.7.7-r1",
+      "installedIdentitySha256First160": "1bbd7012f5729bd922e580dd52f43b8f869e8507",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/packages/",
+        "metadataSha256": "1bbd7012f5729bd922e580dd52f43b8f869e8507c61376dd84d819e552067164",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 6,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ubi-utils",
+      "version": "2.3.0-r1",
+      "installedIdentitySha256First160": "bd517a9f5901c88c42bc73f7b92398deea9c2f53",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "bd517a9f5901c88c42bc73f7b92398deea9c2f530d27b9a6f563e20e2e6403f0",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 18,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ubox",
+      "version": "2025.10.30~6f78fa49-r1",
+      "installedIdentitySha256First160": "9a0e36276cd348f3b7291c77c5286b17bf8bb999",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "9a0e36276cd348f3b7291c77c5286b17bf8bb999aea65ea0040fbab94194c7fc",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 8,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ubus",
+      "version": "2026.06.28~24864e78-r2",
+      "installedIdentitySha256First160": "d350b41561bdfc0e9741e4ca3bbcc2a483a916ca",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "d350b41561bdfc0e9741e4ca3bbcc2a483a916ca6046dbade23551cfb54abc00",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ubusd",
+      "version": "2026.06.28~24864e78-r2",
+      "installedIdentitySha256First160": "6f813b72e70a1c30770cf15258b00e2b3cfac1fb",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "6f813b72e70a1c30770cf15258b00e2b3cfac1fbd15a98cb9d5817943f42c5ea",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "uci",
+      "version": "2025.12.02~66127cd7-r1",
+      "installedIdentitySha256First160": "962ca9d71d91d5b0c0c880bda941fc0e818b46cb",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "962ca9d71d91d5b0c0c880bda941fc0e818b46cbcb1b262fe2f674098e7499af",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "uclient-fetch",
+      "version": "2026.06.07~daad21fa-r2",
+      "installedIdentitySha256First160": "b15c2f0df0ae5dd8ea38a9b7fa74a6c02e0b5387",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "b15c2f0df0ae5dd8ea38a9b7fa74a6c02e0b5387c948fa22870431ee16bf2c95",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ucode",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentitySha256First160": "e5a14524860e4e4dff611c9f814fc0969d24bec9",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "e5a14524860e4e4dff611c9f814fc0969d24bec97573a4a71689aece0ba1a327",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 2,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ucode-mod-digest",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentitySha256First160": "c85f3f71cd0be8ee4d3e4ab445ca68d76b5e70c4",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "c85f3f71cd0be8ee4d3e4ab445ca68d76b5e70c4041134a721a1a94969c5c600",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ucode-mod-fs",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentitySha256First160": "67f5c6eae1e599d9b49de53fc09e853d6265e88d",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "67f5c6eae1e599d9b49de53fc09e853d6265e88d839a086f270f6552eaea9cf6",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ucode-mod-html",
+      "version": "1",
+      "installedIdentitySha256First160": "32a9e01fb8291af45953ae31063ebb1e24339a04",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/luci/",
+        "metadataSha256": "32a9e01fb8291af45953ae31063ebb1e24339a0454b33b3c849a280676069c76",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ucode-mod-log",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentitySha256First160": "57efd83c47cecb4331dd1fdd0b79d01f7ba5829f",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "57efd83c47cecb4331dd1fdd0b79d01f7ba5829f75308b585b3c70d809a4f9f3",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ucode-mod-math",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentitySha256First160": "b6e347e7cb17b3c89769f2962a02c5153f6c6c27",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "b6e347e7cb17b3c89769f2962a02c5153f6c6c2709c37906564c120e28ebdd0a",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ucode-mod-nl80211",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentitySha256First160": "a39bb719e58ceb738edcdf6c2db0bfb2e48caac4",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "a39bb719e58ceb738edcdf6c2db0bfb2e48caac411bb507564642a92f43600c9",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ucode-mod-rtnl",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentitySha256First160": "9d7b48e0cd05998c3bea3a9d5d723d67389981fd",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "9d7b48e0cd05998c3bea3a9d5d723d67389981fdf7bb3e1cd1304756d48f0fcc",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ucode-mod-ubus",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentitySha256First160": "448cbf9b1cdffca7cf3715e9137724c02775397d",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "448cbf9b1cdffca7cf3715e9137724c02775397d879a81b2ec88614c36932053",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ucode-mod-uci",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentitySha256First160": "8eedabbd0921af10e436478bbfe18c3ede706773",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "8eedabbd0921af10e436478bbfe18c3ede706773de36a54b5ec4d9035c653585",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "ucode-mod-uloop",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentitySha256First160": "e38daf40c4031affd65e2d0e5da9c89ae6e21095",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "e38daf40c4031affd65e2d0e5da9c89ae6e2109575e93b9a69930af662f8a155",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "uhttpd",
+      "version": "2026.11.05~93b05e0b-r3",
+      "installedIdentitySha256First160": "2b60ef3a1d04bddfa34429a730ab49e3cca88b0e",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "2b60ef3a1d04bddfa34429a730ab49e3cca88b0efcc8c257fac5c492ea4e255f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 7,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "uhttpd-mod-ubus",
+      "version": "2026.11.05~93b05e0b-r3",
+      "installedIdentitySha256First160": "bb583e30b02494457f18362465267823ddced82b",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "bb583e30b02494457f18362465267823ddced82b8ec99660b91f6f2fd6d99494",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "uqmi",
+      "version": "2025.07.30~7914da43-r2",
+      "installedIdentitySha256First160": "cbd537e2dd71095383bc29593a26febeae208e0f",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "targets/ramips/mt7621/packages/",
+        "metadataSha256": "cbd537e2dd71095383bc29593a26febeae208e0faaef7f4245cb534f6c865124",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "urandom-seed",
+      "version": "3",
+      "installedIdentitySha256First160": "c5166db1214c13843f507b3eee56a6c2bf81959b",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "c5166db1214c13843f507b3eee56a6c2bf81959b1b7ca54dc839ce3bafdcc15b",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 4,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "urngd",
+      "version": "2025.10.03~f17e33d9-r1",
+      "installedIdentitySha256First160": "da40e238989a45d420a93ee54cab09abb15762da",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "da40e238989a45d420a93ee54cab09abb15762dad68124568ed747e914bef2ae",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "usign",
+      "version": "2025.10.03~c4c72b1b-r1",
+      "installedIdentitySha256First160": "b38ee208dc73925773978e76e987381f6574a8af",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "b38ee208dc73925773978e76e987381f6574a8af0986549682e3f071e192d60f",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 1,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "wget-ssl",
+      "version": "1.25.0-r3",
+      "installedIdentitySha256First160": "1413e0e9f01bf0b064895f73b1ee9a106cfb411c",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/packages/",
+        "metadataSha256": "1413e0e9f01bf0b064895f73b1ee9a106cfb411c97797e149e970bb97fae6d76",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 3,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "wifi-scripts",
+      "version": "1.0-r1",
+      "installedIdentitySha256First160": "b082c8b5bb7dca161932f9229549c4117f5bcdf8",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "b082c8b5bb7dca161932f9229549c4117f5bcdf865e4f53c07e39f674c82c1a8",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 32,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "wireless-regdb",
+      "version": "2026.09.03-r1",
+      "installedIdentitySha256First160": "4fd2954e0f6738424b7c3f339d1b32690ca9dcd3",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "4fd2954e0f6738424b7c3f339d1b32690ca9dcd388f4ec495b79e879e9f9c634",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "wpad-basic-mbedtls",
+      "version": "2025.08.26~ca266cc2-r9",
+      "installedIdentitySha256First160": "ff6b26897e28345668ad6417115c3747bcee88ab",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "ff6b26897e28345668ad6417115c3747bcee88ab2fb2d77d81fab575308b2fc4",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 5,
+        "linksMatched": 2,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "wwan",
+      "version": "2019.04.29-r6",
+      "installedIdentitySha256First160": "b177fb7e12c3dd9105ddb4beef414272f4748518",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "b177fb7e12c3dd9105ddb4beef414272f47485185a2539ee8aaae15cd26f71d2",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 356,
+        "linksMatched": 0,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    },
+    {
+      "name": "zlib",
+      "version": "1.3.2-r2",
+      "installedIdentitySha256First160": "4c6b8e4b09a108030a0c57dae2c672c5de9bd915",
+      "source": {
+        "kind": "openwrt-signed-index",
+        "index": "packages/mipsel_24kc/base/",
+        "metadataSha256": "4c6b8e4b09a108030a0c57dae2c672c5de9bd915f64db2c096f188bfaa244569",
+        "repoCommit": null
+      },
+      "files": {
+        "regularMatched": 2,
+        "linksMatched": 2,
+        "changed": 0,
+        "missing": 0,
+        "skipped": 0,
+        "exceptions": []
+      }
+    }
+  ]
+}

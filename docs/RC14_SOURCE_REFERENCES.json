@@ -32,7 +32,11 @@
     "version": "2026.07.21~31cb3c89-r1",
     "license": "GPL-2.0-or-later",
     "source": "https://github.com/openwrt/packages/blob/f36e3e98df4472c65e1e53c87a92894af0ac58ce/net/cgi-io/Makefile",
-    "evidence": "Recipe fields match; provenance pending"
+    "evidence": "Signed index and installed executable matched; recipe and file notices differ. See RC14_NOTICE_REVIEW.md",
+    "fileNotices": [
+      "ISC",
+      "MIT"
+    ]
   },
   {
     "name": "chat",

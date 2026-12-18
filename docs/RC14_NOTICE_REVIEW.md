@@ -6,7 +6,7 @@ The following source-header inspection covers those 18 archives. Cues are search
 
 | Archive | Packages | Declared license | Source header cues | Sample paths |
 | --- | --- | --- | --- | --- |
-| cgi-io-2026.07.21~31cb3c89.tar.zst | cgi-io | GPL-2.0-or-later | ISC-style permission | main.c |
+| cgi-io-2026.07.21~31cb3c89.tar.zst | cgi-io | GPL-2.0-or-later (recipe) | ISC and MIT file notices | main.c, multipart_parser.c, multipart_parser.h |
 | comgt.0.32.tgz | comgt, comgt-ncm | GPL-2.0-or-later (recipe declaration) | GPL text | comgt.0.32/comgt.c, comgt.0.32/comgt.h, comgt.0.32/gpl.txt |
 | firewall4-2025.03.17~b6e51575.tar.zst | firewall4 | ISC | No matching source-header cue | — |
 | fstools-2026.05.23~16718b6e.tar.zst | fstools | GPL-2.0 (target BOM reference) | GPL text, LGPL text, SPDX GPL-2.0-or-later | block.c, factoryreset.c, libblkid-tiny/blkidP.h |
@@ -27,9 +27,26 @@ The following source-header inspection covers those 18 archives. Cues are search
 
 ## Items requiring review
 
-- The cgi-io recipe declares GPL-2.0-or-later while the sampled main.c header contains ISC-style permission. Reconcile the recipe and file-level notices.
+- The cgi-io recipe and file notices differ. See the detailed review below.
 - The firewall4 and OpenWrt keyring archives had no matching standalone notice or source-header cue. Review the upstream licensing and key material separately.
 - Mixed GPL, LGPL, ISC and BSD-style cues can reflect different files or embedded components. Preserve applicable notices and examine patches and build outputs.
 - The MediaTek binary firmware has a separate [redistribution notice](../licenses/MediaTek-Ralink-firmware.txt).
 
-This review does not establish the provenance of the original RC14 binaries or authorize publication.
+The [binary provenance review](RC14_BINARY_PROVENANCE.md) covers installed package identities and file contents. This notice review does not authorize publication.
+
+## cgi-io license discrepancy
+
+The [OpenWrt recipe](https://github.com/openwrt/packages/blob/f36e3e98df4472c65e1e53c87a92894af0ac58ce/net/cgi-io/Makefile) declares `GPL-2.0-or-later`. The pinned [main.c](https://github.com/openwrt/cgi-io/blob/31cb3c89f02d918d7f17bf62a80c852fc38a1ca1/main.c) contains an ISC notice. The multipart parser source and header identify MIT. The upstream tree has no standalone license file. `util.c` and `util.h` lack explicit license headers. The [refactoring commit](https://github.com/openwrt/cgi-io/commit/6b0615b728ede4290c15526b3ed0151d9d78da91) moved utility functions out of `main.c`, but does not add a license notice.
+
+The recipe declaration and file notices are recorded separately. The [preserved notices](../licenses/cgi-io-notices.txt) retain the upstream attribution and include the standard MIT text. The archive SHA-256 matches the recipe and all 28 archive files match the pinned Git tree. The [binary review](RC14_BINARY_PROVENANCE.md) also matches the installed executable to the signed OpenWrt package metadata. The source-level discrepancy remains open for upstream clarification, especially for files without explicit notices.
+
+The refactor removed `parse_command`, `postdecode` and `canonicalize_path`
+from the earlier ISC-noticed main.c and introduced them in util.c. Later
+commits changed util.c without adding a separate license header. This history
+supports retaining the ISC notice for the moved code. It does not establish
+the licensing terms for every subsequent contribution.
+
+The pinned source performs path normalization before the download ACL check.
+The [upstream advisory](https://github.com/openwrt/openwrt/security/advisories/GHSA-jw5r-xhf5-2xcq)
+describes the earlier issue. The signed binary matches the installed file.
+Its exact source build and runtime behavior remain unverified.
