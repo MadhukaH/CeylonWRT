@@ -37,14 +37,16 @@ return view.extend({
       details.appendChild(E('dd', {}, row[1]));
     });
     return E('div', { 'class': 'techdisk-about' }, [
-      E('div', { 'class': 'td-heading' }, [
-        E('img', { 'src': '/luci-static/techdisk/ceylonwrt-icon.png', 'alt': '' }),
-        E('div', {}, [
-          E('h2', {}, 'CeylonWRT'),
-          E('p', {}, _('Home LTE Edition'))
-        ])
+      E('div', { 'class': 'cbi-section td-device-card' }, [
+        E('div', { 'class': 'td-heading' }, [
+          E('img', { 'src': '/luci-static/techdisk/ceylonwrt-icon.png', 'alt': '' }),
+          E('div', {}, [
+            E('h2', {}, 'CeylonWRT'),
+            E('p', {}, _('Home LTE Edition'))
+          ])
+        ]),
+        details
       ]),
-      E('div', { 'class': 'cbi-section' }, [details]),
       E('div', { 'class': 'cbi-section' }, [
         E('h3', {}, _('Project and acknowledgements')),
         E('p', {}, E('a', { 'href': 'https://github.com/MadhukaH/CeylonWRT' }, 'CeylonWRT repository')),

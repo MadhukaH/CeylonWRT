@@ -101,6 +101,61 @@
   --dashboard-plot-h: 150px;
 }
 .techdisk-about .td-heading img { background: transparent; border-radius: 0; }
+#view .techdisk-about {
+  width: 100%;
+  max-width: 58rem;
+  min-width: 0;
+}
+#view .techdisk-about .td-device-card {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 1.15rem;
+}
+#view .techdisk-about .td-heading {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color, rgba(128, 128, 128, .25));
+}
+#view .techdisk-about .td-heading img {
+  flex: 0 0 auto;
+  width: 3.25rem;
+  height: 3.25rem;
+  object-fit: contain;
+}
+#view .techdisk-about .td-heading h2,
+#view .techdisk-about .td-heading p {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+#view .techdisk-about .td-heading p { opacity: .75; }
+#view .techdisk-about .td-details {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) minmax(0, 3fr);
+  gap: 0 1rem;
+  margin: .5rem 0 0;
+  min-width: 0;
+}
+#view .techdisk-about .td-details dt,
+#view .techdisk-about .td-details dd {
+  min-width: 0;
+  margin: 0;
+  padding: .55rem 0;
+  overflow-wrap: anywhere;
+}
+#view .techdisk-about .td-details dt { font-weight: 600; }
+@media (max-width: 600px) {
+  #view .techdisk-about .td-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #view .techdisk-about .td-details dt { padding: .55rem 0 0; }
+  #view .techdisk-about .td-details dd { padding: .15rem 0 .55rem; }
+}
 :root[data-argon-mode="dark"] .techdisk-about .td-heading img {
   content: url("/luci-static/techdisk/ceylonwrt-icon-dark.svg");
 }

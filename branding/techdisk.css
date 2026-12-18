@@ -65,32 +65,3 @@
     min-height: 0;
   }
 }
-
-.techdisk-about { max-width: 58rem; }
-.techdisk-about .td-heading {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.techdisk-about .td-heading img {
-  width: 3.5rem;
-  height: 3.5rem;
-  object-fit: contain;
-  background: transparent;
-  border-radius: 0;
-}
-.techdisk-about .td-heading h2,
-.techdisk-about .td-heading p { margin: 0; }
-.techdisk-about .td-details {
-  display: grid;
-  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
-  gap: .65rem 1rem;
-  overflow-wrap: anywhere;
-}
-.techdisk-about .td-details dt { font-weight: 600; }
-.techdisk-about .td-details dd { margin: 0; }
-@media (max-width: 600px) {
-  .techdisk-about .td-details { grid-template-columns: 1fr; gap: .3rem; }
-  .techdisk-about .td-details dd { margin-block-end: .6rem; }
-}

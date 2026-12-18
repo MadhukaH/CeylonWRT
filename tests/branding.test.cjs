@@ -45,6 +45,15 @@ test('signed-in styling is staged with a transparent dark-mode mark', () => {
   assert.match(read('files/www/luci-static/techdisk/ceylonwrt-icon-dark.svg'), /<feColorMatrix/);
 });
 
+test('About details stay in a responsive signed-in card', () => {
+  const about = read('files/www/luci-static/resources/view/techdisk/about.js');
+  const css = read('branding/techdisk-admin.css');
+  assert.match(about, /cbi-section td-device-card/);
+  assert.match(css, /\.td-device-card\s*\{/);
+  assert.match(css, /\.td-details\s*\{[^}]*display:\s*grid/s);
+  assert.match(css, /overflow-wrap:\s*anywhere/);
+});
+
 
 test('interactive login has a compact ASCII CeylonWRT banner', () => {
   const banner = read('files/etc/banner').replaceAll(String.fromCharCode(13), '');
