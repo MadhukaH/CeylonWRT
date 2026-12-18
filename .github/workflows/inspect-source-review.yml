@@ -1,0 +1,41 @@
+name: Inspect RC14 source review metadata
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Successful RC14 source evidence run ID
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    env:
+      SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Extract review metadata from the verified run
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID" > /tmp/source-run.json
+          jq -e '.path == ".github/workflows/collect-source-evidence.yml" and .conclusion == "success"' /tmp/source-run.json >/dev/null
+          mkdir -p /tmp/source-artifact review-metadata
+          gh run download "$SOURCE_RUN_ID" --name rc14-source-review-candidate --dir /tmp/source-artifact
+          tar -xzf /tmp/source-artifact/source-review-candidate.tar.gz -C review-metadata \
+            sources/recipe-comparison.json sources/build-info.json sources/package-manifest.txt
+          mv review-metadata/sources/* review-metadata/
+          rmdir review-metadata/sources
+          node -e 'const r=require("./review-metadata/recipe-comparison.json"); console.log(r.reduce((a,x)=>(a[x.status]=(a[x.status]||0)+1,a),{}))'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: rc14-review-metadata
+          path: review-metadata/
+          retention-days: 7
+          if-no-files-found: error
