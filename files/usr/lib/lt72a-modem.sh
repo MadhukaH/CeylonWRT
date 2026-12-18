@@ -27,6 +27,13 @@ lt72a_detect_at_port() {
     pref="${1:-1.11}"
     usbdir="$(lt72a_find_usb_dir)" || return 1
     ncm_dev="$(uci -q get network.LTE.device 2>/dev/null || true)"
+    # network.LTE.device normally names the /dev/lt72a-ncm symlink that the tty hotplug
+    # script creates for interface :1.8, so resolve it before comparing it with the
+    # /dev/ttyUSBx candidates below.
+    ncm_real=""
+    if [ -n "$ncm_dev" ]; then
+        ncm_real="$(readlink -f "$ncm_dev" 2>/dev/null || true)"
+    fi
 
     if [ "$pref" = "1.13" ]; then
         order="1.13 1.11"
@@ -38,7 +45,7 @@ lt72a_detect_at_port() {
         for t in "$usbdir"/*:"$sfx"/ttyUSB*; do
             [ -e "$t" ] || continue
             dev="/dev/$(basename "$t")"
-            [ -c "$dev" ] && [ "$dev" != "$ncm_dev" ] && {
+            [ -c "$dev" ] && [ "$dev" != "$ncm_dev" ] && [ "$dev" != "$ncm_real" ] && {
                 echo "$dev"
                 return 0
             }
@@ -48,8 +55,12 @@ lt72a_detect_at_port() {
     # Fallback: any ttyUSB on this USB device other than the NCM control port
     for t in "$usbdir"/*/ttyUSB*; do
         [ -e "$t" ] || continue
+        # Interface :1.8 is the NCM control port driven by netifd; never send AT commands to it.
+        case "$t" in
+            *:1.8/*) continue ;;
+        esac
         dev="/dev/$(basename "$t")"
-        [ -c "$dev" ] && [ "$dev" != "$ncm_dev" ] && {
+        [ -c "$dev" ] && [ "$dev" != "$ncm_dev" ] && [ "$dev" != "$ncm_real" ] && {
             echo "$dev"
             return 0
         }
@@ -100,11 +111,13 @@ lt72a_at() {
     return 1
 }
 
-# Execute an AT command under non-blocking flock (returns immediately if busy)
+# Execute an AT command under non-blocking flock (returns immediately if busy; the
+# command itself is bounded to 8s, and the lock is released when it ends, so a stuck
+# modem cannot hang the caller)
 lt72a_at_trylock() {
     _port="$1"
     _cmd="$2"
     [ -c "$_port" ] || return 1
     mkdir -p /var/lock 2>/dev/null
-    flock -n "$LT72A_AT_LOCK" sms_tool -d "$_port" at "$_cmd" 2>/dev/null
+    flock -n "$LT72A_AT_LOCK" timeout 8 sms_tool -d "$_port" at "$_cmd" 2>/dev/null
 }

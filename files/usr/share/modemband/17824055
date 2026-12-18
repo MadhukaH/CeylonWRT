@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-# TechDisk WRT - TOZED LT72-A (Unisoc SL8563, USB 1782:4055) modemband handler
+# CeylonWRT - TOZED LT72-A (Unisoc SL8563, USB 1782:4055) modemband handler
 # Verified against AT+SPLBAND=0 (+SPLBAND: tdd49_64,tdd33_48,fdd17_32,fdd1_16,fdd65_80)
 # Features: dynamic AT port detection, flock serialization, exact bitwise decode,
 # safe default restoration (never all-zero), automatic UCI persistence on change.
@@ -148,15 +148,45 @@ setbands() {
     }
 
     mkdir -p /var/lock 2>/dev/null
-    if ! timeout 20 flock -x "$LT72A_AT_LOCK" sh -c '
-        sms_tool -d "$1" at "$2" >/dev/null 2>&1 &&
-        sms_tool -d "$1" at "AT+CFUN=0" >/dev/null 2>&1 &&
-        sleep 1 &&
-        sms_tool -d "$1" at "AT+CFUN=1" >/dev/null 2>&1
-    ' sh "$_port" "AT+SPLBAND=1,$_tdd49_64,$_tdd33_48,$_fdd17_32,$_fdd1_16,$_fdd65_80"; then
-        logger -t modemband "Band command or modem restart failed; verify modem state before retrying."
-        return 1
-    fi
+    # One locked sequence: store the band mask, then power-cycle the radio so it takes effect.
+    # Once the mask is stored the radio may be switched off, so AT+CFUN=1 is ALWAYS attempted
+    # afterwards (with retries); a failed restart must never leave the radio disabled.
+    # Exit status: 1 = band command failed (modem untouched), 2 = radio cycle failed.
+    _rc=0
+    timeout 45 flock -x "$LT72A_AT_LOCK" sh -c '
+        port="$1"
+        sms_tool -d "$port" at "$2" >/dev/null 2>&1 || exit 1
+        status=0
+        sms_tool -d "$port" at "AT+CFUN=0" >/dev/null 2>&1 || status=2
+        sleep 1
+        n=0
+        while [ "$n" -lt 3 ]; do
+            if sms_tool -d "$port" at "AT+CFUN=1" >/dev/null 2>&1; then
+                exit "$status"
+            fi
+            n=$((n + 1))
+            sleep 2
+        done
+        exit 2
+    ' sh "$_port" "AT+SPLBAND=1,$_tdd49_64,$_tdd33_48,$_fdd17_32,$_fdd1_16,$_fdd65_80" || _rc=$?
+    case "$_rc" in
+        0) ;;
+        1)
+            logger -t modemband "Band command failed; modem left unchanged."
+            return 1
+            ;;
+        2)
+            logger -t modemband "Band command sent but the AT+CFUN radio cycle failed; if the LTE link stays down, run AT+CFUN=1 or reboot."
+            return 1
+            ;;
+        *)
+            # Timed out or interrupted mid-sequence: the radio may be off, so make one bounded
+            # attempt to switch it back on (full functionality is the normal state, so this is safe).
+            logger -t modemband "Band command sequence aborted (status $_rc); verify modem state before retrying."
+            lt72a_at "$_port" "AT+CFUN=1" >/dev/null 2>&1 || true
+            return 1
+            ;;
+    esac
 
     sleep 2
     _applied="$(getbands 2>/dev/null || true)"
