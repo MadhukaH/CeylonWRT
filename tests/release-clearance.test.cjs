@@ -12,9 +12,10 @@ test('clearance requires an approved review of the exact build', () => {
   try {
     fs.mkdirSync(path.join(dir, 'docs'));
     fs.writeFileSync(path.join(dir, 'docs', 'review.md'), 'Reviewed source evidence.');
-    const record = { status: 'approved', reviewed_commit: commit, review_evidence: 'docs/review.md' };
+    const record = { status: 'approved', reviewed_commit: commit, review_evidence: 'docs/review.md', source_bundle_sha256: 'c'.repeat(64) };
     assert.doesNotThrow(() => validateClearance(record, commit, dir));
     assert.throws(() => validateClearance({ ...record, status: 'pending' }, commit, dir));
+    assert.throws(() => validateClearance({ ...record, source_bundle_sha256: '' }, commit, dir));
     assert.throws(() => validateClearance(record, 'b'.repeat(40), dir));
     assert.throws(() => validateClearance({ ...record, review_evidence: 'docs/../review.md' }, commit, dir));
     assert.throws(() => validateClearance({ ...record, review_evidence: 'docs/missing.md' }, commit, dir));

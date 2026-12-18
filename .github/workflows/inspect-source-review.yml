@@ -32,7 +32,7 @@ jobs:
             sources/recipe-comparison.json sources/build-info.json sources/package-manifest.txt
           mv review-metadata/sources/* review-metadata/
           rmdir review-metadata/sources
-          node -e 'const r=require("./review-metadata/recipe-comparison.json"); console.log(r.reduce((a,x)=>(a[x.status]=(a[x.status]||0)+1,a),{}))'
+          node -e 'const r=require("./review-metadata/recipe-comparison.json"); console.log(r.packages ? {packages:r.packages.length,downloadFailures:r.download_failures.length} : r.reduce((a,x)=>(a[x.status]=(a[x.status]||0)+1,a),{}))'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: rc14-review-metadata

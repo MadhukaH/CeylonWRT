@@ -1,5 +1,6 @@
 {
   "status": "pending",
   "reviewed_commit": "",
-  "review_evidence": ""
+  "review_evidence": "",
+  "source_bundle_sha256": ""
 }

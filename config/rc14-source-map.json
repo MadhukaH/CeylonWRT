@@ -1,0 +1,2204 @@
+[
+  {
+    "name": "apk-mbedtls",
+    "version": "3.0.5-r3",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "b2685cef6a33baf933b0936c586cbf04c3d60ca4",
+    "file": "package/system/apk/Makefile",
+    "archive": {
+      "filename": "apk-3.0.5.tar.zst",
+      "sha256": "bdb70571302d4baeafd4558522a49ce4c834c2acb51b954a19a3eea7f20b01b7"
+    }
+  },
+  {
+    "name": "base-files",
+    "version": "1718~981c978eff",
+    "kind": "target-toolchain",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/base-files/Makefile",
+    "archive": null
+  },
+  {
+    "name": "busybox",
+    "version": "1.37.0-r8",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "b8e9f5fbd877d0e61e34ea412323f3ebf367edfc",
+    "file": "package/utils/busybox/Makefile",
+    "archive": {
+      "filename": "busybox-1.37.0.tar.bz2",
+      "sha256": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4"
+    }
+  },
+  {
+    "name": "ca-bundle",
+    "version": "20260816-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "4a686570eb6495635279273f034caa2a0f37f36e",
+    "file": "package/system/ca-certificates/Makefile",
+    "archive": {
+      "filename": "ca-certificates_20260816.tar.xz",
+      "sha256": "d939bcdd0cb058712cf4175bac76997676eb8b68fe9473765e1b40fb3d5b186a"
+    }
+  },
+  {
+    "name": "cgi-io",
+    "version": "2026.07.21~31cb3c89-r1",
+    "kind": "recipe-fields-match",
+    "repo": "packages",
+    "revision": "f36e3e98df4472c65e1e53c87a92894af0ac58ce",
+    "file": "net/cgi-io/Makefile",
+    "archive": {
+      "filename": "cgi-io-2026.07.21~31cb3c89.tar.zst",
+      "sha256": "ecb2ce93b5f62d9fa35ca2b514faa5ef14e462d782bc1dd0de0e4b2ecabcec71"
+    }
+  },
+  {
+    "name": "chat",
+    "version": "2.5.2-r5",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "d4c036a9f364938232ea3f630f718d0e69301b8b",
+    "file": "package/network/services/ppp/Makefile",
+    "archive": {
+      "filename": "ppp-2.5.2.tar.zst",
+      "sha256": "381668ce1547afeaf599f08ae37935bfd3d5841747c62bca5a870c11e3e9bedb"
+    }
+  },
+  {
+    "name": "collectd",
+    "version": "5.12.3-r1",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "collectd-mod-cpu",
+    "version": "5.12.3-r1",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "collectd-mod-interface",
+    "version": "5.12.3-r1",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "collectd-mod-iwinfo",
+    "version": "5.12.3-r1",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "collectd-mod-load",
+    "version": "5.12.3-r1",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "collectd-mod-memory",
+    "version": "5.12.3-r1",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "collectd-mod-network",
+    "version": "5.12.3-r1",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "collectd-mod-rrdtool",
+    "version": "5.12.3-r1",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "collectd-mod-uptime",
+    "version": "5.12.3-r1",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "comgt",
+    "version": "0.32-r37",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "71118d6522ba935af8c1ec7312672af80853c08e",
+    "file": "package/network/utils/comgt/Makefile",
+    "archive": {
+      "filename": "comgt.0.32.tgz",
+      "sha256": "0cedb2a5aa608510da66a99aab74df3db363df495032e57e791a2ff55f1d7913"
+    }
+  },
+  {
+    "name": "comgt-ncm",
+    "version": "0.32-r37",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "71118d6522ba935af8c1ec7312672af80853c08e",
+    "file": "package/network/utils/comgt/Makefile",
+    "archive": {
+      "filename": "comgt.0.32.tgz",
+      "sha256": "0cedb2a5aa608510da66a99aab74df3db363df495032e57e791a2ff55f1d7913"
+    }
+  },
+  {
+    "name": "coreutils",
+    "version": "9.9-r2",
+    "kind": "recipe-fields-match",
+    "repo": "packages",
+    "revision": "9f3561e94de2ec0bd7d091fcb519f297c7cfe098",
+    "file": "utils/coreutils/Makefile",
+    "archive": {
+      "filename": "coreutils-9.9.tar.xz",
+      "sha256": "19bcb6ca867183c57d77155eae946c5eced88183143b45ca51ad7d26c628ca75"
+    }
+  },
+  {
+    "name": "coreutils-timeout",
+    "version": "9.9-r2",
+    "kind": "recipe-fields-match",
+    "repo": "packages",
+    "revision": "9f3561e94de2ec0bd7d091fcb519f297c7cfe098",
+    "file": "utils/coreutils/Makefile",
+    "archive": {
+      "filename": "coreutils-9.9.tar.xz",
+      "sha256": "19bcb6ca867183c57d77155eae946c5eced88183143b45ca51ad7d26c628ca75"
+    }
+  },
+  {
+    "name": "curl",
+    "version": "8.23.0-r1",
+    "kind": "recipe-fields-match",
+    "repo": "packages",
+    "revision": "b92440c55a8e979f4e3c92e123e5a82a29216f23",
+    "file": "net/curl/Makefile",
+    "archive": {
+      "filename": "curl-8.23.0.tar.xz",
+      "sha256": "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5"
+    }
+  },
+  {
+    "name": "dnsmasq",
+    "version": "2.93-r5",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "03fcbcadaf046fcf7ea3c9cc5d1efcfa7b9a4c35",
+    "file": "package/network/services/dnsmasq/Makefile",
+    "archive": {
+      "filename": "dnsmasq-2.93.tar.xz",
+      "sha256": "0c00d4e5c97c8306e5fb932b348b34269c9c29a0e7df0e8e82958b407092bc19"
+    }
+  },
+  {
+    "name": "dropbear",
+    "version": "2025.89-r3",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "6dead2869209f4ff9825f3169c129c5ef04f6273",
+    "file": "package/network/services/dropbear/Makefile",
+    "archive": {
+      "filename": "dropbear-2025.89.tar.bz2",
+      "sha256": "0d1f7ca711cfc336dc8a85e672cab9cfd8223a02fe2da0a4a7aeb58c9e113634"
+    }
+  },
+  {
+    "name": "firewall4",
+    "version": "2025.03.17~b6e51575-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "a93e087e7960f5d858d26e51995c5c8c1a9d7fb0",
+    "file": "package/network/config/firewall4/Makefile",
+    "archive": {
+      "filename": "firewall4-2025.03.17~b6e51575.tar.zst",
+      "sha256": "fb563b493411922a8fbddf6a5a6766cffa47f87621e056b8dcf38309091835eb"
+    }
+  },
+  {
+    "name": "flock",
+    "version": "2.41.5-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "9c0c586eedee6b789ca13680349452b02ac6474c",
+    "file": "package/utils/util-linux/Makefile",
+    "archive": {
+      "filename": "util-linux-2.41.5.tar.xz",
+      "sha256": "f586e35d320ff537aab3ffeca37e9ecd482ccbe013590db4429a414d8aa6a728"
+    }
+  },
+  {
+    "name": "fstools",
+    "version": "2026.05.23~16718b6e-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "526efddf7bbae26e63a882d78565a1ef9897fb3a",
+    "file": "package/system/fstools/Makefile",
+    "archive": {
+      "filename": "fstools-2026.05.23~16718b6e.tar.zst",
+      "sha256": "c266c906cc40b0422f1e74e0118f68bb123c04233dfbf4689847eba74abec4eb"
+    }
+  },
+  {
+    "name": "fwtool",
+    "version": "2025.10.03~04cd252e-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/system/fwtool/Makefile",
+    "archive": {
+      "filename": "fwtool-2025.10.03~04cd252e.tar.zst",
+      "sha256": "d0c72a6326aa5a5ee8360b0727075643aec63febc4849ab8f13aed315115d7ab"
+    }
+  },
+  {
+    "name": "getrandom",
+    "version": "2025.10.30~6f78fa49-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/system/ubox/Makefile",
+    "archive": {
+      "filename": "ubox-2025.10.30~6f78fa49.tar.zst",
+      "sha256": "41c28d9152cdf2998a4d867827655548f823de9de522a113a45ed1efef97d3ae"
+    }
+  },
+  {
+    "name": "hostapd-common",
+    "version": "2025.08.26~ca266cc2-r9",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f5f7a6ec6525a62c8e2f0cba3f358e3f899516f3",
+    "file": "package/network/services/hostapd/Makefile",
+    "archive": {
+      "filename": "hostapd-2025.08.26~ca266cc2.tar.zst",
+      "sha256": "59ac677093f524ff98588abd9f33805a336a6e929d6814222f0d784c854f2343"
+    }
+  },
+  {
+    "name": "iw",
+    "version": "6.17-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "eed0ab3e4767564f54104388408aa83546f8dac4",
+    "file": "package/network/utils/iw/Makefile",
+    "archive": {
+      "filename": "iw-6.17.tar.xz",
+      "sha256": "7d182e498289ab39b257da6780d562e415377107f50358ee5b55b8cfe40b1e33"
+    }
+  },
+  {
+    "name": "jansson4",
+    "version": "2.14.1-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/libs/jansson/Makefile",
+    "archive": {
+      "filename": "jansson-2.14.1.tar.gz",
+      "sha256": "979210eaffdffbcf54cfc34d047fccde13f21b529a381df26db871d886f729a4"
+    }
+  },
+  {
+    "name": "jshn",
+    "version": "2026.11.02~ff13b89e-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "6c57f7cd04028d370f9360de71f5d59412046194",
+    "file": "package/libs/libubox/Makefile",
+    "archive": {
+      "filename": "libubox-2026.11.02~ff13b89e.tar.zst",
+      "sha256": "85cd7eb507b6f48922aab16c1dd6b5ce62493dbb1c7369536b73a350c94e1a15"
+    }
+  },
+  {
+    "name": "jsonfilter",
+    "version": "2026.03.16~b9034210-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "827b8c892028509394036369f5dc2cc64a494757",
+    "file": "package/utils/jsonfilter/Makefile",
+    "archive": {
+      "filename": "jsonfilter-2026.03.16~b9034210.tar.zst",
+      "sha256": "e8616b3eee53c6dd3420a7d800337e13a61e1333dfbd8551b50ab15bafd94a0e"
+    }
+  },
+  {
+    "name": "kernel",
+    "version": "6.12.112~aa81475ddbdbcc69877f69037ae40cd8-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "target/linux/generic/kernel-6.12",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-cfg80211",
+    "version": "6.12.112.6.18.55-r2",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/mac80211/Makefile",
+    "archive": {
+      "filename": "backports-6.18.55.tar.zst",
+      "sha256": "ca3666d1b89a0399747fb9b9fd7b0a4d0a1568548198d800acaf7ca0e8659979"
+    }
+  },
+  {
+    "name": "kmod-crypto-aead",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-authenc",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-ccm",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-cmac",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-crc32c",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-ctr",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-des",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-gcm",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-geniv",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-gf128",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-ghash",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-hash",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-hmac",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-hw-eip93",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-manager",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-md5",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-null",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-rng",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-seqiv",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-sha1",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-sha256",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-sha3",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-crypto-sha512",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/crypto.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-gpio-button-hotplug",
+    "version": "6.12.112-r5",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/gpio-button-hotplug/Makefile",
+    "archive": null
+  },
+  {
+    "name": "kmod-leds-gpio",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/leds.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-lib-crc32c",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/lib.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-mac80211",
+    "version": "6.12.112.6.18.55-r2",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/mac80211/Makefile",
+    "archive": {
+      "filename": "backports-6.18.55.tar.zst",
+      "sha256": "ca3666d1b89a0399747fb9b9fd7b0a4d0a1568548198d800acaf7ca0e8659979"
+    }
+  },
+  {
+    "name": "kmod-mii",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netdevices.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-mt76-core",
+    "version": "6.12.112.2026.03.19~39c960c3-r3",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/mt76/Makefile",
+    "archive": {
+      "filename": "mt76-2026.03.19~39c960c3.tar.zst",
+      "sha256": "7a9f8ea21eee5324e6638ace627dd305b3650ae6ca86109317d9ee83702140eb"
+    }
+  },
+  {
+    "name": "kmod-mt7603",
+    "version": "6.12.112.2026.03.19~39c960c3-r3",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/mt76/Makefile",
+    "archive": {
+      "filename": "mt76-2026.03.19~39c960c3.tar.zst",
+      "sha256": "7a9f8ea21eee5324e6638ace627dd305b3650ae6ca86109317d9ee83702140eb"
+    }
+  },
+  {
+    "name": "kmod-mt76x02-common",
+    "version": "6.12.112.2026.03.19~39c960c3-r3",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/mt76/Makefile",
+    "archive": {
+      "filename": "mt76-2026.03.19~39c960c3.tar.zst",
+      "sha256": "7a9f8ea21eee5324e6638ace627dd305b3650ae6ca86109317d9ee83702140eb"
+    }
+  },
+  {
+    "name": "kmod-mt76x2",
+    "version": "6.12.112.2026.03.19~39c960c3-r3",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/mt76/Makefile",
+    "archive": {
+      "filename": "mt76-2026.03.19~39c960c3.tar.zst",
+      "sha256": "7a9f8ea21eee5324e6638ace627dd305b3650ae6ca86109317d9ee83702140eb"
+    }
+  },
+  {
+    "name": "kmod-mt76x2-common",
+    "version": "6.12.112.2026.03.19~39c960c3-r3",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/mt76/Makefile",
+    "archive": {
+      "filename": "mt76-2026.03.19~39c960c3.tar.zst",
+      "sha256": "7a9f8ea21eee5324e6638ace627dd305b3650ae6ca86109317d9ee83702140eb"
+    }
+  },
+  {
+    "name": "kmod-nf-conntrack",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netfilter.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-nf-conntrack6",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netfilter.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-nf-flow",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netfilter.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-nf-log",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netfilter.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-nf-log6",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netfilter.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-nf-nat",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netfilter.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-nf-reject",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netfilter.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-nf-reject6",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netfilter.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-nfnetlink",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netfilter.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-nft-core",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netfilter.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-nft-fib",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netfilter.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-nft-nat",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netfilter.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-nft-offload",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/netfilter.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-nls-base",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/nls.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb-common",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb-core",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb-net",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb-net-cdc-ether",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb-net-cdc-ncm",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb-net-huawei-cdc-ncm",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb-net-qmi-wwan",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb-serial",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb-serial-option",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb-serial-wwan",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb-wdm",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb-xhci-hcd",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb-xhci-mtk",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "kmod-usb3",
+    "version": "6.12.112-r1",
+    "kind": "target-kernel-reference",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/kernel/linux/modules/usb.mk",
+    "archive": {
+      "filename": "linux-6.12.112.tar.xz",
+      "sha256": "164dc9d1f6c93c61a15e1f071c48379b467f2b17c469cce7223471968208ed03"
+    }
+  },
+  {
+    "name": "libatomic1",
+    "version": "14.3.0-r5",
+    "kind": "target-toolchain",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/libs/toolchain/Makefile",
+    "archive": {
+      "filename": "gcc-14.3.0.tar.xz",
+      "sha256": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a"
+    }
+  },
+  {
+    "name": "libblobmsg-json20260213",
+    "version": "2026.11.02~ff13b89e-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "6c57f7cd04028d370f9360de71f5d59412046194",
+    "file": "package/libs/libubox/Makefile",
+    "archive": {
+      "filename": "libubox-2026.11.02~ff13b89e.tar.zst",
+      "sha256": "85cd7eb507b6f48922aab16c1dd6b5ce62493dbb1c7369536b73a350c94e1a15"
+    }
+  },
+  {
+    "name": "libc",
+    "version": "1.2.5-r5",
+    "kind": "target-toolchain",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/libs/toolchain/Makefile",
+    "archive": {
+      "filename": "musl-1.2.5.tar.gz",
+      "sha256": "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4"
+    }
+  },
+  {
+    "name": "libcap",
+    "version": "2.69-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "9f88e5c743fd8148474ccef399ca8abdc7843ace",
+    "file": "package/libs/libcap/Makefile",
+    "archive": {
+      "filename": "libcap-2.69.tar.xz",
+      "sha256": "f311f8f3dad84699d0566d1d6f7ec943a9298b28f714cae3c931dfd57492d7eb"
+    }
+  },
+  {
+    "name": "libcurl4",
+    "version": "8.23.0-r1",
+    "kind": "recipe-fields-match",
+    "repo": "packages",
+    "revision": "b92440c55a8e979f4e3c92e123e5a82a29216f23",
+    "file": "net/curl/Makefile",
+    "archive": {
+      "filename": "curl-8.23.0.tar.xz",
+      "sha256": "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5"
+    }
+  },
+  {
+    "name": "libgcc1",
+    "version": "14.3.0-r5",
+    "kind": "target-toolchain",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/libs/toolchain/Makefile",
+    "archive": {
+      "filename": "gcc-14.3.0.tar.xz",
+      "sha256": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a"
+    }
+  },
+  {
+    "name": "libiwinfo-data",
+    "version": "2026.12.16~fddb8642-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "b0bd55820215ecef8677cee9447219ea806ec4fc",
+    "file": "package/network/utils/iwinfo/Makefile",
+    "archive": {
+      "filename": "libiwinfo-2026.12.16~fddb8642.tar.zst",
+      "sha256": "9ceaf9c84fe8fe7baae2ec0e751f9d6bc94e0f3520faae80e2ade1da13bceae9"
+    }
+  },
+  {
+    "name": "libiwinfo20230701",
+    "version": "2026.12.16~fddb8642-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "b0bd55820215ecef8677cee9447219ea806ec4fc",
+    "file": "package/network/utils/iwinfo/Makefile",
+    "archive": {
+      "filename": "libiwinfo-2026.12.16~fddb8642.tar.zst",
+      "sha256": "9ceaf9c84fe8fe7baae2ec0e751f9d6bc94e0f3520faae80e2ade1da13bceae9"
+    }
+  },
+  {
+    "name": "libjson-c5",
+    "version": "0.18-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/libs/libjson-c/Makefile",
+    "archive": {
+      "filename": "json-c-0.18-nodoc.tar.gz",
+      "sha256": "602cdefc1d2aab8318fc0814b7ce7d59e72514d4276ca3eff92f35f86cf1c160"
+    }
+  },
+  {
+    "name": "libjson-script20260213",
+    "version": "2026.11.02~ff13b89e-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "6c57f7cd04028d370f9360de71f5d59412046194",
+    "file": "package/libs/libubox/Makefile",
+    "archive": {
+      "filename": "libubox-2026.11.02~ff13b89e.tar.zst",
+      "sha256": "85cd7eb507b6f48922aab16c1dd6b5ce62493dbb1c7369536b73a350c94e1a15"
+    }
+  },
+  {
+    "name": "libltdl7",
+    "version": "2.5.4-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/libs/libtool/Makefile",
+    "archive": {
+      "filename": "libtool-2.5.4.tar.xz",
+      "sha256": "f81f5860666b0bc7d84baddefa60d1cb9fa6fceb2398cc3baca6afaa60266675"
+    }
+  },
+  {
+    "name": "liblucihttp-ucode",
+    "version": "2023.03.15~9b5b683f-r1",
+    "kind": "recipe-fields-match",
+    "repo": "luci",
+    "revision": "d1269d63dae00a0d3611d740bcd1fc77a48f5876",
+    "file": "contrib/package/lucihttp/Makefile",
+    "archive": {
+      "filename": "lucihttp-2023.03.15~9b5b683f.tar.zst",
+      "sha256": "dc054c1ed2b90ae6a97080f999e8571770e9ed86aa0100bbc1bdab820c78f10b"
+    }
+  },
+  {
+    "name": "liblucihttp0",
+    "version": "2023.03.15~9b5b683f-r1",
+    "kind": "recipe-fields-match",
+    "repo": "luci",
+    "revision": "d1269d63dae00a0d3611d740bcd1fc77a48f5876",
+    "file": "contrib/package/lucihttp/Makefile",
+    "archive": {
+      "filename": "lucihttp-2023.03.15~9b5b683f.tar.zst",
+      "sha256": "dc054c1ed2b90ae6a97080f999e8571770e9ed86aa0100bbc1bdab820c78f10b"
+    }
+  },
+  {
+    "name": "libmbedtls21",
+    "version": "3.6.8-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "fed79f986e3ef1f4f481c6638affea70d1eb5500",
+    "file": "package/libs/mbedtls/Makefile",
+    "archive": {
+      "filename": "mbedtls-3.6.8.tar.bz2",
+      "sha256": "bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b"
+    }
+  },
+  {
+    "name": "libmnl0",
+    "version": "1.0.5-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/libs/libmnl/Makefile",
+    "archive": {
+      "filename": "libmnl-1.0.5.tar.bz2",
+      "sha256": "274b9b919ef3152bfb3da3a13c950dd60d6e2bcd54230ffeca298d03b40d0525"
+    }
+  },
+  {
+    "name": "libnftnl11",
+    "version": "1.3.1-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f26294f161a854492306c87348a6e4a128f03e0d",
+    "file": "package/libs/libnftnl/Makefile",
+    "archive": {
+      "filename": "libnftnl-1.3.1.tar.xz",
+      "sha256": "607da28dba66fbdeccf8ef1395dded9077e8d19f2995f9a4d45a9c2f0bcffba8"
+    }
+  },
+  {
+    "name": "libnghttp2-14",
+    "version": "1.70.0-r1",
+    "kind": "recipe-fields-match",
+    "repo": "packages",
+    "revision": "fc8b2fec0ba9bcda54c0cbb2968a33f6b4637006",
+    "file": "libs/nghttp2/Makefile",
+    "archive": {
+      "filename": "nghttp2-1.70.0.tar.xz",
+      "sha256": "e05cb1388eaca3830aded4ccf20044b6e1ac1a61411dcca11b0437c4285c8bc2"
+    }
+  },
+  {
+    "name": "libnl-tiny1",
+    "version": "2025.12.02~40493a65-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "9c286bd1e347aefbede44967251fa1e65c338db4",
+    "file": "package/libs/libnl-tiny/Makefile",
+    "archive": {
+      "filename": "libnl-tiny-2025.12.02~40493a65.tar.zst",
+      "sha256": "b45c72c26961fa6eafc14f73693c2fe463912c4cb0488ccea232d61b425c60d5"
+    }
+  },
+  {
+    "name": "libopenssl3",
+    "version": "3.5.10-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "66585a82c5245e46fca2c0dde237722e9ecb5cc2",
+    "file": "package/libs/openssl/Makefile",
+    "archive": {
+      "filename": "openssl-3.5.10.tar.gz",
+      "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
+    }
+  },
+  {
+    "name": "libpcre2",
+    "version": "10.47-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/libs/pcre2/Makefile",
+    "archive": {
+      "filename": "pcre2-10.47.tar.bz2",
+      "sha256": "47fe8c99461250d42f89e6e8fdaeba9da057855d06eb7fc08d9ca03fd08d7bc7"
+    }
+  },
+  {
+    "name": "libpthread",
+    "version": "1.2.5-r5",
+    "kind": "target-toolchain",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/libs/toolchain/Makefile",
+    "archive": {
+      "filename": "musl-1.2.5.tar.gz",
+      "sha256": "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4"
+    }
+  },
+  {
+    "name": "librrd1",
+    "version": "1.0.50-r7",
+    "kind": "recipe-fields-match",
+    "repo": "packages",
+    "revision": "9f3561e94de2ec0bd7d091fcb519f297c7cfe098",
+    "file": "utils/rrdtool1/Makefile",
+    "archive": {
+      "filename": "rrdtool-1.0.50.tar.gz",
+      "sha256": "42aa7c213dedbd95d33ca84d92f4187880f7e96062c6a3fb05bfb16f77ba2a91"
+    }
+  },
+  {
+    "name": "librt",
+    "version": "1.2.5-r5",
+    "kind": "target-toolchain",
+    "repo": "openwrt",
+    "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "file": "package/libs/toolchain/Makefile",
+    "archive": {
+      "filename": "musl-1.2.5.tar.gz",
+      "sha256": "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4"
+    }
+  },
+  {
+    "name": "libubox20260213",
+    "version": "2026.11.02~ff13b89e-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "6c57f7cd04028d370f9360de71f5d59412046194",
+    "file": "package/libs/libubox/Makefile",
+    "archive": {
+      "filename": "libubox-2026.11.02~ff13b89e.tar.zst",
+      "sha256": "85cd7eb507b6f48922aab16c1dd6b5ce62493dbb1c7369536b73a350c94e1a15"
+    }
+  },
+  {
+    "name": "libubus20251202",
+    "version": "2026.06.28~24864e78-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "2d8259f7dac6bc6b305ddeb5bb9ffd68270b0584",
+    "file": "package/system/ubus/Makefile",
+    "archive": {
+      "filename": "ubus-2026.06.28~24864e78.tar.zst",
+      "sha256": "33072c12e6d9a1fd59e3774f029575df61393b5a465486726609ff59314b8a84"
+    }
+  },
+  {
+    "name": "libuci20250120",
+    "version": "2025.12.02~66127cd7-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "e7a57a980ef3441190dc5c85c544d6c4f5ff4bba",
+    "file": "package/system/uci/Makefile",
+    "archive": {
+      "filename": "uci-2025.12.02~66127cd7.tar.zst",
+      "sha256": "ff23a9825aeac8da14a7142e985d598043c0287a463279f24863c580622bf18d"
+    }
+  },
+  {
+    "name": "libuclient20201210",
+    "version": "2026.06.07~daad21fa-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "5de6840dc5abfa0dbd7a48ad2e7154a4e7305fdd",
+    "file": "package/libs/uclient/Makefile",
+    "archive": {
+      "filename": "uclient-2026.06.07~daad21fa.tar.zst",
+      "sha256": "35c51545ee092b816249799d283838ffba904292636c495818d864c56b554fe0"
+    }
+  },
+  {
+    "name": "libucode20230711",
+    "version": "2026.07.09~b885dd0f-r5",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "file": "package/utils/ucode/Makefile",
+    "archive": {
+      "filename": "ucode-2026.07.09~b885dd0f.tar.zst",
+      "sha256": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71"
+    }
+  },
+  {
+    "name": "libudebug",
+    "version": "2026.01.16~875e1a7a",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "5c0a038ed3e82042a60950bcdf0397013c2bfcb5",
+    "file": "package/libs/udebug/Makefile",
+    "archive": {
+      "filename": "udebug-2026.01.16~875e1a7a.tar.zst",
+      "sha256": "3e311a05ddc9f2641d3bda4b83a3c70a80a03b4de5cae663d1b8be336fe8c878"
+    }
+  },
+  {
+    "name": "libustream-mbedtls20201210",
+    "version": "2026.03.01~99f1c0db-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "7f9fa5fa0fb6f50fd2553288aec826434db6421e",
+    "file": "package/libs/ustream-ssl/Makefile",
+    "archive": {
+      "filename": "ustream-ssl-2026.03.01~99f1c0db.tar.zst",
+      "sha256": "631ce829a510895cdf0bcfa48970e963e6c910ccd09718b90d85e455ec35f290"
+    }
+  },
+  {
+    "name": "libuv1",
+    "version": "1.48.0-r1",
+    "kind": "recipe-fields-match",
+    "repo": "packages",
+    "revision": "e3fc6411150d7309a21b35ddd58ea76f4caf5c33",
+    "file": "libs/libuv/Makefile",
+    "archive": {
+      "filename": "libuv-v1.48.0.tar.gz",
+      "sha256": "7f1db8ac368d89d1baf163bac1ea5fe5120697a73910c8ae6b2fffb3551d59fb"
+    }
+  },
+  {
+    "name": "libwebsockets-full",
+    "version": "4.4.1-r1",
+    "kind": "recipe-fields-match",
+    "repo": "packages",
+    "revision": "e3fc6411150d7309a21b35ddd58ea76f4caf5c33",
+    "file": "libs/libwebsockets/Makefile",
+    "archive": {
+      "filename": "libwebsockets-4.4.1.tar.gz",
+      "sha256": "472e6cfa77b6f80ff2cc176bc59f6cb2856df7e30e8f31afcbd1fc94ffd2f828"
+    }
+  },
+  {
+    "name": "logd",
+    "version": "2025.10.30~6f78fa49-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/system/ubox/Makefile",
+    "archive": {
+      "filename": "ubox-2025.10.30~6f78fa49.tar.zst",
+      "sha256": "41c28d9152cdf2998a4d867827655548f823de9de522a113a45ed1efef97d3ae"
+    }
+  },
+  {
+    "name": "luci",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "collections/luci/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-app-3ginfo-lite",
+    "version": "1.0.76-r20250609",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "luci-app-argon-config",
+    "version": "3.2.2-r20261214",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "luci-app-atcommands",
+    "version": "1.0.9-r20241111",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "luci-app-firewall",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "applications/luci-app-firewall/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-app-modemband",
+    "version": "1.0.31-r20260215",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "luci-app-package-manager",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "applications/luci-app-package-manager/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-app-statistics",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "applications/luci-app-statistics/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-app-ttyd",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "applications/luci-app-ttyd/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-base",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "modules/luci-base/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-lib-uqr",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "libs/luci-lib-uqr/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-light",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "collections/luci-light/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-mod-admin-full",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "modules/luci-mod-admin-full/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-mod-dashboard",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "modules/luci-mod-dashboard/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-mod-network",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "modules/luci-mod-network/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-mod-status",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "modules/luci-mod-status/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-mod-system",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "modules/luci-mod-system/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-proto-ipv6",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "protocols/luci-proto-ipv6/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-proto-ncm",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "protocols/luci-proto-ncm/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-proto-ppp",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "protocols/luci-proto-ppp/Makefile",
+    "archive": null
+  },
+  {
+    "name": "luci-theme-argon",
+    "version": "3.2.2-r20261214",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "luci-theme-bootstrap",
+    "version": "26.345.78775~a82301f",
+    "kind": "version-hash-reference",
+    "repo": "luci",
+    "revision": "a82301f7a96de8fa1e0ec120e63d83d0657477dc",
+    "file": "themes/luci-theme-bootstrap/Makefile",
+    "archive": null
+  },
+  {
+    "name": "mtd",
+    "version": "27",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "693db5945b6ad0b2c0ff5bf46261f5d21a6b153d",
+    "file": "package/system/mtd/Makefile",
+    "archive": null
+  },
+  {
+    "name": "netifd",
+    "version": "2026.02.26~cbb83a18-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "eae2afc3522cde6193869b06e00082b026d75e21",
+    "file": "package/network/config/netifd/Makefile",
+    "archive": {
+      "filename": "netifd-2026.02.26~cbb83a18.tar.zst",
+      "sha256": "3fdfcd46ed319b38b79af708bd0d14c11471b8ed9e0bcfa120858a9db07423f8"
+    }
+  },
+  {
+    "name": "nftables-json",
+    "version": "1.1.6-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "8be3ba900e0146f8b2e32dd263e52678c3bd8aa0",
+    "file": "package/network/utils/nftables/Makefile",
+    "archive": {
+      "filename": "nftables-1.1.6.tar.xz",
+      "sha256": "372931bda8556b310636a2f9020adc710f9bab66f47efe0ce90bff800ac2530c"
+    }
+  },
+  {
+    "name": "odhcp6c",
+    "version": "2026.06.27~10a52220-r3",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "44e9ffcf8abf96982c1675c5a2927d6e9f3537f4",
+    "file": "package/network/ipv6/odhcp6c/Makefile",
+    "archive": {
+      "filename": "odhcp6c-2026.06.27~10a52220.tar.zst",
+      "sha256": "2194569b6899febaa70070e19b9849737952e2f96edf02d3bd504c6e76160ce4"
+    }
+  },
+  {
+    "name": "odhcpd-ipv6only",
+    "version": "2026.12.14~f2d9ebda-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "05543b3ae57272f627ed40311f4dd1cf63a6f25d",
+    "file": "package/network/services/odhcpd/Makefile",
+    "archive": {
+      "filename": "odhcpd-2026.12.14~f2d9ebda.tar.zst",
+      "sha256": "b4a6f6754ac36696f3488781c061db1832385186cc60e54a0ee07d817a2cae23"
+    }
+  },
+  {
+    "name": "openwrt-keyring",
+    "version": "2025.12.10~f0670054-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "12316d0280c5b45b95f8a15d3e7536e5b709da5a",
+    "file": "package/system/openwrt-keyring/Makefile",
+    "archive": {
+      "filename": "openwrt-keyring-2025.12.10~f0670054.tar.zst",
+      "sha256": "a8e0c09678109c576a54ed5101ac83131015533da899c10d9e276c200cf97b1b"
+    }
+  },
+  {
+    "name": "procd",
+    "version": "2026.03.13~58eb263d-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "5299b4cf6ea646515f92b23bd01167ff835d4f29",
+    "file": "package/system/procd/Makefile",
+    "archive": {
+      "filename": "procd-2026.03.13~58eb263d.tar.zst",
+      "sha256": "8bd86938479609045e1ceebed904e4f5cb96fdb38220d41c3579b7e764fbb05b"
+    }
+  },
+  {
+    "name": "procd-seccomp",
+    "version": "2026.03.13~58eb263d-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "5299b4cf6ea646515f92b23bd01167ff835d4f29",
+    "file": "package/system/procd/Makefile",
+    "archive": {
+      "filename": "procd-2026.03.13~58eb263d.tar.zst",
+      "sha256": "8bd86938479609045e1ceebed904e4f5cb96fdb38220d41c3579b7e764fbb05b"
+    }
+  },
+  {
+    "name": "procd-ujail",
+    "version": "2026.03.13~58eb263d-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "5299b4cf6ea646515f92b23bd01167ff835d4f29",
+    "file": "package/system/procd/Makefile",
+    "archive": {
+      "filename": "procd-2026.03.13~58eb263d.tar.zst",
+      "sha256": "8bd86938479609045e1ceebed904e4f5cb96fdb38220d41c3579b7e764fbb05b"
+    }
+  },
+  {
+    "name": "px5g-mbedtls",
+    "version": "13",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "60c494ad065fe3fcaeadf0e9ff4a8a2dc6e6be43",
+    "file": "package/utils/px5g-mbedtls/Makefile",
+    "archive": null
+  },
+  {
+    "name": "rpcd",
+    "version": "2026.10.04~d99f703e-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "d9178efb3865dcfd192c2162045f909474f0c3f5",
+    "file": "package/system/rpcd/Makefile",
+    "archive": {
+      "filename": "rpcd-2026.10.04~d99f703e.tar.zst",
+      "sha256": "01eed566d6d5f54460225ccfa93a572bca66ca8b1458b947060bf00d360f65b4"
+    }
+  },
+  {
+    "name": "rpcd-mod-file",
+    "version": "2026.10.04~d99f703e-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "d9178efb3865dcfd192c2162045f909474f0c3f5",
+    "file": "package/system/rpcd/Makefile",
+    "archive": {
+      "filename": "rpcd-2026.10.04~d99f703e.tar.zst",
+      "sha256": "01eed566d6d5f54460225ccfa93a572bca66ca8b1458b947060bf00d360f65b4"
+    }
+  },
+  {
+    "name": "rpcd-mod-iwinfo",
+    "version": "2026.10.04~d99f703e-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "d9178efb3865dcfd192c2162045f909474f0c3f5",
+    "file": "package/system/rpcd/Makefile",
+    "archive": {
+      "filename": "rpcd-2026.10.04~d99f703e.tar.zst",
+      "sha256": "01eed566d6d5f54460225ccfa93a572bca66ca8b1458b947060bf00d360f65b4"
+    }
+  },
+  {
+    "name": "rpcd-mod-luci",
+    "version": "20240305-r1",
+    "kind": "recipe-fields-match",
+    "repo": "luci",
+    "revision": "8b08b48df99c42918ab443dea29bd42652abed36",
+    "file": "libs/rpcd-mod-luci/Makefile",
+    "archive": null
+  },
+  {
+    "name": "rpcd-mod-rrdns",
+    "version": "20170710",
+    "kind": "recipe-fields-match",
+    "repo": "luci",
+    "revision": "2e0a445ed5bf1af00f8b453358fd544844c8fd73",
+    "file": "libs/rpcd-mod-rrdns/Makefile",
+    "archive": null
+  },
+  {
+    "name": "rpcd-mod-ucode",
+    "version": "2026.10.04~d99f703e-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "d9178efb3865dcfd192c2162045f909474f0c3f5",
+    "file": "package/system/rpcd/Makefile",
+    "archive": {
+      "filename": "rpcd-2026.10.04~d99f703e.tar.zst",
+      "sha256": "01eed566d6d5f54460225ccfa93a572bca66ca8b1458b947060bf00d360f65b4"
+    }
+  },
+  {
+    "name": "rrdtool1",
+    "version": "1.0.50-r7",
+    "kind": "recipe-fields-match",
+    "repo": "packages",
+    "revision": "9f3561e94de2ec0bd7d091fcb519f297c7cfe098",
+    "file": "utils/rrdtool1/Makefile",
+    "archive": {
+      "filename": "rrdtool-1.0.50.tar.gz",
+      "sha256": "42aa7c213dedbd95d33ca84d92f4187880f7e96062c6a3fb05bfb16f77ba2a91"
+    }
+  },
+  {
+    "name": "sms-tool",
+    "version": "2025.08.23~491ffdb0-r1",
+    "kind": "recipe-fields-match",
+    "repo": "packages",
+    "revision": "e3fc6411150d7309a21b35ddd58ea76f4caf5c33",
+    "file": "utils/sms-tool/Makefile",
+    "archive": {
+      "filename": "sms-tool-2025.08.23~491ffdb0.tar.zst",
+      "sha256": "c3dc663923851240ed1c755341626cda34e03f43c14608752e7bb5f879eec486"
+    }
+  },
+  {
+    "name": "techdisk-lte-band-manager",
+    "version": "1.0.0-r1",
+    "kind": "sdk-source"
+  },
+  {
+    "name": "ttyd",
+    "version": "1.7.7-r1",
+    "kind": "recipe-fields-match",
+    "repo": "packages",
+    "revision": "e3fc6411150d7309a21b35ddd58ea76f4caf5c33",
+    "file": "utils/ttyd/Makefile",
+    "archive": {
+      "filename": "ttyd-1.7.7.tar.gz",
+      "sha256": "039dd995229377caee919898b7bd54484accec3bba49c118e2d5cd6ec51e3650"
+    }
+  },
+  {
+    "name": "ubi-utils",
+    "version": "2.3.0-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/utils/mtd-utils/Makefile",
+    "archive": {
+      "filename": "mtd-utils-2.3.0.tar.bz2",
+      "sha256": "2db102908b232406ccb20719c0f43b61196aef4534493419fbf98a273c598c10"
+    }
+  },
+  {
+    "name": "ubox",
+    "version": "2025.10.30~6f78fa49-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/system/ubox/Makefile",
+    "archive": {
+      "filename": "ubox-2025.10.30~6f78fa49.tar.zst",
+      "sha256": "41c28d9152cdf2998a4d867827655548f823de9de522a113a45ed1efef97d3ae"
+    }
+  },
+  {
+    "name": "ubus",
+    "version": "2026.06.28~24864e78-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "2d8259f7dac6bc6b305ddeb5bb9ffd68270b0584",
+    "file": "package/system/ubus/Makefile",
+    "archive": {
+      "filename": "ubus-2026.06.28~24864e78.tar.zst",
+      "sha256": "33072c12e6d9a1fd59e3774f029575df61393b5a465486726609ff59314b8a84"
+    }
+  },
+  {
+    "name": "ubusd",
+    "version": "2026.06.28~24864e78-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "2d8259f7dac6bc6b305ddeb5bb9ffd68270b0584",
+    "file": "package/system/ubus/Makefile",
+    "archive": {
+      "filename": "ubus-2026.06.28~24864e78.tar.zst",
+      "sha256": "33072c12e6d9a1fd59e3774f029575df61393b5a465486726609ff59314b8a84"
+    }
+  },
+  {
+    "name": "uci",
+    "version": "2025.12.02~66127cd7-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "e7a57a980ef3441190dc5c85c544d6c4f5ff4bba",
+    "file": "package/system/uci/Makefile",
+    "archive": {
+      "filename": "uci-2025.12.02~66127cd7.tar.zst",
+      "sha256": "ff23a9825aeac8da14a7142e985d598043c0287a463279f24863c580622bf18d"
+    }
+  },
+  {
+    "name": "uclient-fetch",
+    "version": "2026.06.07~daad21fa-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "5de6840dc5abfa0dbd7a48ad2e7154a4e7305fdd",
+    "file": "package/libs/uclient/Makefile",
+    "archive": {
+      "filename": "uclient-2026.06.07~daad21fa.tar.zst",
+      "sha256": "35c51545ee092b816249799d283838ffba904292636c495818d864c56b554fe0"
+    }
+  },
+  {
+    "name": "ucode",
+    "version": "2026.07.09~b885dd0f-r5",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "file": "package/utils/ucode/Makefile",
+    "archive": {
+      "filename": "ucode-2026.07.09~b885dd0f.tar.zst",
+      "sha256": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71"
+    }
+  },
+  {
+    "name": "ucode-mod-digest",
+    "version": "2026.07.09~b885dd0f-r5",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "file": "package/utils/ucode/Makefile",
+    "archive": {
+      "filename": "ucode-2026.07.09~b885dd0f.tar.zst",
+      "sha256": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71"
+    }
+  },
+  {
+    "name": "ucode-mod-fs",
+    "version": "2026.07.09~b885dd0f-r5",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "file": "package/utils/ucode/Makefile",
+    "archive": {
+      "filename": "ucode-2026.07.09~b885dd0f.tar.zst",
+      "sha256": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71"
+    }
+  },
+  {
+    "name": "ucode-mod-html",
+    "version": "1",
+    "kind": "recipe-fields-match",
+    "repo": "luci",
+    "revision": "5c5f4a8d1f4560b5c0ac90402f5f957b166c96a3",
+    "file": "contrib/package/ucode-mod-html/Makefile",
+    "archive": null
+  },
+  {
+    "name": "ucode-mod-log",
+    "version": "2026.07.09~b885dd0f-r5",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "file": "package/utils/ucode/Makefile",
+    "archive": {
+      "filename": "ucode-2026.07.09~b885dd0f.tar.zst",
+      "sha256": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71"
+    }
+  },
+  {
+    "name": "ucode-mod-math",
+    "version": "2026.07.09~b885dd0f-r5",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "file": "package/utils/ucode/Makefile",
+    "archive": {
+      "filename": "ucode-2026.07.09~b885dd0f.tar.zst",
+      "sha256": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71"
+    }
+  },
+  {
+    "name": "ucode-mod-nl80211",
+    "version": "2026.07.09~b885dd0f-r5",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "file": "package/utils/ucode/Makefile",
+    "archive": {
+      "filename": "ucode-2026.07.09~b885dd0f.tar.zst",
+      "sha256": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71"
+    }
+  },
+  {
+    "name": "ucode-mod-rtnl",
+    "version": "2026.07.09~b885dd0f-r5",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "file": "package/utils/ucode/Makefile",
+    "archive": {
+      "filename": "ucode-2026.07.09~b885dd0f.tar.zst",
+      "sha256": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71"
+    }
+  },
+  {
+    "name": "ucode-mod-ubus",
+    "version": "2026.07.09~b885dd0f-r5",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "file": "package/utils/ucode/Makefile",
+    "archive": {
+      "filename": "ucode-2026.07.09~b885dd0f.tar.zst",
+      "sha256": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71"
+    }
+  },
+  {
+    "name": "ucode-mod-uci",
+    "version": "2026.07.09~b885dd0f-r5",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "file": "package/utils/ucode/Makefile",
+    "archive": {
+      "filename": "ucode-2026.07.09~b885dd0f.tar.zst",
+      "sha256": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71"
+    }
+  },
+  {
+    "name": "ucode-mod-uloop",
+    "version": "2026.07.09~b885dd0f-r5",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "file": "package/utils/ucode/Makefile",
+    "archive": {
+      "filename": "ucode-2026.07.09~b885dd0f.tar.zst",
+      "sha256": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71"
+    }
+  },
+  {
+    "name": "uhttpd",
+    "version": "2026.11.05~93b05e0b-r3",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "1d170536da1e8ceb840568a69121bcb2e0c8b4bc",
+    "file": "package/network/services/uhttpd/Makefile",
+    "archive": {
+      "filename": "uhttpd-2026.11.05~93b05e0b.tar.zst",
+      "sha256": "8305c6d4c63aa3c8f6471c55256a378dd9ee3b2898e0b3c096540ba4ec23f2db"
+    }
+  },
+  {
+    "name": "uhttpd-mod-ubus",
+    "version": "2026.11.05~93b05e0b-r3",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "1d170536da1e8ceb840568a69121bcb2e0c8b4bc",
+    "file": "package/network/services/uhttpd/Makefile",
+    "archive": {
+      "filename": "uhttpd-2026.11.05~93b05e0b.tar.zst",
+      "sha256": "8305c6d4c63aa3c8f6471c55256a378dd9ee3b2898e0b3c096540ba4ec23f2db"
+    }
+  },
+  {
+    "name": "uqmi",
+    "version": "2025.07.30~7914da43-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/network/utils/uqmi/Makefile",
+    "archive": {
+      "filename": "uqmi-2025.07.30~7914da43.tar.zst",
+      "sha256": "5972a5f90bd60d34b5c7a8cec14ae98f13dbb6ea5b35d845ce5da7a8a3b0e59c"
+    }
+  },
+  {
+    "name": "urandom-seed",
+    "version": "3",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/system/urandom-seed/Makefile",
+    "archive": null
+  },
+  {
+    "name": "urngd",
+    "version": "2025.10.03~f17e33d9-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/system/urngd/Makefile",
+    "archive": {
+      "filename": "urngd-2025.10.03~f17e33d9.tar.zst",
+      "sha256": "7ca9e2e796b28df27b9b1ecd35987fe6e0ae2425e4ec92dff420386572dbbdc9"
+    }
+  },
+  {
+    "name": "usign",
+    "version": "2025.10.03~c4c72b1b-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/system/usign/Makefile",
+    "archive": {
+      "filename": "usign-2025.10.03~c4c72b1b.tar.zst",
+      "sha256": "889e58b295505bdde749ec260414fd24411ce2437e5049a7d5cf4e410e8cbe9d"
+    }
+  },
+  {
+    "name": "wget-ssl",
+    "version": "1.25.0-r3",
+    "kind": "recipe-fields-match",
+    "repo": "packages",
+    "revision": "e7dfc505bf385046262e3c6dd230076d831111cf",
+    "file": "net/wget/Makefile",
+    "archive": {
+      "filename": "wget-1.25.0.tar.gz",
+      "sha256": "766e48423e79359ea31e41db9e5c289675947a7fcf2efdcedb726ac9d0da3784"
+    }
+  },
+  {
+    "name": "wifi-scripts",
+    "version": "1.0-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f4efe1d5a6abcdb755b458367ac669d5f9951b51",
+    "file": "package/network/config/wifi-scripts/Makefile",
+    "archive": null
+  },
+  {
+    "name": "wireless-regdb",
+    "version": "2026.09.03-r1",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "a429d63d599b3fd579f6abd068971e483fa436b0",
+    "file": "package/firmware/wireless-regdb/Makefile",
+    "archive": {
+      "filename": "wireless-regdb-2026.09.03.tar.xz",
+      "sha256": "b22e0901227b820cd1c280abe681a15b773a5103a5e10dc442e94ebb34cbf58d"
+    }
+  },
+  {
+    "name": "wpad-basic-mbedtls",
+    "version": "2025.08.26~ca266cc2-r9",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f5f7a6ec6525a62c8e2f0cba3f358e3f899516f3",
+    "file": "package/network/services/hostapd/Makefile",
+    "archive": {
+      "filename": "hostapd-2025.08.26~ca266cc2.tar.zst",
+      "sha256": "59ac677093f524ff98588abd9f33805a336a6e929d6814222f0d784c854f2343"
+    }
+  },
+  {
+    "name": "wwan",
+    "version": "2019.04.29-r6",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "f29c597324506ed49d26ff8dbc51ddf0115a8304",
+    "file": "package/network/utils/wwan/Makefile",
+    "archive": null
+  },
+  {
+    "name": "zlib",
+    "version": "1.3.2-r2",
+    "kind": "recipe-fields-match",
+    "repo": "openwrt",
+    "revision": "44094dc1f869e3390c66358eb655c6c4a20e7afa",
+    "file": "package/libs/zlib/Makefile",
+    "archive": {
+      "filename": "zlib-1.3.2.tar.xz",
+      "sha256": "d7a0654783a4da529d1bb793b7ad9c3318020af77667bcae35f95d0e42a792f3"
+    }
+  }
+]

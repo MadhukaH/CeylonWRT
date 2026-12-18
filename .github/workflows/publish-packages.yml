@@ -42,7 +42,7 @@ jobs:
           jq -e --arg sha "$sha" --arg version "${RELEASE_TAG#v}" \
             '.git_commit == $sha and .version == $version and .device_profile == "tozed_zlt-s12-pro"' \
             release-assets/build-info.json >/dev/null
-          node scripts/check-release-clearance.cjs "$sha"
+          node scripts/check-release-clearance.cjs "$sha" release-assets/corresponding-upstream-source.tar.gz
 
       - name: Prepare verified APKs and corresponding sources
         run: |

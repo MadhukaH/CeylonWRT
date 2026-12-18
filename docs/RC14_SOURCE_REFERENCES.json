@@ -1,0 +1,1395 @@
+[
+  {
+    "name": "apk-mbedtls",
+    "version": "3.0.5-r3",
+    "license": "GPL-2.0-only",
+    "source": "https://github.com/openwrt/openwrt/blob/b2685cef6a33baf933b0936c586cbf04c3d60ca4/package/system/apk/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "base-files",
+    "version": "1718~981c978eff",
+    "license": "GPL-2.0 (target BOM reference)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/base-files/Makefile",
+    "evidence": "Target or toolchain recipe; verify build configuration and notices"
+  },
+  {
+    "name": "busybox",
+    "version": "1.37.0-r8",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/b8e9f5fbd877d0e61e34ea412323f3ebf367edfc/package/utils/busybox/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ca-bundle",
+    "version": "20260816-r2",
+    "license": "GPL-2.0-or-later MPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/4a686570eb6495635279273f034caa2a0f37f36e/package/system/ca-certificates/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "cgi-io",
+    "version": "2026.07.21~31cb3c89-r1",
+    "license": "GPL-2.0-or-later",
+    "source": "https://github.com/openwrt/packages/blob/f36e3e98df4472c65e1e53c87a92894af0ac58ce/net/cgi-io/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "chat",
+    "version": "2.5.2-r5",
+    "license": "BSD-4-Clause",
+    "source": "https://github.com/openwrt/openwrt/blob/d4c036a9f364938232ea3f630f718d0e69301b8b/package/network/services/ppp/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "collectd",
+    "version": "5.12.3-r1",
+    "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
+    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "collectd-mod-cpu",
+    "version": "5.12.3-r1",
+    "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
+    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "collectd-mod-interface",
+    "version": "5.12.3-r1",
+    "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
+    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "collectd-mod-iwinfo",
+    "version": "5.12.3-r1",
+    "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
+    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "collectd-mod-load",
+    "version": "5.12.3-r1",
+    "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
+    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "collectd-mod-memory",
+    "version": "5.12.3-r1",
+    "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
+    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "collectd-mod-network",
+    "version": "5.12.3-r1",
+    "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
+    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "collectd-mod-rrdtool",
+    "version": "5.12.3-r1",
+    "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
+    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "collectd-mod-uptime",
+    "version": "5.12.3-r1",
+    "license": "MIT AND GPL-2.0-or-later (recipe declaration)",
+    "source": "https://github.com/openwrt/packages/blob/3ba957fc0de7ad7a26f2027c64ed37114366c515/utils/collectd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "comgt",
+    "version": "0.32-r37",
+    "license": "GPL-2.0-or-later (recipe declaration)",
+    "source": "https://github.com/openwrt/openwrt/blob/71118d6522ba935af8c1ec7312672af80853c08e/package/network/utils/comgt/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "comgt-ncm",
+    "version": "0.32-r37",
+    "license": "GPL-2.0-or-later (recipe declaration)",
+    "source": "https://github.com/openwrt/openwrt/blob/71118d6522ba935af8c1ec7312672af80853c08e/package/network/utils/comgt/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "coreutils",
+    "version": "9.9-r2",
+    "license": "GPL-3.0-or-later",
+    "source": "https://github.com/openwrt/packages/blob/9f3561e94de2ec0bd7d091fcb519f297c7cfe098/utils/coreutils/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "coreutils-timeout",
+    "version": "9.9-r2",
+    "license": "GPL-3.0-or-later",
+    "source": "https://github.com/openwrt/packages/blob/9f3561e94de2ec0bd7d091fcb519f297c7cfe098/utils/coreutils/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "curl",
+    "version": "8.23.0-r1",
+    "license": "MIT",
+    "source": "https://github.com/openwrt/packages/blob/b92440c55a8e979f4e3c92e123e5a82a29216f23/net/curl/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "dnsmasq",
+    "version": "2.93-r5",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/03fcbcadaf046fcf7ea3c9cc5d1efcfa7b9a4c35/package/network/services/dnsmasq/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "dropbear",
+    "version": "2025.89-r3",
+    "license": "MIT (target BOM reference)",
+    "source": "https://github.com/openwrt/openwrt/blob/6dead2869209f4ff9825f3169c129c5ef04f6273/package/network/services/dropbear/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "firewall4",
+    "version": "2025.03.17~b6e51575-r2",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/a93e087e7960f5d858d26e51995c5c8c1a9d7fb0/package/network/config/firewall4/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "flock",
+    "version": "2.41.5-r1",
+    "license": "MIT",
+    "source": "https://github.com/openwrt/openwrt/blob/9c0c586eedee6b789ca13680349452b02ac6474c/package/utils/util-linux/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "fstools",
+    "version": "2026.05.23~16718b6e-r1",
+    "license": "GPL-2.0 (target BOM reference)",
+    "source": "https://github.com/openwrt/openwrt/blob/526efddf7bbae26e63a882d78565a1ef9897fb3a/package/system/fstools/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "fwtool",
+    "version": "2025.10.03~04cd252e-r1",
+    "license": "GPL-2.0 (target BOM reference)",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/system/fwtool/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "getrandom",
+    "version": "2025.10.30~6f78fa49-r1",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/system/ubox/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "hostapd-common",
+    "version": "2025.08.26~ca266cc2-r9",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/openwrt/openwrt/blob/f5f7a6ec6525a62c8e2f0cba3f358e3f899516f3/package/network/services/hostapd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "iw",
+    "version": "6.17-r1",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/eed0ab3e4767564f54104388408aa83546f8dac4/package/network/utils/iw/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "jansson4",
+    "version": "2.14.1-r1",
+    "license": "MIT",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/libs/jansson/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "jshn",
+    "version": "2026.11.02~ff13b89e-r1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/6c57f7cd04028d370f9360de71f5d59412046194/package/libs/libubox/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "jsonfilter",
+    "version": "2026.03.16~b9034210-r1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/827b8c892028509394036369f5dc2cc64a494757/package/utils/jsonfilter/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "kernel",
+    "version": "6.12.112~aa81475ddbdbcc69877f69037ae40cd8-r1",
+    "license": "GPL-2.0 (target BOM reference)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/target/linux/generic/kernel-6.12",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-cfg80211",
+    "version": "6.12.112.6.18.55-r2",
+    "license": "GPL-2.0-only (backports recipe)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mac80211/Makefile",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-aead",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-authenc",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-ccm",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-cmac",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-crc32c",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-ctr",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-des",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-gcm",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-geniv",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-gf128",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-ghash",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-hash",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-hmac",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-hw-eip93",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-manager",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-md5",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-null",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-rng",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-seqiv",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-sha1",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-sha256",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-sha3",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-crypto-sha512",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/crypto.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-gpio-button-hotplug",
+    "version": "6.12.112-r5",
+    "license": "GPL-2.0 (recipe declaration)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/gpio-button-hotplug/Makefile",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-leds-gpio",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/leds.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-lib-crc32c",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/lib.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-mac80211",
+    "version": "6.12.112.6.18.55-r2",
+    "license": "GPL-2.0-only (backports recipe)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mac80211/Makefile",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-mii",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netdevices.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-mt76-core",
+    "version": "6.12.112.2026.03.19~39c960c3-r3",
+    "license": "BSD-3-Clause-Clear (recipe declaration)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mt76/Makefile",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-mt7603",
+    "version": "6.12.112.2026.03.19~39c960c3-r3",
+    "license": "BSD-3-Clause-Clear (recipe declaration)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mt76/Makefile",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-mt76x02-common",
+    "version": "6.12.112.2026.03.19~39c960c3-r3",
+    "license": "BSD-3-Clause-Clear (recipe declaration)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mt76/Makefile",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-mt76x2",
+    "version": "6.12.112.2026.03.19~39c960c3-r3",
+    "license": "BSD-3-Clause-Clear (recipe declaration)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mt76/Makefile",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-mt76x2-common",
+    "version": "6.12.112.2026.03.19~39c960c3-r3",
+    "license": "BSD-3-Clause-Clear (recipe declaration)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/mt76/Makefile",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nf-conntrack",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nf-conntrack6",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nf-flow",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nf-log",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nf-log6",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nf-nat",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nf-reject",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nf-reject6",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nfnetlink",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nft-core",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nft-fib",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nft-nat",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nft-offload",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/netfilter.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-nls-base",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/nls.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb-common",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb-core",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb-net",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb-net-cdc-ether",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb-net-cdc-ncm",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb-net-huawei-cdc-ncm",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb-net-qmi-wwan",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb-serial",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb-serial-option",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb-serial-wwan",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb-wdm",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb-xhci-hcd",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb-xhci-mtk",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "kmod-usb3",
+    "version": "6.12.112-r1",
+    "license": "GPL-2.0 (Linux kernel; file notices may vary)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/kernel/linux/modules/usb.mk",
+    "evidence": "Target kernel reference; verify module notices"
+  },
+  {
+    "name": "libatomic1",
+    "version": "14.3.0-r5",
+    "license": "GPL-3.0-or-later WITH GCC-exception-3.1 (runtime; verify notices)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/libs/toolchain/Makefile",
+    "evidence": "Target or toolchain recipe; verify build configuration and notices"
+  },
+  {
+    "name": "libblobmsg-json20260213",
+    "version": "2026.11.02~ff13b89e-r1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/6c57f7cd04028d370f9360de71f5d59412046194/package/libs/libubox/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libc",
+    "version": "1.2.5-r5",
+    "license": "MIT (musl upstream; verify bundled notices)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/libs/toolchain/Makefile",
+    "evidence": "Target or toolchain recipe; verify build configuration and notices"
+  },
+  {
+    "name": "libcap",
+    "version": "2.69-r1",
+    "license": "GPL-2.0-only",
+    "source": "https://github.com/openwrt/openwrt/blob/9f88e5c743fd8148474ccef399ca8abdc7843ace/package/libs/libcap/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libcurl4",
+    "version": "8.23.0-r1",
+    "license": "MIT",
+    "source": "https://github.com/openwrt/packages/blob/b92440c55a8e979f4e3c92e123e5a82a29216f23/net/curl/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libgcc1",
+    "version": "14.3.0-r5",
+    "license": "GPL-3.0-or-later WITH GCC-exception-3.1 (runtime; verify notices)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/libs/toolchain/Makefile",
+    "evidence": "Target or toolchain recipe; verify build configuration and notices"
+  },
+  {
+    "name": "libiwinfo-data",
+    "version": "2026.12.16~fddb8642-r1",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/b0bd55820215ecef8677cee9447219ea806ec4fc/package/network/utils/iwinfo/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libiwinfo20230701",
+    "version": "2026.12.16~fddb8642-r1",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/b0bd55820215ecef8677cee9447219ea806ec4fc/package/network/utils/iwinfo/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libjson-c5",
+    "version": "0.18-r1",
+    "license": "MIT",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/libs/libjson-c/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libjson-script20260213",
+    "version": "2026.11.02~ff13b89e-r1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/6c57f7cd04028d370f9360de71f5d59412046194/package/libs/libubox/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libltdl7",
+    "version": "2.5.4-r1",
+    "license": "GPL-2.0+",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/libs/libtool/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "liblucihttp-ucode",
+    "version": "2023.03.15~9b5b683f-r1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/luci/blob/d1269d63dae00a0d3611d740bcd1fc77a48f5876/contrib/package/lucihttp/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "liblucihttp0",
+    "version": "2023.03.15~9b5b683f-r1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/luci/blob/d1269d63dae00a0d3611d740bcd1fc77a48f5876/contrib/package/lucihttp/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libmbedtls21",
+    "version": "3.6.8-r1",
+    "license": "GPL-2.0-or-later",
+    "source": "https://github.com/openwrt/openwrt/blob/fed79f986e3ef1f4f481c6638affea70d1eb5500/package/libs/mbedtls/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libmnl0",
+    "version": "1.0.5-r1",
+    "license": "LGPL-2.1+",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/libs/libmnl/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libnftnl11",
+    "version": "1.3.1-r1",
+    "license": "GPL-2.0-or-later",
+    "source": "https://github.com/openwrt/openwrt/blob/f26294f161a854492306c87348a6e4a128f03e0d/package/libs/libnftnl/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libnghttp2-14",
+    "version": "1.70.0-r1",
+    "license": "MIT",
+    "source": "https://github.com/openwrt/packages/blob/fc8b2fec0ba9bcda54c0cbb2968a33f6b4637006/libs/nghttp2/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libnl-tiny1",
+    "version": "2025.12.02~40493a65-r1",
+    "license": "LGPL-2.1",
+    "source": "https://github.com/openwrt/openwrt/blob/9c286bd1e347aefbede44967251fa1e65c338db4/package/libs/libnl-tiny/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libopenssl3",
+    "version": "3.5.10-r1",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/66585a82c5245e46fca2c0dde237722e9ecb5cc2/package/libs/openssl/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libpcre2",
+    "version": "10.47-r1",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/libs/pcre2/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libpthread",
+    "version": "1.2.5-r5",
+    "license": "MIT (musl upstream; verify bundled notices)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/libs/toolchain/Makefile",
+    "evidence": "Target or toolchain recipe; verify build configuration and notices"
+  },
+  {
+    "name": "librrd1",
+    "version": "1.0.50-r7",
+    "license": "GPL-2.0-or-later",
+    "source": "https://github.com/openwrt/packages/blob/9f3561e94de2ec0bd7d091fcb519f297c7cfe098/utils/rrdtool1/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "librt",
+    "version": "1.2.5-r5",
+    "license": "MIT (musl upstream; verify bundled notices)",
+    "source": "https://github.com/openwrt/openwrt/blob/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/libs/toolchain/Makefile",
+    "evidence": "Target or toolchain recipe; verify build configuration and notices"
+  },
+  {
+    "name": "libubox20260213",
+    "version": "2026.11.02~ff13b89e-r1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/6c57f7cd04028d370f9360de71f5d59412046194/package/libs/libubox/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libubus20251202",
+    "version": "2026.06.28~24864e78-r2",
+    "license": "LGPL-2.1",
+    "source": "https://github.com/openwrt/openwrt/blob/2d8259f7dac6bc6b305ddeb5bb9ffd68270b0584/package/system/ubus/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libuci20250120",
+    "version": "2025.12.02~66127cd7-r1",
+    "license": "LGPL-2.1",
+    "source": "https://github.com/openwrt/openwrt/blob/e7a57a980ef3441190dc5c85c544d6c4f5ff4bba/package/system/uci/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libuclient20201210",
+    "version": "2026.06.07~daad21fa-r2",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/5de6840dc5abfa0dbd7a48ad2e7154a4e7305fdd/package/libs/uclient/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libucode20230711",
+    "version": "2026.07.09~b885dd0f-r5",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5/package/utils/ucode/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libudebug",
+    "version": "2026.01.16~875e1a7a",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/5c0a038ed3e82042a60950bcdf0397013c2bfcb5/package/libs/udebug/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libustream-mbedtls20201210",
+    "version": "2026.03.01~99f1c0db-r2",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/7f9fa5fa0fb6f50fd2553288aec826434db6421e/package/libs/ustream-ssl/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libuv1",
+    "version": "1.48.0-r1",
+    "license": "MIT",
+    "source": "https://github.com/openwrt/packages/blob/e3fc6411150d7309a21b35ddd58ea76f4caf5c33/libs/libuv/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "libwebsockets-full",
+    "version": "4.4.1-r1",
+    "license": "MIT",
+    "source": "https://github.com/openwrt/packages/blob/e3fc6411150d7309a21b35ddd58ea76f4caf5c33/libs/libwebsockets/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "logd",
+    "version": "2025.10.30~6f78fa49-r1",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/system/ubox/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "luci",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/collections/luci/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-app-3ginfo-lite",
+    "version": "1.0.76-r20250609",
+    "license": "GPL-3.0 (upstream notice)",
+    "source": "https://github.com/4IceG/luci-app-3ginfo-lite/blob/060026c1c7f25876e930638ab82f4e8fa85112f4/luci-app-3ginfo-lite/Makefile",
+    "evidence": "SDK or project source; notices and patches pending"
+  },
+  {
+    "name": "luci-app-argon-config",
+    "version": "3.2.2-r20261214",
+    "license": "Apache-2.0 (recipe declaration)",
+    "source": "https://github.com/jerrykuku/luci-theme-argon/blob/435760b1b4ae223a56acb6814718271e82d12964/compat/luci-app-argon-config/Makefile",
+    "evidence": "SDK or project source; notices and patches pending"
+  },
+  {
+    "name": "luci-app-atcommands",
+    "version": "1.0.9-r20241111",
+    "license": "GPL-3.0 (upstream notice)",
+    "source": "https://github.com/4IceG/luci-app-atcommands/blob/5bc400c523c9331b19761d3ef95624e244161eb3/luci-app-atcommands/Makefile",
+    "evidence": "SDK or project source; notices and patches pending"
+  },
+  {
+    "name": "luci-app-firewall",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/applications/luci-app-firewall/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-app-modemband",
+    "version": "1.0.31-r20260215",
+    "license": "MIT (upstream notice)",
+    "source": "https://github.com/4IceG/luci-app-modemband/blob/9d2477269726be7b40f4b9f526f1ca25c6b748ff/luci-app-modemband/Makefile",
+    "evidence": "SDK or project source; notices and patches pending"
+  },
+  {
+    "name": "luci-app-package-manager",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/applications/luci-app-package-manager/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-app-statistics",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/applications/luci-app-statistics/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-app-ttyd",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/applications/luci-app-ttyd/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-base",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/modules/luci-base/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-lib-uqr",
+    "version": "26.345.78775~a82301f",
+    "license": "MIT",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/libs/luci-lib-uqr/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-light",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/collections/luci-light/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-mod-admin-full",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/modules/luci-mod-admin-full/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-mod-dashboard",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/modules/luci-mod-dashboard/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-mod-network",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/modules/luci-mod-network/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-mod-status",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/modules/luci-mod-status/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-mod-system",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/modules/luci-mod-system/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-proto-ipv6",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/protocols/luci-proto-ipv6/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-proto-ncm",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/protocols/luci-proto-ncm/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-proto-ppp",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/protocols/luci-proto-ppp/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "luci-theme-argon",
+    "version": "3.2.2-r20261214",
+    "license": "Apache-2.0 AND MIT",
+    "source": "https://github.com/jerrykuku/luci-theme-argon/blob/435760b1b4ae223a56acb6814718271e82d12964/Makefile",
+    "evidence": "SDK or project source; notices and patches pending"
+  },
+  {
+    "name": "luci-theme-bootstrap",
+    "version": "26.345.78775~a82301f",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/a82301f7a96de8fa1e0ec120e63d83d0657477dc/themes/luci-theme-bootstrap/Makefile",
+    "evidence": "LuCI version hash reference; provenance pending"
+  },
+  {
+    "name": "mtd",
+    "version": "27",
+    "license": "GPL-2.0+ (target BOM reference)",
+    "source": "https://github.com/openwrt/openwrt/blob/693db5945b6ad0b2c0ff5bf46261f5d21a6b153d/package/system/mtd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "netifd",
+    "version": "2026.02.26~cbb83a18-r2",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/eae2afc3522cde6193869b06e00082b026d75e21/package/network/config/netifd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "nftables-json",
+    "version": "1.1.6-r2",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/8be3ba900e0146f8b2e32dd263e52678c3bd8aa0/package/network/utils/nftables/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "odhcp6c",
+    "version": "2026.06.27~10a52220-r3",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/44e9ffcf8abf96982c1675c5a2927d6e9f3537f4/package/network/ipv6/odhcp6c/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "odhcpd-ipv6only",
+    "version": "2026.12.14~f2d9ebda-r1",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/05543b3ae57272f627ed40311f4dd1cf63a6f25d/package/network/services/odhcpd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "openwrt-keyring",
+    "version": "2025.12.10~f0670054-r1",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/12316d0280c5b45b95f8a15d3e7536e5b709da5a/package/system/openwrt-keyring/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "procd",
+    "version": "2026.03.13~58eb263d-r2",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/5299b4cf6ea646515f92b23bd01167ff835d4f29/package/system/procd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "procd-seccomp",
+    "version": "2026.03.13~58eb263d-r2",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/5299b4cf6ea646515f92b23bd01167ff835d4f29/package/system/procd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "procd-ujail",
+    "version": "2026.03.13~58eb263d-r2",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/5299b4cf6ea646515f92b23bd01167ff835d4f29/package/system/procd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "px5g-mbedtls",
+    "version": "13",
+    "license": "LGPL-2.1",
+    "source": "https://github.com/openwrt/openwrt/blob/60c494ad065fe3fcaeadf0e9ff4a8a2dc6e6be43/package/utils/px5g-mbedtls/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "rpcd",
+    "version": "2026.10.04~d99f703e-r1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/d9178efb3865dcfd192c2162045f909474f0c3f5/package/system/rpcd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "rpcd-mod-file",
+    "version": "2026.10.04~d99f703e-r1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/d9178efb3865dcfd192c2162045f909474f0c3f5/package/system/rpcd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "rpcd-mod-iwinfo",
+    "version": "2026.10.04~d99f703e-r1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/d9178efb3865dcfd192c2162045f909474f0c3f5/package/system/rpcd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "rpcd-mod-luci",
+    "version": "20240305-r1",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/8b08b48df99c42918ab443dea29bd42652abed36/libs/rpcd-mod-luci/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "rpcd-mod-rrdns",
+    "version": "20170710",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/luci/blob/2e0a445ed5bf1af00f8b453358fd544844c8fd73/libs/rpcd-mod-rrdns/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "rpcd-mod-ucode",
+    "version": "2026.10.04~d99f703e-r1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/d9178efb3865dcfd192c2162045f909474f0c3f5/package/system/rpcd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "rrdtool1",
+    "version": "1.0.50-r7",
+    "license": "GPL-2.0-or-later",
+    "source": "https://github.com/openwrt/packages/blob/9f3561e94de2ec0bd7d091fcb519f297c7cfe098/utils/rrdtool1/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "sms-tool",
+    "version": "2025.08.23~491ffdb0-r1",
+    "license": "Apache-2.0",
+    "source": "https://github.com/openwrt/packages/blob/e3fc6411150d7309a21b35ddd58ea76f4caf5c33/utils/sms-tool/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "techdisk-lte-band-manager",
+    "version": "1.0.0-r1",
+    "license": "GPL-2.0-only",
+    "source": "https://github.com/MadhukaH/CeylonWRT/blob/9516fe0fe6742cf1c84a41c23bcca853cd695d3c/packages/techdisk-lte-band-manager/Makefile",
+    "evidence": "SDK or project source; notices and patches pending"
+  },
+  {
+    "name": "ttyd",
+    "version": "1.7.7-r1",
+    "license": "MIT",
+    "source": "https://github.com/openwrt/packages/blob/e3fc6411150d7309a21b35ddd58ea76f4caf5c33/utils/ttyd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ubi-utils",
+    "version": "2.3.0-r1",
+    "license": "GPLv2 (target BOM reference)",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/utils/mtd-utils/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ubox",
+    "version": "2025.10.30~6f78fa49-r1",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/system/ubox/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ubus",
+    "version": "2026.06.28~24864e78-r2",
+    "license": "LGPL-2.1",
+    "source": "https://github.com/openwrt/openwrt/blob/2d8259f7dac6bc6b305ddeb5bb9ffd68270b0584/package/system/ubus/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ubusd",
+    "version": "2026.06.28~24864e78-r2",
+    "license": "LGPL-2.1",
+    "source": "https://github.com/openwrt/openwrt/blob/2d8259f7dac6bc6b305ddeb5bb9ffd68270b0584/package/system/ubus/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "uci",
+    "version": "2025.12.02~66127cd7-r1",
+    "license": "LGPL-2.1",
+    "source": "https://github.com/openwrt/openwrt/blob/e7a57a980ef3441190dc5c85c544d6c4f5ff4bba/package/system/uci/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "uclient-fetch",
+    "version": "2026.06.07~daad21fa-r2",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/5de6840dc5abfa0dbd7a48ad2e7154a4e7305fdd/package/libs/uclient/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ucode",
+    "version": "2026.07.09~b885dd0f-r5",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5/package/utils/ucode/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ucode-mod-digest",
+    "version": "2026.07.09~b885dd0f-r5",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5/package/utils/ucode/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ucode-mod-fs",
+    "version": "2026.07.09~b885dd0f-r5",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5/package/utils/ucode/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ucode-mod-html",
+    "version": "1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/luci/blob/5c5f4a8d1f4560b5c0ac90402f5f957b166c96a3/contrib/package/ucode-mod-html/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ucode-mod-log",
+    "version": "2026.07.09~b885dd0f-r5",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5/package/utils/ucode/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ucode-mod-math",
+    "version": "2026.07.09~b885dd0f-r5",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5/package/utils/ucode/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ucode-mod-nl80211",
+    "version": "2026.07.09~b885dd0f-r5",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5/package/utils/ucode/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ucode-mod-rtnl",
+    "version": "2026.07.09~b885dd0f-r5",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5/package/utils/ucode/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ucode-mod-ubus",
+    "version": "2026.07.09~b885dd0f-r5",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5/package/utils/ucode/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ucode-mod-uci",
+    "version": "2026.07.09~b885dd0f-r5",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5/package/utils/ucode/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "ucode-mod-uloop",
+    "version": "2026.07.09~b885dd0f-r5",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5/package/utils/ucode/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "uhttpd",
+    "version": "2026.11.05~93b05e0b-r3",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/1d170536da1e8ceb840568a69121bcb2e0c8b4bc/package/network/services/uhttpd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "uhttpd-mod-ubus",
+    "version": "2026.11.05~93b05e0b-r3",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/1d170536da1e8ceb840568a69121bcb2e0c8b4bc/package/network/services/uhttpd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "uqmi",
+    "version": "2025.07.30~7914da43-r2",
+    "license": "GPL-2.0 (recipe declaration)",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/network/utils/uqmi/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "urandom-seed",
+    "version": "3",
+    "license": "GPL-2.0-only",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/system/urandom-seed/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "urngd",
+    "version": "2025.10.03~f17e33d9-r1",
+    "license": "GPL-2.0 BSD-3-Clause",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/system/urngd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "usign",
+    "version": "2025.10.03~c4c72b1b-r1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/system/usign/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "wget-ssl",
+    "version": "1.25.0-r3",
+    "license": "GPL-3.0-or-later",
+    "source": "https://github.com/openwrt/packages/blob/e7dfc505bf385046262e3c6dd230076d831111cf/net/wget/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "wifi-scripts",
+    "version": "1.0-r1",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/f4efe1d5a6abcdb755b458367ac669d5f9951b51/package/network/config/wifi-scripts/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "wireless-regdb",
+    "version": "2026.09.03-r1",
+    "license": "ISC",
+    "source": "https://github.com/openwrt/openwrt/blob/a429d63d599b3fd579f6abd068971e483fa436b0/package/firmware/wireless-regdb/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "wpad-basic-mbedtls",
+    "version": "2025.08.26~ca266cc2-r9",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/openwrt/openwrt/blob/f5f7a6ec6525a62c8e2f0cba3f358e3f899516f3/package/network/services/hostapd/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "wwan",
+    "version": "2019.04.29-r6",
+    "license": "GPL-2.0",
+    "source": "https://github.com/openwrt/openwrt/blob/f29c597324506ed49d26ff8dbc51ddf0115a8304/package/network/utils/wwan/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  },
+  {
+    "name": "zlib",
+    "version": "1.3.2-r2",
+    "license": "Zlib",
+    "source": "https://github.com/openwrt/openwrt/blob/44094dc1f869e3390c66358eb655c6c4a20e7afa/package/libs/zlib/Makefile",
+    "evidence": "Recipe fields match; provenance pending"
+  }
+]

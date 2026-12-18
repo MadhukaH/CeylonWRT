@@ -109,6 +109,7 @@ jobs:
           set -euo pipefail
           mkdir -p source-artifact source-check
           gh run download "$SOURCE_RUN_ID" --name rc14-source-review-candidate --dir source-artifact
+          node scripts/check-release-clearance.cjs "$(jq -r .git_commit release-assets/build-info.json)" source-artifact/source-review-candidate.tar.gz
           tar -xzf source-artifact/source-review-candidate.tar.gz -C source-check
           cmp source-check/sources/build-info.json release-assets/build-info.json
           cmp source-check/sources/package-manifest.txt release-assets/package-manifest.txt
