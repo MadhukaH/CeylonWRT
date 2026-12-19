@@ -219,14 +219,21 @@ case "$cmd" in
     AT+SPLBAND=1,*)
         [ "$SMS_SCENARIO" != band_fails ] || exit 1
         ;;
+    'AT+CFUN?')
+        case "$SMS_SCENARIO" in
+            cfun0_fails) printf '+CFUN: 1\r\nOK\r\n' ;;
+            cfun1_never) echo '+CFUN: 0' ;;
+            *) echo '+CFUN: 1'; exit 1 ;;
+        esac
+        ;;
     AT+CFUN=0)
-        [ "$SMS_SCENARIO" != cfun0_fails ] || exit 1
+        case "$SMS_SCENARIO" in cfun0_fails|both_fail) exit 1 ;; esac
         ;;
     AT+CFUN=1)
         attempts="$(grep -c '^AT+CFUN=1$' "$TEST_DIR/sms-calls")"
         case "$SMS_SCENARIO" in
             cfun1_retry) [ "$attempts" -ge 3 ] || exit 1 ;;
-            cfun1_never) exit 1 ;;
+            cfun1_never|both_fail) exit 1 ;;
         esac
         ;;
 esac
@@ -281,7 +288,10 @@ fi
 # 4. If the radio can never be switched back on, keep trying, then report failure loudly.
 [ "$(run_setbands cfun1_never)" -ne 0 ] || { echo 'Permanent AT+CFUN=1 failure reported as success' >&2; exit 1; }
 [ "$(cfun_calls 1)" -eq 3 ] || { echo 'AT+CFUN=1 retries not exhausted' >&2; exit 1; }
-grep -q 'AT+CFUN' "$tmp/log" || { echo 'Radio cycle failure was not logged' >&2; exit 1; }
+grep -qF 'AT+CFUN=1 after 3 attempts. Radio readback: off' "$tmp/log"
+[ "$(run_setbands both_fail '3 8' 0)" -ne 0 ]
+grep -qF 'AT+CFUN=0 and AT+CFUN=1 after 3 restart attempts. Radio readback: unknown' "$tmp/log"
+[ "$(cfun_calls 1)" -eq 3 ] && [ ! -e "$tmp/uci-calls" ] || exit 1
 
 # A failed command with plausible partial output cannot verify a change.
 [ "$(run_setbands query_fails)" -ne 0 ] || { echo 'Failed band readback accepted' >&2; exit 1; }
@@ -307,6 +317,7 @@ done
 # 5. If switching the radio off fails, it is still switched (back) on and the failure is reported.
 [ "$(run_setbands cfun0_fails)" -ne 0 ] || { echo 'Failed AT+CFUN=0 reported as success' >&2; exit 1; }
 [ "$(cfun_calls 1)" -ge 1 ] || { echo 'AT+CFUN=1 skipped after a failed AT+CFUN=0' >&2; exit 1; }
+grep -qF 'AT+CFUN=0. Radio readback: on. Band change unverified.' "$tmp/log"
 
 # AT port discovery must never choose the NCM control port (interface :1.8).
 # The library is run against a fake sysfs/dev tree; "-c" (character device) becomes "-e".

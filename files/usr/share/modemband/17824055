@@ -160,13 +160,14 @@ setbands() {
     # One locked sequence: store the band mask, then power-cycle the radio so it takes effect.
     # Once the mask is stored the radio may be switched off, so AT+CFUN=1 is ALWAYS attempted
     # afterwards (with retries); a failed restart must never leave the radio disabled.
-    # Exit status: 1 = band command failed (modem untouched), 2 = radio cycle failed.
+    # Keep command errors distinct from an interrupted sequence.
+    # 20 = CFUN=0 failed, 21 = CFUN=1 failed, 22 = both failed.
     _rc=0
     timeout 45 flock -x "$LT72A_AT_LOCK" sh -c '
         port="$1"
         sms_tool -d "$port" at "$2" >/dev/null 2>&1 || exit 1
         status=0
-        sms_tool -d "$port" at "AT+CFUN=0" >/dev/null 2>&1 || status=2
+        sms_tool -d "$port" at "AT+CFUN=0" >/dev/null 2>&1 || status=20
         sleep 1
         n=0
         while [ "$n" -lt 3 ]; do
@@ -176,16 +177,31 @@ setbands() {
             n=$((n + 1))
             sleep 2
         done
-        exit 2
+        [ "$status" = 0 ] || exit 22
+        exit 21
     ' sh "$_port" "AT+SPLBAND=1,$_tdd49_64,$_tdd33_48,$_fdd17_32,$_fdd1_16,$_fdd65_80" || _rc=$?
     case "$_rc" in
         0) ;;
         1)
-            logger -t modemband "Band command failed; modem left unchanged."
+            logger -t modemband "Band command failed; no radio cycle requested."
             return 1
             ;;
-        2)
-            logger -t modemband "Band command sent but the AT+CFUN radio cycle failed; if the LTE link stays down, run AT+CFUN=1 or reboot."
+        20|21|22)
+            case "$_rc" in
+                20) _failed="AT+CFUN=0" ;;
+                21) _failed="AT+CFUN=1 after 3 attempts" ;;
+                22) _failed="AT+CFUN=0 and AT+CFUN=1 after 3 restart attempts" ;;
+            esac
+            # Command status alone cannot tell us whether the radio came back.
+            # A live radio also does not prove the requested cycle completed.
+            _radio="unknown"
+            if _reply="$(lt72a_at "$_port" "AT+CFUN?" "+CFUN:" 2>/dev/null)"; then
+                case "$(printf '%s\n' "$_reply" | sed -n 's/^+CFUN:[[:space:]]*\([01]\)[[:space:]]*$/\1/p')" in
+                    1) _radio="on" ;;
+                    0) _radio="off" ;;
+                esac
+            fi
+            logger -t modemband "Command error: $_failed. Radio readback: $_radio. Band change unverified."
             return 1
             ;;
         *)

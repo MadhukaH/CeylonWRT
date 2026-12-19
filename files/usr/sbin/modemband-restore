@@ -127,7 +127,7 @@ run_restore() {
     attempt=1
     while [ "$attempt" -le "$max_attempts" ]; do
         if ! MODEMBAND_NO_SAVE=1 /usr/bin/modemband.sh setbands "$target" >/dev/null 2>&1; then
-            logger -t modemband-restore "Band apply failed; stopping automatic retries."
+            logger -t modemband-restore "Band apply not confirmed; stopping automatic retries."
             return 1
         fi
         sleep 5

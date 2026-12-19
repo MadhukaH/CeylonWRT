@@ -199,6 +199,8 @@ has_ipv4_address() {
     awk '
         { status = status $0 }
         END {
+            # netifd appends another ipv4-address array under inactive.
+            sub(/"inactive"[[:space:]]*:[[:space:]]*\{.*/, "", status)
             if (!sub(/^.*"ipv4-address"[[:space:]]*:[[:space:]]*\[/, "", status)) exit 1
             if (!sub(/\].*$/, "", status)) exit 1
             exit !(status ~ /"address"[[:space:]]*:[[:space:]]*"[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+"/)

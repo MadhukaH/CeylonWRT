@@ -420,7 +420,8 @@ EOF
 			"mask": 0,
 			"nexthop": "100.64.12.33"
 		}
-	]
+	],
+	"inactive": {"ipv4-address": [], "ipv6-address": []}
 }
 EOF
     echo 'default via 100.64.12.33 dev wwan0 proto static src 100.64.12.34 metric 2' > "$data/route.txt"
@@ -689,7 +690,7 @@ go sh
 expect_fail 1 '^FAIL LTE has no IPv4 address$'
 
 begin "LTE_4 without an address"
-echo '{"up":true,"ipv4-address":[],"ipv6-address":[{"address":"2001:db8::1"}]}' > "$data/ifstatus-LTE_4.json"
+echo '{"up":true,"ipv4-address":[],"ipv6-address":[{"address":"2001:db8::1"}],"inactive":{"ipv4-address":[{"address":"100.64.12.34"}]}}' > "$data/ifstatus-LTE_4.json"
 go sh
 expect_fail 1 '^FAIL LTE has no IPv4 address$'
 
