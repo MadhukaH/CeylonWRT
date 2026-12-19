@@ -7,9 +7,16 @@ tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
 export TEST_DIR="$tmp"
 mkdir -p "$tmp/bin"
+if [[ "$OSTYPE" == msys* ]]; then
+    export MSYS="${MSYS:+$MSYS }winsymlinks:sys"
+fi
+sed -e "s|/var/lock|$tmp/lock|g" "$root/files/usr/lib/lt72a-modem.sh" > "$tmp/lib.sh"
+sed -e 's|/usr/lib/lt72a-modem.sh|/dev/null|' -e "s|/var/lock|$tmp/lock|g" \
+    "$root/files/usr/share/modemband/17824055" > "$tmp/handler.sh"
 
 sed -e 's|/usr/lib/lt72a-modem.sh|/dev/null|' \
     -e "s|/usr/bin/modemband.sh|$tmp/bin/modemband.sh|g" \
+    -e 's|/sbin/ifup|fake_ifup|g' \
     "$root/files/usr/sbin/modemband-restore" |
     sed '/# Prevent concurrent execution/,$d' > "$tmp/restore.sh"
 
@@ -18,17 +25,50 @@ cat > "$tmp/bin/modemband.sh" <<'EOF'
 echo "$1" >> "$TEST_DIR/calls"
 case "$1" in
     getbands)
-        [ "$SCENARIO" != query_failed ] || exit 1
+        # Exercise the real decoder, including its distinction between malformed and zero.
         [ "$SCENARIO" != invalid ] || { echo ERROR; exit 0; }
-        if [ "$SCENARIO" = match ] || [ -f "$TEST_DIR/applied" ]; then
-            echo '3 8 40'
-        else
-            echo '3 8'
-        fi
+        [ "$SCENARIO" != empty ] || exit 0
+        lt72a_detect_at_port() { echo /dev/null; }
+        lt72a_at() {
+            if [ -f "$TEST_DIR/applied" ]; then
+                case "$SCENARIO" in
+                    verify_failed) return 1 ;;
+                    verify_zero) echo '+SPLBAND: 0,0,0,0,0' ;;
+                    zero_custom) echo '+SPLBAND: 0,128,0,4,0' ;;
+                    *) echo '+SPLBAND: 0,128,0,132,0' ;;
+                esac
+                return
+            fi
+            case "$SCENARIO" in
+                query_failed) echo '+SPLBAND: 0,0,0,0,0'; return 1 ;;
+                truncated) echo '+SPLBAND: 0,0,0,0' ;;
+                zero_transient|zero_then_error)
+                    if [ -e "$TEST_DIR/seen" ]; then
+                        [ "$SCENARIO" != zero_then_error ] || return 1
+                        echo '+SPLBAND: 0,128,0,132,0'
+                    else
+                        : > "$TEST_DIR/seen"
+                        echo '+SPLBAND: 0,0,0,0,0'
+                    fi ;;
+                late_zero)
+                    if [ -e "$TEST_DIR/seen" ]; then
+                        echo '+SPLBAND: 0,0,0,0,0'
+                    else
+                        : > "$TEST_DIR/seen"
+                        echo '+SPLBAND: 0,128,0,132,0'
+                    fi ;;
+                zero_*|verify_zero) echo '+SPLBAND: 0,0,0,0,0' ;;
+                match) echo '+SPLBAND: 0,128,0,132,0' ;;
+                *) echo '+SPLBAND: 0,0,0,132,0' ;;
+            esac
+        }
+        . "$TEST_DIR/handler.sh"
+        getbands
         ;;
     setbands)
+        [ "$MODEMBAND_NO_SAVE" = 1 ] || exit 1
         [ "$SCENARIO" != apply_failed ] || exit 1
-        touch "$TEST_DIR/applied"
+        echo "$2" > "$TEST_DIR/applied"
         ;;
     *) exit 1 ;;
 esac
@@ -38,29 +78,117 @@ chmod +x "$tmp/bin/modemband.sh"
 run_case() (
     SCENARIO="$1"
     export SCENARIO
-    rm -f -- "$tmp/calls" "$tmp/applied"
+    rm -f -- "$tmp/calls" "$tmp/applied" "$tmp/seen" "$tmp/ifup" "$tmp/polls" "$tmp/log"
+    # shellcheck disable=SC1091
+    . "$tmp/lib.sh"
     lt72a_detect_at_port() { echo /dev/null; }
-    lt72a_at() { [ "$SCENARIO" != not_ready ]; }
-    uci() { echo '3 8 40'; }
-    logger() { :; }
+    lt72a_at() {
+        [ "$SCENARIO" != not_ready ] || return 1
+        [ "$2" = 'AT+COPS?' ] || return 0
+        echo poll >> "$tmp/polls"
+        case "$SCENARIO" in
+            zero_unknown) echo '+COPS: 0,0,"operator"'; return ;;
+            zero_edge) act=3 ;;
+            zero_reselect) if [ "$(wc -l < "$tmp/polls")" -eq 1 ]; then act=3; else act=7; fi ;;
+            *) act=7 ;;
+        esac
+        printf '+COPS: 0,0,"operator",%s\r\n' "$act"
+    }
+    uci() {
+        case "$SCENARIO" in
+            zero_custom) echo '40,3' ;;
+            zero_bad_saved) echo '7' ;;
+            zero_no_saved) return 1 ;;
+            *) echo '3 8 40' ;;
+        esac
+    }
+    ubus() { echo '{"up":true}'; }
+    jsonfilter() { cat >/dev/null; echo true; }
+    fake_ifup() { echo "$*" >> "$tmp/ifup"; }
+    logger() { echo "$*" >> "$tmp/log"; }
     sleep() { :; }
     # shellcheck disable=SC1091
     source "$tmp/restore.sh"
     result=0
     run_restore || result=$?
+    [ ! -f "$tmp/ifup" ] || return 1
     case "$SCENARIO" in
         not_ready) [ ! -e "$tmp/calls" ] && [ "$result" -eq 0 ] ;;
-        query_failed|invalid)
+        query_failed|invalid|empty|truncated|zero_then_error|zero_no_saved|zero_bad_saved)
             [ "$result" -ne 0 ] && ! grep -q setbands "$tmp/calls" ;;
-        apply_failed)
+        apply_failed|verify_zero|verify_failed)
             [ "$result" -ne 0 ] && [ "$(grep -c setbands "$tmp/calls")" -eq 1 ] ;;
-        match) [ "$result" -eq 0 ] && ! grep -q setbands "$tmp/calls" ;;
+        match|zero_transient) [ "$result" -eq 0 ] && ! grep -q setbands "$tmp/calls" ;;
         mismatch) [ "$result" -eq 0 ] && grep -q setbands "$tmp/calls" ;;
+        late_zero) [ "$result" -eq 0 ] && [ "$(cat "$tmp/applied")" = '3 8 40' ] &&
+            [ "$(cat "$tmp/calls")" = $'getbands\ngetbands\ngetbands\nsetbands\ngetbands' ] ;;
+        zero_reselect) [ "$result" -eq 0 ] && [ "$(wc -l < "$tmp/polls")" -eq 2 ] &&
+            [ "$(grep -c setbands "$tmp/calls")" -eq 1 ] && grep -q 'LTE access confirmed' "$tmp/log" ;;
+        zero_edge|zero_unknown)
+            [ "$result" -ne 0 ] && [ "$(wc -l < "$tmp/polls")" -eq 4 ] &&
+                [ "$(grep -c setbands "$tmp/calls")" -eq 1 ] &&
+                ! grep -q 'LTE access confirmed' "$tmp/log" &&
+                { [ "$SCENARIO" != zero_edge ] || grep -q 'still on EDGE' "$tmp/log"; } ;;
+        zero_default|zero_custom)
+            expected='3 8 40'
+            [ "$SCENARIO" != zero_custom ] || expected='3 40'
+            [ "$result" -eq 0 ] && [ "$(cat "$tmp/applied")" = "$expected" ] &&
+                [ "$(cat "$tmp/calls")" = $'getbands\ngetbands\nsetbands\ngetbands' ] ;;
     esac
 )
-for scenario in not_ready query_failed invalid apply_failed match mismatch; do
+for scenario in not_ready query_failed invalid empty truncated apply_failed match mismatch \
+    late_zero zero_reselect zero_edge zero_unknown \
+    zero_default zero_custom zero_transient zero_then_error zero_no_saved zero_bad_saved verify_zero verify_failed; do
     run_case "$scenario" || { echo "Restore test failed: $scenario" >&2; exit 1; }
 done
+
+# Test the raw modem contract separately, including the legacy empty CLI result.
+(
+    lt72a_detect_at_port() { echo /dev/null; }
+    lt72a_at() { printf '%s\n' "$reply"; }
+    # shellcheck disable=SC1091
+    . "$tmp/handler.sh"
+    reply=$'AT+SPLBAND=0\r\n+SPLBAND: 0, 0, 0, 0, 0\r\nOK\r'
+    public="$(MODEMBAND_REPORT_ZERO=0 getbands)"
+    [ -z "$public" ]
+    [ "$(MODEMBAND_REPORT_ZERO=1 getbands)" = zero-mask ]
+    reply=$'+SPLBAND: 0, 0128, 0, 0132, 0\r\nOK\r'
+    [ "$(getbands)" = '3 8 40' ]
+    reply='+SPLBAND: 32768,32768,32768,32768,32768'
+    [ "$(getbands)" = '16 32 48 64 80' ]
+    for raw in '' '0,0,0,0' '0,,0,0,0' '0,0,0,0,0,' '0,0,0,0,0,0' '0,0,0,0,-1' \
+        '0,0,0,65536,0' '0,0,0,1 2,0' '0,0,0,ERROR,0' $'0,0,0,0,0\r\nERROR' \
+        $'0,0,0,0,0\r\n+SPLBAND: 0,128,0,132,0'; do
+        reply="+SPLBAND: $raw"
+        if decoded="$(MODEMBAND_REPORT_ZERO=1 getbands)" || [ -n "$decoded" ]; then
+            echo "Malformed band reply produced a result: '$raw'" >&2
+            exit 1
+        fi
+    done
+)
+
+# Exercise the registration stage alone. No interface recovery commands run here.
+sed -n '/^# Stage 2:/,/^# Stage 3:/p' "$root/files/usr/sbin/modem-watchdog" > "$tmp/registration.sh"
+watchdog_status() (
+    # shellcheck disable=SC1091
+    . "$tmp/lib.sh"
+    lt72a_detect_at_port() { echo /dev/null; }
+    lt72a_at() {
+        case "$2" in
+            'AT+CPIN?') echo '+CPIN: READY' ;;
+            'AT+CEREG?') echo "+CEREG: 2,1,\"1234\",\"12345678\",$rat" ;;
+            'AT+COPS?') echo "+COPS: 0,0,\"operator\",$rat" ;;
+            *) return 1 ;;
+        esac
+    }
+    logger() { echo "$*"; }
+    rat="$1"
+    # shellcheck disable=SC1091
+    . "$tmp/registration.sh"
+)
+[[ "$(watchdog_status 3)" == *"registered on EDGE"* ]]
+[[ "$(watchdog_status 7)" == *"LTE SIM registered"* ]]
+[[ "$(watchdog_status '')" == *"technology unconfirmed"* ]]
 
 # Band changes: simulate the modem with a scenario-driven sms_tool and a no-wait flock/sleep.
 cat > "$tmp/bin/flock" <<'EOF'
@@ -79,7 +207,13 @@ cmd="$4"
 echo "$cmd" >> "$TEST_DIR/sms-calls"
 case "$cmd" in
     AT+SPLBAND=0)
-        echo '+SPLBAND: 0,0,0,132,0'
+        case "$SMS_SCENARIO" in
+            defaults) echo '+SPLBAND: 0,128,0,132,0' ;;
+            custom) echo '+SPLBAND: 0,128,0,4,0' ;;
+            zero) echo '+SPLBAND: 0,0,0,0,0' ;;
+            *) echo '+SPLBAND: 0,0,0,132,0' ;;
+        esac
+        [ "$SMS_SCENARIO" != query_fails ] || exit 1
         echo OK
         ;;
     AT+SPLBAND=1,*)
@@ -99,23 +233,31 @@ esac
 exit 0
 EOF
 chmod +x "$tmp/bin/flock" "$tmp/bin/sleep" "$tmp/bin/sms_tool"
-sed 's|/usr/lib/lt72a-modem.sh|/dev/null|' "$root/files/usr/share/modemband/17824055" > "$tmp/handler.sh"
 
 run_setbands() (
     export SMS_SCENARIO="$1"
     export PATH="$tmp/bin:$PATH"
-    export MODEMBAND_NO_SAVE=1
-    rm -f -- "$tmp/sms-calls" "$tmp/log"
+    export MODEMBAND_NO_SAVE="${3:-1}"
+    rm -f -- "$tmp/sms-calls" "$tmp/log" "$tmp/uci-calls"
     : > "$tmp/sms-calls"
     # shellcheck disable=SC1091
-    . "$root/files/usr/lib/lt72a-modem.sh"
+    . "$tmp/lib.sh"
     lt72a_detect_at_port() { echo /dev/null; }
     logger() { echo "$*" >> "$tmp/log"; }
+    uci() {
+        echo "$*" >> "$tmp/uci-calls"
+        case "$1" in
+            -q) echo '3 8 40' ;;
+            set) [ "$SMS_SCENARIO" != save_fails ] ;;
+            commit) [ "$SMS_SCENARIO" != commit_fails ] ;;
+            *) return 1 ;;
+        esac
+    }
     sleep() { :; }
     # shellcheck disable=SC1091
     . "$tmp/handler.sh"
     result=0
-    setbands '3 8' || result=$?
+    setbands "${2:-3 8}" || result=$?
     echo "$result"
 )
 cfun_calls() { grep -c "^AT+CFUN=$1\$" "$tmp/sms-calls" || true; }
@@ -140,6 +282,27 @@ fi
 [ "$(run_setbands cfun1_never)" -ne 0 ] || { echo 'Permanent AT+CFUN=1 failure reported as success' >&2; exit 1; }
 [ "$(cfun_calls 1)" -eq 3 ] || { echo 'AT+CFUN=1 retries not exhausted' >&2; exit 1; }
 grep -q 'AT+CFUN' "$tmp/log" || { echo 'Radio cycle failure was not logged' >&2; exit 1; }
+
+# A failed command with plausible partial output cannot verify a change.
+[ "$(run_setbands query_fails)" -ne 0 ] || { echo 'Failed band readback accepted' >&2; exit 1; }
+[ "$(run_setbands zero)" -ne 0 ] || { echo 'All-zero readback accepted' >&2; exit 1; }
+[ "$(run_setbands defaults '3 8 40')" -eq 0 ]
+grep -qxF 'AT+SPLBAND=1,0,128,0,132,0' "$tmp/sms-calls"
+[ "$(run_setbands custom '3 40')" -eq 0 ]
+grep -qxF 'AT+SPLBAND=1,0,128,0,4,0' "$tmp/sms-calls"
+[ ! -e "$tmp/uci-calls" ]
+[ "$(run_setbands custom '3 40' 0)" -eq 0 ]
+grep -qxF 'set modemband.@modemband[0].saved_bands=3 40' "$tmp/uci-calls"
+grep -qxF 'commit modemband' "$tmp/uci-calls"
+[ "$(run_setbands defaults '3 8 40' 0)" -eq 0 ]
+[ "$(wc -l < "$tmp/uci-calls")" -eq 1 ]
+for failure in save_fails commit_fails; do
+    [ "$(run_setbands "$failure" '3 8' 0)" -ne 0 ]
+    grep -q 'saving to UCI failed' "$tmp/log"
+done
+[ "$(run_setbands invalid '0')" -ne 0 ] && [ ! -s "$tmp/sms-calls" ] || {
+    echo 'Invalid selection reached the modem' >&2; exit 1;
+}
 
 # 5. If switching the radio off fails, it is still switched (back) on and the failure is reported.
 [ "$(run_setbands cfun0_fails)" -ne 0 ] || { echo 'Failed AT+CFUN=0 reported as success' >&2; exit 1; }

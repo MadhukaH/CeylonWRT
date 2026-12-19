@@ -58,6 +58,7 @@ have nft
 ubus call system board
 uname -r
 date '+%Y-%m-%d %H:%M:%S %z'
+ifstatus LTE_4
 ifstatus LTE
 ip -4 route show default
 ping -c 1 -W 3 1.1.1.1
@@ -111,6 +112,7 @@ mutants=(
     'ip route add default dev x'
     'logread -f'
     'ifstatus -x LTE'
+    'ifstatus -x LTE_4'
     'eval "$x"'
     '. /tmp/other.sh'
     'ps -o pid'
@@ -127,6 +129,11 @@ done
 # --------------------------------------------------------------------------------------------
 sh_bin="$(command -v dash || command -v sh)"
 real_readlink="$(command -v readlink)" || die "the test needs readlink"
+# Git Bash otherwise copies the tools away from their DLLs and copies the modem link
+# as a regular file. Keep the isolated PATH and use MSYS symlinks for the fixtures.
+if [[ "$OSTYPE" == msys* ]]; then
+    export MSYS="${MSYS:+$MSYS }winsymlinks:sys"
+fi
 mkdir -p "$bin" "$real"
 for tool in awk basename cat cut date find grep head ls mkdir sed tail timeout tr uname wc; do
     src="$(command -v "$tool")" || die "the test needs the $tool command"
@@ -137,6 +144,18 @@ stub() { # <name>: the script is read from stdin
     cat > "$bin/$1"
     chmod +x "$bin/$1"
 }
+
+# Git Bash mounts NTFS with noacl. Simulate only the fixture key's POSIX mode there.
+if [[ "$OSTYPE" == msys* ]]; then
+    stub ls <<'EOF'
+#!/bin/sh
+if [ "$*" = "-l $FAKE_ROOT/etc/uhttpd.key" ]; then
+    printf '%s\n' "${FAKE_KEY_MODE:--rw-------}"
+else
+    exec "$REAL_LS" "$@"
+fi
+EOF
+fi
 
 stub uci <<'EOF'
 #!/bin/sh
@@ -156,8 +175,13 @@ cat "$TEST_DATA/board.json"
 EOF
 stub ifstatus <<'EOF'
 #!/bin/sh
-[ "$*" = "LTE" ] || { echo "ifstatus $*" >> "$TEST_DATA/violations"; exit 99; }
-cat "$TEST_DATA/ifstatus.json" 2>/dev/null || exit 1
+# Only the two read-only status queries exist: LTE and its DHCP child LTE_4 (protocol ncm).
+case "$*" in
+    LTE) f="$TEST_DATA/ifstatus.json" ;;
+    LTE_4) f="$TEST_DATA/ifstatus-LTE_4.json" ;;
+    *) echo "ifstatus $*" >> "$TEST_DATA/violations"; exit 99 ;;
+esac
+cat "$f" 2>/dev/null || exit 1
 EOF
 stub ip <<'EOF'
 #!/bin/sh
@@ -223,7 +247,7 @@ echo "$4" >> "$TEST_DATA/at-log"
 printf '+CGSN: 861234567890123\r\n+ICCID: 89940000000000000000\r\n'
 case "$4" in
     'AT+CFUN?') printf '+CFUN: %s\r\n\r\nOK\r\n' "${FAKE_CFUN:-1}" ;;
-    'AT+CEREG?') printf '+CEREG: 2,%s,"1A2B","0C3D4E5F",7\r\n\r\nOK\r\n' "${FAKE_CEREG:-1}" ;;
+    'AT+CEREG?') printf '+CEREG: 2,%s,"1A2B","0C3D4E5F",%s\r\n\r\nOK\r\n' "${FAKE_CEREG:-1}" "${FAKE_ACT-7}" ;;
     'AT+CSQ') printf '+CSQ: %s,99\r\n\r\nOK\r\n' "${FAKE_CSQ:-21}" ;;
     'AT+SPLBAND=0') printf '+SPLBAND: %s\r\n\r\nOK\r\n' "${FAKE_SPLBAND:-0,128,0,132,0}" ;;
     *) echo "sms_tool $*" >> "$TEST_DATA/violations"; exit 97 ;;
@@ -351,6 +375,7 @@ EOF
 	"rootfs_type": "squashfs"
 }
 EOF
+    # Like the real router: the ncm interface LTE holds no address, its DHCP child LTE_4 holds the lease.
     cat > "$data/ifstatus.json" <<'EOF'
 {
 	"up": true,
@@ -360,6 +385,26 @@ EOF
 	"uptime": 1234,
 	"l3_device": "wwan0",
 	"proto": "ncm",
+	"ipv4-address": [
+
+	],
+	"ipv6-address": [
+
+	],
+	"route": [
+
+	]
+}
+EOF
+    cat > "$data/ifstatus-LTE_4.json" <<'EOF'
+{
+	"up": true,
+	"pending": false,
+	"available": true,
+	"autostart": true,
+	"uptime": 1230,
+	"l3_device": "wwan0",
+	"proto": "dhcp",
 	"ipv4-address": [
 		{
 			"address": "100.64.12.34",
@@ -457,7 +502,7 @@ go() { # <sh|busybox> [VAR=value ...]: runs the report the way an operator does,
     before="$(snapshot)"
     rc=0
     env -i PATH="$bin:$real" CHECK_ROOT="$fake" TEST_DATA="$data" FAKE_ROOT="$fake" \
-        REAL_READLINK="$real_readlink" "$@" "${interp[@]}" < "$check" > "$tmp/out" 2> "$tmp/err" || rc=$?
+        REAL_READLINK="$real_readlink" REAL_LS="$real/ls" "$@" "${interp[@]}" < "$check" > "$tmp/out" 2> "$tmp/err" || rc=$?
 }
 show() { sed 's/^/    | /' "$tmp/out"; }
 has() { grep -Eq -- "$1" "$tmp/out" || die "expected a line matching /$1/"$'\n'"$(show)"; }
@@ -489,7 +534,7 @@ for line in \
     '^PASS access point CeylonWRT_5G uses a factory-format random passphrase \(length 36\)$' \
     '^INFO both access points share one passphrase' \
     '^PASS LTE interface is up$' \
-    '^PASS LTE has an IPv4 address \(not printed\)$' \
+    '^PASS LTE has an IPv4 address on its DHCP interface LTE_4 \(not printed\)$' \
     '^PASS default IPv4 route present: device wwan0, metric 2$' \
     '^PASS /dev/lt72a-ncm points to the NCM control port \(ttyUSB3\)$' \
     '^PASS AT port is ttyUSB5, not the NCM control port$' \
@@ -635,11 +680,33 @@ begin "LTE interface down"
 sed -i 's/"up": true/"up": false/' "$data/ifstatus.json"
 go sh
 expect_fail 1 '^FAIL LTE interface is not up$'
+hasnt '^PASS LTE has an IPv4 address'
 
 begin "LTE without an address"
 printf '{\n\t"up": true,\n\t"ipv4-address": [\n\n\t],\n\t"ipv6-address": [\n\t\t{\n\t\t\t"address": "2001:db8::1",\n\t\t\t"mask": 64\n\t\t}\n\t]\n}\n' > "$data/ifstatus.json"
+rm -f "$data/ifstatus-LTE_4.json"
 go sh
 expect_fail 1 '^FAIL LTE has no IPv4 address$'
+
+begin "LTE_4 without an address"
+echo '{"up":true,"ipv4-address":[],"ipv6-address":[{"address":"2001:db8::1"}]}' > "$data/ifstatus-LTE_4.json"
+go sh
+expect_fail 1 '^FAIL LTE has no IPv4 address$'
+
+begin "LTE_4 down"
+sed -i 's/"up": true/"up": false/' "$data/ifstatus-LTE_4.json"
+go sh
+expect_fail 1 '^FAIL LTE has no IPv4 address$'
+
+begin "address on LTE itself (no DHCP child)"
+echo '{"up":true,"ipv4-address":[{"address":"100.64.12.34","mask":30}],"ipv6-address":[]}' > "$data/ifstatus.json"
+rm -f "$data/ifstatus-LTE_4.json"
+go sh
+status 0
+has '^PASS LTE has an IPv4 address \(not printed\)$'
+hasnt '100\.64\.12\.34'
+hasnt '^FAIL '
+read_only
 
 begin "no default route"
 : > "$data/route.txt"
@@ -694,6 +761,35 @@ status 0
 has "^WARN active LTE bands '3 8' differ from the saved selection '3 8 40'$"
 read_only
 
+begin "cold boot on EDGE with an all-zero mask despite a working DHCP lease"
+go sh FAKE_ACT=3 FAKE_SPLBAND=0,0,0,0,0
+expect_fail 1 '^FAIL modem is on EDGE \(2G, AcT 3\), not LTE$'
+has '^PASS LTE has an IPv4 address on its DHCP interface LTE_4'
+has '^WARN modem reports an all-zero LTE band mask'
+hasnt '^PASS registered on the LTE network'
+hasnt '0C3D4E5F'
+
+begin "registration without an access technology"
+go sh FAKE_ACT=
+status 0
+has '^WARN registered .* but LTE access technology is unconfirmed$'
+hasnt '^PASS registered on the LTE network'
+read_only
+
+begin "all-zero mask is a warning, never a successful match"
+go sh FAKE_SPLBAND=0,0,0,0,0
+status 0
+has "^WARN modem reports an all-zero LTE band mask; saved selection '3 8 40' is unconfirmed$"
+hasnt '^PASS active LTE bands'
+read_only
+
+begin "truncated band response"
+go sh FAKE_SPLBAND=0,0,0,0
+status 0
+has '^WARN could not read the active LTE bands$'
+hasnt 'all-zero LTE band mask'
+read_only
+
 begin "service disabled"
 rm -f "$fake/etc/rc.d/S93modem-watchdog"
 go sh
@@ -738,7 +834,7 @@ begin "root password not set and certificate files"
 printf '%s\n' 'root::19000:0:99999:7:::' > "$fake/etc/shadow"
 rm -f "$fake/etc/uhttpd.crt"
 chmod 644 "$fake/etc/uhttpd.key"
-go sh
+go sh FAKE_KEY_MODE=-rw-r--r--
 expect_fail 1 '^FAIL uhttpd.crt is missing'
 has '^WARN root has no password yet'
 has '^WARN uhttpd.key permissions are -rw-r--r--;'

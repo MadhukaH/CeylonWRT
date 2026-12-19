@@ -95,11 +95,9 @@ lt72a_at() {
     _attempt=0
     _out=""
     while [ "$_attempt" -lt 2 ]; do
-        _out="$(timeout 8 flock -x "$LT72A_AT_LOCK" sms_tool -d "$_port" at "$_cmd" 2>/dev/null)"
-        if [ -z "$_expect" ]; then
-            [ -n "$_out" ] && { printf '%s\n' "$_out"; return 0; }
-        else
-            if printf '%s\n' "$_out" | grep -q "$_expect"; then
+        # A timed-out or failed command may already have printed a partial reply.
+        if _out="$(timeout 8 flock -x "$LT72A_AT_LOCK" sms_tool -d "$_port" at "$_cmd" 2>/dev/null)"; then
+            if [ -n "$_out" ] && { [ -z "$_expect" ] || printf '%s\n' "$_out" | grep -q "$_expect"; }; then
                 printf '%s\n' "$_out"
                 return 0
             fi
@@ -109,6 +107,24 @@ lt72a_at() {
     done
     printf '%s\n' "$_out"
     return 1
+}
+
+# Return only the current access technology. The operator and identifiers stay private.
+# The LT72-A can register and obtain an IPv4 lease on EDGE (AcT 3) as well as LTE (7).
+lt72a_access_technology() {
+    _cops="$(lt72a_at "$1" "AT+COPS?" "+COPS:")" || return 1
+    printf '%s\n' "$_cops" | awk -F, '
+        /^[[:space:]]*(ERROR|\+CM[ES] ERROR:)/ { bad = 1 }
+        /^[[:space:]]*\+COPS:/ {
+            replies++
+            if (NF < 4) bad = 1
+            act = $NF
+            gsub(/^[[:space:]]+|[[:space:]]+$/, "", act)
+        }
+        END {
+            if (bad || replies != 1 || act !~ /^[0-9]+$/) exit 1
+            print act
+        }'
 }
 
 # Execute an AT command under non-blocking flock (returns immediately if busy; the

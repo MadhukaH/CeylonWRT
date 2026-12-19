@@ -76,10 +76,15 @@ if [ -n "$at_port" ] && [ -c "$at_port" ]; then
     reg_stat="$(echo "$cereg" | awk -F',' '{gsub(/[[:space:]]/,"",$2); print $2}')"
     case "$reg_stat" in
         1|5)
-            logger -t modem-watchdog "LTE SIM registered (CEREG stat=$reg_stat)."
+            tech="$(lt72a_access_technology "$at_port" 2>/dev/null)" || tech=""
+            case "$tech" in
+                7) logger -t modem-watchdog "LTE SIM registered (CEREG stat=$reg_stat, AcT 7)." ;;
+                3) logger -t modem-watchdog "SIM registered on EDGE (AcT 3); LTE service not confirmed." ;;
+                *) logger -t modem-watchdog "SIM registered; access technology unconfirmed." ;;
+            esac
             ;;
         *)
-            logger -t modem-watchdog "LTE SIM not yet registered (CEREG='$cereg'); waiting 10s before interface check."
+            logger -t modem-watchdog "SIM registration unconfirmed; waiting 10s before interface check."
             sleep 10
             ;;
     esac
@@ -94,7 +99,7 @@ while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
     avail="$(echo "$st" | jsonfilter -e '@.available' 2>/dev/null || echo false)"
 
     if [ "$is_up" = "true" ] && [ -n "$l3dev" ] && [ -d "/sys/class/net/$l3dev" ]; then
-        logger -t modem-watchdog "LTE interface '$IFACE' is UP on $l3dev (data plan status is not treated as hardware failure). Exiting."
+        logger -t modem-watchdog "Data interface '$IFACE' is UP on $l3dev. Exiting."
         exit 0
     fi
 

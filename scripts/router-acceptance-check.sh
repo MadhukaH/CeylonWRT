@@ -190,6 +190,21 @@ check_wifi() {
     unset wkey first_key
 }
 
+interface_up() {
+    grep -Eq '"up"[[:space:]]*:[[:space:]]*true[[:space:]]*[,}]'
+}
+
+# Limit the search to the IPv4 array, even for compact JSON with IPv6 entries.
+has_ipv4_address() {
+    awk '
+        { status = status $0 }
+        END {
+            if (!sub(/^.*"ipv4-address"[[:space:]]*:[[:space:]]*\[/, "", status)) exit 1
+            if (!sub(/\].*$/, "", status)) exit 1
+            exit !(status ~ /"address"[[:space:]]*:[[:space:]]*"[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+"/)
+        }'
+}
+
 check_network() {
     section "Network and LTE"
     expect "LTE protocol" "$(u network.LTE.proto)" "ncm"
@@ -208,16 +223,20 @@ check_network() {
             *) fail "LTE is not in the wan firewall zone" ;;
         esac
     fi
-    st="$(ifstatus LTE 2>/dev/null)"
-    if [ -z "$st" ]; then
+    if ! st="$(ifstatus LTE 2>/dev/null)" || [ -z "$st" ]; then
         fail "ifstatus LTE returned nothing"
+    elif ! printf '%s\n' "$st" | interface_up; then
+        fail "LTE interface is not up"
     else
-        case "$st" in
-            *'"up": true'*) pass "LTE interface is up" ;;
-            *) fail "LTE interface is not up" ;;
-        esac
-        if printf '%s\n' "$st" | awk '/"ipv4-address"/ { f = 1 } f && /"address"/ { found = 1 } f && /\]/ { exit } END { exit !found }'; then
+        pass "LTE interface is up"
+        # Protocol ncm hands the DHCP lease to a dynamic child interface called LTE_4, so LTE
+        # itself has an empty ipv4-address list on a working modem. Look at the child next.
+        if printf '%s\n' "$st" | has_ipv4_address; then
             pass "LTE has an IPv4 address (not printed)"
+        elif st4="$(ifstatus LTE_4 2>/dev/null)" &&
+             printf '%s\n' "$st4" | interface_up &&
+             printf '%s\n' "$st4" | has_ipv4_address; then
+            pass "LTE has an IPv4 address on its DHCP interface LTE_4 (not printed)"
         else
             fail "LTE has no IPv4 address"
         fi
@@ -305,10 +324,21 @@ check_modem() {
         '') warn "no answer about the modem functionality level" ;;
         *) warn "modem functionality level is $cfun" ;;
     esac
-    resp="$(lt72a_at "$port" 'AT+CEREG?' '+CEREG:' 2>/dev/null </dev/null | tr -d '\r')"
-    reg="$(printf '%s\n' "$resp" | sed -n 's/^+CEREG: *[0-9]*,\([0-9]*\).*/\1/p' | head -n 1)"
-    case "$reg" in
-        1|5) pass "registered on the LTE network (status $reg)" ;;
+    # LT72-A can return status 1 even on EDGE. Read AcT from the same
+    # solicited response without printing the tracking area or cell ID.
+    resp="$(lt72a_at "$port" 'AT+CEREG?' '+CEREG:' 2>/dev/null </dev/null)" || resp=""
+    registration="$(printf '%s\n' "$resp" | awk -F, '
+        /^\+CEREG: *[0-9]+,/ {
+            gsub(/[[:space:]]/, "", $2)
+            gsub(/[[:space:]]/, "", $5)
+            if ($2 ~ /^[0-9]$/) result = $2 ":" ($5 ~ /^[0-9]+$/ ? $5 : "")
+        }
+        END {print result}')"
+    reg="${registration%:*}"
+    case "$registration" in
+        1:7|5:7) pass "registered on the LTE network (status $reg)" ;;
+        1:3|5:3) fail "modem is on EDGE (2G, AcT 3), not LTE" ;;
+        1:*|5:*) warn "registered (status $reg) but LTE access technology is unconfirmed" ;;
         '') warn "no answer about LTE registration" ;;
         *) warn "not registered on the LTE network (status $reg; 2 = searching, 3 = denied)" ;;
     esac
@@ -323,10 +353,12 @@ check_modem() {
     if [ -f "$handler" ]; then
         # shellcheck disable=SC1090
         . "$handler"
-        active="$(getbands 2>/dev/null)"
+        active="$(MODEMBAND_REPORT_ZERO=1 getbands 2>/dev/null)" || active=""
         saved="$(u 'modemband.@modemband[0].saved_bands')"
         if [ -z "$active" ]; then
             warn "could not read the active LTE bands"
+        elif [ "$active" = zero-mask ]; then
+            warn "modem reports an all-zero LTE band mask; saved selection '$saved' is unconfirmed"
         elif [ "$active" = "$saved" ]; then
             pass "active LTE bands match the saved selection: $active"
         else

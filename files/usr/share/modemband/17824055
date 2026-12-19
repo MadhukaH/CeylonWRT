@@ -45,25 +45,34 @@ getbands() {
     _port="$(lt72a_detect_at_port 1.11 2>/dev/null || echo "$_DEVICE")"
     [ -c "$_port" ] || return 1
 
-    _line="$(lt72a_at "$_port" "AT+SPLBAND=0" "+SPLBAND:" | grep "+SPLBAND:" | tail -n 1 | tr -d '\r ')"
-    _vals="${_line#+SPLBAND:}"
-    [ -n "$_vals" ] || return 1
+    _reply="$(lt72a_at "$_port" "AT+SPLBAND=0" "+SPLBAND:")" || return 1
+    # Require exactly one complete response with five unsigned 16-bit fields.
+    # Convert to decimal before shell arithmetic (leading zeros are not octal).
+    _vals="$(printf '%s\n' "$_reply" | awk -F, '
+        /^[[:space:]]*(ERROR|\+CM[ES] ERROR:)/ { bad = 1 }
+        sub(/^[[:space:]]*\+SPLBAND:[[:space:]]*/, "") {
+            replies++
+            if (NF != 5) bad = 1
+            for (i = 1; i <= NF; i++) {
+                if ($i !~ /^[[:space:]]*[0-9]+[[:space:]]*$/ || $i + 0 > 65535) bad = 1
+                mask[i] = $i + 0
+            }
+        }
+        END {
+            if (bad || replies != 1) exit 1
+            printf "%d %d %d %d %d\n", mask[1], mask[2], mask[3], mask[4], mask[5]
+        }
+    ')" || return 1
 
-    _oldifs="$IFS"
-    IFS=','
-    set -- $_vals
-    IFS="$_oldifs"
-
-    _tdd49_64="${1:-0}"
-    _tdd33_48="${2:-0}"
-    _fdd17_32="${3:-0}"
-    _fdd1_16="${4:-0}"
-    _fdd65_80="${5:-0}"
-
-    # Verify all 5 mask fields are numeric
-    case "${_tdd49_64}${_tdd33_48}${_fdd17_32}${_fdd1_16}${_fdd65_80}" in
-        ''|*[!0-9]*) return 1 ;;
-    esac
+    # Keep the public getbands and LuCI JSON outputs empty for a zero mask.
+    # Restore and diagnostics opt in to distinguish this from a failed read.
+    if [ "$_vals" = "0 0 0 0 0" ]; then
+        [ "${MODEMBAND_REPORT_ZERO:-0}" = 1 ] && echo zero-mask
+        return 0
+    fi
+    read -r _tdd49_64 _tdd33_48 _fdd17_32 _fdd1_16 _fdd65_80 <<EOF
+$_vals
+EOF
 
     _out=""
     # FDD 1-16
@@ -199,8 +208,11 @@ setbands() {
     if [ "${MODEMBAND_NO_SAVE:-0}" != "1" ]; then
         _prev="$(uci -q get modemband.@modemband[0].saved_bands 2>/dev/null || true)"
         if [ "$_prev" != "$_clean" ]; then
-            uci set modemband.@modemband[0].saved_bands="$_clean"
-            uci commit modemband
+            if ! uci set "modemband.@modemband[0].saved_bands=$_clean" ||
+               ! uci commit modemband; then
+                logger -t modemband "Bands applied but saving to UCI failed; selection may be lost on power-off."
+                return 1
+            fi
             logger -t modemband "Saved persistent LTE bands to UCI: '$_clean'"
         fi
     fi

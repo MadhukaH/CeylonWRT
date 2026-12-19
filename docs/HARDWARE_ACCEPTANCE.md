@@ -140,12 +140,17 @@ State out loud before you start: **settings will not be retained**. `-n` discard
 
 Insert the SIM with the router powered off.
 
-- [ ] After the router has been up for three minutes, run the report with `CHECK_NET=1` (`'CHECK_NET=1 sh -s'`). Expected: modem `1782:4055` present, `/dev/lt72a-ncm` points to the `:1.8` port, the AT port is a different port, `CFUN` level 1, registered (status 1 or 5), LTE interface up with an IPv4 address, ping and DNS pass.
+- [ ] After three minutes, run the report with `CHECK_NET=1` (`'CHECK_NET=1 sh -s'`). Check for modem `1782:4055`, the `/dev/lt72a-ncm` link to the `:1.8` port, a separate AT port, `CFUN` level 1 and registration status 1 or 5. The `LTE` interface must be up. The IPv4 address can be on `LTE` itself or on its active DHCP child `LTE_4`. Check the default route, ping and DNS separately.
 - [ ] **Modem → 3ginfo-lite** shows operator, signal and bands. From a LAN device, a real download works.
-- [ ] **Modem → Preferred LTE Bands** lists `B3`, `B8` and `B40` and shows them selected.
-- [ ] ⚠ Change the band selection to `B3` only and apply. The modem power-cycles its radio and LTE reconnects within about a minute. Run the report: the active bands equal the saved selection (`3`) and `CFUN` is level 1. Then select `B3`, `B8` and `B40` again and apply.
-- [ ] ⚠ Reboot (`ssh root@192.168.2.1 reboot`). After three minutes the report must show the saved bands active again, restored by `modemband-restore`.
+- [ ] **Modem → Preferred LTE Bands** shows all three defaults selected. For `B3 B8 B40` the saved value and the active list must both be `3 8 40` (mask `0,128,0,132,0`). Check the access technology separately. On the affected LT72-A, registration status 1 and a DHCP lease were both possible on EDGE (`AcT 3`). Look for LTE (`AcT 7`) and working data. Treat a missing or unknown technology as unconfirmed.
+- [ ] ⚠ With wired management access, select a non-default set supported by the carrier (for example `B3` alone) and apply. After the radio restarts, verify that LTE reconnects, `CFUN` is 1 and the report shows the selected bands as both saved and active.
+- [ ] ⚠ Keep that selection through a soft reboot and a cold boot. Three minutes after each boot, check the same saved and active bands, the LTE connection and the `modemband-restore` log. Record whether the mask already matched or the service restored it. Restore the original selection after the test.
+
 - [ ] Signal LEDs follow the signal. If the report shows `CSQ 99`, the LED monitor falls back to RSRP; record what the LEDs show.
+
+An all-zero `+SPLBAND: 0,0,0,0,0` response leaves the selection unconfirmed. The restore service checks an initial match again after five seconds and rechecks a zero mask after three seconds. On the zero-mask path it can apply a valid saved selection once per invocation. A failed query, malformed response or missing saved selection on this path must not trigger a write. Older handlers may report only that the active bands could not be read.
+
+After a verified restore the service polls `AT+COPS?` up to four times, five seconds apart. If EDGE persists, record it as a failed LTE recovery even if the band selection was restored. The service keeps the data connection available and avoids further radio cycles. The band selection does not force an LTE-only network mode.
 
 ### Phase 4 - Soft reboots ⚠
 
@@ -156,7 +161,7 @@ Repeat three times: ⚠ `ssh root@192.168.2.1 reboot`, wait three minutes, run t
 
 ### Phase 5 - Cold boots ⚠
 
-Repeat three times: ⚠ disconnect power for at least ten seconds, reconnect, wait three minutes, run the report (`report-05-N.txt`).
+With the default `B3 B8 B40` selection, perform three cold boots. ⚠ Disconnect power for at least ten seconds, reconnect, wait three minutes and run the report (`report-05-N.txt`). Record the active list, saved list, technology and data connectivity for each boot.
 
 - [ ] Same expectations as phase 4. Also try one cold boot **without** the SIM (power off first). That run is expected to report LTE problems (`FAIL` for the interface and address, `WARN` for registration); what matters is that nothing else breaks, the Wi-Fi and LuCI still work, and the system log lines show `modem-watchdog` reporting an absent SIM.
 
