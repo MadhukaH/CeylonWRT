@@ -1,6 +1,14 @@
 # CeylonWRT — Home LTE Edition
 
-**Smarter Connectivity. Open Possibilities.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="files/www/luci-static/techdisk/ceylonwrt-logo-on-dark.png">
+  <img src="files/www/luci-static/techdisk/ceylonwrt-logo.png" width="260" alt="CeylonWRT">
+</picture>
+
+[![Validation](https://github.com/MadhukaH/CeylonWRT/actions/workflows/validate-project.yml/badge.svg)](https://github.com/MadhukaH/CeylonWRT/actions/workflows/validate-project.yml)
+[![Security checks](https://github.com/MadhukaH/CeylonWRT/actions/workflows/security-check.yml/badge.svg)](https://github.com/MadhukaH/CeylonWRT/actions/workflows/security-check.yml)
+
+[Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [RC15 test results and open checks](docs/RC15_REVIEW.md) · [Changes](CHANGELOG.md)
 
 > **Project Status: PRE-RELEASE — `v1.0.0-rc14` is published; a stable `v1.0.0` is not.**
 > [`v1.0.0-rc14`](https://github.com/MadhukaH/CeylonWRT/releases/tag/v1.0.0-rc14) is a public GitHub **Pre-release** built from an evidence-reviewed commit. Physical hardware acceptance (factory reset, cold boot, live LTE, LEDs, first-boot HTTPS) has **not** been completed for it, so treat it as a test build. Verify `SHA256SUMS` and read [INSTALLATION.md](INSTALLATION.md) before flashing, and never flash unverified builds onto production routers. The path to a stable release is described in [docs/ENGINEERING_HANDOVER.md](docs/ENGINEERING_HANDOVER.md).
@@ -16,6 +24,13 @@
 Unlike runtime overlay setups that break after a factory reset, CeylonWRT embeds its web interface, LTE modem tooling, band-lock persistence, targeted cold-boot recovery, dual-band smart Wi-Fi LED monitor, LTE signal LED monitor, and lightweight RAM-only statistics directly into the immutable SquashFS (`/rom`) filesystem.
 
 CeylonWRT is **100% independently buildable** from official OpenWrt and public open-source repositories — with **zero** DiluWRT authentication tokens, zero private repositories, zero telemetry, and zero internet dependency for local router administration.
+
+<details>
+<summary>Preview the responsive About page (sample data)</summary>
+
+![About page with device information and project credits](docs/about-preview.png)
+
+</details>
 
 ## Supported Hardware
 
@@ -70,7 +85,7 @@ These components are part of the `v1.0.0-rc14` image. Their behaviour on a physi
 ## Known Limitations
 
 - **Hardware acceptance pending:** The `v1.0.0-rc14` image has been built and inspected (SquashFS contents, package provenance, release review), but factory reset, cold-boot LTE recovery, LED behaviour and first-boot HTTPS have not been accepted on a physical router for OpenWrt `25.12.6` (Phases G–H).
-- **Not a stable release:** RC14 is a Pre-release. Fixes made after it are listed under *Unreleased* in [CHANGELOG.md](CHANGELOG.md) and require a new build, review and release clearance.
+- **Not a stable release:** RC14 is a Pre-release. The [RC15 test build](docs/RC15_REVIEW.md) awaits clearance. Later changes are tracked in [CHANGELOG.md](CHANGELOG.md).
 - **Modem Hardware:** Custom LTE scripts target **TOZED LT72-A (`1782:4055`)**; other internal modem revisions safely skip LT72-A commands without breaking base routing.
 - **Physical UART/TFTP Recovery:** Official OpenWrt `25.12.6` `initramfs-kernel.bin` is verified available, but physical UART/TFTP recovery has not been exercised on hardware (`NOT TESTED`).
 - **Binary Wi-Fi Firmware:** MediaTek `mt76` Wi-Fi radio firmware blobs included via official OpenWrt `25.12.6` are governed by MediaTek's redistributable binary firmware license (see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)).

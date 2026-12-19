@@ -2,6 +2,10 @@
 
 OpenWrt generates a self-signed HTTPS certificate on first boot. Browsers may warn because the certificate is untrusted and its name does not match the router address.
 
+## After an upgrade
+
+Inspect the certificate presented by the router before entering credentials. Check both the issuer and the subject alternative names. For access by IP, the actual LAN IP must appear as an IP entry. A DNS entry for OpenWrt alone cannot match it. A retained certificate can survive an upgrade. Compare its fingerprint through a trusted local channel before replacing it or changing trust settings.
+
 ## Generate a device-specific certificate
 
 On a trusted Windows PC with PowerShell 7.2 or later, run from the repository:

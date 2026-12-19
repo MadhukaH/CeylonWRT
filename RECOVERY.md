@@ -1,6 +1,8 @@
 # Recovery Guide
 
-## Partition Safety Guarantees
+If LuCI still responds, export a backup before changing settings. For a Wi-Fi lockout, try wired LAN first. A factory reset erases custom settings, including saved bands. It does not revert the firmware version.
+
+## Partition layout
 
 In the official OpenWrt Device Tree for `tozed,zlt-s12-pro`, critical low-level partitions are marked **read-only**:
 
@@ -16,7 +18,7 @@ Standard `sysupgrade` writes exclusively to `mtd4` and never modifies `mtd0`–`
 
 ## Tier 1 — OpenWrt Failsafe Mode
 
-Use Failsafe if a firewall rule, LAN IP change, or `/overlay` script locks you out:
+The button timing and LED sequence still require hardware verification. Use Failsafe if a firewall rule, LAN IP change, or `/overlay` script locks you out:
 1. Power off the router and connect a PC via Ethernet with static IP `192.168.1.2/24`.
 2. Power on the router. When `yellow:power` / `blue:power` flashes rapidly during early boot, press the physical **Reset** button (`GPIO 13`).
 3. Rapid flashing confirms Failsafe mode. Connect via `ssh root@192.168.1.1`.

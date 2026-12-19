@@ -24,11 +24,15 @@ Before upgrading, save a full configuration backup via LuCI (**System → Backup
 ssh root@<current-router-ip> "sysupgrade -b -" > pre-ceylonwrt-backup.tar.gz
 ```
 
+Keep the archive off the router and check that it opens before proceeding. It may contain credentials. Use the LuCI download on Windows to avoid binary redirection issues.
+
 ## Step 3 — Verify Board Compatibility on Router
+
+The commands below use RC14 as an example. Confirm the exact filename for your chosen build. Run `cat /tmp/sysinfo/board_name` and stop unless it prints `tozed,zlt-s12-pro`.
 
 Upload the verified image to `/tmp/` on the router and run OpenWrt's non-destructive board check:
 ```bash
-sysupgrade -T /tmp/CeylonWRT-v1.0.0-S12-PRO-sysupgrade.bin
+sysupgrade -T /tmp/CeylonWRT-v1.0.0-rc14-S12-PRO-sysupgrade.bin
 ```
 If `sysupgrade -T` reports an error or board mismatch, **STOP immediately**. Never use `sysupgrade -F` (force flash).
 
@@ -36,7 +40,7 @@ If `sysupgrade -T` reports an error or board mismatch, **STOP immediately**. Nev
 
 When migrating from stock OpenWrt or another OpenWrt-based build, perform a **clean flash without keeping legacy settings** (`sysupgrade -n`) so `/etc/uci-defaults/99-techdisk-defaults` initializes cleanly:
 ```bash
-sysupgrade -n /tmp/CeylonWRT-v1.0.0-S12-PRO-sysupgrade.bin
+sysupgrade -n /tmp/CeylonWRT-v1.0.0-rc14-S12-PRO-sysupgrade.bin
 ```
 Wait 2–3 minutes without unplugging power until `blue:power` turns solid and the Ethernet interface re-acquires a DHCP lease in `192.168.2.0/24`.
 

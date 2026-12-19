@@ -2,7 +2,13 @@
 
 All notable changes to **CeylonWRT – Home LTE Edition** will be documented in this file. (Internal file, package and variable names still use the legacy `techdisk` prefix; they are not user-facing.)
 
-## [Unreleased] — changes after v1.0.0-rc14
+## [Unreleased] — after the RC15 test build
+
+- `8695f1e` excludes inactive netifd leases from the hardware report and distinguishes radio command failures in modem logs.
+
+## [v1.0.0-rc15] — hardware test build
+
+- `d3711db` restores saved LT72-A bands after a zero mask on cold boot and checks for EDGE fallback. See the [candidate review](docs/RC15_REVIEW.md).
 
 These changes are **not** part of any published image. Several touch `files/`, so the next firmware needs its own build, source review and release clearance (`config/release-clearance.json` is bound to the RC14 build commit).
 
@@ -33,6 +39,21 @@ These changes are **not** part of any published image. Several touch `files/`, s
 - Open items: hardware acceptance (factory reset, cold boot, live LTE, LEDs, HTTPS), the upstream `cgi-io` licence clarification ([openwrt/packages#31846](https://github.com/openwrt/packages/issues/31846), no maintainer answer recorded), and the GHCR package archive (workflow has not been run).
 
 ## Earlier candidate work
+
+| Candidate | Development milestone |
+| --- | --- |
+| RC1–RC2 | Firmware foundation, build verification and LTE discovery |
+| RC3 | CeylonWRT branding and login layout |
+| RC4 | Compact Argon sidebar and controls |
+| RC5 | Both Wi-Fi bands enabled with device-local credentials |
+| RC6–RC7 | ASCII login banner and revised W glyph |
+| RC8–RC9 | Accessible login fields and responsive Argon artwork |
+| RC10 | Pinned modem and Argon package sources |
+| RC11 | Adaptive transparent browser icons |
+| RC12 | Responsive About card |
+| RC13 | Factory system description and notes |
+
+These milestones summarize development history. See individual build manifests for exact image contents.
 
 ### Added (Phases D–E)
 - Original CeylonWRT SVG branding, local Argon styling, SSH banner and LuCI About page.
