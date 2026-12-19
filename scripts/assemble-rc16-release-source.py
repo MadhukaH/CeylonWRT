@@ -126,6 +126,9 @@ def assemble(work, output, offline):
         add("signed-release-evidence/signed-source-comparison.json", (ROOT / "docs/RC16_BINARY_PROVENANCE.json").read_bytes())
         add("file-comparison.json", (ROOT / "docs/RC16_FILE_COMPARISON.json").read_bytes())
         add("README.txt", b"RC16 build 50521920235. Use feed-recipes with signed-release-evidence/packages/feeds.conf, target-build-recipes with target buildinfo and the RC16 SDK and project archives. Use ca-certificates_20261130. Historical recipe variants, notices and framework snapshots from RC14 are supplementary.\n")
+        for path in sorted(hashes):
+            if path.startswith("feed-recipes/") or "/" not in path:
+                print("Source entry", path, hashes[path])
         add("SOURCE-SHA256SUMS", "".join(f"{hashes[n]}  ./{n}\n" for n in sorted(hashes)).encode())
     print("Evidence manifest", hashes["SOURCE-SHA256SUMS"])
 
