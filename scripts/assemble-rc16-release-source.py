@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""Assemble RC16 evidence from pinned inputs without granting publication."""
+import argparse
+import gzip
+import hashlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import tarfile
+
+ROOT = Path(__file__).resolve().parents[1]
+REV = {
+    "openwrt": "b5d9aadbded572a880250b823718d247c4238c0a",
+    "packages": "68f46d5b72031fee03fb43cce1ec09899c4e7dc2",
+    "luci": "4574ce50db23612dffab7edd4ea2c3ac4bdc72c6",
+}
+PINS = {
+    "baseline.tar.gz": "d3f36305c41bf40b92a9c19abe4fd42cc4edfdc2832ae661b18eef9153f516e9",
+    "ca-certificates_20261130.tar.xz": "d469c8dd18e7a86ea8eb2a6ec15b7febdcc7aaf97793dcb63b4ceecb3e9a6e20",
+    "feeds.conf": "c3028ca73b3ae232a71dd870a19947b8d3a616f21fe0f87b8561e31dbf531aaf",
+    "sha256sums": "ddd223122e3fda669b54247b289ad5431451d3a044df94c07683778a7f7c6ca6",
+    "sha256sums.asc": "1877a604f0a12af3b48fb88000c1f860fc61757d1e20b99968ecdd4498014869",
+    "build/build-info.json": "c6b8dedd9207b187ef73c2d6f507fd204b6d22d3a398d5963364d3ed74c9d9f3",
+    "build/package-manifest.txt": "29a08571d6bb06b27b409459aa9bd3eb8ef39d23bc006cace7b5255e68bbdcef",
+    "build/sdk-source.tar.gz": "67ea97143047dcacc1c4caf8630b03de49077a4f6fb411055bd078f881c10811",
+    "build/corresponding-source.tar.gz": "68b765fa1578251b95f9cb73c10fa6659533acc3549230348a59f8ec5ca65139",
+}
+
+
+def require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def recipes(work, repo, revision, offline):
+    name = "luci.tar" if repo == "luci" else repo + "-feed.tar"
+    source = work / name
+    if not offline:
+        checkout = work / repo
+        git = ["git", "-C", str(checkout), "-c", "core.autocrlf=false", "-c", "core.eol=lf"]
+        subprocess.run(["git", "init", "-q", str(checkout)], check=True)
+        subprocess.run(git + ["remote", "add", "origin", f"https://github.com/openwrt/{repo}.git"], check=True)
+        subprocess.run(git + ["fetch", "--depth=1", "--filter=blob:none", "origin", revision], check=True)
+        catalog = json.loads((ROOT / "config/rc14-source-map.json").read_text())
+        paths = {str(Path(p["file"]).parent.as_posix()) for p in catalog if p.get("repo") == repo}
+        paths.update({"openwrt": ["LICENSES", "include", "scripts"], "packages": ["utils/collectd"],
+                      "luci": ["LICENSE", "NOTICE", "luci.mk", "build"]}[repo])
+        subprocess.run(git + ["archive", "--output=" + str(source.resolve()), revision, "--", *sorted(paths)], check=True)
+    # Normalize git archive timestamps, ownership and optional pax headers.
+    buf = io.BytesIO()
+    with tarfile.open(source) as src, tarfile.open(fileobj=buf, mode="w") as dst:
+        require(src.pax_headers.get("comment") == revision, name)
+        for member in sorted(src.getmembers(), key=lambda entry: entry.name):
+            require(not member.name.startswith("/") and ".." not in member.name.split("/"), member.name)
+            if member.isdir():
+                continue
+            require(member.isfile() or member.issym(), member.name)
+            entry = tarfile.TarInfo(member.name)
+            entry.mode = 0o755 if member.mode & 0o111 else 0o644
+            entry.size, entry.type, entry.linkname = member.size, member.type, member.linkname
+            dst.addfile(entry, src.extractfile(member) if member.isfile() else None)
+    return name, buf.getvalue()
+
+
+def assemble(work, output, offline):
+    for name, expected in PINS.items():
+        with (work / name).open("rb") as handle:
+            require(hashlib.file_digest(handle, "sha256").hexdigest() == expected, name)
+    build = work / "build"
+    report = json.loads((ROOT / "docs/RC16_BINARY_PROVENANCE.json").read_text())
+    info = json.loads((build / "build-info.json").read_text())
+    require(info["git_commit"] == report["gitCommit"] and info["sysupgrade_sha256"] == report["firmwareSha256"], "Build")
+    manifest = dict(line.split(" - ") for line in (build / "package-manifest.txt").read_text().splitlines())
+    require(len(manifest) == len(report["packages"]) == 199, "Count")
+    hashes = {}
+    with output.open("wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0, compresslevel=2) as gz, tarfile.open(fileobj=gz, mode="w|") as out:
+        def add(name, data):
+            require(name not in hashes and ".." not in name.split("/") and not name.startswith("/"), name)
+            item = tarfile.TarInfo("sources/" + name)
+            item.size = len(data)
+            out.addfile(item, io.BytesIO(data))
+            hashes[name] = hashlib.sha256(data).hexdigest()
+
+        with tarfile.open(work / "baseline.tar.gz", "r|gz") as baseline:
+            for item in baseline:
+                if not item.isfile():
+                    continue
+                name = item.name.removeprefix("sources/")
+                if name.startswith(("downloads/", "recipes/", "notices/", "signed-release-evidence/framework/",
+                                    "signed-release-evidence/variants/", "signed-release-evidence/target/")) or name in (
+                        "MediaTek-Ralink-firmware.txt", "target-build-recipes.tar", "upstream-notice-index.json",
+                        "signed-release-evidence/variant-catalog.json", "signed-release-evidence/cgi-io-notices.txt",
+                        "signed-release-evidence/openwrt-release-key.asc"):
+                    data = baseline.extractfile(item).read()
+                    if name == "signed-release-evidence/target/sha256sums":
+                        target = set(data.decode().splitlines())
+                    add(name, data)
+        package_sums = set((work / "sha256sums").read_text().splitlines())
+        for row in report["packages"]:
+            name, version = row["name"], row["version"]
+            require(manifest.pop(name) == version, name)
+            if row["official"]:
+                index = row["official"][0]["index"]
+                is_target = index.startswith("targets/ramips/mt7621/")
+                path = "/".join(index.split("/")[3 if is_target else 2:]) + name + "-" + version + ".apk"
+                require(row["apkSha256"] + " *" + path in (target if is_target else package_sums), path)
+                identity = row["official"][0]["identity"]
+            else:
+                sdk = row["sdk"][0]
+                require(Path(sdk["file"]).name == sdk["file"], name)
+                require(hashlib.sha256((work / "sdk" / sdk["file"]).read_bytes()).hexdigest() == row["apkSha256"], name)
+                identity = sdk["identity"]
+            require(len(row["installedIdentity"]) == 40 and identity.startswith(row["installedIdentity"]), name)
+        for repo, revision in REV.items():
+            require(revision in (work / "feeds.conf").read_text(), repo)
+            name, data = recipes(work, repo, revision, offline)
+            add("feed-recipes/" + name, data)
+        add("downloads/ca-certificates_20261130.tar.xz", (work / "ca-certificates_20261130.tar.xz").read_bytes())
+        for name in ("feeds.conf", "sha256sums", "sha256sums.asc"):
+            add("signed-release-evidence/packages/" + name, (work / name).read_bytes())
+        for name in ("build-info.json", "corresponding-source.tar.gz", "sdk-source.tar.gz", "package-manifest.txt"):
+            add(name, (build / name).read_bytes())
+        add("RC16_INVENTORY.md", (ROOT / "docs/RC16_INVENTORY.md").read_bytes())
+        add("signed-release-evidence/signed-source-comparison.json", (ROOT / "docs/RC16_BINARY_PROVENANCE.json").read_bytes())
+        add("file-comparison.json", (ROOT / "docs/RC16_FILE_COMPARISON.json").read_bytes())
+        add("README.txt", b"RC16 build 50521920235. Use feed-recipes with signed-release-evidence/packages/feeds.conf, target-build-recipes with target buildinfo and the RC16 SDK and project archives. Use ca-certificates_20261130. Historical recipe variants, notices and framework snapshots from RC14 are supplementary.\n")
+        add("SOURCE-SHA256SUMS", "".join(f"{hashes[n]}  ./{n}\n" for n in sorted(hashes)).encode())
+    print("Evidence manifest", hashes["SOURCE-SHA256SUMS"])
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("work", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--offline", action="store_true", help="Use already archived feed revisions")
+    args = parser.parse_args()
+    assemble(args.work, args.output, args.offline)

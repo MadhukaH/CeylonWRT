@@ -1,0 +1,19 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# S12 PRO board_detect is sourced before defaults. CeylonWRT owns LTE zone
+# membership, so stop the stock script queuing another wwan on later boots.
+[ "$(cat /tmp/sysinfo/board_name)" = tozed,zlt-s12-pro ] || exit 0
+file=/etc/board.d/02_network
+[ -f "$file" ] || exit 1
+needle="uci add_list firewall.@zone[1].network='wwan'"
+grep -Fq "$needle" "$file" || exit 0
+if [ "$(sha256sum "$file" | cut -d ' ' -f1)" != 287b0fad2aca1f1c5893f021fdf0f8386180b431a526679fbe80de3879c134fd ]; then
+    logger -t ceylonwrt 'Unknown board script revision, skipping wwan adjustment'
+    exit 1
+fi
+tmp=$(mktemp /etc/board.d/.network.XXXXXX) || exit 1
+trap 'rm -f "$tmp"' EXIT
+sed "/uci add_list firewall\.@zone\[1\]\.network='wwan'/d" "$file" > "$tmp" &&
+    [ -s "$tmp" ] && ! grep -Fq "$needle" "$tmp" &&
+    sh -n "$tmp" && chmod 644 "$tmp" && mv "$tmp" "$file" || exit 1
+exit 0

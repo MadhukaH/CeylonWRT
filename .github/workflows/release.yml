@@ -62,7 +62,13 @@ jobs:
           fi
           [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]] || { echo 'Invalid source review run ID'; exit 1; }
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}" > "${RUNNER_TEMP}/source-run.json"
-          jq -e '.path == ".github/workflows/assemble-rc14-release-source.yml" and .conclusion == "success" and .event == "workflow_dispatch"' "${RUNNER_TEMP}/source-run.json" >/dev/null
+          candidate=rc14
+          if [[ "$REL_TAG" == v1.0.0-rc16 ]]; then
+            candidate=rc16
+            test "$RUN_ID" = 50521920235
+          fi
+          echo "CANDIDATE=$candidate" >> "$GITHUB_ENV"
+          jq -e --arg workflow ".github/workflows/assemble-$candidate-release-source.yml" '.path == $workflow and .conclusion == "success" and .event == "workflow_dispatch"' "${RUNNER_TEMP}/source-run.json" >/dev/null
           expected_artifact="ceylonwrt-${REL_TAG}-tozed_zlt-s12-pro"
           [ "$ART_NAME" = "$expected_artifact" ] || { echo '[ERROR] Artifact name does not match release tag.'; exit 1; }
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" > "${RUNNER_TEMP}/run-info.json"
@@ -108,10 +114,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p source-artifact source-check
-          gh run download "$SOURCE_RUN_ID" --name rc14-release-source --dir source-artifact
+          gh run download "$SOURCE_RUN_ID" --name "${CANDIDATE}-release-source" --dir source-artifact
           (cd source-artifact && sha256sum -c SHA256SUMS)
           node scripts/check-release-clearance.cjs "$(jq -r .git_commit release-assets/build-info.json)" source-artifact/corresponding-upstream-source.tar.gz
-          python3 scripts/verify-rc14-release-source.py source-artifact/corresponding-upstream-source.tar.gz
+          python3 "scripts/verify-${CANDIDATE}-release-source.py" source-artifact/corresponding-upstream-source.tar.gz
           tar -xzf source-artifact/corresponding-upstream-source.tar.gz -C source-check
           cmp source-check/sources/build-info.json release-assets/build-info.json
           cmp source-check/sources/package-manifest.txt release-assets/package-manifest.txt
