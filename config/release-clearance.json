@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "reviewed_commit": "0364147ec36a0e8cc68d5ef849cc330755988bed",
-  "review_evidence": "docs/RC16_RELEASE_DECISION.md",
-  "source_bundle_sha256": "73d644e6ebef4825f85bb2948cf08b5edef1d7b587a8b875554a15073efcd244"
+  "reviewed_commit": "d0e8081645f52031f3fdbb33438044dd24417b32",
+  "review_evidence": "docs/RC17_RELEASE_DECISION.md",
+  "source_bundle_sha256": "d7baa71c3be497be64e96089dff129f3c1ec4962713e6c92dc5a7cd1e6bb6959"
 }
