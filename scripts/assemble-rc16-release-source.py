@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Assemble RC16 or RC17 evidence from pinned inputs without granting publication."""
+"""Assemble RC16, RC17 or RC18 evidence from pinned inputs without granting publication."""
 import argparse
 import gzip
 import hashlib
@@ -73,6 +73,13 @@ def assemble(work, output, offline, candidate="RC16"):
             "build/build-info.json": "e1dc36ddb26bc4bf0970cdec3d73664a8e8d9510addfbb98419fcd9058b93165",
             "build/sdk-source.tar.gz": "486271ef52d5e4e1a0362886f55b0f3161216925ff6f1bdb1fc62796da8eb510",
             "build/corresponding-source.tar.gz": "ec75d8a47866217e23da7de9e440ff7bb45b6d483830bebe9654408ae980a082",
+        })
+    if candidate == "RC18":
+        run = "50583580506"
+        pins.update({
+            "build/build-info.json": "b039c066d6536f42eb6a4e90ba367d925c8c450a492105358e3ccde909154a7c",
+            "build/sdk-source.tar.gz": "208fe78f4ad7ac603b65bcaac68f14ba6b5214f1bbe5401e6562af9267cf7c47",
+            "build/corresponding-source.tar.gz": "2e0ffd690877444a3116e66d84850f1511eb04d0d4f9bed9cbb30b5f5208aa7e",
         })
     for name, expected in pins.items():
         with (work / name).open("rb") as handle:
@@ -147,6 +154,6 @@ if __name__ == "__main__":
     parser.add_argument("work", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--offline", action="store_true", help="Use already archived feed revisions")
-    parser.add_argument("--candidate", choices=("RC16", "RC17"), default="RC16")
+    parser.add_argument("--candidate", choices=("RC16", "RC17", "RC18"), default="RC16")
     args = parser.parse_args()
     assemble(args.work, args.output, args.offline, args.candidate)
