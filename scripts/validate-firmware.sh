@@ -70,6 +70,7 @@ PY
     unsquashfs -ll "${SQFS_TMP}/rootfs.sqfs" > "${SQFS_TMP}/sqfs-list.txt"
 
     REQUIRED_FILES=(
+        "etc/board.d/02_network"
         "usr/lib/lt72a-modem.sh"
         "usr/bin/modemband.sh"
         "usr/sbin/modemband-restore"
@@ -81,7 +82,6 @@ PY
         "etc/init.d/modem-leds"
         "etc/init.d/wifi-led"
         "etc/hotplug.d/tty/95-modemband-restore"
-        "etc/uci-defaults/98-ceylonwrt-board"
         "etc/uci-defaults/99-techdisk-defaults"
         "usr/share/modemband/17824055"
         "usr/share/3ginfo-lite/modem/usb/17824055"
@@ -117,6 +117,10 @@ PY
         fi
     done
 
+    # Verify the board recipe actually shipped, before declaring the image usable.
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" etc/board.d/02_network > "${SQFS_TMP}/02_network"
+    verify_sha256 "${SQFS_TMP}/02_network" fb94d98094e5e849cc1288e41c399ee900468e3691fc16af5853a9b699b46a53
+
     # Check the staged login customization and authentication fields survived packaging.
     LOGIN_TEMPLATE="$(unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/ucode/luci/template/themes/argon/sysauth.ut)"
     LOGIN_FORM="$(unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/ucode/luci/template/themes/argon/login_form.ut)"
@@ -141,7 +145,6 @@ PY
         "etc/init.d/modem-leds"
         "etc/init.d/wifi-led"
         "etc/hotplug.d/tty/95-modemband-restore"
-        "etc/uci-defaults/98-ceylonwrt-board"
         "etc/uci-defaults/99-techdisk-defaults"
         "usr/share/modemband/17824055"
         "usr/share/3ginfo-lite/3ginfo.sh"

@@ -29,6 +29,8 @@ mkdir -p "$OUT_FILES" "$EXTRACT_TMP"
 # 1. Copy CeylonWRT custom runtime scripts & defaults
 cp -a "${REPO_ROOT}/files/." "${OUT_FILES}/"
 
+bash "${SCRIPT_DIR}/stage-board.sh" "${EXTRACT_TMP}/02_network.orig" "$OUT_FILES"
+
 # Enforce LF line endings on all staged text files
 find "$OUT_FILES" -type f -exec grep -Iq . {} \; -print0 | while IFS= read -r -d '' f; do
     if grep -q $'\r' "$f"; then

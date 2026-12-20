@@ -8,6 +8,7 @@ scripts/fetch-openwrt.sh
 scripts/build-sdk-packages.sh
 scripts/prepare-packages.sh
 scripts/apply-patches.sh
+scripts/stage-board.sh
 scripts/build-firmware.sh
 scripts/validate-firmware.sh
 scripts/generate-manifest.sh
@@ -28,6 +29,5 @@ files/etc/init.d/modem-watchdog
 files/etc/init.d/modem-leds
 files/etc/init.d/wifi-led
 files/etc/hotplug.d/tty/95-modemband-restore
-files/etc/uci-defaults/98-ceylonwrt-board
 files/etc/uci-defaults/99-techdisk-defaults
 files/usr/share/modemband/17824055

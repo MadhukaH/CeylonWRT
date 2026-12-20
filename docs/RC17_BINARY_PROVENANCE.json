@@ -1,0 +1,3604 @@
+{
+  "firmwareSha256": "2876ede819b00e08c6abb7d6c2ddb978a15872e5da28f91923c0803c915b844e",
+  "indexSnapshots": [
+    {
+      "path": "packages/mipsel_24kc/base/",
+      "sha256": "13a7e8f32cbc65595efd7d80b534df2d2240c331a9b1aa968e1154cdec2b11b2",
+      "signatureVerified": true
+    },
+    {
+      "path": "packages/mipsel_24kc/luci/",
+      "sha256": "19c0f8615dded3aab8aa4b348c654489cae7b2a82bd1b6265f51bf3c3ca08c8c",
+      "signatureVerified": true
+    },
+    {
+      "path": "packages/mipsel_24kc/packages/",
+      "sha256": "6d5c76601062f5f1c94c418acbd2f3a37a6b09db3a5bdaa3523215f73335e924",
+      "signatureVerified": true
+    },
+    {
+      "path": "targets/ramips/mt7621/packages/",
+      "sha256": "4271f84cfa9ba5d1351d8bae95c0eebc560b6aa9409d851907743fe20da94b50",
+      "signatureVerified": true
+    },
+    {
+      "path": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/",
+      "sha256": "ae1632db46a1e1aff788ab174838e3adb10d772b2c80c69d369fff0f47e5e368",
+      "signatureVerified": true
+    }
+  ],
+  "summary": {
+    "signed-openwrt-index": 184,
+    "sdk-artifact-match": 15
+  },
+  "packages": [
+    {
+      "name": "apk-mbedtls",
+      "version": "3.0.5-r3",
+      "installedIdentity": "4ebd4c31669a323b269e8f75e6066f8ffdf2b94b",
+      "official": [
+        {
+          "name": "apk-mbedtls",
+          "version": "3.0.5-r3",
+          "identity": "4ebd4c31669a323b269e8f75e6066f8ffdf2b94b11a2ae56b8c4e1356c40c272",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "68af3c5fd83edbd850ac62377e5b9226509cb3a7466fb4c11f81c2b6e4f03665"
+    },
+    {
+      "name": "base-files",
+      "version": "1718~981c978eff",
+      "installedIdentity": "45195446083c0b6ae51cee87fc380328dfd99448",
+      "official": [
+        {
+          "name": "base-files",
+          "version": "1718~981c978eff",
+          "identity": "45195446083c0b6ae51cee87fc380328dfd994484611fc810543e4ee19bd7540",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "62d0bcd23a8bff073027dc5490eafa2996d0c9efe763ca16d0094cbf5f50641e"
+    },
+    {
+      "name": "busybox",
+      "version": "1.37.0-r8",
+      "installedIdentity": "ec3d8f01ee03a24a86f8006db1cbfcea3648eb5b",
+      "official": [
+        {
+          "name": "busybox",
+          "version": "1.37.0-r8",
+          "identity": "ec3d8f01ee03a24a86f8006db1cbfcea3648eb5b11ed541a59610cd3ef7416e2",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "ae09c292f210d090db1f69355bbb3ca8373b758d29f583696498e90459847a57"
+    },
+    {
+      "name": "ca-bundle",
+      "version": "20261130-r1",
+      "installedIdentity": "e0166eb38e9ff794567a0479811d89db7def5762",
+      "official": [
+        {
+          "name": "ca-bundle",
+          "version": "20261130-r1",
+          "identity": "e0166eb38e9ff794567a0479811d89db7def5762848925003bb05059a3e68d34",
+          "license": "GPL-2.0-or-later MPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "064d437f33e932122be4052be4496bfdd900b9d2bd2994a78a28ac26e0a4ddfc"
+    },
+    {
+      "name": "cgi-io",
+      "version": "2026.07.21~31cb3c89-r1",
+      "installedIdentity": "191b24c273481f86202b6fe00e7101c7727be7c2",
+      "official": [
+        {
+          "name": "cgi-io",
+          "version": "2026.07.21~31cb3c89-r1",
+          "identity": "191b24c273481f86202b6fe00e7101c7727be7c2526175d0180c3947c1cac372",
+          "license": "GPL-2.0-or-later",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "36914087d50bca7c8f1ace4ef14f3c42a5c23940d8b7233757fb5f95bf168e5b"
+    },
+    {
+      "name": "chat",
+      "version": "2.5.2-r5",
+      "installedIdentity": "5acf8622b97a77db7f288b756e68e60a44100642",
+      "official": [
+        {
+          "name": "chat",
+          "version": "2.5.2-r5",
+          "identity": "5acf8622b97a77db7f288b756e68e60a4410064259a76430da3a3077c6d1eceb",
+          "license": "BSD-4-Clause",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "7fae6e9f4961845685b25c8f2d2d7616935950429385b099c82edf02d40d4c18"
+    },
+    {
+      "name": "collectd",
+      "version": "5.12.3-r1",
+      "installedIdentity": "c08cd90f630e36c545da6553f7e7f7f0cb766efe",
+      "official": [],
+      "sdk": [
+        {
+          "name": "collectd",
+          "version": "5.12.3-r1",
+          "identity": "c08cd90f630e36c545da6553f7e7f7f0cb766efeb16c956f11c462bd87314e71",
+          "fileSha256": "6d366197c3be07dd92f84eab1e0f8b4f1b564185dffdd10248ef0b1ff9224b14",
+          "file": "collectd-5.12.3-r1.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "6d366197c3be07dd92f84eab1e0f8b4f1b564185dffdd10248ef0b1ff9224b14"
+    },
+    {
+      "name": "collectd-mod-cpu",
+      "version": "5.12.3-r1",
+      "installedIdentity": "320548725194bcc4673a87732153b423779c1bd8",
+      "official": [],
+      "sdk": [
+        {
+          "name": "collectd-mod-cpu",
+          "version": "5.12.3-r1",
+          "identity": "320548725194bcc4673a87732153b423779c1bd8de555a703260d2d4c46ec84b",
+          "fileSha256": "921bfec7ee718bf95cd2881880dee5ff83579a7f04e601374f1214d63c57edee",
+          "file": "collectd-mod-cpu-5.12.3-r1.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "921bfec7ee718bf95cd2881880dee5ff83579a7f04e601374f1214d63c57edee"
+    },
+    {
+      "name": "collectd-mod-interface",
+      "version": "5.12.3-r1",
+      "installedIdentity": "9951828580b8b359cac4571aae65fe0857e58614",
+      "official": [],
+      "sdk": [
+        {
+          "name": "collectd-mod-interface",
+          "version": "5.12.3-r1",
+          "identity": "9951828580b8b359cac4571aae65fe0857e58614d0454a33c06a9f8a24ad980a",
+          "fileSha256": "d80776ebce6aadf747ccb1169c823295999e4600b19300724bd0b3712bd91a71",
+          "file": "collectd-mod-interface-5.12.3-r1.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "d80776ebce6aadf747ccb1169c823295999e4600b19300724bd0b3712bd91a71"
+    },
+    {
+      "name": "collectd-mod-iwinfo",
+      "version": "5.12.3-r1",
+      "installedIdentity": "af2acc03a8ba7f7ac1143895833b5670ed9b3fdd",
+      "official": [],
+      "sdk": [
+        {
+          "name": "collectd-mod-iwinfo",
+          "version": "5.12.3-r1",
+          "identity": "af2acc03a8ba7f7ac1143895833b5670ed9b3fdde39e3ee0d8a0c8477ceb62c3",
+          "fileSha256": "4834fd5e96d6d8a92ca40cc4fe8317a098ce5f452ee75be33aa966e0e525c7bb",
+          "file": "collectd-mod-iwinfo-5.12.3-r1.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "4834fd5e96d6d8a92ca40cc4fe8317a098ce5f452ee75be33aa966e0e525c7bb"
+    },
+    {
+      "name": "collectd-mod-load",
+      "version": "5.12.3-r1",
+      "installedIdentity": "762bec682261654bec3dcda2279b6c1721f526a0",
+      "official": [],
+      "sdk": [
+        {
+          "name": "collectd-mod-load",
+          "version": "5.12.3-r1",
+          "identity": "762bec682261654bec3dcda2279b6c1721f526a0bd7b11c7d546cb4a82addd1c",
+          "fileSha256": "2c5894cd15503be7f6cf9dfbe40697efec8b12eee0aeb2a4c560b526bf5b7c22",
+          "file": "collectd-mod-load-5.12.3-r1.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "2c5894cd15503be7f6cf9dfbe40697efec8b12eee0aeb2a4c560b526bf5b7c22"
+    },
+    {
+      "name": "collectd-mod-memory",
+      "version": "5.12.3-r1",
+      "installedIdentity": "f5325bdd9f3f22c4c628dc529e39fdf96b40f69f",
+      "official": [],
+      "sdk": [
+        {
+          "name": "collectd-mod-memory",
+          "version": "5.12.3-r1",
+          "identity": "f5325bdd9f3f22c4c628dc529e39fdf96b40f69f6af7bef0dc3c29057aef4514",
+          "fileSha256": "b30469f9cce8096cc20cd84b553649d67a5cbb0845a11dc4eec16fc6f0215558",
+          "file": "collectd-mod-memory-5.12.3-r1.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "b30469f9cce8096cc20cd84b553649d67a5cbb0845a11dc4eec16fc6f0215558"
+    },
+    {
+      "name": "collectd-mod-network",
+      "version": "5.12.3-r1",
+      "installedIdentity": "7284ea96655dbc53efedcb05d485f056074c28dd",
+      "official": [],
+      "sdk": [
+        {
+          "name": "collectd-mod-network",
+          "version": "5.12.3-r1",
+          "identity": "7284ea96655dbc53efedcb05d485f056074c28dd11558b1edfeb374e2eb166bc",
+          "fileSha256": "858aa2c11f5175316c5387d03c83bdb1546b3bf83da370a447a1c33de4829605",
+          "file": "collectd-mod-network-5.12.3-r1.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "858aa2c11f5175316c5387d03c83bdb1546b3bf83da370a447a1c33de4829605"
+    },
+    {
+      "name": "collectd-mod-rrdtool",
+      "version": "5.12.3-r1",
+      "installedIdentity": "a44449be5790c632436108de6ffdc78e16ac556c",
+      "official": [],
+      "sdk": [
+        {
+          "name": "collectd-mod-rrdtool",
+          "version": "5.12.3-r1",
+          "identity": "a44449be5790c632436108de6ffdc78e16ac556c3844cffcbfe463c337e574a3",
+          "fileSha256": "3d456b36f5c6ee9f5f0ec0d37ae0183e4bc3543794f30a79b222ce7e9f4bccd6",
+          "file": "collectd-mod-rrdtool-5.12.3-r1.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "3d456b36f5c6ee9f5f0ec0d37ae0183e4bc3543794f30a79b222ce7e9f4bccd6"
+    },
+    {
+      "name": "collectd-mod-uptime",
+      "version": "5.12.3-r1",
+      "installedIdentity": "f6c59a74338fe7ece79772404440bfb3344d4344",
+      "official": [],
+      "sdk": [
+        {
+          "name": "collectd-mod-uptime",
+          "version": "5.12.3-r1",
+          "identity": "f6c59a74338fe7ece79772404440bfb3344d434469fe819d7e303723c0f415d2",
+          "fileSha256": "da289c8d6200bfd083249d40b0d7b4dcb648df6c3354ad0099ec715a69bdaeab",
+          "file": "collectd-mod-uptime-5.12.3-r1.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "da289c8d6200bfd083249d40b0d7b4dcb648df6c3354ad0099ec715a69bdaeab"
+    },
+    {
+      "name": "comgt",
+      "version": "0.32-r37",
+      "installedIdentity": "b46a1c232776a97d8d935fae2dbccdf80d6c45fb",
+      "official": [
+        {
+          "name": "comgt",
+          "version": "0.32-r37",
+          "identity": "b46a1c232776a97d8d935fae2dbccdf80d6c45fbba4e5539d70e9c5753f0223a",
+          "license": "GPL-2.0+",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "6d0c6244ef1a70997600fdd21aa726b66d0161c27b50b643c4740533a41b2a52"
+    },
+    {
+      "name": "comgt-ncm",
+      "version": "0.32-r37",
+      "installedIdentity": "a262c68b98ab82fa5c0c5d30bd6185df45f8bdba",
+      "official": [
+        {
+          "name": "comgt-ncm",
+          "version": "0.32-r37",
+          "identity": "a262c68b98ab82fa5c0c5d30bd6185df45f8bdba16fb96954cc536702fd1b12a",
+          "license": "GPL-2.0+",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "c8b80366d6b592bbcf19de808d4f615d40ca63eab8a869d2d56fc41840fdddaf"
+    },
+    {
+      "name": "coreutils",
+      "version": "9.9-r2",
+      "installedIdentity": "c72e63442445d2a41db9cd96e5298d8cb8740444",
+      "official": [
+        {
+          "name": "coreutils",
+          "version": "9.9-r2",
+          "identity": "c72e63442445d2a41db9cd96e5298d8cb8740444fbfd5b338bcb751b87e7e708",
+          "license": "GPL-3.0-or-later",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "83a7e3f961263d0b49faec2b0bca59977b950090ae9215d5bca2513879dca740"
+    },
+    {
+      "name": "coreutils-timeout",
+      "version": "9.9-r2",
+      "installedIdentity": "6e7326b77d0853d5958e700c71325116af77d87e",
+      "official": [
+        {
+          "name": "coreutils-timeout",
+          "version": "9.9-r2",
+          "identity": "6e7326b77d0853d5958e700c71325116af77d87e1019dfd1f00701537916dff6",
+          "license": "GPL-3.0-or-later",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "3a08c4a85a49a65cf2f63e1b580b4f4e555ad5b6866644670a7c82b98ddc07a9"
+    },
+    {
+      "name": "curl",
+      "version": "8.23.0-r1",
+      "installedIdentity": "809022a36d680342dab3fe48afb287afaaaf36b9",
+      "official": [
+        {
+          "name": "curl",
+          "version": "8.23.0-r1",
+          "identity": "809022a36d680342dab3fe48afb287afaaaf36b944c8b8a88cc60a6030a2a2ee",
+          "license": "MIT",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "f7905df3fda057cb18bf67dfe2d46b0ae7f7e6e6186746ea9bb7e64e49aa1660"
+    },
+    {
+      "name": "dnsmasq",
+      "version": "2.93-r6",
+      "installedIdentity": "a15f1943880c47704700171311a1124fd85f568e",
+      "official": [
+        {
+          "name": "dnsmasq",
+          "version": "2.93-r6",
+          "identity": "a15f1943880c47704700171311a1124fd85f568e7eb044381651380b9b5cc032",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "0d119f1fc094a85a57373b4869f0d45cff13d1044a88729871105f82bf14986f"
+    },
+    {
+      "name": "dropbear",
+      "version": "2025.89-r3",
+      "installedIdentity": "82182d60b2ef3b44786e9a41e6ed744b3e99c018",
+      "official": [
+        {
+          "name": "dropbear",
+          "version": "2025.89-r3",
+          "identity": "82182d60b2ef3b44786e9a41e6ed744b3e99c0180193d97a36b96a63ca110819",
+          "license": "MIT",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "f4f113ce572ac514446e89f57a0b5162c9d75fdc6753749c706b056f28609141"
+    },
+    {
+      "name": "firewall4",
+      "version": "2025.03.17~b6e51575-r2",
+      "installedIdentity": "5b1a78e7be66e0a2f63407f4db1130cca83e2263",
+      "official": [
+        {
+          "name": "firewall4",
+          "version": "2025.03.17~b6e51575-r2",
+          "identity": "5b1a78e7be66e0a2f63407f4db1130cca83e2263e689e0bb398346bb357397ab",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "0c363c2d053ad15dfcab24a72c51032483cf6846d15b0d7338c740f172640cf9"
+    },
+    {
+      "name": "flock",
+      "version": "2.41.5-r1",
+      "installedIdentity": "742a559a2fdb9f87f77ef4b480a52997645cd030",
+      "official": [
+        {
+          "name": "flock",
+          "version": "2.41.5-r1",
+          "identity": "742a559a2fdb9f87f77ef4b480a52997645cd030200bdef9b91f536d33c571bd",
+          "license": "MIT",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "d91a71c027d90574e352458b605eff32192369e7d8179d45aa2625daca09af3d"
+    },
+    {
+      "name": "fstools",
+      "version": "2026.05.23~16718b6e-r1",
+      "installedIdentity": "bfb5864f48637c33460261cc4e858395ec9ec7f0",
+      "official": [
+        {
+          "name": "fstools",
+          "version": "2026.05.23~16718b6e-r1",
+          "identity": "bfb5864f48637c33460261cc4e858395ec9ec7f0056c0a41cdea656f72bb9ed8",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "3e4366488bfc49751ff0ee1cdf72a1f897741bf39a0ff12e2b2fda44c298734c"
+    },
+    {
+      "name": "fwtool",
+      "version": "2025.10.03~04cd252e-r1",
+      "installedIdentity": "42e872371d8975a1032011451534202c74583567",
+      "official": [
+        {
+          "name": "fwtool",
+          "version": "2025.10.03~04cd252e-r1",
+          "identity": "42e872371d8975a1032011451534202c74583567e82ebcc673fc0f3a88d5526f",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "e4e908a882e83059df93b6bb29c5102fcb44aaa01a3d22c49c1c938402260ec5"
+    },
+    {
+      "name": "getrandom",
+      "version": "2025.10.30~6f78fa49-r1",
+      "installedIdentity": "c9b4739e0ae04214104f3019f1cc1b2624a5fe45",
+      "official": [
+        {
+          "name": "getrandom",
+          "version": "2025.10.30~6f78fa49-r1",
+          "identity": "c9b4739e0ae04214104f3019f1cc1b2624a5fe45ac9dd13f1662494a38b4e4d6",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "9f9e220699e921fca579bd7332519189bb34640f53410e5c46db39863f347aa2"
+    },
+    {
+      "name": "hostapd-common",
+      "version": "2025.08.26~ca266cc2-r10",
+      "installedIdentity": "655883077accc0bab5e7d4666aceccdeb181c647",
+      "official": [
+        {
+          "name": "hostapd-common",
+          "version": "2025.08.26~ca266cc2-r10",
+          "identity": "655883077accc0bab5e7d4666aceccdeb181c64720b0e9806d208252a0934052",
+          "license": "BSD-3-Clause",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "3913fec39dde4eef2fb9f3d0c5f74f05182cbc24d99aa5e0b72c22fd4f94425f"
+    },
+    {
+      "name": "iw",
+      "version": "6.17-r1",
+      "installedIdentity": "8f17834ee4c9b946d5c0a1f356d79dc2c6e6a8fb",
+      "official": [
+        {
+          "name": "iw",
+          "version": "6.17-r1",
+          "identity": "8f17834ee4c9b946d5c0a1f356d79dc2c6e6a8fb1d4cf59391975e67497cb4ed",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "8b98cf36a98fa20f74397804af3af4e11e8090a991c2b8bcea19e4f0ea9c4249"
+    },
+    {
+      "name": "jansson4",
+      "version": "2.14.1-r1",
+      "installedIdentity": "4e58fd391164eb12f8d87bcb8ab11ecc0857e51a",
+      "official": [
+        {
+          "name": "jansson4",
+          "version": "2.14.1-r1",
+          "identity": "4e58fd391164eb12f8d87bcb8ab11ecc0857e51a8562b949df9aecd3c8c246b6",
+          "license": "MIT",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "aceeea1119b5ce0214923aebc73812d87bdfd4734125ce35a76f9b6f1ef3a693"
+    },
+    {
+      "name": "jshn",
+      "version": "2026.11.02~ff13b89e-r1",
+      "installedIdentity": "9bdfb98894a32fe5001c467dd55a66e24815aae7",
+      "official": [
+        {
+          "name": "jshn",
+          "version": "2026.11.02~ff13b89e-r1",
+          "identity": "9bdfb98894a32fe5001c467dd55a66e24815aae7c1258e0c734e6227e11b343a",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "ec13d7ee7e2c3c9a38349d043e10ca8ca15ec87794add7f9382a170f121b4823"
+    },
+    {
+      "name": "jsonfilter",
+      "version": "2026.03.16~b9034210-r1",
+      "installedIdentity": "6a769fdb8dd11852cad985a52cf98df2c75187e1",
+      "official": [
+        {
+          "name": "jsonfilter",
+          "version": "2026.03.16~b9034210-r1",
+          "identity": "6a769fdb8dd11852cad985a52cf98df2c75187e1e4c3156123540f947bd872dc",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "5f25caedc2f7f0b89cefe58a2e901a4a8d6ea25a83e4775d4571876e896aec60"
+    },
+    {
+      "name": "kernel",
+      "version": "6.12.112~aa81475ddbdbcc69877f69037ae40cd8-r1",
+      "installedIdentity": "999d99f849cd21bec0a384f769b5cd4f387497f7",
+      "official": [
+        {
+          "name": "kernel",
+          "version": "6.12.112~aa81475ddbdbcc69877f69037ae40cd8-r1",
+          "identity": "999d99f849cd21bec0a384f769b5cd4f387497f7c6a2c1b0e93b614ee5a1220b",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "013de742aa0df7c48fb8bc618e912b31f5f0c91334d0e73ccb99370bba548d81"
+    },
+    {
+      "name": "kmod-cfg80211",
+      "version": "6.12.112.6.18.55-r2",
+      "installedIdentity": "25341d41c75e81a859ccc1f45b446a3117757ec0",
+      "official": [
+        {
+          "name": "kmod-cfg80211",
+          "version": "6.12.112.6.18.55-r2",
+          "identity": "25341d41c75e81a859ccc1f45b446a3117757ec07ee814170b320ec9af17e7a7",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "8f0ea8d6d01293fa22c7fa77fe7bd032729118f4a73dd985135d7275f2dc3979"
+    },
+    {
+      "name": "kmod-crypto-aead",
+      "version": "6.12.112-r1",
+      "installedIdentity": "1a662fe43a52fc5ac5be3de064f5664234670a3c",
+      "official": [
+        {
+          "name": "kmod-crypto-aead",
+          "version": "6.12.112-r1",
+          "identity": "1a662fe43a52fc5ac5be3de064f5664234670a3ce8fcccffaa5498176785c78b",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "dae4ca96396d3ee7ba93d2deaf0a96eaeb5d94965f9d399b0ca06a0d2290beb8"
+    },
+    {
+      "name": "kmod-crypto-authenc",
+      "version": "6.12.112-r1",
+      "installedIdentity": "4e7f2c1e2574fcb0dfeb786a55f0b41a49b04620",
+      "official": [
+        {
+          "name": "kmod-crypto-authenc",
+          "version": "6.12.112-r1",
+          "identity": "4e7f2c1e2574fcb0dfeb786a55f0b41a49b04620a9f800890e8cbcb7f918d7ab",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "c06b4d9a997e9510e494430470dbdd791d253574e0c48cac3b7b5762f3c16a3f"
+    },
+    {
+      "name": "kmod-crypto-ccm",
+      "version": "6.12.112-r1",
+      "installedIdentity": "e1533a2a5a064acf0c0f827e810a1d9b3cfc2bce",
+      "official": [
+        {
+          "name": "kmod-crypto-ccm",
+          "version": "6.12.112-r1",
+          "identity": "e1533a2a5a064acf0c0f827e810a1d9b3cfc2bce1f40ff9839ef229ad69b2b89",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "632aecb220adfe83f868abb5ad6e7df2f85d852bc6bc831770d6fe99b3d82856"
+    },
+    {
+      "name": "kmod-crypto-cmac",
+      "version": "6.12.112-r1",
+      "installedIdentity": "5402ef5c0b97f4ba44fb496f26f022d3b3ccd54e",
+      "official": [
+        {
+          "name": "kmod-crypto-cmac",
+          "version": "6.12.112-r1",
+          "identity": "5402ef5c0b97f4ba44fb496f26f022d3b3ccd54e0d2306834e1b20fd0fbb89e2",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "251a0851d0abd30318ec94d986b7f7aef55cec5b407444906cdba816ce0366d7"
+    },
+    {
+      "name": "kmod-crypto-crc32c",
+      "version": "6.12.112-r1",
+      "installedIdentity": "759552f7d95678fbb56b4fa9114f1c5513737ce1",
+      "official": [
+        {
+          "name": "kmod-crypto-crc32c",
+          "version": "6.12.112-r1",
+          "identity": "759552f7d95678fbb56b4fa9114f1c5513737ce1c5d30f0d87414da924aa0e8c",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "13c2b3977ba4ca1c1aae06ce50245795f4567a1304cb0883c252a1adb2564b6e"
+    },
+    {
+      "name": "kmod-crypto-ctr",
+      "version": "6.12.112-r1",
+      "installedIdentity": "bcab7b4a406f9c5fe5dc6e5fe7fc59da728f63c9",
+      "official": [
+        {
+          "name": "kmod-crypto-ctr",
+          "version": "6.12.112-r1",
+          "identity": "bcab7b4a406f9c5fe5dc6e5fe7fc59da728f63c91ac8e849cf916e65c871bf82",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "ba442ea8662debb49c88812350c0c2a2309b438d9adec1e022685eafccfb560e"
+    },
+    {
+      "name": "kmod-crypto-des",
+      "version": "6.12.112-r1",
+      "installedIdentity": "7a6b3ce01bd99394bdf2821eee14c98e7edfc5b5",
+      "official": [
+        {
+          "name": "kmod-crypto-des",
+          "version": "6.12.112-r1",
+          "identity": "7a6b3ce01bd99394bdf2821eee14c98e7edfc5b5e14ff5c45534041e3c043fb2",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "7b0adad33bf62fd83bc31f1f26f38abc46194ab5b2ba764ad1c8ead74b8f621b"
+    },
+    {
+      "name": "kmod-crypto-gcm",
+      "version": "6.12.112-r1",
+      "installedIdentity": "ab32c6242deeae55edc6c66e0e674b9dd9c846fa",
+      "official": [
+        {
+          "name": "kmod-crypto-gcm",
+          "version": "6.12.112-r1",
+          "identity": "ab32c6242deeae55edc6c66e0e674b9dd9c846fa27cfaa079201ffef12140720",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "94777670e4b21248034df25e7e81b741e4eac5178167fe3e8fb1e994edebecf0"
+    },
+    {
+      "name": "kmod-crypto-geniv",
+      "version": "6.12.112-r1",
+      "installedIdentity": "2a575ae8c39a1121c4375b30e0a31efe5d64b148",
+      "official": [
+        {
+          "name": "kmod-crypto-geniv",
+          "version": "6.12.112-r1",
+          "identity": "2a575ae8c39a1121c4375b30e0a31efe5d64b1484b5574bee8d7e4f3f47f74c3",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "9715f2715729feaaef67c26f0af79c87f2d985390fa18d8c02fd291ebe178384"
+    },
+    {
+      "name": "kmod-crypto-gf128",
+      "version": "6.12.112-r1",
+      "installedIdentity": "1274e4c5caf006f2dc49f9c5a618d4b5980f62c1",
+      "official": [
+        {
+          "name": "kmod-crypto-gf128",
+          "version": "6.12.112-r1",
+          "identity": "1274e4c5caf006f2dc49f9c5a618d4b5980f62c175c4f2f5be90cd99a97a5a5f",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "0f9cd3b2ae035f3bcd35c7e05870bfbe856c4bc8d18e98dd3bf06005074d5bd5"
+    },
+    {
+      "name": "kmod-crypto-ghash",
+      "version": "6.12.112-r1",
+      "installedIdentity": "34450f5993b99bb15eaeea51af5c5d99df3efb37",
+      "official": [
+        {
+          "name": "kmod-crypto-ghash",
+          "version": "6.12.112-r1",
+          "identity": "34450f5993b99bb15eaeea51af5c5d99df3efb373cc90648cdf92b1400325eb8",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "a9a26cb1fbe30134474efd976b1f321c7910d8d3d6e9d1d448e29ddf5a8bf513"
+    },
+    {
+      "name": "kmod-crypto-hash",
+      "version": "6.12.112-r1",
+      "installedIdentity": "50a4e4c40eb54ed24d30d45530fbc6f46e1b2f12",
+      "official": [
+        {
+          "name": "kmod-crypto-hash",
+          "version": "6.12.112-r1",
+          "identity": "50a4e4c40eb54ed24d30d45530fbc6f46e1b2f12653948ea81fad3c0bb411511",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "fd664bc542a6f71d74584550a486bd5cc9d9bc7622359d78a6d437dd67a5c141"
+    },
+    {
+      "name": "kmod-crypto-hmac",
+      "version": "6.12.112-r1",
+      "installedIdentity": "e89dc0af159415399a5b2ae600dbf8ce0be7f50d",
+      "official": [
+        {
+          "name": "kmod-crypto-hmac",
+          "version": "6.12.112-r1",
+          "identity": "e89dc0af159415399a5b2ae600dbf8ce0be7f50dab2e4fac3189e3a60ba0347a",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "91b8cb7be142a35363fd22d6ab65e9eb3a0c6b99804bce8e8e89f7e05c73f474"
+    },
+    {
+      "name": "kmod-crypto-hw-eip93",
+      "version": "6.12.112-r1",
+      "installedIdentity": "3d8cd0fd9cfb4c67a39a1154319f00edb0605233",
+      "official": [
+        {
+          "name": "kmod-crypto-hw-eip93",
+          "version": "6.12.112-r1",
+          "identity": "3d8cd0fd9cfb4c67a39a1154319f00edb0605233cc590a7fa1f00c977fb51dca",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "8e68877fce7fa4bc9056b129a6ed6731d37249fd0d639e3e7f9e10da5fd37ea9"
+    },
+    {
+      "name": "kmod-crypto-manager",
+      "version": "6.12.112-r1",
+      "installedIdentity": "c894adf03f91fe926606bc86f54209d22de8b71f",
+      "official": [
+        {
+          "name": "kmod-crypto-manager",
+          "version": "6.12.112-r1",
+          "identity": "c894adf03f91fe926606bc86f54209d22de8b71f6b3bb3c3b82a689ab152a54c",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "475c65cfb5d47b67fff345cadc0533c3ec7ae26287ae2d9a11131234f577c4a0"
+    },
+    {
+      "name": "kmod-crypto-md5",
+      "version": "6.12.112-r1",
+      "installedIdentity": "ed00c52ec1ef8c52f46ffe857eb308323bc234bf",
+      "official": [
+        {
+          "name": "kmod-crypto-md5",
+          "version": "6.12.112-r1",
+          "identity": "ed00c52ec1ef8c52f46ffe857eb308323bc234bfe60db86169576442ef9a507b",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "4654b8107490f0e8befaa923b37d1567eee70c31294227daf4a5aeae8fc8dbb6"
+    },
+    {
+      "name": "kmod-crypto-null",
+      "version": "6.12.112-r1",
+      "installedIdentity": "42667ee33c1e54e5de5d268a86c1443049f9fbc7",
+      "official": [
+        {
+          "name": "kmod-crypto-null",
+          "version": "6.12.112-r1",
+          "identity": "42667ee33c1e54e5de5d268a86c1443049f9fbc725692ce7a16ef59e098f27a4",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "04a24bd404237b4be0fe842cba6af9d83bff4dc69ad7dd5e11bd8c79e4c6d946"
+    },
+    {
+      "name": "kmod-crypto-rng",
+      "version": "6.12.112-r1",
+      "installedIdentity": "4afd4e3bd15eda2d83e3f5c3c0715e5f3389c93b",
+      "official": [
+        {
+          "name": "kmod-crypto-rng",
+          "version": "6.12.112-r1",
+          "identity": "4afd4e3bd15eda2d83e3f5c3c0715e5f3389c93bfecbd9c51dff719a6097c47c",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "49d7676455b8847d04f0aec446ec40b9a43261b3f3138b021173b32152da1612"
+    },
+    {
+      "name": "kmod-crypto-seqiv",
+      "version": "6.12.112-r1",
+      "installedIdentity": "be3b4e0e122082390a6c3d0995c51331f2276fc6",
+      "official": [
+        {
+          "name": "kmod-crypto-seqiv",
+          "version": "6.12.112-r1",
+          "identity": "be3b4e0e122082390a6c3d0995c51331f2276fc67c5f68e7c3cc58da3c8b717f",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "87f3dd287939357717c1027409c2f99829a6d888481fc58d79d9a10c63e04433"
+    },
+    {
+      "name": "kmod-crypto-sha1",
+      "version": "6.12.112-r1",
+      "installedIdentity": "fe59be663fac5a019dda85f387923357a1f1c599",
+      "official": [
+        {
+          "name": "kmod-crypto-sha1",
+          "version": "6.12.112-r1",
+          "identity": "fe59be663fac5a019dda85f387923357a1f1c599835f1713232afc4ee3ef37cf",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "0890cfbfea33089dcf116d02a0db55513d898e7e0fdd256d30bc1ec08d938018"
+    },
+    {
+      "name": "kmod-crypto-sha256",
+      "version": "6.12.112-r1",
+      "installedIdentity": "b55f26af6bd5c292cf720c7eb6bdcb945c3b2df0",
+      "official": [
+        {
+          "name": "kmod-crypto-sha256",
+          "version": "6.12.112-r1",
+          "identity": "b55f26af6bd5c292cf720c7eb6bdcb945c3b2df04d316cd1e8a6490b04e74085",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "a88a1db5129a329de3cea1358887eb843a5c0fd9769d896d55d031a6e7dbbdd9"
+    },
+    {
+      "name": "kmod-crypto-sha3",
+      "version": "6.12.112-r1",
+      "installedIdentity": "272798cbf0484127ce1c6510d5ecedc16f8e1a29",
+      "official": [
+        {
+          "name": "kmod-crypto-sha3",
+          "version": "6.12.112-r1",
+          "identity": "272798cbf0484127ce1c6510d5ecedc16f8e1a29774e3b8482dd99fa94a4200f",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "a907012554217888948ab7cb769b66869e7744a5ba96e0ad74a4930562694647"
+    },
+    {
+      "name": "kmod-crypto-sha512",
+      "version": "6.12.112-r1",
+      "installedIdentity": "d229604b73ec9df4e411dd53ef6acb4def637585",
+      "official": [
+        {
+          "name": "kmod-crypto-sha512",
+          "version": "6.12.112-r1",
+          "identity": "d229604b73ec9df4e411dd53ef6acb4def63758583cf58fdb238db078d3eee0a",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "6a96a59801ee1fa629723fa89a53963ba7d8e1a0f851c639053c32dfe1e9264e"
+    },
+    {
+      "name": "kmod-gpio-button-hotplug",
+      "version": "6.12.112-r5",
+      "installedIdentity": "ebecb020825a7185d27d630ede9a6de0c3f4d938",
+      "official": [
+        {
+          "name": "kmod-gpio-button-hotplug",
+          "version": "6.12.112-r5",
+          "identity": "ebecb020825a7185d27d630ede9a6de0c3f4d938a1c59a167439f84d9e00440b",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "6cac4c3a357d6a41a3d5d7573eb20ff589d9daaf57d94072d643837c6d728773"
+    },
+    {
+      "name": "kmod-leds-gpio",
+      "version": "6.12.112-r1",
+      "installedIdentity": "87ee3cff765598bbe3b2a8b1d3fff24533deba08",
+      "official": [
+        {
+          "name": "kmod-leds-gpio",
+          "version": "6.12.112-r1",
+          "identity": "87ee3cff765598bbe3b2a8b1d3fff24533deba0859b04c0775fc6e7206dea5b7",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "4e2154437fdb2663a7bb8d6566781610de9bcfd6831912f26c4000904c0d7f13"
+    },
+    {
+      "name": "kmod-lib-crc32c",
+      "version": "6.12.112-r1",
+      "installedIdentity": "c65845dc3fa640174c97686b520a2e9aa8930bbf",
+      "official": [
+        {
+          "name": "kmod-lib-crc32c",
+          "version": "6.12.112-r1",
+          "identity": "c65845dc3fa640174c97686b520a2e9aa8930bbfca56594f2be65f0154d2cc65",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "32d0f7bbea6b94b1a7654da39d85db2f5df5d5aea0791842a23ccd8810a981ee"
+    },
+    {
+      "name": "kmod-mac80211",
+      "version": "6.12.112.6.18.55-r2",
+      "installedIdentity": "4992de4be0745860d7f0b570d1e0feccb07b5fb7",
+      "official": [
+        {
+          "name": "kmod-mac80211",
+          "version": "6.12.112.6.18.55-r2",
+          "identity": "4992de4be0745860d7f0b570d1e0feccb07b5fb7f1e7b0df3e175242e478d223",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "2aa5f6b2d2f4bd82810d915e0e2f4a85cd836c9873e4d80df03233367796327f"
+    },
+    {
+      "name": "kmod-mii",
+      "version": "6.12.112-r1",
+      "installedIdentity": "a030c73da7462469563eb6f270851ae6ac22bc9e",
+      "official": [
+        {
+          "name": "kmod-mii",
+          "version": "6.12.112-r1",
+          "identity": "a030c73da7462469563eb6f270851ae6ac22bc9eeceba73c715a6164e2c561ef",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "b01b9824c2f4ed88829ab10b8c3570fc47636b2ebd1d5371c65bb63e456ea7df"
+    },
+    {
+      "name": "kmod-mt76-core",
+      "version": "6.12.112.2026.03.19~39c960c3-r3",
+      "installedIdentity": "ca33357a5ee0bf3288b64dd92138da42648f5d91",
+      "official": [
+        {
+          "name": "kmod-mt76-core",
+          "version": "6.12.112.2026.03.19~39c960c3-r3",
+          "identity": "ca33357a5ee0bf3288b64dd92138da42648f5d919a4469caf5e559a3c4ed42ed",
+          "license": "BSD-3-Clause-Clear",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "515d8faae40e148c011bc9d55413b9733b023b8e617fdc97fc33fe7f625a7574"
+    },
+    {
+      "name": "kmod-mt7603",
+      "version": "6.12.112.2026.03.19~39c960c3-r3",
+      "installedIdentity": "dac60f6f2d613dccea5aea85e3cea8ad216a6aac",
+      "official": [
+        {
+          "name": "kmod-mt7603",
+          "version": "6.12.112.2026.03.19~39c960c3-r3",
+          "identity": "dac60f6f2d613dccea5aea85e3cea8ad216a6aacae8cb7fc111695e3f0628458",
+          "license": "BSD-3-Clause-Clear",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "cf74d656e373c8ecf2650597cdaca33c41b7075767f80703705464765a73026b"
+    },
+    {
+      "name": "kmod-mt76x02-common",
+      "version": "6.12.112.2026.03.19~39c960c3-r3",
+      "installedIdentity": "2c6bbfc9080a7005178765e0118e59a7fd84bc54",
+      "official": [
+        {
+          "name": "kmod-mt76x02-common",
+          "version": "6.12.112.2026.03.19~39c960c3-r3",
+          "identity": "2c6bbfc9080a7005178765e0118e59a7fd84bc54fd226772e44d550acbbfeeb4",
+          "license": "BSD-3-Clause-Clear",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "041ebb0ee5ca4a40077ede416137ad857d59e1e01a64cd00121a648d69ddc5f4"
+    },
+    {
+      "name": "kmod-mt76x2",
+      "version": "6.12.112.2026.03.19~39c960c3-r3",
+      "installedIdentity": "1f81846d63d9647061a2d5fa588be8e42d5a147e",
+      "official": [
+        {
+          "name": "kmod-mt76x2",
+          "version": "6.12.112.2026.03.19~39c960c3-r3",
+          "identity": "1f81846d63d9647061a2d5fa588be8e42d5a147eb89e60c3d5eb98f8c89ed7da",
+          "license": "BSD-3-Clause-Clear",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "ad713e4b43952f26b6257e3b943d002c401437ffd6557dd8d8df267369354c90"
+    },
+    {
+      "name": "kmod-mt76x2-common",
+      "version": "6.12.112.2026.03.19~39c960c3-r3",
+      "installedIdentity": "82304084efd32ab53804c0d4ad8c449a8dd6b80d",
+      "official": [
+        {
+          "name": "kmod-mt76x2-common",
+          "version": "6.12.112.2026.03.19~39c960c3-r3",
+          "identity": "82304084efd32ab53804c0d4ad8c449a8dd6b80dcc93a73983571b09febd191d",
+          "license": "BSD-3-Clause-Clear",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "02b9049928dfb83630a8ee0de49babaf1774d5ab588ad17e0d44e0d80b495f1f"
+    },
+    {
+      "name": "kmod-nf-conntrack",
+      "version": "6.12.112-r1",
+      "installedIdentity": "b9898028705e852d9490e9ea86f04fe4636e95ce",
+      "official": [
+        {
+          "name": "kmod-nf-conntrack",
+          "version": "6.12.112-r1",
+          "identity": "b9898028705e852d9490e9ea86f04fe4636e95ce4481df018272286efbc2fe9c",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "fd49ffde95797751e4ed98a7cf73120e855e25b8266b490264300f92ed08f97f"
+    },
+    {
+      "name": "kmod-nf-conntrack6",
+      "version": "6.12.112-r1",
+      "installedIdentity": "4b4f6b05f311cb22de778cd0cc348044f4b96fc5",
+      "official": [
+        {
+          "name": "kmod-nf-conntrack6",
+          "version": "6.12.112-r1",
+          "identity": "4b4f6b05f311cb22de778cd0cc348044f4b96fc52dac6400ca2de40bd2636c6a",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "3dc3659f128de9a1fe723a0ba6c9fcce949907e1ebc34156528a46bbb0309aa7"
+    },
+    {
+      "name": "kmod-nf-flow",
+      "version": "6.12.112-r1",
+      "installedIdentity": "9d8832d9d1c2a6dcebed99b63dc8c7a252e1035f",
+      "official": [
+        {
+          "name": "kmod-nf-flow",
+          "version": "6.12.112-r1",
+          "identity": "9d8832d9d1c2a6dcebed99b63dc8c7a252e1035f853e25225387909e0bc9308a",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "39f8d5ea8705938452722e5a21cf4aa1a007b8a4864dce82836cfc09dfdcb201"
+    },
+    {
+      "name": "kmod-nf-log",
+      "version": "6.12.112-r1",
+      "installedIdentity": "8d96d5fd5888a4f30d4485b7264f6e64a346b405",
+      "official": [
+        {
+          "name": "kmod-nf-log",
+          "version": "6.12.112-r1",
+          "identity": "8d96d5fd5888a4f30d4485b7264f6e64a346b4053682abc2ba6bc8e20ac3d3e5",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "1f71223e4d86767e2952eb20803bb25e24eb372e19d95a0b71bed270e55aaff5"
+    },
+    {
+      "name": "kmod-nf-log6",
+      "version": "6.12.112-r1",
+      "installedIdentity": "d87dc0094036e0cdf25f24984573e077c2e4e51e",
+      "official": [
+        {
+          "name": "kmod-nf-log6",
+          "version": "6.12.112-r1",
+          "identity": "d87dc0094036e0cdf25f24984573e077c2e4e51e28de121b7b1c674b9926254c",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "a084782467a4d9d05208bf62ed79060746f7a66539224d65da2a3ae339c8eeff"
+    },
+    {
+      "name": "kmod-nf-nat",
+      "version": "6.12.112-r1",
+      "installedIdentity": "7436cd1e2fe4b5f9804db0131c3a70d2d5ab3c09",
+      "official": [
+        {
+          "name": "kmod-nf-nat",
+          "version": "6.12.112-r1",
+          "identity": "7436cd1e2fe4b5f9804db0131c3a70d2d5ab3c09ff71ed464d36c44ec7767bce",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "e146b51d4a6ce9a228b7c54ded9c394f3fb7503ab21869b5acac6dab7a6afed9"
+    },
+    {
+      "name": "kmod-nf-reject",
+      "version": "6.12.112-r1",
+      "installedIdentity": "5b330fd7a2d4c62fb13f3674294775e8e9fc7185",
+      "official": [
+        {
+          "name": "kmod-nf-reject",
+          "version": "6.12.112-r1",
+          "identity": "5b330fd7a2d4c62fb13f3674294775e8e9fc7185c0ccb0e7ac3d873082e2844d",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "e81e92804dc0ace3b5805bef10a888b5225c332770d3c4e68b1cca53415e845d"
+    },
+    {
+      "name": "kmod-nf-reject6",
+      "version": "6.12.112-r1",
+      "installedIdentity": "84a4a30dd969425050e57d8f26d28de10b8596ba",
+      "official": [
+        {
+          "name": "kmod-nf-reject6",
+          "version": "6.12.112-r1",
+          "identity": "84a4a30dd969425050e57d8f26d28de10b8596bae5a8afb984f8f8167b32297a",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "c4749113e08174e88dc86496e4d46f203a2937e02149dd32cae7879f3d8279fc"
+    },
+    {
+      "name": "kmod-nfnetlink",
+      "version": "6.12.112-r1",
+      "installedIdentity": "d4c33fb7ad457b5c0503d486c534d50e8cddc2df",
+      "official": [
+        {
+          "name": "kmod-nfnetlink",
+          "version": "6.12.112-r1",
+          "identity": "d4c33fb7ad457b5c0503d486c534d50e8cddc2df717e353cc894f4295e9c1719",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "3f3337ecb60f14d50ad0c9ef42c6adcadff6912df6d605c8807047b0f4c114dc"
+    },
+    {
+      "name": "kmod-nft-core",
+      "version": "6.12.112-r1",
+      "installedIdentity": "300a207b914066d544bd84ce3a407222dac3c9b2",
+      "official": [
+        {
+          "name": "kmod-nft-core",
+          "version": "6.12.112-r1",
+          "identity": "300a207b914066d544bd84ce3a407222dac3c9b28cb02f007ec82535245fea7a",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "68302f6d6e7f0cb36e19f55fc39a691f994cfa27d1486426afe199d11a3126c7"
+    },
+    {
+      "name": "kmod-nft-fib",
+      "version": "6.12.112-r1",
+      "installedIdentity": "670c35fd0ec43c5b4d20ba996aaa3fbf0264c604",
+      "official": [
+        {
+          "name": "kmod-nft-fib",
+          "version": "6.12.112-r1",
+          "identity": "670c35fd0ec43c5b4d20ba996aaa3fbf0264c60422adcf7d8c6b99837a3c524d",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "f1b81365d7f6c614880b7b9e75cfd5f4d4bbd0d1dfc4ad58c80706a6cc327030"
+    },
+    {
+      "name": "kmod-nft-nat",
+      "version": "6.12.112-r1",
+      "installedIdentity": "2ae9da494ff2e87a787cfadc459f1c6fefaa8392",
+      "official": [
+        {
+          "name": "kmod-nft-nat",
+          "version": "6.12.112-r1",
+          "identity": "2ae9da494ff2e87a787cfadc459f1c6fefaa83922cc9768abf50729e1f99380f",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "2800866bb90bbfaaebc02368225cdc5dcd7303eb79b7856d0f9ef1413ec88846"
+    },
+    {
+      "name": "kmod-nft-offload",
+      "version": "6.12.112-r1",
+      "installedIdentity": "ae09dc2700fdc4452c52d555e0daeeef28e164b3",
+      "official": [
+        {
+          "name": "kmod-nft-offload",
+          "version": "6.12.112-r1",
+          "identity": "ae09dc2700fdc4452c52d555e0daeeef28e164b3a5f5a4ba4425a63decad49be",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "abc3d1f023f736d99b59cbbc8651e3676128afa7f68fc66c1c81a3c0b668e7bc"
+    },
+    {
+      "name": "kmod-nls-base",
+      "version": "6.12.112-r1",
+      "installedIdentity": "e19adc8e6d1759f64f973826a2315ce84eaef51b",
+      "official": [
+        {
+          "name": "kmod-nls-base",
+          "version": "6.12.112-r1",
+          "identity": "e19adc8e6d1759f64f973826a2315ce84eaef51b5fd317cc5308cd53bbd7f6a9",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "1b7eae11e3914bbe82fafb6eda54869afdfc87d7f67395cfe301026d40b9a9d2"
+    },
+    {
+      "name": "kmod-usb-common",
+      "version": "6.12.112-r1",
+      "installedIdentity": "83d735ceb5100eefe126ec9ada6d7698a5dfbcee",
+      "official": [
+        {
+          "name": "kmod-usb-common",
+          "version": "6.12.112-r1",
+          "identity": "83d735ceb5100eefe126ec9ada6d7698a5dfbcee756bda2c4df8a48314ac5746",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "54284241746ae118cc56fedb713504453f7a90213a4fe17941342c08cf39bd7a"
+    },
+    {
+      "name": "kmod-usb-core",
+      "version": "6.12.112-r1",
+      "installedIdentity": "199eaadef89ce9a4929451ab0e39b536f58a0535",
+      "official": [
+        {
+          "name": "kmod-usb-core",
+          "version": "6.12.112-r1",
+          "identity": "199eaadef89ce9a4929451ab0e39b536f58a0535b17695ac837080e354f09c6b",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "57e0c3ba63c5a015ae9865e555a773fb39a5a622ec2cc526718513a5d47ec681"
+    },
+    {
+      "name": "kmod-usb-net",
+      "version": "6.12.112-r1",
+      "installedIdentity": "0c7acb5e20bdb8ca87a3d59ff445f57e1ea6ca46",
+      "official": [
+        {
+          "name": "kmod-usb-net",
+          "version": "6.12.112-r1",
+          "identity": "0c7acb5e20bdb8ca87a3d59ff445f57e1ea6ca4610ff98349a10656c97e2b29e",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "4e1e9d897c79fbde8072c6b0d4c507ced21a745f01aaff44445c5424310db97b"
+    },
+    {
+      "name": "kmod-usb-net-cdc-ether",
+      "version": "6.12.112-r1",
+      "installedIdentity": "a4f7ac9f5dae4ab608ca5f87240ffa9195893f13",
+      "official": [
+        {
+          "name": "kmod-usb-net-cdc-ether",
+          "version": "6.12.112-r1",
+          "identity": "a4f7ac9f5dae4ab608ca5f87240ffa9195893f13d182209bc3b92a8a999ba1b7",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "efa015ae7c73d20f8b03e6b71402be439aa4e03b4c50e1d856e558eb94fdeb37"
+    },
+    {
+      "name": "kmod-usb-net-cdc-ncm",
+      "version": "6.12.112-r1",
+      "installedIdentity": "08f32b3ed7bf789f455e268556392352db86fed0",
+      "official": [
+        {
+          "name": "kmod-usb-net-cdc-ncm",
+          "version": "6.12.112-r1",
+          "identity": "08f32b3ed7bf789f455e268556392352db86fed0c319f0f9229c30dc2426fa29",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "a5a379de8bb2067f9af28a6f63f33e52872451b893e6db41bb839cf51a25eae9"
+    },
+    {
+      "name": "kmod-usb-net-huawei-cdc-ncm",
+      "version": "6.12.112-r1",
+      "installedIdentity": "7131b79adb68690b5572219aafde46d6b9da7346",
+      "official": [
+        {
+          "name": "kmod-usb-net-huawei-cdc-ncm",
+          "version": "6.12.112-r1",
+          "identity": "7131b79adb68690b5572219aafde46d6b9da7346dcd39914de2bb4def9e92551",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "aa61fe5c748125fd7fc4044013baa94af5745844576e5113e333808d97523b30"
+    },
+    {
+      "name": "kmod-usb-net-qmi-wwan",
+      "version": "6.12.112-r1",
+      "installedIdentity": "d25e6d147a33cb5ea51183eaf14fe6e1a5f623d1",
+      "official": [
+        {
+          "name": "kmod-usb-net-qmi-wwan",
+          "version": "6.12.112-r1",
+          "identity": "d25e6d147a33cb5ea51183eaf14fe6e1a5f623d105a1b4f2f1ca57244765f14c",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "6dd2eb302129377afb46b836209e5de66d9a235fdc1997ed1134689708a87fdb"
+    },
+    {
+      "name": "kmod-usb-serial",
+      "version": "6.12.112-r1",
+      "installedIdentity": "1628554b9d8f7a037329d66c38c98cf7d925bb10",
+      "official": [
+        {
+          "name": "kmod-usb-serial",
+          "version": "6.12.112-r1",
+          "identity": "1628554b9d8f7a037329d66c38c98cf7d925bb1049f11f995bd4a79a13553ba9",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "e0122f7a79a66fa1791ad3a4c714a8a24ac52951981f4d6590cf74da658e03f5"
+    },
+    {
+      "name": "kmod-usb-serial-option",
+      "version": "6.12.112-r1",
+      "installedIdentity": "51f73a41f869bb65a3e6c5fb4a7a853e0599798f",
+      "official": [
+        {
+          "name": "kmod-usb-serial-option",
+          "version": "6.12.112-r1",
+          "identity": "51f73a41f869bb65a3e6c5fb4a7a853e0599798f4208285b38cff59904f89653",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "5bc5840bed5d7b2aa019f4b1e8d70056822865cb3ee6a56aa432a5b1f92761eb"
+    },
+    {
+      "name": "kmod-usb-serial-wwan",
+      "version": "6.12.112-r1",
+      "installedIdentity": "a325c2e99c01652fd4fae2791935df9ef36c45e2",
+      "official": [
+        {
+          "name": "kmod-usb-serial-wwan",
+          "version": "6.12.112-r1",
+          "identity": "a325c2e99c01652fd4fae2791935df9ef36c45e2766c1e46f7a06e6430b4eaa6",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "dfa5194595cdd5cf6423e656a5cb182e529a3baf058ed8ca00d2ab4fcf9d3cd4"
+    },
+    {
+      "name": "kmod-usb-wdm",
+      "version": "6.12.112-r1",
+      "installedIdentity": "6e73f76b4bb40d01c704742d95686c336c29d94a",
+      "official": [
+        {
+          "name": "kmod-usb-wdm",
+          "version": "6.12.112-r1",
+          "identity": "6e73f76b4bb40d01c704742d95686c336c29d94a825fc375978dfde9a7aebbab",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "0f02d815d8ff314edc0b9ef8421f1ce0586d31d12a2b3c3a5dcdbbfc07e45723"
+    },
+    {
+      "name": "kmod-usb-xhci-hcd",
+      "version": "6.12.112-r1",
+      "installedIdentity": "d50a9d49869b8be6b78d58a0a36c72114fd81a47",
+      "official": [
+        {
+          "name": "kmod-usb-xhci-hcd",
+          "version": "6.12.112-r1",
+          "identity": "d50a9d49869b8be6b78d58a0a36c72114fd81a475e74578200430accbec5f12d",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "e21e79464e3940e84141696a417b9682f9ed91fec5ea2406b0d5c8002d7e7948"
+    },
+    {
+      "name": "kmod-usb-xhci-mtk",
+      "version": "6.12.112-r1",
+      "installedIdentity": "c3ffa53c6c78e70e865e1b09d4d9e919230facdb",
+      "official": [
+        {
+          "name": "kmod-usb-xhci-mtk",
+          "version": "6.12.112-r1",
+          "identity": "c3ffa53c6c78e70e865e1b09d4d9e919230facdbe5d35494564f841abb593aed",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "0d2aa6a537170fc9020a8eed9a1a603c40932a30e0004e8b9c1ab4b5bc7e0b24"
+    },
+    {
+      "name": "kmod-usb3",
+      "version": "6.12.112-r1",
+      "installedIdentity": "6b76c5fbfbf832f4d22681e7abe6145be67a51d4",
+      "official": [
+        {
+          "name": "kmod-usb3",
+          "version": "6.12.112-r1",
+          "identity": "6b76c5fbfbf832f4d22681e7abe6145be67a51d46ac2296cc3dcc9827b0b6a8d",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/kmods/6.12.112-1-aa81475ddbdbcc69877f69037ae40cd8/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "5b5d021a9c9925f179581b2b1edbf21909b00332c5bbd6760f4dbf0a1220e8be"
+    },
+    {
+      "name": "libatomic1",
+      "version": "14.3.0-r5",
+      "installedIdentity": "c04c164a68c7dbef1ce90004bef22b77535dd3e5",
+      "official": [
+        {
+          "name": "libatomic1",
+          "version": "14.3.0-r5",
+          "identity": "c04c164a68c7dbef1ce90004bef22b77535dd3e5d2afd10861e0a9e345789ca0",
+          "license": "GPL-3.0-with-GCC-exception",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "49dcb7509a2ea09a11ab879399654e8498785bbd8bf6ff64238d4c6e9fd7d784"
+    },
+    {
+      "name": "libblobmsg-json20260213",
+      "version": "2026.11.02~ff13b89e-r1",
+      "installedIdentity": "baa4b3756907cf7ff2606da0cb4d16b31159fb50",
+      "official": [
+        {
+          "name": "libblobmsg-json20260213",
+          "version": "2026.11.02~ff13b89e-r1",
+          "identity": "baa4b3756907cf7ff2606da0cb4d16b31159fb503628dd9d2a44a5b980868f4f",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "27c4c578ad59180f88a498e32580b1d9b952faa44eae3148176cf593f86d80f2"
+    },
+    {
+      "name": "libc",
+      "version": "1.2.5-r5",
+      "installedIdentity": "537a8b57146972066229b6a6e31d7c2a3b5b8e1d",
+      "official": [
+        {
+          "name": "libc",
+          "version": "1.2.5-r5",
+          "identity": "537a8b57146972066229b6a6e31d7c2a3b5b8e1d8574efd5364e3bebfd7c6e5c",
+          "license": "GPL-3.0-with-GCC-exception",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "cddaab7ac2cce09bfd101301920dfb3d8c922e216c48f4c9d9f323c4473b83e5"
+    },
+    {
+      "name": "libcap",
+      "version": "2.69-r1",
+      "installedIdentity": "df22d7759d13061fa4c6307b8013c2544ca192cd",
+      "official": [
+        {
+          "name": "libcap",
+          "version": "2.69-r1",
+          "identity": "df22d7759d13061fa4c6307b8013c2544ca192cd07237c93a843d7031b0e46eb",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "3ec079f26f4c2d9d60fa4e7697d0f4800aafc7c6d1ae0769a4d3b9e92d4e609e"
+    },
+    {
+      "name": "libcurl4",
+      "version": "8.23.0-r1",
+      "installedIdentity": "6b0ca2955490f6a150c9286f34e32e864b1f0107",
+      "official": [
+        {
+          "name": "libcurl4",
+          "version": "8.23.0-r1",
+          "identity": "6b0ca2955490f6a150c9286f34e32e864b1f01079175f3b32957911854b0c9ef",
+          "license": "MIT",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "bd9625cfd5778d886497bd4f8fa6e8b1df28fe243587255e15573ae1329b8ce9"
+    },
+    {
+      "name": "libgcc1",
+      "version": "14.3.0-r5",
+      "installedIdentity": "86c55fb8f76ba9da30202e237a16f435f7a6037e",
+      "official": [
+        {
+          "name": "libgcc1",
+          "version": "14.3.0-r5",
+          "identity": "86c55fb8f76ba9da30202e237a16f435f7a6037ecd3c177b181f28d947419deb",
+          "license": "GPL-3.0-with-GCC-exception",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "bbe3589517e841305540128ccb8e39cbc3969f08abae55c0ba2e6117a777bf34"
+    },
+    {
+      "name": "libiwinfo-data",
+      "version": "2026.12.16~fddb8642-r1",
+      "installedIdentity": "a0d86970bdc8cee95e526d398a5e003c3df05ce7",
+      "official": [
+        {
+          "name": "libiwinfo-data",
+          "version": "2026.12.16~fddb8642-r1",
+          "identity": "a0d86970bdc8cee95e526d398a5e003c3df05ce7d86b8e8ffcec799342709191",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "82ed0e28e516f5f3525128872dc10d94b1e135955e166654c52141c201a54680"
+    },
+    {
+      "name": "libiwinfo20230701",
+      "version": "2026.12.16~fddb8642-r1",
+      "installedIdentity": "4c0f5a1157a7a8d53d403606749427d3aeacac35",
+      "official": [
+        {
+          "name": "libiwinfo20230701",
+          "version": "2026.12.16~fddb8642-r1",
+          "identity": "4c0f5a1157a7a8d53d403606749427d3aeacac351cefb5152a61d684f52c8884",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "3d1a5e74b95ca54dc639a3e1ecc78d2a7b10ef5e1547216f19c5a3db4e689219"
+    },
+    {
+      "name": "libjson-c5",
+      "version": "0.18-r1",
+      "installedIdentity": "1eca71730fc2e10515ab332fdd234893ce51c375",
+      "official": [
+        {
+          "name": "libjson-c5",
+          "version": "0.18-r1",
+          "identity": "1eca71730fc2e10515ab332fdd234893ce51c375c86bcf07bbebb430bd137ff2",
+          "license": "MIT",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "00aeaeda6a7130ab5bf553506d30281d3be4522e8fa9fb451b501a6c013e0f34"
+    },
+    {
+      "name": "libjson-script20260213",
+      "version": "2026.11.02~ff13b89e-r1",
+      "installedIdentity": "bfe06d83c048a8f70c767e8a41ab3684963cb288",
+      "official": [
+        {
+          "name": "libjson-script20260213",
+          "version": "2026.11.02~ff13b89e-r1",
+          "identity": "bfe06d83c048a8f70c767e8a41ab3684963cb288ca08833129870901a2333f21",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "f93477e2b61ae0fdf61171971ae75bb7d8d48e9803e93b132ea8e5c4cb937cca"
+    },
+    {
+      "name": "libltdl7",
+      "version": "2.5.4-r1",
+      "installedIdentity": "0db7368d65773a9d4062e564217dec422563c0b3",
+      "official": [
+        {
+          "name": "libltdl7",
+          "version": "2.5.4-r1",
+          "identity": "0db7368d65773a9d4062e564217dec422563c0b38b340d330a5d7872ec0dce17",
+          "license": "GPL-2.0+",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "a9515eb3c656cba06e8c5fde4e9cf8017019b224d292cfe2c5facf3905f85b98"
+    },
+    {
+      "name": "liblucihttp-ucode",
+      "version": "2023.03.15~9b5b683f-r1",
+      "installedIdentity": "ed81a0bab680f44ce66df47f04aba24b0b6edf65",
+      "official": [
+        {
+          "name": "liblucihttp-ucode",
+          "version": "2023.03.15~9b5b683f-r1",
+          "identity": "ed81a0bab680f44ce66df47f04aba24b0b6edf65460925cdf21892669a086836",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "85e1bc79317fe492907189a72b567cb5265d0037a7f95bd2fd03c9cb36754f54"
+    },
+    {
+      "name": "liblucihttp0",
+      "version": "2023.03.15~9b5b683f-r1",
+      "installedIdentity": "d70a1e15f6e84671883877d3bbad86217615c43b",
+      "official": [
+        {
+          "name": "liblucihttp0",
+          "version": "2023.03.15~9b5b683f-r1",
+          "identity": "d70a1e15f6e84671883877d3bbad86217615c43b330eed67e5b0bf7f41460e0e",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "7b641590160e4e1c0f4b7ba7f5b4bb2547334d0e055f444767686fd96e0ea918"
+    },
+    {
+      "name": "libmbedtls21",
+      "version": "3.6.8-r1",
+      "installedIdentity": "65fc3570780c78d4d4dd53773c39fa2ecc5a1362",
+      "official": [
+        {
+          "name": "libmbedtls21",
+          "version": "3.6.8-r1",
+          "identity": "65fc3570780c78d4d4dd53773c39fa2ecc5a1362a9799e6cacfa7d4de852cf0e",
+          "license": "GPL-2.0-or-later",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "72466531306e53127531b8fa690bf5fd22998b8d6921d83314f498287586204c"
+    },
+    {
+      "name": "libmnl0",
+      "version": "1.0.5-r1",
+      "installedIdentity": "eedec9c245ce41cafa80dc80a1c1be1ce34b7b4b",
+      "official": [
+        {
+          "name": "libmnl0",
+          "version": "1.0.5-r1",
+          "identity": "eedec9c245ce41cafa80dc80a1c1be1ce34b7b4bd2193971236f90b688d6eae8",
+          "license": "LGPL-2.1+",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "95d4a9d76c812f8a31cbf3e812cb684f1ef3c71d6043c58396f3907f53a9a8da"
+    },
+    {
+      "name": "libnftnl11",
+      "version": "1.3.1-r1",
+      "installedIdentity": "8837072dc38ca94fd41600e3e01bc4e7211fcb46",
+      "official": [
+        {
+          "name": "libnftnl11",
+          "version": "1.3.1-r1",
+          "identity": "8837072dc38ca94fd41600e3e01bc4e7211fcb4664ebb66808b1960cabff14a7",
+          "license": "GPL-2.0-or-later",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "7b20f433d973ac54211155d5a1c3c97518963f1724b71fcdd6886cb2b0fb0c52"
+    },
+    {
+      "name": "libnghttp2-14",
+      "version": "1.70.0-r1",
+      "installedIdentity": "dc9d200b8680b9e1703eab9f53441c646d677339",
+      "official": [
+        {
+          "name": "libnghttp2-14",
+          "version": "1.70.0-r1",
+          "identity": "dc9d200b8680b9e1703eab9f53441c646d677339e8005f35a8c2af9b41ffce6f",
+          "license": "MIT",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "c442afe26097fe4b882d245731bd7ccbfda010fbc5ac1314881e6d959fac7a10"
+    },
+    {
+      "name": "libnl-tiny1",
+      "version": "2025.12.02~40493a65-r1",
+      "installedIdentity": "5d3b13049a3a38e8b2aa03b95639378e49956b33",
+      "official": [
+        {
+          "name": "libnl-tiny1",
+          "version": "2025.12.02~40493a65-r1",
+          "identity": "5d3b13049a3a38e8b2aa03b95639378e49956b33a0e4a21e12a10bdf1b848af3",
+          "license": "LGPL-2.1",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "dcb3199e708777c0a8ffc10ae3bc78b46adf70e509f7fb9652f0aecebfa5e6e0"
+    },
+    {
+      "name": "libopenssl3",
+      "version": "3.5.10-r1",
+      "installedIdentity": "778b5a5e0bc77086c0cce730dd3c6b191545784b",
+      "official": [
+        {
+          "name": "libopenssl3",
+          "version": "3.5.10-r1",
+          "identity": "778b5a5e0bc77086c0cce730dd3c6b191545784b1eb22be13fdada00200c65bc",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "ad9d071fddb8e83621b809fddc1600df1c2c1cdf5f2ae15cd06415bfb5f1c6a8"
+    },
+    {
+      "name": "libpcre2",
+      "version": "10.47-r1",
+      "installedIdentity": "ad7cc1269775f71fa60ae5187e55b4cf388a0f20",
+      "official": [
+        {
+          "name": "libpcre2",
+          "version": "10.47-r1",
+          "identity": "ad7cc1269775f71fa60ae5187e55b4cf388a0f20950878d239482dbcdf2b489b",
+          "license": "BSD-3-Clause",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "d13c401d1dfbf6d756b745e1f1d5316dae55ffe2ec9e80035abdce3561b7ac72"
+    },
+    {
+      "name": "libpthread",
+      "version": "1.2.5-r5",
+      "installedIdentity": "352f34734afdf5acb01cb0afcd03571544f0ce2f",
+      "official": [
+        {
+          "name": "libpthread",
+          "version": "1.2.5-r5",
+          "identity": "352f34734afdf5acb01cb0afcd03571544f0ce2f623ebd9482ed48c962f9b01b",
+          "license": "GPL-3.0-with-GCC-exception",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "86f4abf3c6456206c61aabf530f8dfa4dc7c2e07d55bb8524186a4b25e4d0d22"
+    },
+    {
+      "name": "librrd1",
+      "version": "1.0.50-r7",
+      "installedIdentity": "3066c63cb555066af61d5c08cc269accfc713bca",
+      "official": [
+        {
+          "name": "librrd1",
+          "version": "1.0.50-r7",
+          "identity": "3066c63cb555066af61d5c08cc269accfc713bcad7f62487c64aecf9e0dc93bb",
+          "license": "GPL-2.0-or-later",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "933f5f0e5fc46be55531e88d2039665e6b01e3e9f49b8622e52548dd60aaa7f7"
+    },
+    {
+      "name": "librt",
+      "version": "1.2.5-r5",
+      "installedIdentity": "689b6125f645ae0f48c6ee8d8b76c843389b94fd",
+      "official": [
+        {
+          "name": "librt",
+          "version": "1.2.5-r5",
+          "identity": "689b6125f645ae0f48c6ee8d8b76c843389b94fd3b35b4119b182a510cf7f25b",
+          "license": "GPL-3.0-with-GCC-exception",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "69c96f3c6d04337e9ca569a4b38a7700a92cde0493efc81dfbf685c0dd1aae96"
+    },
+    {
+      "name": "libubox20260213",
+      "version": "2026.11.02~ff13b89e-r1",
+      "installedIdentity": "8fa7c6d134cd789a01bb10fbd495d1917f2cece4",
+      "official": [
+        {
+          "name": "libubox20260213",
+          "version": "2026.11.02~ff13b89e-r1",
+          "identity": "8fa7c6d134cd789a01bb10fbd495d1917f2cece49827728d384bf770bbb33513",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "33ed0e5de9438ee86f4da03ebfe7f5a24c39a0e9940fab917d4a178fc9362273"
+    },
+    {
+      "name": "libubus20251202",
+      "version": "2026.06.28~24864e78-r2",
+      "installedIdentity": "24a92a61059b6905791ef3b1bb0b8d13d126d497",
+      "official": [
+        {
+          "name": "libubus20251202",
+          "version": "2026.06.28~24864e78-r2",
+          "identity": "24a92a61059b6905791ef3b1bb0b8d13d126d4970aec0a2c22422684c68aa84f",
+          "license": "LGPL-2.1",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "50a430fffe3797269aaf807123fc62c7b1b2003320c7cac1216600e7d2472f41"
+    },
+    {
+      "name": "libuci20250120",
+      "version": "2025.12.02~66127cd7-r1",
+      "installedIdentity": "526bc0037e520b6b0c2acce373440a568caf36f1",
+      "official": [
+        {
+          "name": "libuci20250120",
+          "version": "2025.12.02~66127cd7-r1",
+          "identity": "526bc0037e520b6b0c2acce373440a568caf36f17bcc23c4445e6ba0da1907a3",
+          "license": "LGPL-2.1",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "2b11ee9832bdba97c806df63fdc4cd6e5b989ff27d69206f27dd3defec473d72"
+    },
+    {
+      "name": "libuclient20201210",
+      "version": "2026.06.07~daad21fa-r2",
+      "installedIdentity": "9d923badf690449a2eb1f8f40910a5c5c63a9eeb",
+      "official": [
+        {
+          "name": "libuclient20201210",
+          "version": "2026.06.07~daad21fa-r2",
+          "identity": "9d923badf690449a2eb1f8f40910a5c5c63a9eebff8bda7f478edc3ede66ebdb",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "5e55258fbec96ba3d2282184948b4eb31920cbf1af72c49a9e1b32cc72b9329b"
+    },
+    {
+      "name": "libucode20230711",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentity": "e11ffa19c233969cedd33ff7f6a8ae72aa7af48e",
+      "official": [
+        {
+          "name": "libucode20230711",
+          "version": "2026.07.09~b885dd0f-r5",
+          "identity": "e11ffa19c233969cedd33ff7f6a8ae72aa7af48e98136cfc422f673ffec95331",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "69a7cebd408fe27d1e925b5e3d59d10079d3742f5082b88edbc6488dcff5d7bc"
+    },
+    {
+      "name": "libudebug",
+      "version": "2026.01.16~875e1a7a",
+      "installedIdentity": "719449d0a3e43e264d9424add594c8705b0ff95d",
+      "official": [
+        {
+          "name": "libudebug",
+          "version": "2026.01.16~875e1a7a",
+          "identity": "719449d0a3e43e264d9424add594c8705b0ff95d282f0d84774f4c707aad0012",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "e4025c9fde18c39b01379a39c20f9901226bb68113cb16e8eedb015bc4628f77"
+    },
+    {
+      "name": "libustream-mbedtls20201210",
+      "version": "2026.03.01~99f1c0db-r2",
+      "installedIdentity": "3cb686d60ddbc04acc58f852756935d67c23c010",
+      "official": [
+        {
+          "name": "libustream-mbedtls20201210",
+          "version": "2026.03.01~99f1c0db-r2",
+          "identity": "3cb686d60ddbc04acc58f852756935d67c23c010d0e872e06ad9aac31186c2eb",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "a7a31a5abf7ded0e032a0d624a2e04b6e643a56b191850d26606e32c5ada1821"
+    },
+    {
+      "name": "libuv1",
+      "version": "1.48.0-r1",
+      "installedIdentity": "53a1144daab3e6242457ba1d92bbb7fb7484d942",
+      "official": [
+        {
+          "name": "libuv1",
+          "version": "1.48.0-r1",
+          "identity": "53a1144daab3e6242457ba1d92bbb7fb7484d942ac62607aee74b65a4f0066e2",
+          "license": "MIT",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "f2de3dccd1363bd3704097b28be971fbc443567083600277154fdba22ba5f94e"
+    },
+    {
+      "name": "libwebsockets-full",
+      "version": "4.4.1-r1",
+      "installedIdentity": "7674b80578619f9d7cda21a6c3a8c9dd2ae8a637",
+      "official": [
+        {
+          "name": "libwebsockets-full",
+          "version": "4.4.1-r1",
+          "identity": "7674b80578619f9d7cda21a6c3a8c9dd2ae8a637badcb41b0f2b518c64a6d927",
+          "license": "MIT",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "2a4119b123456bd4f6dfe5dc20889a9a003c74bced88d91d43b99f948847e61b"
+    },
+    {
+      "name": "logd",
+      "version": "2025.10.30~6f78fa49-r1",
+      "installedIdentity": "8d5cee2b8dfee12c00e1614813ebe6bb69368de3",
+      "official": [
+        {
+          "name": "logd",
+          "version": "2025.10.30~6f78fa49-r1",
+          "identity": "8d5cee2b8dfee12c00e1614813ebe6bb69368de3c0e7a1267d8eb1f35e3c1db4",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "e0d34635ebe48b0097a3c112c0e280aa64729c9e60703ae629ad9eb6b2c25fa4"
+    },
+    {
+      "name": "luci",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "1f62070c26ee2d9cef5b38ba7b9f9919885ac698",
+      "official": [
+        {
+          "name": "luci",
+          "version": "26.351.65177~4574ce5",
+          "identity": "1f62070c26ee2d9cef5b38ba7b9f9919885ac698f7db43ba4cbb1077147d17bf",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "7967b69d333b1f5d48be9a4ba5a2db30120a06c058f09f4ee7df786b96a9486e"
+    },
+    {
+      "name": "luci-app-3ginfo-lite",
+      "version": "1.0.76-r20250609",
+      "installedIdentity": "11ba701232364fba047c8a0b72461849009fcee7",
+      "official": [],
+      "sdk": [
+        {
+          "name": "luci-app-3ginfo-lite",
+          "version": "1.0.76-r20250609",
+          "identity": "11ba701232364fba047c8a0b72461849009fcee7aa7fdbfd300f3c175b139faf",
+          "fileSha256": "e35f5daac2540316e64dbc6ca76e7e963be87153c4d24668dbe61a473023b47f",
+          "file": "luci-app-3ginfo-lite-1.0.76-r20250609.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "e35f5daac2540316e64dbc6ca76e7e963be87153c4d24668dbe61a473023b47f"
+    },
+    {
+      "name": "luci-app-argon-config",
+      "version": "3.2.2-r20261214",
+      "installedIdentity": "9b2621f4e9c003d84f32e935cdd3931c160ef500",
+      "official": [],
+      "sdk": [
+        {
+          "name": "luci-app-argon-config",
+          "version": "3.2.2-r20261214",
+          "identity": "9b2621f4e9c003d84f32e935cdd3931c160ef500442ceaab2729a9f27d9b5074",
+          "fileSha256": "397e59a390ebe5a3de1d0f013c220558e6713b3f530f67d74041fee99f95fd61",
+          "file": "luci-app-argon-config-3.2.2-r20261214.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "397e59a390ebe5a3de1d0f013c220558e6713b3f530f67d74041fee99f95fd61"
+    },
+    {
+      "name": "luci-app-atcommands",
+      "version": "1.0.9-r20241111",
+      "installedIdentity": "4491fab93d495109bdcd57b202d7476f1cd37ca2",
+      "official": [],
+      "sdk": [
+        {
+          "name": "luci-app-atcommands",
+          "version": "1.0.9-r20241111",
+          "identity": "4491fab93d495109bdcd57b202d7476f1cd37ca25eb65300f70c0b28dc74d67a",
+          "fileSha256": "c4755116e1aac5ec83cd14588262cf33cdb6542198aa01dfa116ad1ff55f8d46",
+          "file": "luci-app-atcommands-1.0.9-r20241111.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "c4755116e1aac5ec83cd14588262cf33cdb6542198aa01dfa116ad1ff55f8d46"
+    },
+    {
+      "name": "luci-app-firewall",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "c8ac2adf16da1a7ad86ffb24c0093ddb5a1d2a8b",
+      "official": [
+        {
+          "name": "luci-app-firewall",
+          "version": "26.351.65177~4574ce5",
+          "identity": "c8ac2adf16da1a7ad86ffb24c0093ddb5a1d2a8b5b4b99133b8e2fbc99a822d2",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "2ceeb73ead2aaa4d62f392bcdd74c1fad28165c9231281212a88f3ac8b0d1151"
+    },
+    {
+      "name": "luci-app-modemband",
+      "version": "1.0.31-r20260215",
+      "installedIdentity": "3b56cc800bffb76aeeae305f9dff274eb715b464",
+      "official": [],
+      "sdk": [
+        {
+          "name": "luci-app-modemband",
+          "version": "1.0.31-r20260215",
+          "identity": "3b56cc800bffb76aeeae305f9dff274eb715b4643458134d806726ae1720ec20",
+          "fileSha256": "326a1c8a93981ddea1f077e8e0ce4cc07295ddde6f0407370d836e17d3afe6a5",
+          "file": "luci-app-modemband-1.0.31-r20260215.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "326a1c8a93981ddea1f077e8e0ce4cc07295ddde6f0407370d836e17d3afe6a5"
+    },
+    {
+      "name": "luci-app-package-manager",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "ce2b07cf344487edbc6b318f6f62a286bff25d7d",
+      "official": [
+        {
+          "name": "luci-app-package-manager",
+          "version": "26.351.65177~4574ce5",
+          "identity": "ce2b07cf344487edbc6b318f6f62a286bff25d7d153eac5a790dc061d9d257cb",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "e3e93f51c6aa203a3bbc2193f34ff91aa83b4b09239bd7b284f7cbd827c1e117"
+    },
+    {
+      "name": "luci-app-statistics",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "6f5940cae7194314220f5eb1422ec5f746cd6654",
+      "official": [
+        {
+          "name": "luci-app-statistics",
+          "version": "26.351.65177~4574ce5",
+          "identity": "6f5940cae7194314220f5eb1422ec5f746cd66545492ef6eaa5184cfe69acddd",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "191965da23ef56ddd02716eede21e338bbb61e634caaecf2759cb4ba26c36cbd"
+    },
+    {
+      "name": "luci-app-ttyd",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "c1b6ca933fd4701cb84c62edda5f72b620db7b2e",
+      "official": [
+        {
+          "name": "luci-app-ttyd",
+          "version": "26.351.65177~4574ce5",
+          "identity": "c1b6ca933fd4701cb84c62edda5f72b620db7b2e21919215983b184e11b983f8",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "372c9f971330b9107e323de9f1e1859f21f25ca4fa39b165c826480ab7fc9fd3"
+    },
+    {
+      "name": "luci-base",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "efb5d0108a4528f4f5a5e27f46f372a88e9a996b",
+      "official": [
+        {
+          "name": "luci-base",
+          "version": "26.351.65177~4574ce5",
+          "identity": "efb5d0108a4528f4f5a5e27f46f372a88e9a996bbb32b68e146c1b7519ff64f1",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "a3462865fffb381559ab9415256a6a13cbb76bb3f4dfdf99460fa6a6a3a8d85c"
+    },
+    {
+      "name": "luci-lib-uqr",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "0c544e8f2581838134167abcf690b53c59a431cc",
+      "official": [
+        {
+          "name": "luci-lib-uqr",
+          "version": "26.351.65177~4574ce5",
+          "identity": "0c544e8f2581838134167abcf690b53c59a431ccbcec9a94fc2fcbd0a27ed844",
+          "license": "MIT",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "c07509800462823fbfb93793771b72684776f2ef7740a8a77f3f7452c351a5fe"
+    },
+    {
+      "name": "luci-light",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "bd1ca5cab714e7f51468590bd54c699875764775",
+      "official": [
+        {
+          "name": "luci-light",
+          "version": "26.351.65177~4574ce5",
+          "identity": "bd1ca5cab714e7f51468590bd54c699875764775082738253deebdea3685f3c6",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "7fa6aadcea8ca241991918dfe12e5bae4a0a5fae16a8245aa086d10d8b898d84"
+    },
+    {
+      "name": "luci-mod-admin-full",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "801d110daadfe1fd5b2e25042569bd93b5524919",
+      "official": [
+        {
+          "name": "luci-mod-admin-full",
+          "version": "26.351.65177~4574ce5",
+          "identity": "801d110daadfe1fd5b2e25042569bd93b552491914a626a82c51f1499f7c7146",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "234796fcc7b948d40c475b66baffce5c808ccfff794bb27f6a587b5d8cb24147"
+    },
+    {
+      "name": "luci-mod-dashboard",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "756eba106577db77ffe91a8b580df95799fd9fe6",
+      "official": [
+        {
+          "name": "luci-mod-dashboard",
+          "version": "26.351.65177~4574ce5",
+          "identity": "756eba106577db77ffe91a8b580df95799fd9fe6e089df68fdb2d8fcfb5648e2",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "37da8dd4d395bf24656f2a8c5e672149dc36daa33e6587f2c2c7e470a3247d04"
+    },
+    {
+      "name": "luci-mod-network",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "094266831a8658a1f343624daba458833e49e0ec",
+      "official": [
+        {
+          "name": "luci-mod-network",
+          "version": "26.351.65177~4574ce5",
+          "identity": "094266831a8658a1f343624daba458833e49e0ecdbd60bebdc67fdbfab5185f8",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "96a80484cc02386126f6ab58df9eab489ce985095807c4637fe5ab603ac8cd42"
+    },
+    {
+      "name": "luci-mod-status",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "7280fee9015fded43ce399a582913523d821b3e7",
+      "official": [
+        {
+          "name": "luci-mod-status",
+          "version": "26.351.65177~4574ce5",
+          "identity": "7280fee9015fded43ce399a582913523d821b3e7efcdbcbbfa04d92137f946da",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "54c2051a581992cf17120e612099afbcbb60f846bcf4181bf943916d6ab1ec4f"
+    },
+    {
+      "name": "luci-mod-system",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "c63e1ca2880ee3f6b38f4c0be739056e4fde886e",
+      "official": [
+        {
+          "name": "luci-mod-system",
+          "version": "26.351.65177~4574ce5",
+          "identity": "c63e1ca2880ee3f6b38f4c0be739056e4fde886e8ef863aed6aab7e9f5f48a1a",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "9cc16706e66ac20b80f973ef268cf6cf6a1b2f5b84131fcd8eacbbb2e031b10f"
+    },
+    {
+      "name": "luci-proto-ipv6",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "d876702d840f68ff8596f2385337f91189ffe12d",
+      "official": [
+        {
+          "name": "luci-proto-ipv6",
+          "version": "26.351.65177~4574ce5",
+          "identity": "d876702d840f68ff8596f2385337f91189ffe12d22f835fd1fb580f8f4c7c67a",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "3afa7652ffa51e14f1df2785657a4e2371e4610ace91860bbaad49f979033e8a"
+    },
+    {
+      "name": "luci-proto-ncm",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "e1c018b8d922a90f24a302c2c08c6c2b10252d3c",
+      "official": [
+        {
+          "name": "luci-proto-ncm",
+          "version": "26.351.65177~4574ce5",
+          "identity": "e1c018b8d922a90f24a302c2c08c6c2b10252d3c333e5300d8a1fc2d92d8c12e",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "cdeebc815a1ebe96ba2709fe43901f0509bf2dab8bbd22b06fcc43262a8c2220"
+    },
+    {
+      "name": "luci-proto-ppp",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "3c7ac3df03f7718a04de2491bdb4570f98497f98",
+      "official": [
+        {
+          "name": "luci-proto-ppp",
+          "version": "26.351.65177~4574ce5",
+          "identity": "3c7ac3df03f7718a04de2491bdb4570f98497f98e9a11ad2c9e1e43a22842df1",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "1472894e6ff85382660eb7d70b9e5f06a93d41f08964487951b052e56d63c380"
+    },
+    {
+      "name": "luci-theme-argon",
+      "version": "3.2.2-r20261214",
+      "installedIdentity": "8524d5bb7aeabee752e7cdbae887a1a9addb1853",
+      "official": [],
+      "sdk": [
+        {
+          "name": "luci-theme-argon",
+          "version": "3.2.2-r20261214",
+          "identity": "8524d5bb7aeabee752e7cdbae887a1a9addb18536781859de249799bd577da14",
+          "fileSha256": "cd626a32948c4bec588004cf3adb547247bca2f2d5b26e8350ac78139f3121e4",
+          "file": "luci-theme-argon-3.2.2-r20261214.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "cd626a32948c4bec588004cf3adb547247bca2f2d5b26e8350ac78139f3121e4"
+    },
+    {
+      "name": "luci-theme-bootstrap",
+      "version": "26.351.65177~4574ce5",
+      "installedIdentity": "34f05bce8a534da072403a54ce3a30ad876f6abc",
+      "official": [
+        {
+          "name": "luci-theme-bootstrap",
+          "version": "26.351.65177~4574ce5",
+          "identity": "34f05bce8a534da072403a54ce3a30ad876f6abcdd576b977b647bd6003ba426",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "bd6cd085be2451137a4a75e7400dc740393689eefae7f3b39b57567ac7816aa8"
+    },
+    {
+      "name": "mtd",
+      "version": "27",
+      "installedIdentity": "1a747495a35517bfe03218ed4c63e9a09fe8ee6d",
+      "official": [
+        {
+          "name": "mtd",
+          "version": "27",
+          "identity": "1a747495a35517bfe03218ed4c63e9a09fe8ee6d7a54d31dfd5577458facbdab",
+          "license": "GPL-2.0+",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "81b7df0431f36be1ce63c5bf5a484d8d1a1c7cc0919ab190dec6fefd0c1928ee"
+    },
+    {
+      "name": "netifd",
+      "version": "2026.02.26~cbb83a18-r2",
+      "installedIdentity": "0d00426ddfce7423bc3508f657ce5d7c08e6796d",
+      "official": [
+        {
+          "name": "netifd",
+          "version": "2026.02.26~cbb83a18-r2",
+          "identity": "0d00426ddfce7423bc3508f657ce5d7c08e6796d1a9aba13a43d2500713a7bf6",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "4a0f385462881749feea8cf49b9188d09fd218321851566ba35f8ecef842c7d2"
+    },
+    {
+      "name": "nftables-json",
+      "version": "1.1.6-r2",
+      "installedIdentity": "1be26bc9fe00a9ec8893ec887cf5f28e998617df",
+      "official": [
+        {
+          "name": "nftables-json",
+          "version": "1.1.6-r2",
+          "identity": "1be26bc9fe00a9ec8893ec887cf5f28e998617df6732e39152e192be47091a06",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "f91febb4128024ada27a1bb6d4b27d01bbdae5155d9ba28a79a4dbb80d96f121"
+    },
+    {
+      "name": "odhcp6c",
+      "version": "2026.06.27~10a52220-r3",
+      "installedIdentity": "09dd45642fc54bdd68484d9da644b1997eb8be6b",
+      "official": [
+        {
+          "name": "odhcp6c",
+          "version": "2026.06.27~10a52220-r3",
+          "identity": "09dd45642fc54bdd68484d9da644b1997eb8be6b1685a07c4cbc5f5b84e28678",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "64c3b1abb899af1895bf3e139f1e345f29478255d47046f6c8aa762a260087fd"
+    },
+    {
+      "name": "odhcpd-ipv6only",
+      "version": "2026.12.14~f2d9ebda-r1",
+      "installedIdentity": "c9a33f32898fd8bfab93af200b50ab392e6d6f43",
+      "official": [
+        {
+          "name": "odhcpd-ipv6only",
+          "version": "2026.12.14~f2d9ebda-r1",
+          "identity": "c9a33f32898fd8bfab93af200b50ab392e6d6f4397dad7d17268a5051f6fdab5",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "5b77034deb00ad9850b58c3ddd6bb80c89d6cd8ee44d322766993b99ed07f071"
+    },
+    {
+      "name": "openwrt-keyring",
+      "version": "2025.12.10~f0670054-r1",
+      "installedIdentity": "c9001a33deed48413ac95451173db89e22eed25b",
+      "official": [
+        {
+          "name": "openwrt-keyring",
+          "version": "2025.12.10~f0670054-r1",
+          "identity": "c9001a33deed48413ac95451173db89e22eed25b72f0ff84bc9bc77dcdd67351",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "9cb8374803ae13c507ec57bdb0f48736f36ec6ebbdf52158f4a3eb2db32ce7ff"
+    },
+    {
+      "name": "procd",
+      "version": "2026.03.13~58eb263d-r2",
+      "installedIdentity": "91de36d53ce711ce8b704d90a633cb245e2a3da1",
+      "official": [
+        {
+          "name": "procd",
+          "version": "2026.03.13~58eb263d-r2",
+          "identity": "91de36d53ce711ce8b704d90a633cb245e2a3da1d4bc8fc75498d14344771eb2",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "8df553719f847f1731c856e35a262ebd2e3b7c3f5b2c500616fb37c5154a8099"
+    },
+    {
+      "name": "procd-seccomp",
+      "version": "2026.03.13~58eb263d-r2",
+      "installedIdentity": "cb7af55db818151bb96882da61a0a13bf9095119",
+      "official": [
+        {
+          "name": "procd-seccomp",
+          "version": "2026.03.13~58eb263d-r2",
+          "identity": "cb7af55db818151bb96882da61a0a13bf9095119f99b893c34179071dd15c05f",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "6c31b6b3de8c51863f77d8176ced880882ccba4f94ac6cd307b24ac681803717"
+    },
+    {
+      "name": "procd-ujail",
+      "version": "2026.03.13~58eb263d-r2",
+      "installedIdentity": "7bad3f7a9c5aeffd6c0ae0d621fa113390df8a14",
+      "official": [
+        {
+          "name": "procd-ujail",
+          "version": "2026.03.13~58eb263d-r2",
+          "identity": "7bad3f7a9c5aeffd6c0ae0d621fa113390df8a14023acf2e5a29b78697c1e37f",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "37d8f899808f9724469910befc0dfb3b14c5fd40a463f86224da95d55dad11b1"
+    },
+    {
+      "name": "px5g-mbedtls",
+      "version": "13",
+      "installedIdentity": "e956949075ce96d12dfbfd6b759235ea8f892a5d",
+      "official": [
+        {
+          "name": "px5g-mbedtls",
+          "version": "13",
+          "identity": "e956949075ce96d12dfbfd6b759235ea8f892a5d582ff34985e84fbeb018e1e9",
+          "license": "LGPL-2.1",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "6f43fe84103897c044797e4dfb699bbe9c9465c6b87458e2041f0de0a5721657"
+    },
+    {
+      "name": "rpcd",
+      "version": "2026.10.04~d99f703e-r1",
+      "installedIdentity": "56e11120e991ef131787c8d16feb3574ce99d1f4",
+      "official": [
+        {
+          "name": "rpcd",
+          "version": "2026.10.04~d99f703e-r1",
+          "identity": "56e11120e991ef131787c8d16feb3574ce99d1f48b61710e3c849b8e2cdddfdc",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "4fae4213f03b445a993921a29595bf880d342dac75f40e5b24564ec1f0bf43e2"
+    },
+    {
+      "name": "rpcd-mod-file",
+      "version": "2026.10.04~d99f703e-r1",
+      "installedIdentity": "dcd8ec6748b0ddb74bd217a8ae5d23061ed285dd",
+      "official": [
+        {
+          "name": "rpcd-mod-file",
+          "version": "2026.10.04~d99f703e-r1",
+          "identity": "dcd8ec6748b0ddb74bd217a8ae5d23061ed285ddab0bf3b5f4cb281b9d32f12f",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "791b13229ae4a9fc633a77181478388a986eacce004d9df0db96953d61260a5c"
+    },
+    {
+      "name": "rpcd-mod-iwinfo",
+      "version": "2026.10.04~d99f703e-r1",
+      "installedIdentity": "213a997d8d99c97f085b719c8ae8a95f172baa78",
+      "official": [
+        {
+          "name": "rpcd-mod-iwinfo",
+          "version": "2026.10.04~d99f703e-r1",
+          "identity": "213a997d8d99c97f085b719c8ae8a95f172baa78d59603c6550ef994943f2792",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "26fb9769e629ce9942e9f8eed02255bb195307ec54a457133654f5f3fa854eaf"
+    },
+    {
+      "name": "rpcd-mod-luci",
+      "version": "20240305-r1",
+      "installedIdentity": "225e39ecaacf2e7d3fe9a119d45627845cb12cf9",
+      "official": [
+        {
+          "name": "rpcd-mod-luci",
+          "version": "20240305-r1",
+          "identity": "225e39ecaacf2e7d3fe9a119d45627845cb12cf9df2e239221f799fecd57e333",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "7129d022e1cf897c3f74e0375e4d8306566f41693fd032837b2e8320175bdff4"
+    },
+    {
+      "name": "rpcd-mod-rrdns",
+      "version": "20170710",
+      "installedIdentity": "a55174a7a267c448625d617f7506e6afd0f1f0dc",
+      "official": [
+        {
+          "name": "rpcd-mod-rrdns",
+          "version": "20170710",
+          "identity": "a55174a7a267c448625d617f7506e6afd0f1f0dcc2fb8fd23226554086d8e411",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "8a66a8345225500942c14a205f70f4b50bad97b3f42d58899fa9ee33846f2b68"
+    },
+    {
+      "name": "rpcd-mod-ucode",
+      "version": "2026.10.04~d99f703e-r1",
+      "installedIdentity": "b394499baec24712376f34aa85ff909ecc34b571",
+      "official": [
+        {
+          "name": "rpcd-mod-ucode",
+          "version": "2026.10.04~d99f703e-r1",
+          "identity": "b394499baec24712376f34aa85ff909ecc34b57157a6f3d465cbb63905256b30",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "32e7f87b7d53f2dc78b4eb314c0f406d4e1e5c2b575dc0edd68cd158e8a4d6d2"
+    },
+    {
+      "name": "rrdtool1",
+      "version": "1.0.50-r7",
+      "installedIdentity": "0ed8765bb19fe40107ec09605f1cb747ef6b497f",
+      "official": [
+        {
+          "name": "rrdtool1",
+          "version": "1.0.50-r7",
+          "identity": "0ed8765bb19fe40107ec09605f1cb747ef6b497fe88660fd3f87eef3d35369a9",
+          "license": "GPL-2.0-or-later",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "0de9b9d133c03e88cca3d33ee00034d8901d7b3ef7a552406c1637e075a14bf1"
+    },
+    {
+      "name": "sms-tool",
+      "version": "2025.08.23~491ffdb0-r1",
+      "installedIdentity": "3e97dcdcda5d77aa483bb8d6055df262cc6b7796",
+      "official": [
+        {
+          "name": "sms-tool",
+          "version": "2025.08.23~491ffdb0-r1",
+          "identity": "3e97dcdcda5d77aa483bb8d6055df262cc6b77962c636141b9418bb34051ede2",
+          "license": "Apache-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "08cbb8723cfd14eaedc0b5623b4b0769a91554c94f7cb5dec3c51449df2f07fc"
+    },
+    {
+      "name": "techdisk-lte-band-manager",
+      "version": "1.0.0-r1",
+      "installedIdentity": "df897df464d487b29c3845b976d1a19c586513b9",
+      "official": [],
+      "sdk": [
+        {
+          "name": "techdisk-lte-band-manager",
+          "version": "1.0.0-r1",
+          "identity": "df897df464d487b29c3845b976d1a19c586513b9d8de6ed8a566a632ec1e7c62",
+          "fileSha256": "1e9d0e52b9bf4ca33c8a2c86ae859e40bd8c0ebe268ecabd61547122af376c41",
+          "file": "techdisk-lte-band-manager-1.0.0-r1.apk"
+        }
+      ],
+      "status": "sdk-artifact-match",
+      "apkSha256": "1e9d0e52b9bf4ca33c8a2c86ae859e40bd8c0ebe268ecabd61547122af376c41"
+    },
+    {
+      "name": "ttyd",
+      "version": "1.7.7-r1",
+      "installedIdentity": "1bbd7012f5729bd922e580dd52f43b8f869e8507",
+      "official": [
+        {
+          "name": "ttyd",
+          "version": "1.7.7-r1",
+          "identity": "1bbd7012f5729bd922e580dd52f43b8f869e8507c61376dd84d819e552067164",
+          "license": "MIT",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "4c788e1080c0b5bbd0a9f541b4f94547d8ff54f20136a02129391c41bf47b9bb"
+    },
+    {
+      "name": "ubi-utils",
+      "version": "2.3.0-r1",
+      "installedIdentity": "bd517a9f5901c88c42bc73f7b92398deea9c2f53",
+      "official": [
+        {
+          "name": "ubi-utils",
+          "version": "2.3.0-r1",
+          "identity": "bd517a9f5901c88c42bc73f7b92398deea9c2f530d27b9a6f563e20e2e6403f0",
+          "license": "GPLv2",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "6566a9202f2c56547c5de40ee4e26191845ba8459f1b439ab22c15835f895992"
+    },
+    {
+      "name": "ubox",
+      "version": "2025.10.30~6f78fa49-r1",
+      "installedIdentity": "9a0e36276cd348f3b7291c77c5286b17bf8bb999",
+      "official": [
+        {
+          "name": "ubox",
+          "version": "2025.10.30~6f78fa49-r1",
+          "identity": "9a0e36276cd348f3b7291c77c5286b17bf8bb999aea65ea0040fbab94194c7fc",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "b127614d78664047ebfe8d9deb8254653bc45d78ebfefd4beb8460a7f411db6f"
+    },
+    {
+      "name": "ubus",
+      "version": "2026.06.28~24864e78-r2",
+      "installedIdentity": "d350b41561bdfc0e9741e4ca3bbcc2a483a916ca",
+      "official": [
+        {
+          "name": "ubus",
+          "version": "2026.06.28~24864e78-r2",
+          "identity": "d350b41561bdfc0e9741e4ca3bbcc2a483a916ca6046dbade23551cfb54abc00",
+          "license": "LGPL-2.1",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "1abb7c72d705c6c8702a1904ff400fda9428b95d28994afbc331399a714367cd"
+    },
+    {
+      "name": "ubusd",
+      "version": "2026.06.28~24864e78-r2",
+      "installedIdentity": "6f813b72e70a1c30770cf15258b00e2b3cfac1fb",
+      "official": [
+        {
+          "name": "ubusd",
+          "version": "2026.06.28~24864e78-r2",
+          "identity": "6f813b72e70a1c30770cf15258b00e2b3cfac1fbd15a98cb9d5817943f42c5ea",
+          "license": "LGPL-2.1",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "069821b035ae58fe159c104e5ca4b30adb3260546d315cbbba40db5b72a2d034"
+    },
+    {
+      "name": "uci",
+      "version": "2025.12.02~66127cd7-r1",
+      "installedIdentity": "962ca9d71d91d5b0c0c880bda941fc0e818b46cb",
+      "official": [
+        {
+          "name": "uci",
+          "version": "2025.12.02~66127cd7-r1",
+          "identity": "962ca9d71d91d5b0c0c880bda941fc0e818b46cbcb1b262fe2f674098e7499af",
+          "license": "LGPL-2.1",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "abc8399a33e97097e0231a8c5829b5be999ab372fc3cbfaebed5b744cf77bc1a"
+    },
+    {
+      "name": "uclient-fetch",
+      "version": "2026.06.07~daad21fa-r2",
+      "installedIdentity": "b15c2f0df0ae5dd8ea38a9b7fa74a6c02e0b5387",
+      "official": [
+        {
+          "name": "uclient-fetch",
+          "version": "2026.06.07~daad21fa-r2",
+          "identity": "b15c2f0df0ae5dd8ea38a9b7fa74a6c02e0b5387c948fa22870431ee16bf2c95",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "c82e9450f56870126f3e55c3fcf8b23453d86c925c537545135edd9fe6360760"
+    },
+    {
+      "name": "ucode",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentity": "e5a14524860e4e4dff611c9f814fc0969d24bec9",
+      "official": [
+        {
+          "name": "ucode",
+          "version": "2026.07.09~b885dd0f-r5",
+          "identity": "e5a14524860e4e4dff611c9f814fc0969d24bec97573a4a71689aece0ba1a327",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "af50b6b442ba67a2a6551f40b6b71bb8bf4eb7c3fa391c2be12e9eece1920e64"
+    },
+    {
+      "name": "ucode-mod-digest",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentity": "c85f3f71cd0be8ee4d3e4ab445ca68d76b5e70c4",
+      "official": [
+        {
+          "name": "ucode-mod-digest",
+          "version": "2026.07.09~b885dd0f-r5",
+          "identity": "c85f3f71cd0be8ee4d3e4ab445ca68d76b5e70c4041134a721a1a94969c5c600",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "0ab5f03757e826be76ba8a69ed0ed34341144e8de25419373bfa4d75c9ff2bda"
+    },
+    {
+      "name": "ucode-mod-fs",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentity": "67f5c6eae1e599d9b49de53fc09e853d6265e88d",
+      "official": [
+        {
+          "name": "ucode-mod-fs",
+          "version": "2026.07.09~b885dd0f-r5",
+          "identity": "67f5c6eae1e599d9b49de53fc09e853d6265e88d839a086f270f6552eaea9cf6",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "59326daeb559be895e38c11c232611677845d00c2dad4e9961b0f92670bd1361"
+    },
+    {
+      "name": "ucode-mod-html",
+      "version": "1",
+      "installedIdentity": "1c1cbec2084fe47d32a581defa2e9bdd7383bf5c",
+      "official": [
+        {
+          "name": "ucode-mod-html",
+          "version": "1",
+          "identity": "1c1cbec2084fe47d32a581defa2e9bdd7383bf5c316ee81c4e4ff3b6ddaea57d",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "b2ed6bc285e885ebf31a9b332d8d7c7dc6a642a904827aef80d28f36975a0533"
+    },
+    {
+      "name": "ucode-mod-log",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentity": "57efd83c47cecb4331dd1fdd0b79d01f7ba5829f",
+      "official": [
+        {
+          "name": "ucode-mod-log",
+          "version": "2026.07.09~b885dd0f-r5",
+          "identity": "57efd83c47cecb4331dd1fdd0b79d01f7ba5829f75308b585b3c70d809a4f9f3",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "b426aa3868050e89851bc2fda0a0259bb063708affd9465ae388a3a4c93586fc"
+    },
+    {
+      "name": "ucode-mod-math",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentity": "b6e347e7cb17b3c89769f2962a02c5153f6c6c27",
+      "official": [
+        {
+          "name": "ucode-mod-math",
+          "version": "2026.07.09~b885dd0f-r5",
+          "identity": "b6e347e7cb17b3c89769f2962a02c5153f6c6c2709c37906564c120e28ebdd0a",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "7f61f3b186b41c98f557e7389eb0ebf987efd0bcfc929421e72760d4f19e8829"
+    },
+    {
+      "name": "ucode-mod-nl80211",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentity": "a39bb719e58ceb738edcdf6c2db0bfb2e48caac4",
+      "official": [
+        {
+          "name": "ucode-mod-nl80211",
+          "version": "2026.07.09~b885dd0f-r5",
+          "identity": "a39bb719e58ceb738edcdf6c2db0bfb2e48caac411bb507564642a92f43600c9",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "d71fd19d71659cb4a08f8f53c32c0efc10bc94767689ddfc3d5353cb91cb2829"
+    },
+    {
+      "name": "ucode-mod-rtnl",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentity": "9d7b48e0cd05998c3bea3a9d5d723d67389981fd",
+      "official": [
+        {
+          "name": "ucode-mod-rtnl",
+          "version": "2026.07.09~b885dd0f-r5",
+          "identity": "9d7b48e0cd05998c3bea3a9d5d723d67389981fdf7bb3e1cd1304756d48f0fcc",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "0356ca577f00ce7cf34bca7331f38d0141f4744778cf6b4aca3c4f8b51e6d1c1"
+    },
+    {
+      "name": "ucode-mod-ubus",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentity": "448cbf9b1cdffca7cf3715e9137724c02775397d",
+      "official": [
+        {
+          "name": "ucode-mod-ubus",
+          "version": "2026.07.09~b885dd0f-r5",
+          "identity": "448cbf9b1cdffca7cf3715e9137724c02775397d879a81b2ec88614c36932053",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "0cb6e6c2f856e554d4ee199560a9374bb28b69c45a1824be7e74f0f8e2f4788a"
+    },
+    {
+      "name": "ucode-mod-uci",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentity": "8eedabbd0921af10e436478bbfe18c3ede706773",
+      "official": [
+        {
+          "name": "ucode-mod-uci",
+          "version": "2026.07.09~b885dd0f-r5",
+          "identity": "8eedabbd0921af10e436478bbfe18c3ede706773de36a54b5ec4d9035c653585",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "09df4c71c335d9145c6b9c06f9f53576c49b176f5f1ff3ab2010f911ceb66737"
+    },
+    {
+      "name": "ucode-mod-uloop",
+      "version": "2026.07.09~b885dd0f-r5",
+      "installedIdentity": "e38daf40c4031affd65e2d0e5da9c89ae6e21095",
+      "official": [
+        {
+          "name": "ucode-mod-uloop",
+          "version": "2026.07.09~b885dd0f-r5",
+          "identity": "e38daf40c4031affd65e2d0e5da9c89ae6e2109575e93b9a69930af662f8a155",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "9798e54ebd0bb98bfaaff191b1dd66d49f71d44b46bc881487d7769f1a84e6c3"
+    },
+    {
+      "name": "uhttpd",
+      "version": "2026.11.05~93b05e0b-r3",
+      "installedIdentity": "2b60ef3a1d04bddfa34429a730ab49e3cca88b0e",
+      "official": [
+        {
+          "name": "uhttpd",
+          "version": "2026.11.05~93b05e0b-r3",
+          "identity": "2b60ef3a1d04bddfa34429a730ab49e3cca88b0efcc8c257fac5c492ea4e255f",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "5a5b61db2d23ad9658e1b527bb6f4ead9421fb28261d0dc1f2193619cd4a4640"
+    },
+    {
+      "name": "uhttpd-mod-ubus",
+      "version": "2026.11.05~93b05e0b-r3",
+      "installedIdentity": "bb583e30b02494457f18362465267823ddced82b",
+      "official": [
+        {
+          "name": "uhttpd-mod-ubus",
+          "version": "2026.11.05~93b05e0b-r3",
+          "identity": "bb583e30b02494457f18362465267823ddced82b8ec99660b91f6f2fd6d99494",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "277ea379c9276d9f0331749fa12244b68a0c4d4a513c28ef3b34652af2bef817"
+    },
+    {
+      "name": "uqmi",
+      "version": "2025.07.30~7914da43-r2",
+      "installedIdentity": "cbd537e2dd71095383bc29593a26febeae208e0f",
+      "official": [
+        {
+          "name": "uqmi",
+          "version": "2025.07.30~7914da43-r2",
+          "identity": "cbd537e2dd71095383bc29593a26febeae208e0faaef7f4245cb534f6c865124",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "7ea5105a276e346f7b7f04317c4821fdb39469a6b9969b9c5e36f0fd4afbc7ce"
+    },
+    {
+      "name": "urandom-seed",
+      "version": "3",
+      "installedIdentity": "2f6cfdad8be2f8a978f9d93a3bac4ed58c3db104",
+      "official": [
+        {
+          "name": "urandom-seed",
+          "version": "3",
+          "identity": "2f6cfdad8be2f8a978f9d93a3bac4ed58c3db104d9b399bee22b5187c7761d03",
+          "license": "GPL-2.0-only",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "345617998f5cc5af0d0fc1446d465bc6b37007a251db3047356cd8571bcb1c27"
+    },
+    {
+      "name": "urngd",
+      "version": "2025.10.03~f17e33d9-r1",
+      "installedIdentity": "da40e238989a45d420a93ee54cab09abb15762da",
+      "official": [
+        {
+          "name": "urngd",
+          "version": "2025.10.03~f17e33d9-r1",
+          "identity": "da40e238989a45d420a93ee54cab09abb15762dad68124568ed747e914bef2ae",
+          "license": "GPL-2.0 BSD-3-Clause",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "2af5bb36d04d36f5e864d0420830c409fdf8954ee099b6b025caf8d65ba62938"
+    },
+    {
+      "name": "usign",
+      "version": "2025.10.03~c4c72b1b-r1",
+      "installedIdentity": "b38ee208dc73925773978e76e987381f6574a8af",
+      "official": [
+        {
+          "name": "usign",
+          "version": "2025.10.03~c4c72b1b-r1",
+          "identity": "b38ee208dc73925773978e76e987381f6574a8af0986549682e3f071e192d60f",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "648eee6c3aa402d34fd4057758580977faccc5623a629c1396043972612e0551"
+    },
+    {
+      "name": "wget-ssl",
+      "version": "1.25.0-r3",
+      "installedIdentity": "1413e0e9f01bf0b064895f73b1ee9a106cfb411c",
+      "official": [
+        {
+          "name": "wget-ssl",
+          "version": "1.25.0-r3",
+          "identity": "1413e0e9f01bf0b064895f73b1ee9a106cfb411c97797e149e970bb97fae6d76",
+          "license": "GPL-3.0-or-later",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "8421e465793493f35deeacc38150f4a02d027a610beac443408c8b16275507f6"
+    },
+    {
+      "name": "wifi-scripts",
+      "version": "1.0-r2",
+      "installedIdentity": "29d89be5fa2e48842589e2b360682f9ece5abf35",
+      "official": [
+        {
+          "name": "wifi-scripts",
+          "version": "1.0-r2",
+          "identity": "29d89be5fa2e48842589e2b360682f9ece5abf35cf8a54f0671f5ae84c01be08",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "60995364f2529029ccbb45696593b38360a107cf10ee696776b431f09853dbbe"
+    },
+    {
+      "name": "wireless-regdb",
+      "version": "2026.09.03-r1",
+      "installedIdentity": "4fd2954e0f6738424b7c3f339d1b32690ca9dcd3",
+      "official": [
+        {
+          "name": "wireless-regdb",
+          "version": "2026.09.03-r1",
+          "identity": "4fd2954e0f6738424b7c3f339d1b32690ca9dcd388f4ec495b79e879e9f9c634",
+          "license": "ISC",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "839afb3fb4a8d0a10ed84ae244ca4b291bb256918d8ccefafc382606bfe3ead6"
+    },
+    {
+      "name": "wpad-basic-mbedtls",
+      "version": "2025.08.26~ca266cc2-r10",
+      "installedIdentity": "25e37d722ddd1724daa8d625d6a7eda2512cbd69",
+      "official": [
+        {
+          "name": "wpad-basic-mbedtls",
+          "version": "2025.08.26~ca266cc2-r10",
+          "identity": "25e37d722ddd1724daa8d625d6a7eda2512cbd6964dad1e6b1d6e61d72f125e6",
+          "license": "BSD-3-Clause",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "646af1401abf76ce7c60ddca197b98efeeda1d32282b73d13d5129c1dd109e21"
+    },
+    {
+      "name": "wwan",
+      "version": "2019.04.29-r6",
+      "installedIdentity": "22f0d6d5b31127442098f5bb47a82e1f7ec5add7",
+      "official": [
+        {
+          "name": "wwan",
+          "version": "2019.04.29-r6",
+          "identity": "22f0d6d5b31127442098f5bb47a82e1f7ec5add72c21f335032dc644e4145eac",
+          "license": "GPL-2.0",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "ff893af9429e5f932d00eed66321f4594c7b097262eac18dab06b82a929f8226"
+    },
+    {
+      "name": "zlib",
+      "version": "1.3.2-r2",
+      "installedIdentity": "4c6b8e4b09a108030a0c57dae2c672c5de9bd915",
+      "official": [
+        {
+          "name": "zlib",
+          "version": "1.3.2-r2",
+          "identity": "4c6b8e4b09a108030a0c57dae2c672c5de9bd915f64db2c096f188bfaa244569",
+          "license": "Zlib",
+          "repoCommit": null,
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "sdk": [],
+      "status": "signed-openwrt-index",
+      "apkSha256": "03bdfa73522d16e95a2aaa2eb3a2d9ff8a19956aa634691a23c614aa8b39b912"
+    }
+  ],
+  "gitCommit": "d0e8081645f52031f3fdbb33438044dd24417b32"
+}

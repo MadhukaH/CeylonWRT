@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Assemble RC16 evidence from pinned inputs without granting publication."""
+"""Assemble RC16 or RC17 evidence from pinned inputs without granting publication."""
 import argparse
 import gzip
 import hashlib
@@ -64,12 +64,21 @@ def recipes(work, repo, revision, offline):
     return name, buf.getvalue()
 
 
-def assemble(work, output, offline):
-    for name, expected in PINS.items():
+def assemble(work, output, offline, candidate="RC16"):
+    pins = PINS.copy()
+    run = "50521920235"
+    if candidate == "RC17":
+        run = "50528783095"
+        pins.update({
+            "build/build-info.json": "e1dc36ddb26bc4bf0970cdec3d73664a8e8d9510addfbb98419fcd9058b93165",
+            "build/sdk-source.tar.gz": "486271ef52d5e4e1a0362886f55b0f3161216925ff6f1bdb1fc62796da8eb510",
+            "build/corresponding-source.tar.gz": "ec75d8a47866217e23da7de9e440ff7bb45b6d483830bebe9654408ae980a082",
+        })
+    for name, expected in pins.items():
         with (work / name).open("rb") as handle:
             require(hashlib.file_digest(handle, "sha256").hexdigest() == expected, name)
     build = work / "build"
-    report = json.loads((ROOT / "docs/RC16_BINARY_PROVENANCE.json").read_text())
+    report = json.loads((ROOT / f"docs/{candidate}_BINARY_PROVENANCE.json").read_text())
     info = json.loads((build / "build-info.json").read_text())
     require(info["git_commit"] == report["gitCommit"] and info["sysupgrade_sha256"] == report["firmwareSha256"], "Build")
     manifest = dict(line.split(" - ") for line in (build / "package-manifest.txt").read_text().splitlines())
@@ -122,10 +131,10 @@ def assemble(work, output, offline):
             add("signed-release-evidence/packages/" + name, (work / name).read_bytes())
         for name in ("build-info.json", "corresponding-source.tar.gz", "sdk-source.tar.gz", "package-manifest.txt"):
             add(name, (build / name).read_bytes())
-        add("RC16_INVENTORY.md", (ROOT / "docs/RC16_INVENTORY.md").read_bytes())
-        add("signed-release-evidence/signed-source-comparison.json", (ROOT / "docs/RC16_BINARY_PROVENANCE.json").read_bytes())
-        add("file-comparison.json", (ROOT / "docs/RC16_FILE_COMPARISON.json").read_bytes())
-        add("README.txt", b"RC16 build 50521920235. Use feed-recipes with signed-release-evidence/packages/feeds.conf, target-build-recipes with target buildinfo and the RC16 SDK and project archives. Use ca-certificates_20261130. Historical recipe variants, notices and framework snapshots from RC14 are supplementary.\n")
+        add(f"{candidate}_INVENTORY.md", (ROOT / f"docs/{candidate}_INVENTORY.md").read_bytes())
+        add("signed-release-evidence/signed-source-comparison.json", (ROOT / f"docs/{candidate}_BINARY_PROVENANCE.json").read_bytes())
+        add("file-comparison.json", (ROOT / f"docs/{candidate}_FILE_COMPARISON.json").read_bytes())
+        add("README.txt", f"{candidate} build {run}. Use feed-recipes with signed-release-evidence/packages/feeds.conf, target-build-recipes with target buildinfo and the {candidate} SDK and project archives. Use ca-certificates_20261130. Historical recipe variants, notices and framework snapshots from RC14 are supplementary.\n".encode())
         for path in sorted(hashes):
             if path.startswith("feed-recipes/") or "/" not in path:
                 print("Source entry", path, hashes[path])
@@ -138,5 +147,6 @@ if __name__ == "__main__":
     parser.add_argument("work", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--offline", action="store_true", help="Use already archived feed revisions")
+    parser.add_argument("--candidate", choices=("RC16", "RC17"), default="RC16")
     args = parser.parse_args()
-    assemble(args.work, args.output, args.offline)
+    assemble(args.work, args.output, args.offline, args.candidate)

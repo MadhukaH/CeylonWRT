@@ -66,6 +66,9 @@ jobs:
           if [[ "$REL_TAG" == v1.0.0-rc16 ]]; then
             candidate=rc16
             test "$RUN_ID" = 50521920235
+          elif [[ "$REL_TAG" == v1.0.0-rc17 ]]; then
+            candidate=rc17
+            test "$RUN_ID" = 50528783095
           fi
           echo "CANDIDATE=$candidate" >> "$GITHUB_ENV"
           jq -e --arg workflow ".github/workflows/assemble-$candidate-release-source.yml" '.path == $workflow and .conclusion == "success" and .event == "workflow_dispatch"' "${RUNNER_TEMP}/source-run.json" >/dev/null
