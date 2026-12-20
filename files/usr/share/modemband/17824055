@@ -195,12 +195,17 @@ setbands() {
             # Command status alone cannot tell us whether the radio came back.
             # A live radio also does not prove the requested cycle completed.
             _radio="unknown"
-            if _reply="$(lt72a_at "$_port" "AT+CFUN?" "+CFUN:" 2>/dev/null)"; then
-                case "$(printf '%s\n' "$_reply" | sed -n 's/^+CFUN:[[:space:]]*\([01]\)[[:space:]]*$/\1/p')" in
-                    1) _radio="on" ;;
-                    0) _radio="off" ;;
-                esac
-            fi
+            # The command port can be busy during reattachment. Retry only
+            # the status query, never the radio cycle or the band write.
+            for _pause in 0 3 6; do
+                [ "$_pause" = 0 ] || sleep "$_pause"
+                if _reply="$(lt72a_at "$_port" "AT+CFUN?" "+CFUN:" 2>/dev/null)"; then
+                    case "$(printf '%s\n' "$_reply" | sed -n 's/^+CFUN:[[:space:]]*\([01]\)[[:space:]]*$/\1/p')" in
+                        1) _radio="on"; break ;;
+                        0) _radio="off" ;;
+                    esac
+                fi
+            done
             logger -t modemband "Command error: $_failed. Radio readback: $_radio. Band change unverified."
             return 1
             ;;

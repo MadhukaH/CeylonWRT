@@ -195,6 +195,68 @@ watchdog_status() (
 [[ "$(watchdog_status 7)" == *"LTE SIM registered"* ]]
 [[ "$(watchdog_status '')" == *"technology unconfirmed"* ]]
 
+# Exercise the real data-link decision with a mock netifd and sysfs.
+mkdir -p "$tmp/net/usb0"
+sed -n '/^# Stage 3:/,$p' "$root/files/usr/sbin/modem-watchdog" |
+    sed -e "s|/sys/class/net|$tmp/net|g" -e 's|/sbin/ifdown|mock_down|g' \
+        -e 's|/sbin/ifup|mock_up|g' > "$tmp/data.sh"
+data_case() (
+    IFACE=LTE MAX_ATTEMPTS=3 RETRY_DELAY=20 ncm_dev=/dev/null
+    LT72A_RESTORE_LOCK="$tmp/restore.lock"
+    scenario=$1
+    : > "$tmp/actions"
+    tick=0
+    state() {
+        echo "$1" > "$tmp/net/usb0/operstate"
+        echo "$2" > "$tmp/net/usb0/carrier"
+    }
+    state up 1
+    case "$scenario" in
+        stale|permanent|locked|disabled) state down 0 ;;
+        carrier) state up 0 ;;
+    esac
+    logger() { :; }
+    flock() { [ "$scenario" != locked ]; }
+    sleep() { tick=$((tick+1)); if [ "$scenario" = delayed ] && [ "$tick" -ge 3 ]; then scenario=healthy; fi; }
+    mock_down() { echo "down $1" >> "$tmp/actions"; }
+    mock_up() { echo "up $1" >> "$tmp/actions"; if [ "$scenario" != permanent ]; then state up 1; scenario=healthy; fi; }
+    ubus() {
+        if [ -s "$tmp/actions" ] && [ "$scenario" != permanent ]; then scenario=healthy; fi
+        case "$2" in
+            network.interface.LTE) echo parent ;;
+            network.interface.LTE_4) [ "$scenario" != missing ] || return 1; echo child ;;
+            *) return 1 ;;
+        esac
+    }
+    jsonfilter() {
+        if [ -s "$tmp/actions" ] && [ "$scenario" != permanent ]; then scenario=healthy; fi
+        read -r obj
+        case "$2" in
+            @.up) if [ "$obj" = child ] && [[ "$scenario" = child_down || "$scenario" = delayed ]]; then echo false; else echo true; fi ;;
+            @.l3_device) if [ "$obj" = child ] && [ "$scenario" = wrong ]; then echo usb1; else echo usb0; fi ;;
+            @.available) echo true ;;
+            @.autostart) if [ "$scenario" = disabled ]; then echo false; else echo true; fi ;;
+            @.pending) echo false ;;
+            *ipv4-address*) [ "$scenario" != noaddr ] || return 1; echo 10.0.0.2 ;;
+            *) return 1 ;;
+        esac
+    }
+    result=0
+    ( . "$tmp/data.sh" ) || result=$?
+    case "$scenario" in
+        locked|disabled) [ ! -s "$tmp/actions" ] ;;
+        permanent) [ "$result" -ne 0 ] && [ "$(grep -c '^up LTE$' "$tmp/actions")" -eq 3 ] ;;
+        *) [ "$result" -eq 0 ] || return 1
+           case "$1" in
+               healthy|delayed) [ ! -s "$tmp/actions" ] ;;
+               *) [ "$(cat "$tmp/actions")" = $'down LTE\nup LTE' ] ;;
+           esac ;;
+    esac
+)
+for data_test in stale healthy delayed child_down missing carrier wrong noaddr disabled permanent locked; do
+    data_case "$data_test" || { echo "Data recovery failed: $data_test" >&2; exit 1; }
+done
+
 # Band changes: simulate the modem with a scenario-driven sms_tool and a no-wait flock/sleep.
 cat > "$tmp/bin/flock" <<'EOF'
 #!/bin/sh
@@ -295,6 +357,7 @@ fi
 [ "$(cfun_calls 1)" -eq 3 ] || { echo 'AT+CFUN=1 retries not exhausted' >&2; exit 1; }
 grep -qF 'AT+CFUN=1 after 3 attempts. Radio readback: off' "$tmp/log"
 [ "$(run_setbands both_fail '3 8' 0)" -ne 0 ]
+[ "$(grep -c '^AT+CFUN?$' "$tmp/sms-calls")" -ge 3 ] || exit 1
 grep -qF 'AT+CFUN=0 and AT+CFUN=1 after 3 restart attempts. Radio readback: unknown' "$tmp/log"
 [ "$(cfun_calls 1)" -eq 3 ] && [ ! -e "$tmp/uci-calls" ] || exit 1
 

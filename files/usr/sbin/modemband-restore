@@ -145,7 +145,7 @@ run_restore() {
             return 1
         fi
         sleep 5
-        if ! verified="$(read_active_bands)" || [ "$verified" = zero-mask ]; then
+        if ! verified="$(read_startup_bands)" || [ "$verified" = zero-mask ]; then
             logger -t modemband-restore "No verifiable LTE bands after apply; stopping automatic retries."
             return 1
         fi

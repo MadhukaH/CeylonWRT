@@ -14,7 +14,7 @@ RETRY_DELAY=20
 # Wait briefly for boot modemband-restore if currently holding its lock
 mkdir -p /var/lock 2>/dev/null
 if [ -e "$LT72A_RESTORE_LOCK" ]; then
-    timeout 30 flock -x "$LT72A_RESTORE_LOCK" true 2>/dev/null || true
+    timeout 150 flock -x "$LT72A_RESTORE_LOCK" true 2>/dev/null || true
 fi
 
 # Verify LTE interface exists in netifd
@@ -90,33 +90,66 @@ if [ -n "$at_port" ] && [ -c "$at_port" ]; then
     esac
 fi
 
-# Stage 3: Targeted LTE interface recovery (max 3 attempts; never restart full network stack)
+# Stage 3: Confirm carrier and the DHCP child after radio cycling.
+# Weak signal or blocked ICMP alone must never trigger a reconnect.
+field() {
+    printf '%s\n' "$1" | jsonfilter -e "$2" 2>/dev/null || true
+}
+
+data_ready() {
+    parent="$(ubus call "network.interface.$IFACE" status 2>/dev/null)" || return 1
+    [ "$(field "$parent" '@.autostart')" != false ] || exit 0
+    [ "$(field "$parent" '@.up')" = true ] || return 1
+    dev="$(field "$parent" '@.l3_device')"
+    case "$dev" in usb[0-9]|usb[0-9][0-9]) ;; *) return 1 ;; esac
+    [ "$(cat "/sys/class/net/$dev/carrier" 2>/dev/null)" = 1 ] || return 1
+    [ "$(cat "/sys/class/net/$dev/operstate" 2>/dev/null)" = up ] || return 1
+    child="$(ubus call network.interface.LTE_4 status 2>/dev/null)" || return 1
+    [ "$(field "$child" '@.up')" = true ] || return 1
+    [ "$(field "$child" '@.l3_device')" = "$dev" ] || return 1
+    case "$(field "$child" '@["ipv4-address"][0].address')" in
+        ''|0.0.0.0) return 1 ;;
+        *) return 0 ;;
+    esac
+}
+
+# Allow registration and DHCP to settle. Require three healthy samples.
 attempt=0
-while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
-    st="$(ubus call "network.interface.$IFACE" status 2>/dev/null || true)"
-    is_up="$(echo "$st" | jsonfilter -e '@.up' 2>/dev/null || echo false)"
-    l3dev="$(echo "$st" | jsonfilter -e '@.l3_device' 2>/dev/null || true)"
-    avail="$(echo "$st" | jsonfilter -e '@.available' 2>/dev/null || echo false)"
-
-    if [ "$is_up" = "true" ] && [ -n "$l3dev" ] && [ -d "/sys/class/net/$l3dev" ]; then
-        logger -t modem-watchdog "Data interface '$IFACE' is UP on $l3dev. Exiting."
-        exit 0
-    fi
-
-    attempt=$((attempt + 1))
-    if [ "$attempt" -gt "$MAX_ATTEMPTS" ]; then
-        logger -t modem-watchdog "LTE interface '$IFACE' still down after $MAX_ATTEMPTS targeted attempts (up=$is_up, avail=$avail, l3=$l3dev). Exiting without network restart or reboot."
+while :; do
+    stable=0
+    sample=0
+    while [ "$sample" -lt 9 ] || { [ "$stable" -gt 0 ] && [ "$sample" -lt 11 ]; }; do
+        if data_ready; then
+            stable=$((stable + 1))
+            if [ "$stable" -ge 3 ]; then
+                logger -t modem-watchdog "LTE_4 has IPv4 and stable carrier on $dev."
+                exit 0
+            fi
+        else
+            stable=0
+        fi
+        sample=$((sample + 1))
+        sleep 5
+    done
+    if [ "$attempt" -ge "$MAX_ATTEMPTS" ]; then
+        logger -t modem-watchdog "LTE data not stable after $attempt recovery windows."
         exit 1
     fi
-
-    logger -t modem-watchdog "Attempt $attempt/$MAX_ATTEMPTS: LTE down (up=$is_up, avail=$avail, l3=$l3dev); running targeted LTE recovery."
-    if [ "$avail" != "true" ] && [ -c "$ncm_dev" ]; then
-        # Notify netifd that protocol device is available before targeted ifup
-        . /lib/netifd/netifd-proto.sh 2>/dev/null || true
-        type proto_set_available >/dev/null 2>&1 && proto_set_available "$IFACE" 1 2>/dev/null || true
-    fi
-    /sbin/ifdown "$IFACE" >/dev/null 2>&1 || true
-    sleep 2
-    /sbin/ifup "$IFACE" >/dev/null 2>&1 || true
+    attempt=$((attempt + 1))
+    (
+        # Avoid racing a late tty hotplug restore. Recheck under the lock.
+        flock -n 9 || exit 0
+        data_ready && exit 0
+        [ -n "$parent" ] && [ -c "$ncm_dev" ] || exit 0
+        [ "$(field "$parent" '@.pending')" != true ] || exit 0
+        logger -t modem-watchdog "LTE data unavailable; reconnecting LTE only ($attempt/$MAX_ATTEMPTS)."
+        if [ "$(field "$parent" '@.available')" = false ]; then
+            . /lib/netifd/netifd-proto.sh 2>/dev/null || exit 1
+            proto_set_available "$IFACE" 1 2>/dev/null || true
+        fi
+        /sbin/ifdown "$IFACE" >/dev/null 2>&1 || true
+        sleep 2
+        /sbin/ifup "$IFACE" >/dev/null 2>&1 || true
+    ) 9>"$LT72A_RESTORE_LOCK"
     sleep "$RETRY_DELAY"
 done
