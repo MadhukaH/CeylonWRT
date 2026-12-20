@@ -6,7 +6,7 @@
 
 A settings-preserving upgrade to RC18 passed. After a separate physical power cycle, the boot ID changed and all 22 tracked settings files retained their hashes. Both Wi-Fi radios started. The firewall passed fw4 check with one wwan entry and no pending UCI changes. No factory reset was performed.
 
-The saved selection was 3, 8 and 40. The modem returned a zero mask and AcT 3 (EDGE). The startup service logged "Cannot confirm LTE band mask; skipping restore." The second mask read failed and the one-shot service stopped. The reason for the failed read is unknown. A manual rerun restored the saved selection on the first attempt and confirmed AcT 7. A subsequent USB data probe lost five of five packets. Retest automatic band restoration and data connectivity on a new build after a physical power cycle. Extended stability testing remains unverified.
+The saved selection was 3, 8 and 40. The modem returned a zero mask and AcT 3 (EDGE). The startup service logged "Cannot confirm LTE band mask; skipping restore." The second mask read failed and the one-shot service stopped. The reason for the failed read is unknown. A manual rerun restored the saved selection on the first attempt and confirmed AcT 7. A subsequent USB data probe lost five of five packets. A later router check confirmed LTE_4 up on usb0 with five of five replies. Both Ethernet-bound TLS probes also succeeded. Manual recovery does not clear the startup failure. Retest automatic band restoration and data connectivity on a new build after a physical power cycle. Extended stability testing remains unverified.
 
 ## Source and package review
 
