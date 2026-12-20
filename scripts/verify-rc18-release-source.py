@@ -30,7 +30,7 @@ def verify(filename):
                 hashes[name] = hashlib.sha256(content).hexdigest()
             else:
                 hashes[name] = hashlib.file_digest(stream, "sha256").hexdigest()
-    if hashes.get("SOURCE-SHA256SUMS") != "1f80e9457f2ac867a77a860b1916b97e6c7c13640c19e3dfae3b075156721a6d":
+    if hashes.get("SOURCE-SHA256SUMS") != "4143ef281c46e6916ba0d095c553be54e23cdd92be8839692fa4f51b5deb1552":
         raise ValueError("RC18 evidence differs from the reviewed content")
     manifest = {}
     for line in small["SOURCE-SHA256SUMS"].decode("utf-8").splitlines():
