@@ -59,6 +59,18 @@ check_reattachment() {
     return 1
 }
 
+# Retry startup reads only. Never retry a write or accept an unreadable mask.
+read_startup_bands() {
+    for _delay in 0 3 6 9 12; do
+        [ "$_delay" = 0 ] || sleep "$_delay"
+        if _mask="$(read_active_bands)"; then
+            printf '%s\n' "$_mask"
+            return 0
+        fi
+    done
+    return 1
+}
+
 run_restore() {
     # Bounded wait for USB 1782:4055 enumeration and AT port readiness
     waited=0
@@ -81,7 +93,7 @@ run_restore() {
         return 0
     fi
 
-    if ! current="$(read_active_bands)"; then
+    if ! current="$(read_startup_bands)"; then
         logger -t modemband-restore "Cannot read active LTE bands; skipping restore."
         return 1
     fi
@@ -96,7 +108,7 @@ run_restore() {
     # During cold start the modem may clear its mask after the AT port first answers.
     if [ "$current" = "$target" ]; then
         sleep 5
-        if ! current="$(read_active_bands)"; then
+        if ! current="$(read_startup_bands)"; then
             logger -t modemband-restore "Cannot confirm startup LTE bands; skipping restore."
             return 1
         fi
@@ -110,10 +122,12 @@ run_restore() {
         # The modem can still be starting up. Confirm before cycling the radio,
         # and only restore an explicit saved selection, once per invocation.
         sleep 3
-        if ! current="$(read_active_bands)"; then
+        if ! current="$(read_startup_bands)"; then
             logger -t modemband-restore "Cannot confirm LTE band mask; skipping restore."
             return 1
         fi
+        # A user may have changed the saved selection during the wait.
+        [ "$(uci -q get modemband.@modemband[0].saved_bands)" = "$raw_saved" ] || return 1
         max_attempts=1
     elif [ "$saved_valid" != 1 ]; then
         logger -t modemband-restore "Missing or invalid saved_bands; falling back to '$DEFAULT_BANDS'."

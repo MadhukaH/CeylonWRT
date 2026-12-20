@@ -42,6 +42,9 @@ case "$1" in
             case "$SCENARIO" in
                 query_failed) echo '+SPLBAND: 0,0,0,0,0'; return 1 ;;
                 truncated) echo '+SPLBAND: 0,0,0,0' ;;
+                zero_busy)
+                    [ "$(wc -l < "$TEST_DIR/calls")" -ne 2 ] || return 1
+                    echo '+SPLBAND: 0,0,0,0,0' ;;
                 zero_transient|zero_then_error)
                     if [ -e "$TEST_DIR/seen" ]; then
                         [ "$SCENARIO" != zero_then_error ] || return 1
@@ -129,6 +132,8 @@ run_case() (
                 [ "$(grep -c setbands "$tmp/calls")" -eq 1 ] &&
                 ! grep -q 'LTE access confirmed' "$tmp/log" &&
                 { [ "$SCENARIO" != zero_edge ] || grep -q 'still on EDGE' "$tmp/log"; } ;;
+        zero_busy) [ "$result" -eq 0 ] && [ "$(cat "$tmp/applied")" = '3 8 40' ] &&
+            [ "$(cat "$tmp/calls")" = $'getbands\ngetbands\ngetbands\nsetbands\ngetbands' ] ;;
         zero_default|zero_custom)
             expected='3 8 40'
             [ "$SCENARIO" != zero_custom ] || expected='3 40'
@@ -138,7 +143,7 @@ run_case() (
 )
 for scenario in not_ready query_failed invalid empty truncated apply_failed match mismatch \
     late_zero zero_reselect zero_edge zero_unknown \
-    zero_default zero_custom zero_transient zero_then_error zero_no_saved zero_bad_saved verify_zero verify_failed; do
+    zero_busy zero_default zero_custom zero_transient zero_then_error zero_no_saved zero_bad_saved verify_zero verify_failed; do
     run_case "$scenario" || { echo "Restore test failed: $scenario" >&2; exit 1; }
 done
 
