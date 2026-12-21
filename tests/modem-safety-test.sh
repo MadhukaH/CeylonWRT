@@ -201,8 +201,9 @@ sed -n '/^# Stage 3:/,$p' "$root/files/usr/sbin/modem-watchdog" |
     sed -e "s|/sys/class/net|$tmp/net|g" -e 's|/sbin/ifdown|mock_down|g' \
         -e 's|/sbin/ifup|mock_up|g' > "$tmp/data.sh"
 data_case() (
-    IFACE=LTE MAX_ATTEMPTS=3 RETRY_DELAY=20 ncm_dev=/dev/null
-    LT72A_RESTORE_LOCK="$tmp/restore.lock"
+    # Supply the generated watchdog stage with this test case's environment.
+    export IFACE=LTE MAX_ATTEMPTS=3 RETRY_DELAY=20 ncm_dev=/dev/null
+    export LT72A_RESTORE_LOCK="$tmp/restore.lock"
     scenario=$1
     : > "$tmp/actions"
     tick=0
