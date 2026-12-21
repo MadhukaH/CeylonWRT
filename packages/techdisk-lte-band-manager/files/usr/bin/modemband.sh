@@ -59,7 +59,11 @@ _json_escape() {
 _print_json() {
     _modem="$(getinfo 2>/dev/null || echo "Unknown")"
     _sup="$(getsupportedbands 2>/dev/null || true)"
-    _ena="$(getbands 2>/dev/null || true)"
+    _ena="$(getbands 2>/dev/null)" || _ena=""
+    if [ -z "$_ena" ]; then
+        sleep 1
+        _ena="$(getbands 2>/dev/null)" || _ena=""
+    fi
 
     if [ -z "$_sup" ]; then
         echo "No supported modem was found"

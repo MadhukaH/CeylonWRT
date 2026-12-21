@@ -275,6 +275,12 @@ echo "$cmd" >> "$TEST_DIR/sms-calls"
 case "$cmd" in
     AT+SPLBAND=0)
         case "$SMS_SCENARIO" in
+            settling)
+                if [ "$(grep -c '^AT+SPLBAND=0$' "$TEST_DIR/sms-calls")" -eq 1 ]; then
+                    echo '+SPLBAND: 0,0,0,0,0'
+                else
+                    echo '+SPLBAND: 0,0,0,132,0'
+                fi ;;
             defaults) echo '+SPLBAND: 0,128,0,132,0' ;;
             custom) echo '+SPLBAND: 0,128,0,4,0' ;;
             zero) echo '+SPLBAND: 0,0,0,0,0' ;;
@@ -339,6 +345,11 @@ cfun_calls() { grep -c "^AT+CFUN=$1\$" "$tmp/sms-calls" || true; }
 # 1. Everything works: radio is cycled once and the band selection verifies.
 [ "$(run_setbands ok)" -eq 0 ] || { echo 'setbands failed in the normal case' >&2; exit 1; }
 [ "$(cfun_calls 0)" -eq 1 ] && [ "$(cfun_calls 1)" -eq 1 ] || { echo 'Unexpected radio cycle count' >&2; exit 1; }
+
+[ "$(run_setbands settling)" -eq 0 ]
+[ "$(grep -c '^AT+SPLBAND=1,' "$tmp/sms-calls")" -eq 1 ]
+[ "$(cfun_calls 0)" -eq 1 ] && [ "$(cfun_calls 1)" -eq 1 ]
+[ "$(grep -c '^AT+SPLBAND=0$' "$tmp/sms-calls")" -eq 2 ]
 
 # 2. A failed band command must not be followed by a modem reset.
 [ "$(run_setbands band_fails)" -ne 0 ] || { echo 'Failed band command accepted' >&2; exit 1; }

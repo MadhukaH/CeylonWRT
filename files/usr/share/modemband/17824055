@@ -206,6 +206,10 @@ setbands() {
                     esac
                 fi
             done
+            # A successful mask read cannot prove a failed radio transition.
+            if [ "$_radio" = on ] && _observed="$(getbands 2>/dev/null)" && [ "$_observed" = "$_clean" ]; then
+                logger -t modemband "Requested mask observed after CFUN error; cycle remains unconfirmed."
+            fi
             logger -t modemband "Command error: $_failed. Radio readback: $_radio. Band change unverified."
             return 1
             ;;
@@ -218,8 +222,13 @@ setbands() {
             ;;
     esac
 
-    sleep 2
-    _applied="$(getbands 2>/dev/null || true)"
+    # Let the modem settle. Repeat reads only, including a stale nonzero mask.
+    _applied=""
+    for _delay in 2 3 5; do
+        sleep "$_delay"
+        _applied="$(getbands 2>/dev/null)" || _applied=""
+        [ "$_applied" != "$_clean" ] || break
+    done
     if [ "$_applied" != "$_clean" ]; then
         logger -t modemband "Band apply verification mismatch: wanted='$_clean' got='$_applied'"
         return 1
