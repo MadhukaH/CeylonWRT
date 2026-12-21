@@ -28,12 +28,17 @@ jobs:
           (cd "$RUNNER_TEMP/source/sdk" && sha256sum -c SHA256SUMS)
           cmp "$RUNNER_TEMP/source/build/sdk-source.tar.gz" "$RUNNER_TEMP/source/sdk/sdk-source.tar.gz"
       - name: Authenticate feed metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/source"
-          for f in feeds.conf sha256sums sha256sums.asc; do
-            curl -fsSL --retry 4 "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/$f" -o "$f"
-          done
+          # The live LuCI feed has moved since RC20. Recover the exact signed
+          # metadata shared by RC18 and RC20, then check signatures and APK pins.
+          gh run download 50587220534 -R "$GITHUB_REPOSITORY" -n rc18-release-source -D "$RUNNER_TEMP/prior"
+          prior="$RUNNER_TEMP/prior/corresponding-upstream-source.tar.gz"
+          echo "3f5d267cab07718c592754e2953d9c8731f88194003236b8b4515125bf8ddb62  $prior" | sha256sum -c -
+          tar -xzf "$prior" --strip-components=3 sources/signed-release-evidence/packages/{feeds.conf,sha256sums,sha256sums.asc}
           curl -fsSL --retry 4 https://sources.openwrt.org/ca-certificates_20261130.tar.xz -o ca-certificates_20261130.tar.xz
           gpg --batch --dearmor -o release.gpg "$GITHUB_WORKSPACE/packages/keys/openwrt-25.12-release.asc"
           gpgv --keyring ./release.gpg --status-fd 1 sha256sums.asc sha256sums > signature.txt
