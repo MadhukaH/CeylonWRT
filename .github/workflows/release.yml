@@ -19,6 +19,10 @@ on:
         description: "Successful source evidence collection run ID for this build"
         type: string
         required: true
+      existing_draft_id:
+        description: "Optional empty draft ID for a maintainer-created pre-release at the exact build SHA"
+        type: string
+        required: false
       confirm_verified_release:
         description: "Type I-CONFIRM-VERIFIED-RELEASE to create a DRAFT GitHub Release"
         type: string
@@ -163,6 +167,7 @@ jobs:
     env:
       REL_TAG: ${{ inputs.release_tag }}
       GH_TOKEN: ${{ github.token }}
+      DRAFT_ID: ${{ inputs.existing_draft_id }}
       GH_REPO: ${{ github.repository }}
     steps:
       - name: Download verified release assets
@@ -181,20 +186,39 @@ jobs:
           set -euo pipefail
           flags=(--draft)
           if [[ "$REL_TAG" == *-rc* ]]; then flags+=(--prerelease); fi
-          gh release create "${REL_TAG}" \
-            "${flags[@]}" \
-            --target "$(jq -r .git_commit release-assets/build-info.json)" \
-            --title "CeylonWRT ${REL_TAG} — Home LTE Edition" \
-            --notes-file release-assets/release-notes.md \
-            release-assets/*.bin \
-            release-assets/SHA256SUMS \
-            release-assets/package-manifest.txt \
-            release-assets/squashfs-listing.txt \
-            release-assets/build-info.json \
-            release-assets/release-notes.md \
-            release-assets/corresponding-source.tar.gz \
-            release-assets/sdk-source.tar.gz \
-            release-assets/corresponding-upstream-source.tar.gz \
-            release-assets/MediaTek-Ralink-firmware.txt \
-            release-assets/source-license-review.md \
+          assets=(
+            release-assets/*.bin
+            release-assets/SHA256SUMS
+            release-assets/package-manifest.txt
+            release-assets/squashfs-listing.txt
+            release-assets/build-info.json
+            release-assets/release-notes.md
+            release-assets/corresponding-source.tar.gz
+            release-assets/sdk-source.tar.gz
+            release-assets/corresponding-upstream-source.tar.gz
+            release-assets/MediaTek-Ralink-firmware.txt
+            release-assets/source-license-review.md
             release-assets/sdk-apks.tar.gz
+          )
+          target=$(jq -er .git_commit release-assets/build-info.json)
+          if [[ -n "$DRAFT_ID" ]]; then
+            [[ "$DRAFT_ID" =~ ^[1-9][0-9]*$ && "$REL_TAG" == *-rc* ]]
+            endpoint="repos/$GH_REPO/releases/$DRAFT_ID"
+            gh api "$endpoint" | jq -e --arg tag "$REL_TAG" --arg sha "$target" '
+              .draft and .prerelease and .tag_name == $tag and
+              .target_commitish == $sha and (.assets | length) == 0'
+            for asset in "${assets[@]}"; do
+              name=$(basename "$asset")
+              [[ "$name" =~ ^[a-zA-Z0-9._-]+$ ]]
+              gh api "$endpoint" | jq -e '.draft and .prerelease'
+              curl --fail-with-body --silent --show-error -X POST \
+                -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' \
+                --upload-file "$asset" "https://uploads.github.com/$endpoint/assets?name=$name" |
+                jq -e --arg digest "sha256:$(sha256sum "$asset" | cut -d' ' -f1)" '
+                  .state == "uploaded" and .digest == $digest'
+            done
+          else
+            gh release create "$REL_TAG" "${flags[@]}" --target "$target" \
+              --title "CeylonWRT ${REL_TAG} — Home LTE Edition" \
+              --notes-file release-assets/release-notes.md "${assets[@]}"
+          fi
