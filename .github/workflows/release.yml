@@ -62,13 +62,20 @@ jobs:
           fi
           [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]] || { echo 'Invalid source review run ID'; exit 1; }
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}" > "${RUNNER_TEMP}/source-run.json"
-          candidate=rc14
-          if [[ "$REL_TAG" == v1.0.0-rc16 ]]; then
+          if [[ "$REL_TAG" == v1.0.0-rc14 ]]; then
+            candidate=rc14
+          elif [[ "$REL_TAG" == v1.0.0-rc16 ]]; then
             candidate=rc16
             test "$RUN_ID" = 50521920235
           elif [[ "$REL_TAG" == v1.0.0-rc17 ]]; then
             candidate=rc17
             test "$RUN_ID" = 50528783095
+          elif [[ "$REL_TAG" == v1.0.0-rc21 ]]; then
+            candidate=rc21
+            test "$RUN_ID" = 50732352301
+          else
+            echo "No reviewed candidate mapping for this release tag" >&2
+            exit 1
           fi
           echo "CANDIDATE=$candidate" >> "$GITHUB_ENV"
           jq -e --arg workflow ".github/workflows/assemble-$candidate-release-source.yml" '.path == $workflow and .conclusion == "success" and .event == "workflow_dispatch"' "${RUNNER_TEMP}/source-run.json" >/dev/null
@@ -76,6 +83,9 @@ jobs:
           [ "$ART_NAME" = "$expected_artifact" ] || { echo '[ERROR] Artifact name does not match release tag.'; exit 1; }
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" > "${RUNNER_TEMP}/run-info.json"
           jq -e '.path == ".github/workflows/build-firmware.yml" and .conclusion == "success" and .event == "workflow_dispatch"' "${RUNNER_TEMP}/run-info.json" >/dev/null
+          if [[ "$candidate" == rc21 ]]; then
+            test "$(jq -r .head_sha "$RUNNER_TEMP/run-info.json")" = cb809ee82b070ab9209803f91dc8a95498095003
+          fi
           node scripts/check-release-clearance.cjs "$(jq -r .head_sha "${RUNNER_TEMP}/run-info.json")"
           bash scripts/security-audit.sh
 
@@ -169,8 +179,10 @@ jobs:
       - name: Create DRAFT GitHub Release (manual review required before publishing)
         run: |
           set -euo pipefail
+          flags=(--draft)
+          if [[ "$REL_TAG" == *-rc* ]]; then flags+=(--prerelease); fi
           gh release create "${REL_TAG}" \
-            --draft \
+            "${flags[@]}" \
             --target "$(jq -r .git_commit release-assets/build-info.json)" \
             --title "CeylonWRT ${REL_TAG} — Home LTE Edition" \
             --notes-file release-assets/release-notes.md \

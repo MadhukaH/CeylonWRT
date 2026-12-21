@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Assemble RC16, RC17, RC18 or RC20 evidence from pinned inputs without granting publication."""
+"""Assemble RC16, RC17, RC18, RC20 or RC21 evidence from pinned inputs without granting publication."""
 import argparse
 import gzip
 import hashlib
@@ -88,6 +88,19 @@ def assemble(work, output, offline, candidate="RC16"):
             "build/sdk-source.tar.gz": "b8217e6cc16eeb309cb205c7c964408cb9673bc23b83e240174f9e4bd1b9fd33",
             "build/corresponding-source.tar.gz": "2ec05a515022f02c96f90bd8c1643b0161f3f0645e5e7dfec0c9908502be657d",
         })
+    revisions = REV.copy()
+    if candidate == "RC21":
+        run = "50732352301"
+        revisions["luci"] = "5e806288dfad043d30e08ae1203f2858035e0e40"
+        pins.update({
+            "feeds.conf": "d45b5b2db4754a55588382076f958afb262d28426678978eb67290453f09d2d4",
+            "sha256sums": "30407a2de09912507852ac2e47ea4c7a51abef6c56dbb9896784402971d79c03",
+            "sha256sums.asc": "4e1e2ae18e5a2fda182e3d78b1b0e6b1bb554eb3cdb28660d9c47ef9c57264b4",
+            "build/build-info.json": "8e387fa215d62beaca70fa2f16ede16460a37de2ea56c62a99497c26791a7f1d",
+            "build/sdk-source.tar.gz": "5dce140a98f9849397fb453789886cff31c3a3288e7e3aeef4f0753b807af6d9",
+            "build/package-manifest.txt": "b7a913975f43e6fc533a95fb22c0adc629d72b1156aae3b35c84ef59d26afcc8",
+            "build/corresponding-source.tar.gz": "90b5ee5ed9cd3e1a1bd3269a30202b38806a78df6de285449191164dfa61ed9e"
+        })
     for name, expected in pins.items():
         with (work / name).open("rb") as handle:
             require(hashlib.file_digest(handle, "sha256").hexdigest() == expected, name)
@@ -136,7 +149,7 @@ def assemble(work, output, offline, candidate="RC16"):
                 require(hashlib.sha256((work / "sdk" / sdk["file"]).read_bytes()).hexdigest() == row["apkSha256"], name)
                 identity = sdk["identity"]
             require(len(row["installedIdentity"]) == 40 and identity.startswith(row["installedIdentity"]), name)
-        for repo, revision in REV.items():
+        for repo, revision in revisions.items():
             require(revision in (work / "feeds.conf").read_text(), repo)
             name, data = recipes(work, repo, revision, offline)
             add("feed-recipes/" + name, data)
@@ -161,6 +174,6 @@ if __name__ == "__main__":
     parser.add_argument("work", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--offline", action="store_true", help="Use already archived feed revisions")
-    parser.add_argument("--candidate", choices=("RC16", "RC17", "RC18", "RC20"), default="RC16")
+    parser.add_argument("--candidate", choices=("RC16", "RC17", "RC18", "RC20", "RC21"), default="RC16")
     args = parser.parse_args()
     assemble(args.work, args.output, args.offline, args.candidate)

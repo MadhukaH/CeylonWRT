@@ -1,0 +1,2061 @@
+[
+  {
+    "name": "apk-mbedtls",
+    "status": "signed-openwrt-index",
+    "matched": 5,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "base-files",
+    "status": "signed-openwrt-index",
+    "matched": 116,
+    "links_matched": 6,
+    "changed": 5,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": [
+      {
+        "path": "etc/banner",
+        "reason": "hash mismatch"
+      },
+      {
+        "path": "etc/group",
+        "reason": "hash mismatch"
+      },
+      {
+        "path": "etc/passwd",
+        "reason": "hash mismatch"
+      },
+      {
+        "path": "etc/shadow",
+        "reason": "hash mismatch"
+      },
+      {
+        "path": "etc/board.d/02_network",
+        "reason": "hash mismatch"
+      }
+    ]
+  },
+  {
+    "name": "busybox",
+    "status": "signed-openwrt-index",
+    "matched": 13,
+    "links_matched": 118,
+    "changed": 1,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": [
+      {
+        "path": "usr/bin/flock",
+        "reason": "symlink mismatch"
+      }
+    ]
+  },
+  {
+    "name": "ca-bundle",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "cgi-io",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 4,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "chat",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "collectd",
+    "status": "sdk-artifact-match",
+    "matched": 8,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "collectd-mod-cpu",
+    "status": "sdk-artifact-match",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "collectd-mod-interface",
+    "status": "sdk-artifact-match",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "collectd-mod-iwinfo",
+    "status": "sdk-artifact-match",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "collectd-mod-load",
+    "status": "sdk-artifact-match",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "collectd-mod-memory",
+    "status": "sdk-artifact-match",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "collectd-mod-network",
+    "status": "sdk-artifact-match",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "collectd-mod-rrdtool",
+    "status": "sdk-artifact-match",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "collectd-mod-uptime",
+    "status": "sdk-artifact-match",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "comgt",
+    "status": "signed-openwrt-index",
+    "matched": 14,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "comgt-ncm",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "coreutils",
+    "status": "signed-openwrt-index",
+    "matched": 1,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "coreutils-timeout",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "curl",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "dnsmasq",
+    "status": "signed-openwrt-index",
+    "matched": 16,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "dropbear",
+    "status": "signed-openwrt-index",
+    "matched": 10,
+    "links_matched": 2,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "firewall4",
+    "status": "signed-openwrt-index",
+    "matched": 25,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "flock",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "fstools",
+    "status": "signed-openwrt-index",
+    "matched": 4,
+    "links_matched": 2,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "fwtool",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "getrandom",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "hostapd-common",
+    "status": "signed-openwrt-index",
+    "matched": 5,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "iw",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "jansson4",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "jshn",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "jsonfilter",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kernel",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-cfg80211",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-aead",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-authenc",
+    "status": "signed-openwrt-index",
+    "matched": 4,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-ccm",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-cmac",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-crc32c",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-ctr",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-des",
+    "status": "signed-openwrt-index",
+    "matched": 4,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-gcm",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-geniv",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-gf128",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-ghash",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-hash",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-hmac",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-hw-eip93",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-manager",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-md5",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-null",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-rng",
+    "status": "signed-openwrt-index",
+    "matched": 5,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-seqiv",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-sha1",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-sha256",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-sha3",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-crypto-sha512",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-gpio-button-hotplug",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-leds-gpio",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-lib-crc32c",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-mac80211",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-mii",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-mt76-core",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-mt7603",
+    "status": "signed-openwrt-index",
+    "matched": 5,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-mt76x02-common",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-mt76x2",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-mt76x2-common",
+    "status": "signed-openwrt-index",
+    "matched": 4,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nf-conntrack",
+    "status": "signed-openwrt-index",
+    "matched": 6,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nf-conntrack6",
+    "status": "signed-openwrt-index",
+    "matched": 1,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nf-flow",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nf-log",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nf-log6",
+    "status": "signed-openwrt-index",
+    "matched": 1,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nf-nat",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nf-reject",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nf-reject6",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nfnetlink",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nft-core",
+    "status": "signed-openwrt-index",
+    "matched": 14,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nft-fib",
+    "status": "signed-openwrt-index",
+    "matched": 6,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nft-nat",
+    "status": "signed-openwrt-index",
+    "matched": 5,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nft-offload",
+    "status": "signed-openwrt-index",
+    "matched": 4,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-nls-base",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb-common",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb-core",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb-net",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb-net-cdc-ether",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb-net-cdc-ncm",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb-net-huawei-cdc-ncm",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb-net-qmi-wwan",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb-serial",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb-serial-option",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb-serial-wwan",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb-wdm",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb-xhci-hcd",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb-xhci-mtk",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "kmod-usb3",
+    "status": "signed-openwrt-index",
+    "matched": 4,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libatomic1",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libblobmsg-json20260213",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libc",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 2,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libcap",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 2,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libcurl4",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libgcc1",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libiwinfo-data",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libiwinfo20230701",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libjson-c5",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libjson-script20260213",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libltdl7",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "liblucihttp-ucode",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "liblucihttp0",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libmbedtls21",
+    "status": "signed-openwrt-index",
+    "matched": 4,
+    "links_matched": 3,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libmnl0",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libnftnl11",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libnghttp2-14",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libnl-tiny1",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libopenssl3",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libpcre2",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 4,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libpthread",
+    "status": "signed-openwrt-index",
+    "matched": 1,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "librrd1",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "librt",
+    "status": "signed-openwrt-index",
+    "matched": 1,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libubox20260213",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libubus20251202",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libuci20250120",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libuclient20201210",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libucode20230711",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libudebug",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libustream-mbedtls20201210",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libuv1",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 2,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "libwebsockets-full",
+    "status": "signed-openwrt-index",
+    "matched": 4,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "logd",
+    "status": "signed-openwrt-index",
+    "matched": 7,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci",
+    "status": "signed-openwrt-index",
+    "matched": 1,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-app-3ginfo-lite",
+    "status": "sdk-artifact-match",
+    "matched": 89,
+    "links_matched": 0,
+    "changed": 2,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": [
+      {
+        "path": "usr/share/3ginfo-lite/3ginfo.sh",
+        "reason": "hash mismatch"
+      },
+      {
+        "path": "www/luci-static/resources/view/modem/3gdetail.js",
+        "reason": "hash mismatch"
+      }
+    ]
+  },
+  {
+    "name": "luci-app-argon-config",
+    "status": "sdk-artifact-match",
+    "matched": 1,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-app-atcommands",
+    "status": "sdk-artifact-match",
+    "matched": 12,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-app-firewall",
+    "status": "signed-openwrt-index",
+    "matched": 11,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-app-modemband",
+    "status": "sdk-artifact-match",
+    "matched": 19,
+    "links_matched": 0,
+    "changed": 1,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": [
+      {
+        "path": "usr/share/luci/menu.d/luci-app-modemband.json",
+        "reason": "hash mismatch"
+      }
+    ]
+  },
+  {
+    "name": "luci-app-package-manager",
+    "status": "signed-openwrt-index",
+    "matched": 5,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-app-statistics",
+    "status": "signed-openwrt-index",
+    "matched": 129,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-app-ttyd",
+    "status": "signed-openwrt-index",
+    "matched": 5,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-base",
+    "status": "signed-openwrt-index",
+    "matched": 79,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-lib-uqr",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-light",
+    "status": "signed-openwrt-index",
+    "matched": 1,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-mod-admin-full",
+    "status": "signed-openwrt-index",
+    "matched": 1,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-mod-dashboard",
+    "status": "signed-openwrt-index",
+    "matched": 27,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-mod-network",
+    "status": "signed-openwrt-index",
+    "matched": 18,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-mod-status",
+    "status": "signed-openwrt-index",
+    "matched": 34,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-mod-system",
+    "status": "signed-openwrt-index",
+    "matched": 23,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-proto-ipv6",
+    "status": "signed-openwrt-index",
+    "matched": 9,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-proto-ncm",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-proto-ppp",
+    "status": "signed-openwrt-index",
+    "matched": 6,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "luci-theme-argon",
+    "status": "sdk-artifact-match",
+    "matched": 99,
+    "links_matched": 0,
+    "changed": 7,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": [
+      {
+        "path": "usr/share/ucode/luci/template/themes/argon/head_meta.ut",
+        "reason": "hash mismatch"
+      },
+      {
+        "path": "usr/share/ucode/luci/template/themes/argon/header.ut",
+        "reason": "hash mismatch"
+      },
+      {
+        "path": "usr/share/ucode/luci/template/themes/argon/sysauth.ut",
+        "reason": "hash mismatch"
+      },
+      {
+        "path": "www/luci-static/argon/css/admin.css",
+        "reason": "hash mismatch"
+      },
+      {
+        "path": "www/luci-static/argon/css/base.css",
+        "reason": "hash mismatch"
+      },
+      {
+        "path": "www/luci-static/argon/img/argon.svg",
+        "reason": "hash mismatch"
+      },
+      {
+        "path": "www/luci-static/resources/argon/branding.js",
+        "reason": "hash mismatch"
+      }
+    ]
+  },
+  {
+    "name": "luci-theme-bootstrap",
+    "status": "signed-openwrt-index",
+    "matched": 11,
+    "links_matched": 4,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "mtd",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "netifd",
+    "status": "signed-openwrt-index",
+    "matched": 22,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "nftables-json",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 2,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "odhcp6c",
+    "status": "signed-openwrt-index",
+    "matched": 8,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "odhcpd-ipv6only",
+    "status": "signed-openwrt-index",
+    "matched": 5,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "openwrt-keyring",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "procd",
+    "status": "signed-openwrt-index",
+    "matched": 13,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "procd-seccomp",
+    "status": "signed-openwrt-index",
+    "matched": 4,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "procd-ujail",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "px5g-mbedtls",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "rpcd",
+    "status": "signed-openwrt-index",
+    "matched": 8,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "rpcd-mod-file",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "rpcd-mod-iwinfo",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "rpcd-mod-luci",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "rpcd-mod-rrdns",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "rpcd-mod-ucode",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "rrdtool1",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "sms-tool",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "techdisk-lte-band-manager",
+    "status": "sdk-artifact-match",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ttyd",
+    "status": "signed-openwrt-index",
+    "matched": 6,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ubi-utils",
+    "status": "signed-openwrt-index",
+    "matched": 18,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ubox",
+    "status": "signed-openwrt-index",
+    "matched": 8,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ubus",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ubusd",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "uci",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "uclient-fetch",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ucode",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 2,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ucode-mod-digest",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ucode-mod-fs",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ucode-mod-html",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ucode-mod-log",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ucode-mod-math",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ucode-mod-nl80211",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ucode-mod-rtnl",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ucode-mod-ubus",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ucode-mod-uci",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "ucode-mod-uloop",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "uhttpd",
+    "status": "signed-openwrt-index",
+    "matched": 7,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "uhttpd-mod-ubus",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "uqmi",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "urandom-seed",
+    "status": "signed-openwrt-index",
+    "matched": 4,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "urngd",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "usign",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 1,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "wget-ssl",
+    "status": "signed-openwrt-index",
+    "matched": 3,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "wifi-scripts",
+    "status": "signed-openwrt-index",
+    "matched": 32,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "wireless-regdb",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "wpad-basic-mbedtls",
+    "status": "signed-openwrt-index",
+    "matched": 5,
+    "links_matched": 2,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "wwan",
+    "status": "signed-openwrt-index",
+    "matched": 356,
+    "links_matched": 0,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  },
+  {
+    "name": "zlib",
+    "status": "signed-openwrt-index",
+    "matched": 2,
+    "links_matched": 2,
+    "changed": 0,
+    "missing": 0,
+    "skipped": 0,
+    "exceptions": []
+  }
+]
