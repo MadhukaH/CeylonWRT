@@ -5,7 +5,7 @@
 # and OFF when ALL local Wi-Fi APs are inactive.
 # Independent of STA/client wireless links, LTE, SIM, WAN, and Ethernet state.
 
-INTERVAL=5
+INTERVAL=10
 LAST_STATE=""
 
 detect_wifi_led() {
@@ -38,8 +38,8 @@ any_ap_active() {
     ')"
 
     for iface in $ap_ifaces; do
-        carrier="$(cat "/sys/class/net/$iface/carrier" 2>/dev/null || echo 0)"
-        operstate="$(cat "/sys/class/net/$iface/operstate" 2>/dev/null || echo down)"
+        IFS= read -r carrier 2>/dev/null < "/sys/class/net/$iface/carrier" || continue
+        IFS= read -r operstate 2>/dev/null < "/sys/class/net/$iface/operstate" || continue
         if [ "$carrier" = "1" ] && [ "$operstate" != "down" ]; then
             return 0
         fi

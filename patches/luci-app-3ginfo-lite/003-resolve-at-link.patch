@@ -1,0 +1,17 @@
+--- a/usr/share/3ginfo-lite/3ginfo.sh
++++ b/usr/share/3ginfo-lite/3ginfo.sh
+@@ -194,6 +194,14 @@
+ RES="/usr/share/3ginfo-lite"
+ 
+ DEVICE=$($RES/detect.sh)
++# CeylonWRT, 2026-12-22: sysfs lookups require the real tty name.
++if [ "$DEVICE" = /dev/lt72a-at ]; then
++    DEVICE="$(readlink -f "$DEVICE" 2>/dev/null)" || DEVICE=""
++    case "$DEVICE" in
++        /dev/ttyUSB[0-9]*) [ -c "$DEVICE" ] || DEVICE="" ;;
++        *) DEVICE="" ;;
++    esac
++fi
+ if [ -z "$DEVICE" ]; then
+ 	echo '{"error":"Device not found"}'
+ 	exit 0

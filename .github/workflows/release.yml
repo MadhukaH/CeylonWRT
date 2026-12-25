@@ -20,7 +20,7 @@ on:
         type: string
         required: true
       existing_draft_id:
-        description: "Optional empty draft ID for a maintainer-created pre-release at the exact build SHA"
+        description: "Optional empty draft ID for a maintainer-created draft at the exact build SHA"
         type: string
         required: false
       confirm_verified_release:
@@ -66,7 +66,12 @@ jobs:
           fi
           [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]] || { echo 'Invalid source review run ID'; exit 1; }
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}" > "${RUNNER_TEMP}/source-run.json"
-          if [[ "$REL_TAG" == v1.0.0-rc14 ]]; then
+          if [[ "$REL_TAG" == v1.0.0 ]]; then
+            candidate=stable
+            jq -e --arg id "$RUN_ID" '(.build_run_id | tostring) == $id' config/stable-inputs.json
+            jq -e --arg id "$SOURCE_RUN_ID" '.status == "approved" and .release_tag == "v1.0.0" and
+              (.source_run_id | tostring) == $id' config/release-clearance.json
+          elif [[ "$REL_TAG" == v1.0.0-rc14 ]]; then
             candidate=rc14
           elif [[ "$REL_TAG" == v1.0.0-rc16 ]]; then
             candidate=rc16
@@ -87,6 +92,9 @@ jobs:
           [ "$ART_NAME" = "$expected_artifact" ] || { echo '[ERROR] Artifact name does not match release tag.'; exit 1; }
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" > "${RUNNER_TEMP}/run-info.json"
           jq -e '.path == ".github/workflows/build-firmware.yml" and .conclusion == "success" and .event == "workflow_dispatch"' "${RUNNER_TEMP}/run-info.json" >/dev/null
+          if [[ "$candidate" == stable ]]; then
+            jq -e --slurpfile pins config/stable-inputs.json '.head_sha == $pins[0].commit' "$RUNNER_TEMP/run-info.json"
+          fi
           if [[ "$candidate" == rc21 ]]; then
             test "$(jq -r .head_sha "$RUNNER_TEMP/run-info.json")" = cb809ee82b070ab9209803f91dc8a95498095003
           fi
@@ -108,6 +116,13 @@ jobs:
           jq -e --arg sha "$(jq -r .head_sha "${RUNNER_TEMP}/run-info.json")" --arg version "${REL_TAG#v}" \
             '.git_commit == $sha and .version == $version and .device_profile == "tozed_zlt-s12-pro"' \
             release-assets/build-info.json >/dev/null
+
+          if [[ "$CANDIDATE" == stable ]]; then
+            images=(release-assets/*.bin)
+            [[ ${#images[@]} == 1 && -f "${images[0]}" ]]
+            jq -e --arg file "$(basename "${images[0]}")" --arg digest "$(sha256sum "${images[0]}" | cut -d' ' -f1)" '
+              .sysupgrade_file == $file and .sysupgrade_sha256 == $digest' release-assets/build-info.json
+          fi
 
       - name: Bundle verified SDK APKs from the same build
         run: |
@@ -138,6 +153,11 @@ jobs:
           tar -xzf source-artifact/corresponding-upstream-source.tar.gz -C source-check
           cmp source-check/sources/build-info.json release-assets/build-info.json
           cmp source-check/sources/package-manifest.txt release-assets/package-manifest.txt
+          if [[ "$CANDIDATE" == stable ]]; then
+            cmp source-check/sources/sdk-source.tar.gz release-assets/sdk-source.tar.gz
+            cmp source-check/sources/corresponding-source.tar.gz release-assets/corresponding-source.tar.gz
+            cmp source-check/sources/signed-release-evidence/cgi-io-notices.txt licenses/cgi-io-notices.txt
+          fi
           test -s source-check/sources/upstream-notice-index.json
           test -s source-check/sources/signed-release-evidence/variant-catalog.json
           test -s source-check/sources/signed-release-evidence/signed-source-comparison.json
@@ -202,15 +222,18 @@ jobs:
           )
           target=$(jq -er .git_commit release-assets/build-info.json)
           if [[ -n "$DRAFT_ID" ]]; then
-            [[ "$DRAFT_ID" =~ ^[1-9][0-9]*$ && "$REL_TAG" == *-rc* ]]
+            [[ "$DRAFT_ID" =~ ^[1-9][0-9]*$ ]]
+            pre=true
+            if [[ "$REL_TAG" == v1.0.0 ]]; then pre=false; fi
             endpoint="repos/$GH_REPO/releases/$DRAFT_ID"
-            gh api "$endpoint" | jq -e --arg tag "$REL_TAG" --arg sha "$target" '
-              .draft and .prerelease and .tag_name == $tag and
+            gh api "$endpoint" | jq -e --argjson pre "$pre" --arg tag "$REL_TAG" --arg sha "$target" '
+              .draft and .prerelease == $pre and .tag_name == $tag and
               .target_commitish == $sha and (.assets | length) == 0'
             for asset in "${assets[@]}"; do
               name=$(basename "$asset")
               [[ "$name" =~ ^[a-zA-Z0-9._-]+$ ]]
-              gh api "$endpoint" | jq -e '.draft and .prerelease'
+              gh api "$endpoint" | jq -e --argjson pre "$pre" --arg tag "$REL_TAG" --arg sha "$target" '
+                .draft and .prerelease == $pre and .tag_name == $tag and .target_commitish == $sha'
               curl --fail-with-body --silent --show-error -X POST \
                 -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' \
                 --upload-file "$asset" "https://uploads.github.com/$endpoint/assets?name=$name" |

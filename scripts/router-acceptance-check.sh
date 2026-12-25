@@ -388,7 +388,12 @@ check_services() {
                 *) warn "daemon not running: $dm (see the system log lines below)" ;;
             esac
         done
+        terminal_enabled="$(u 'ttyd.@ttyd[0].enabled')"
         for pr in dropbear uhttpd ttyd collectd; do
+            if [ "$pr" = ttyd ] && [ "$terminal_enabled" != 1 ]; then
+                case "$psout" in *"/usr/bin/ttyd "*) fail "web terminal running without opt-in" ;; esac
+                continue
+            fi
             case "$psout" in
                 *"$pr"*) pass "process running: $pr" ;;
                 *) warn "process not running: $pr" ;;
@@ -404,6 +409,9 @@ check_services() {
         warn "the list of listening sockets could not be read; port checks skipped"
     else
         for lp in 22 80 443 7681; do
+            if [ "$lp" = 7681 ] && [ "$(u 'ttyd.@ttyd[0].enabled')" != 1 ]; then
+                continue
+            fi
             addrs="$(printf '%s\n' "$ns" | awk -v p="$lp" '$1 ~ /^tcp/ && $4 ~ ("[:.]" p "$") { print $4 }')"
             if [ -z "$addrs" ]; then
                 warn "nothing listens on TCP port $lp"

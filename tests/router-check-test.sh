@@ -334,6 +334,7 @@ uhttpd.main.redirect_https=1
 uhttpd.main.rfc1918_filter=1
 dropbear.@dropbear[0].Interface=lan
 ttyd.@ttyd[0].interface=@lan
+ttyd.@ttyd[0].enabled=1
 luci_statistics.collectd_rrdtool.DataDir=/tmp/rrd
 luci.main.mediaurlbase=/luci-static/argon
 modemband.@modemband[0].saved_bands=3 8 40

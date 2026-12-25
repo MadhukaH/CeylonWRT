@@ -173,7 +173,7 @@ done
 )
 
 # Exercise the registration stage alone. No interface recovery commands run here.
-sed -n '/^# Stage 2:/,/^# Stage 3:/p' "$root/files/usr/sbin/modem-watchdog" > "$tmp/registration.sh"
+sed -n '/^# Stage 2:/,/^# End registration/p' "$root/files/usr/sbin/modem-watchdog" | sed "s|/dev/lt72a-at|$tmp/at-link|g" > "$tmp/registration.sh"
 watchdog_status() (
     # shellcheck disable=SC1091
     . "$tmp/lib.sh"
@@ -219,6 +219,8 @@ data_case() (
     logger() { :; }
     flock() { [ "$scenario" != locked ]; }
     sleep() { tick=$((tick+1)); if [ "$scenario" = delayed ] && [ "$tick" -ge 3 ]; then scenario=healthy; fi; }
+    uci() { echo 1; }
+    lt72a_auto_allowed() { [ "$scenario" != disabled ]; }
     mock_down() { echo "down $1" >> "$tmp/actions"; }
     mock_up() { echo "up $1" >> "$tmp/actions"; if [ "$scenario" != permanent ]; then state up 1; scenario=healthy; fi; }
     ubus() {

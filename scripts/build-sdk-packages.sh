@@ -86,6 +86,16 @@ log_ok "Patched and validated luci-app-atcommands source."
 rm -rf "${SDK_DIR}/package/luci-app-atcommands"
 cp -a "${SRC_DIR}/luci-app-atcommands/luci-app-atcommands" "${SDK_DIR}/package/luci-app-atcommands"
 
+# Record the upstream notices in the SDK recipes before metadata generation.
+for spec in 3ginfo-lite:GPL-3.0 atcommands:GPL-3.0 modemband:MIT; do
+    recipe="${SDK_DIR}/package/luci-app-${spec%:*}/Makefile"
+    grep -Eq '^include .*rules.mk' "$recipe" || die "Unexpected LuCI recipe: $recipe"
+    if ! grep -Eq '^PKG_LICENSE[[:space:]]*[:?]?=' "$recipe"; then
+        sed -i "/^include .*rules.mk/a PKG_LICENSE:=${spec#*:}" "$recipe"
+    fi
+    grep -Fxq "PKG_LICENSE:=${spec#*:}" "$recipe" || die "Review license change: $recipe"
+done
+
 # 3. Update SDK feeds (packages + luci) and pin collectd Makefile from verified commit
 log_info "Updating OpenWrt SDK feeds ..."
 (

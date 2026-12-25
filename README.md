@@ -8,10 +8,11 @@
 [![Validation](https://github.com/MadhukaH/CeylonWRT/actions/workflows/validate-project.yml/badge.svg)](https://github.com/MadhukaH/CeylonWRT/actions/workflows/validate-project.yml)
 [![Security checks](https://github.com/MadhukaH/CeylonWRT/actions/workflows/security-check.yml/badge.svg)](https://github.com/MadhukaH/CeylonWRT/actions/workflows/security-check.yml)
 
-[Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [RC15 test results and open checks](docs/RC15_REVIEW.md) · [Changes](CHANGELOG.md)
+[Install](INSTALLATION.md) · [Recover](RECOVERY.md) · [RC21 test results and open checks](docs/RC21_RELEASE_DECISION.md) · [Changes](CHANGELOG.md)
 
-> **Project Status: PRE-RELEASE — `v1.0.0-rc14` is published; a stable `v1.0.0` is not.**
-> [`v1.0.0-rc14`](https://github.com/MadhukaH/CeylonWRT/releases/tag/v1.0.0-rc14) is a public GitHub **Pre-release** built from an evidence-reviewed commit. Physical hardware acceptance (factory reset, cold boot, live LTE, LEDs, first-boot HTTPS) has **not** been completed for it, so treat it as a test build. Verify `SHA256SUMS` and read [INSTALLATION.md](INSTALLATION.md) before flashing, and never flash unverified builds onto production routers. The path to a stable release is described in [docs/ENGINEERING_HANDOVER.md](docs/ENGINEERING_HANDOVER.md).
+> **Public pre-release — [v1.0.0-rc21](https://github.com/MadhukaH/CeylonWRT/releases/tag/v1.0.0-rc21).** Stable 1.0.0 has not shipped. Verify SHA256SUMS and read [installation guidance](INSTALLATION.md) before use. The [RC21 decision](docs/RC21_RELEASE_DECISION.md) records the scope of the hardware tests and conditional release clearance.
+>
+> The following [development changes](docs/PHASE23.md) are for a future build. They do not change the published RC21 binary.
 
 [සිංහල අනුවාදය (Sinhala README)](README_SI.md)
 
@@ -47,9 +48,9 @@ See [SUPPORTED_DEVICES.md](SUPPORTED_DEVICES.md) for hardware compatibility chec
 
 ## Built-In Features
 
-These components are part of the `v1.0.0-rc14` image. Their behaviour on a physical router has not yet been formally accepted (see [Known Limitations](#known-limitations)).
+The table covers the development tree. Consult the release notes for the features shipped in a specific image.
 
-- **Modern Web Interface:** Argon Theme (`v3.2.2`, offline-safe defaults), Argon Config, LuCI Dashboard, and LAN-only `ttyd` Web Terminal.
+- **Modern Web Interface:** Argon Theme (`v3.2.2`, offline-safe defaults), Argon Config, LuCI Dashboard, and opt-in LAN-only TLS `ttyd` terminal in development builds.
 - **TOZED LT72-A LTE Management:** `3ginfo-lite` signal telemetry, AT Commands Terminal, and `modemband` LTE band selection (`B3` 1800 MHz, `B8` 900 MHz, `B40` 2300 MHz) with exact bitwise mask decoding and zero-mask safety guards.
 - **Cold-Boot Reliability:** Dynamic USB `1782:4055` serial port discovery, `flock`-serialized AT locking, boot + hotplug band restoration (`modemband-restore`), and targeted LTE interface recovery (`modem-watchdog`) without restarting LAN or Wi-Fi.
 - **Smart Hardware LEDs:** Dynamic LTE link/5-bar signal LED monitor (with `CSQ=99` RSRP fallback) and dual-AP Wi-Fi LED monitor (independent of STA/WAN state).
@@ -84,8 +85,8 @@ These components are part of the `v1.0.0-rc14` image. Their behaviour on a physi
 
 ## Known Limitations
 
-- **Hardware acceptance pending:** The `v1.0.0-rc14` image has been built and inspected (SquashFS contents, package provenance, release review), but factory reset, cold-boot LTE recovery, LED behaviour and first-boot HTTPS have not been accepted on a physical router for OpenWrt `25.12.6` (Phases G–H).
-- **Not a stable release:** RC14 is a Pre-release. The [RC15 test build](docs/RC15_REVIEW.md) awaits clearance. Later changes are tracked in [CHANGELOG.md](CHANGELOG.md).
+- **Hardware acceptance:** RC21 retained the test settings and recovered LTE on the observed final boot. Re-test the new build on hardware before promoting it.
+- **Not a stable release:** RC21 remains a pre-release. Long-duration testing and fresh installation acceptance are pending.
 - **Modem Hardware:** Custom LTE scripts target **TOZED LT72-A (`1782:4055`)**; other internal modem revisions safely skip LT72-A commands without breaking base routing.
 - **Physical UART/TFTP Recovery:** Official OpenWrt `25.12.6` `initramfs-kernel.bin` is verified available, but physical UART/TFTP recovery has not been exercised on hardware (`NOT TESTED`).
 - **Binary Wi-Fi Firmware:** MediaTek `mt76` Wi-Fi radio firmware blobs included via official OpenWrt `25.12.6` are governed by MediaTek's redistributable binary firmware license (see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)).

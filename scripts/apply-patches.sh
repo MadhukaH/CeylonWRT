@@ -87,6 +87,8 @@ patch --directory="$OUT_FILES" --strip=1 --fuzz=0 \
     < "${REPO_ROOT}/patches/luci-app-3ginfo-lite/001-flock-sms-tool.patch"
 verify_sha256 "${OUT_FILES}/usr/share/3ginfo-lite/3ginfo.sh" \
     "198d04ad5ec45ade4788e107d1659ffb2ec02695ceca736ffe0c427447988863"
+patch --directory="$OUT_FILES" --strip=1 --fuzz=0 < "${REPO_ROOT}/patches/luci-app-3ginfo-lite/003-resolve-at-link.patch"
+verify_sha256 "${OUT_FILES}/usr/share/3ginfo-lite/3ginfo.sh" "85879143d86468acdf6733acfb9659e1e89158f2206310a2d385567a2ea82ade"
 chmod 0755 "${OUT_FILES}/usr/share/3ginfo-lite/3ginfo.sh"
 sh -n "${OUT_FILES}/usr/share/3ginfo-lite/3ginfo.sh"
 
@@ -138,6 +140,22 @@ pattern = r'(<a class="brand"[^>]*>){{ hostname }}</a>'
 text, count = re.subn(pattern, r'\1CeylonWRT</a>', text)
 if count != 2:
     sys.exit('Unexpected Argon navigation template')
+# Keep the upstream password warning and guide first sign-in to the native
+# password form. The guard is UI guidance only, never an authorization check.
+guard = "{% if (getuid() == 0 && getspnam('root')?.pwdp === ''): %}"
+if text.count(guard) != 1:
+    sys.exit("Unexpected Argon first-login template")
+text = text.replace(guard, guard + """
+{% if (ctx.authsession && dispatcher.lookup("admin/system/admin/password")): %}
+<script>
+(function () {
+    var passwordPage = '{{ dispatcher.build_url("admin/system/admin/password") }}';
+    if (location.pathname.replace(/\\/$/, '') !== passwordPage)
+        location.replace(passwordPage);
+})();
+</script>
+{% endif %}
+""")
 header.write_text(text, encoding='utf-8', newline='\n')
 PY
 

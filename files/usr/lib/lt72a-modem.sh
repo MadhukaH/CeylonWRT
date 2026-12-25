@@ -137,3 +137,10 @@ lt72a_at_trylock() {
     mkdir -p /var/lock 2>/dev/null
     flock -n "$LT72A_AT_LOCK" timeout 8 sms_tool -d "$_port" at "$_cmd" 2>/dev/null
 }
+
+# netifd drops autostart on a manual disconnect. Unknown state is not consent.
+lt72a_auto_allowed() {
+    [ "$(uci -q get network.LTE.auto 2>/dev/null)" != 0 ] || return 1
+    [ "$(ubus call network.interface.LTE status 2>/dev/null |
+        jsonfilter -e '@.autostart' 2>/dev/null)" = true ]
+}

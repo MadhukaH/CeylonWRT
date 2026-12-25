@@ -12,6 +12,9 @@ if [ "$ACTION" = "remove" ]; then
     if [ "$(readlink /dev/lt72a-ncm 2>/dev/null)" = "/dev/$DEVNAME" ]; then
         rm -f /dev/lt72a-ncm
     fi
+    if [ "$(readlink /dev/lt72a-at 2>/dev/null)" = "/dev/$DEVNAME" ]; then
+        rm -f /dev/lt72a-at
+    fi
     exit 0
 fi
 [ "$ACTION" = "add" ] || exit 0
@@ -34,6 +37,7 @@ esac
 # Trigger once on the primary AT interface (:1.11); script uses non-blocking flock
 case "$devpath" in
     *:1.11/*|*:1.11)
+        ln -sfn "/dev/$DEVNAME" /dev/lt72a-at
         /usr/sbin/modemband-restore >/dev/null 2>&1 &
         ;;
 esac

@@ -89,6 +89,18 @@ def assemble(work, output, offline, candidate="RC16"):
             "build/corresponding-source.tar.gz": "2ec05a515022f02c96f90bd8c1643b0161f3f0645e5e7dfec0c9908502be657d",
         })
     revisions = REV.copy()
+    if candidate == "STABLE":
+        review = json.loads((ROOT / "config/stable-inputs.json").read_text())
+        run = review["build_run_id"]
+        require(str(run).isdigit() and int(run) > 0, "Stable build run")
+        require(set(review["pins"]) == set(PINS), "Incomplete stable input pins")
+        require(review["pins"]["baseline.tar.gz"] == PINS["baseline.tar.gz"],
+                "Stable baseline must match the reviewed RC14 target archive")
+        require(set(review["revisions"]) == set(REV), "Incomplete feed revisions")
+        pins = review["pins"]
+        revisions = review["revisions"]
+        require(all(len(r) == 40 and all(c in "0123456789abcdef" for c in r)
+                    for r in revisions.values()), "Invalid feed revision")
     if candidate == "RC21":
         run = "50732352301"
         revisions["luci"] = "5e806288dfad043d30e08ae1203f2858035e0e40"
@@ -108,8 +120,18 @@ def assemble(work, output, offline, candidate="RC16"):
     report = json.loads((ROOT / f"docs/{candidate}_BINARY_PROVENANCE.json").read_text())
     info = json.loads((build / "build-info.json").read_text())
     require(info["git_commit"] == report["gitCommit"] and info["sysupgrade_sha256"] == report["firmwareSha256"], "Build")
+    if candidate == "STABLE":
+        require(info["version"] == "1.0.0" and info["git_commit"] == review["commit"]
+                and info["openwrt_release"] == "25.12.6"
+                and info["device_profile"] == "tozed_zlt-s12-pro", "Wrong stable target")
     manifest = dict(line.split(" - ") for line in (build / "package-manifest.txt").read_text().splitlines())
-    require(len(manifest) == len(report["packages"]) == 199, "Count")
+    expected_count = review["package_count"] if candidate == "STABLE" else 199
+    require(len(manifest) == len(report["packages"]) == expected_count > 0, "Count")
+    if candidate == "STABLE":
+        comparison = json.loads((ROOT / "docs/STABLE_FILE_COMPARISON.json").read_text())
+        require(len(comparison) == len(manifest) and {p["name"] for p in comparison} == set(manifest),
+                "Stable package comparison mismatch")
+        require(all(p["missing"] == p["skipped"] == 0 for p in comparison), "Incomplete file comparison")
     hashes = {}
     with output.open("wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0, compresslevel=2) as gz, tarfile.open(fileobj=gz, mode="w|") as out:
         def add(name, data):
@@ -174,6 +196,6 @@ if __name__ == "__main__":
     parser.add_argument("work", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--offline", action="store_true", help="Use already archived feed revisions")
-    parser.add_argument("--candidate", choices=("RC16", "RC17", "RC18", "RC20", "RC21"), default="RC16")
+    parser.add_argument("--candidate", choices=("RC16", "RC17", "RC18", "RC20", "RC21", "STABLE"), default="RC16")
     args = parser.parse_args()
     assemble(args.work, args.output, args.offline, args.candidate)

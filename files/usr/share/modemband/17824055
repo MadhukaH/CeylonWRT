@@ -8,7 +8,7 @@
 
 _DEFAULT_LTE_BANDS="3 8 40"
 _SUPPORTED_LTE_BANDS="3 8 40"
-_DEVICE="$(lt72a_detect_at_port 1.11 2>/dev/null || echo /dev/ttyUSB3)"
+_DEVICE="$(lt72a_detect_at_port 1.11 2>/dev/null || true)"
 
 getinfo() {
     echo "TOZED LT72-A (Unisoc SL8563)"
@@ -42,7 +42,7 @@ _lt72a_normalize_bands() {
 }
 
 getbands() {
-    _port="$(lt72a_detect_at_port 1.11 2>/dev/null || echo "$_DEVICE")"
+    _port="$(lt72a_detect_at_port 1.11 2>/dev/null || true)"
     [ -c "$_port" ] || return 1
 
     _reply="$(lt72a_at "$_port" "AT+SPLBAND=0" "+SPLBAND:")" || return 1
@@ -150,7 +150,7 @@ setbands() {
         return 1
     fi
 
-    _port="$(lt72a_detect_at_port 1.11 2>/dev/null || echo "$_DEVICE")"
+    _port="$(lt72a_detect_at_port 1.11 2>/dev/null || true)"
     [ -c "$_port" ] || {
         logger -t modemband "AT port not available for setbands"
         return 1

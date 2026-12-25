@@ -72,6 +72,7 @@ read_startup_bands() {
 }
 
 run_restore() {
+    lt72a_auto_allowed || return 0
     # Bounded wait for USB 1782:4055 enumeration and AT port readiness
     waited=0
     port=""
@@ -140,6 +141,7 @@ run_restore() {
     logger -t modemband-restore "Band mismatch detected (active='$current', saved='$target'); restoring."
     attempt=1
     while [ "$attempt" -le "$max_attempts" ]; do
+        lt72a_auto_allowed || return 0
         if ! MODEMBAND_NO_SAVE=1 /usr/bin/modemband.sh setbands "$target" >/dev/null 2>&1; then
             logger -t modemband-restore "Band apply not confirmed; stopping automatic retries."
             return 1
@@ -153,7 +155,7 @@ run_restore() {
             logger -t modemband-restore "Restored and verified LTE bands ('$verified') on attempt $attempt."
             # Reconnect ONLY the LTE interface if it dropped during CFUN cycle
             lte_up="$(ubus call network.interface.LTE status 2>/dev/null | jsonfilter -e '@.up' 2>/dev/null || echo false)"
-            if [ "$lte_up" != "true" ]; then
+            if [ "$lte_up" != "true" ] && lt72a_auto_allowed; then
                 logger -t modemband-restore "LTE interface down after band apply; bringing up LTE only."
                 /sbin/ifup LTE >/dev/null 2>&1 || true
             fi

@@ -12,8 +12,80 @@
 
 . /lib/functions.sh
 
-# Guard against overwriting an already-provisioned user configuration
-[ "$(uci -q get techdisk.meta.initialized 2>/dev/null)" = "1" ] && exit 0
+fail_setup() {
+    logger -t ceylonwrt-defaults "Provisioning failed: $1"
+    exit 1
+}
+
+# Package-supplied version is authoritative even when retaining older settings.
+. /etc/techdisk-release || exit 1
+[ -n "$TECHDISK_VERSION" ] || exit 1
+if [ "$(uci -q get techdisk.meta.initialized)" = 1 ]; then
+    # Migrate only the old generated values. Leave custom choices alone.
+    for opt in '3ginfo.@3ginfo[0].device' 'atcommands.@atcommands[0].set_port'; do
+        if [ "$(uci -q get "$opt")" = /dev/ttyUSB3 ]; then
+            uci set "$opt=/dev/lt72a-at" && uci commit "${opt%%.*}" || exit 1
+        fi
+    done
+    if [ "$(uci -q get 'ttyd.@ttyd[0].ssl')" = 0 ] || ! uci -q get 'ttyd.@ttyd[0].ssl' >/dev/null; then
+        if [ -f /etc/config/ttyd ]; then
+            uci set 'ttyd.@ttyd[0].ssl=1' && uci commit ttyd || exit 1
+        fi
+    fi
+    if [ "$(uci -q get luci_statistics.collectd_interface.Interfaces)" = 'br-lan usb0' ]; then
+        uci set 'luci_statistics.collectd_interface.Interfaces=br-lan /^(usb[0-9]+)$/' &&
+            uci commit luci_statistics || exit 1
+    fi
+    uci set "techdisk.meta.version=$TECHDISK_VERSION" && uci commit techdisk || exit 1
+    exit 0
+fi
+
+# Do not silently convert imported guest, station or custom configurations.
+for package in wireless firewall network dhcp dropbear uhttpd modemband; do
+    [ -s "/etc/config/$package" ] || fail_setup "missing $package"
+done
+[ "$(uci -q get network.lan)" = interface ] || fail_setup 'LAN missing'
+case "$(uci -q get network.lan.ipaddr)" in
+    192.168.1.1|192.168.1.1/24|192.168.2.1|192.168.2.1/24) ;;
+    *) fail_setup 'unsupported LAN migration' ;;
+esac
+config_load wireless || exit 1
+validate_ap() {
+    local mode net radio band encryption ssid
+    config_get mode "$1" mode
+    config_get net "$1" network
+    config_get radio "$1" device
+    config_get band "$radio" band
+    [ "$1" = "default_$radio" ] && [ "$mode" = ap ] && [ "$net" = lan ] ||
+        fail_setup 'custom wireless configuration'
+    config_get encryption "$1" encryption
+    config_get ssid "$1" ssid
+    case "$encryption:$ssid" in
+        none:OpenWrt|none:OpenWrt-*|none:|:|psk2+ccmp:CeylonWRT_2.4G|psk2+ccmp:CeylonWRT_5G) ;;
+        *) fail_setup 'preserving custom wireless settings' ;;
+    esac
+    case "$band" in
+        2g) ap24="$1" ;;
+        5g) ap5="$1" ;;
+        *) fail_setup 'unknown radio band' ;;
+    esac
+}
+ap24=
+ap5=
+config_foreach validate_ap wifi-iface
+[ -n "$ap24" ] && [ -n "$ap5" ] || fail_setup 'both APs required'
+config_load firewall || exit 1
+find_wan() {
+    local zone
+    config_get zone "$1" name
+    if [ "$zone" = wan ]; then
+        [ -z "$wan_section" ] || fail_setup 'duplicate WAN'
+        wan_section="$1"
+    fi
+}
+wan_section=
+config_foreach find_wan zone
+[ -n "$wan_section" ] || fail_setup 'missing WAN'
 
 # Generate a device-local passphrase before changing any settings.
 generate_wifi_psk() {
@@ -29,7 +101,11 @@ generate_wifi_psk() {
 }
 WIFI_PSK=
 if [ -f /etc/config/wireless ]; then
-    if ! WIFI_PSK="$(generate_wifi_psk)"; then
+    # Recover a previous committed AP pair after a later service failure.
+    WIFI_PSK="$(uci -q get "wireless.$ap24.key")" || WIFI_PSK=
+    if [ -n "$WIFI_PSK" ]; then
+        [ "$WIFI_PSK" = "$(uci -q get "wireless.$ap5.key")" ] || fail_setup 'different AP keys'
+    elif ! WIFI_PSK="$(generate_wifi_psk)"; then
         logger -t ceylonwrt-defaults "Unable to generate Wi-Fi credentials"
         exit 1
     fi
@@ -38,52 +114,44 @@ fi
 # ------------------------------------------------------------
 # 1. System Identity, Timezone & RAM-Bounded Logging
 # ------------------------------------------------------------
-uci -q batch <<'EOF'
-set system.@system[0].hostname='CeylonWRT'
-set system.@system[0].description='CeylonWRT Home LTE Gateway'
-set system.@system[0].zonename='Asia/Colombo'
-set system.@system[0].timezone='IST-5:30'
-set system.@system[0].log_size='128'
-set system.ntp.enabled='1'
-set system.ntp.enable_server='0'
-EOF
+uci set system.@system[0].hostname='CeylonWRT' || exit 1
+uci set system.@system[0].description='CeylonWRT Home LTE Gateway' || exit 1
+uci set system.@system[0].zonename='Asia/Colombo' || exit 1
+uci set system.@system[0].timezone='IST-5:30' || exit 1
+uci set system.@system[0].log_size='128' || exit 1
+uci set system.ntp.enabled='1' || exit 1
+uci set system.ntp.enable_server='0' || exit 1
 # Pass multiline notes as one argument so UCI batch parsing cannot split them.
 uci set 'system.@system[0].notes=Project: CeylonWRT
 Edition: Home LTE Edition
 Device: TOZED ZLT S12 PRO
 Modem: LT72-A
 Developer: MadhukaH' || exit 1
-uci commit system
+uci commit system || exit 1
 
 # ------------------------------------------------------------
 # 2. LAN & Primary LTE WAN Network Defaults
 # Preserves hardware-specific Ethernet bridge/ports generated by board.d/02_network
 # ------------------------------------------------------------
-uci -q batch <<'EOF'
-set network.lan.ipaddr='192.168.2.1'
-set network.lan.netmask='255.255.255.0'
-EOF
+uci set network.lan.ipaddr='192.168.2.1' || exit 1
+uci set network.lan.netmask='255.255.255.0' || exit 1
 
 # Remove stock generic wwan section if present and configure primary LTE interface
-uci -q delete network.wwan
-uci -q batch <<'EOF'
-set network.LTE=interface
-set network.LTE.proto='ncm'
-set network.LTE.device='/dev/lt72a-ncm'
-set network.LTE.pdptype='ipv4'
-set network.LTE.metric='2'
-set network.LTE.auto='1'
-EOF
-uci commit network
+if uci -q get network.wwan >/dev/null; then uci delete network.wwan || exit 1; fi
+uci set network.LTE=interface || exit 1
+uci set network.LTE.proto='ncm' || exit 1
+uci set network.LTE.device='/dev/lt72a-ncm' || exit 1
+uci set network.LTE.pdptype='ipv4' || exit 1
+uci set network.LTE.metric='2' || exit 1
+uci set network.LTE.auto='1' || exit 1
+uci commit network || exit 1
 
 # DHCPv4 enabled on LAN (192.168.2.100 - 192.168.2.249, 12h lease)
-uci -q batch <<'EOF'
-set dhcp.lan.start='100'
-set dhcp.lan.limit='150'
-set dhcp.lan.leasetime='12h'
-set dhcp.lan.ignore='0'
-EOF
-uci commit dhcp
+uci set dhcp.lan.start='100' || exit 1
+uci set dhcp.lan.limit='150' || exit 1
+uci set dhcp.lan.leasetime='12h' || exit 1
+uci set dhcp.lan.ignore='0' || exit 1
+uci commit dhcp || exit 1
 
 # ------------------------------------------------------------
 # 3. Firewall4 Protection (IPv4 & IPv6 WAN Hardening)
@@ -95,17 +163,17 @@ configure_wan_zone() {
     if [ "$name" = "wan" ]; then
         uci -q del_list firewall."$cfg".network='wwan'
         uci -q del_list firewall."$cfg".network='LTE'
-        uci -q add_list firewall."$cfg".network='LTE'
-        uci set firewall."$cfg".input='REJECT'
-        uci set firewall."$cfg".output='ACCEPT'
-        uci set firewall."$cfg".forward='REJECT'
-        uci set firewall."$cfg".masq='1'
-        uci set firewall."$cfg".mtu_fix='1'
+        uci -q add_list firewall."$cfg".network='LTE' || exit 1
+        uci set firewall."$cfg".input='REJECT' || exit 1
+        uci set firewall."$cfg".output='ACCEPT' || exit 1
+        uci set firewall."$cfg".forward='REJECT' || exit 1
+        uci set firewall."$cfg".masq='1' || exit 1
+        uci set firewall."$cfg".mtu_fix='1' || exit 1
     fi
 }
-config_load firewall
+config_load firewall || exit 1
 config_foreach configure_wan_zone zone
-uci commit firewall
+uci commit firewall || exit 1
 
 # ------------------------------------------------------------
 # 4. Wireless Defaults (WPA2-PSK AES/CCMP)
@@ -115,15 +183,15 @@ configure_radio() {
     local band
     config_get band "$cfg" band
 
-    uci set wireless."$cfg".country='LK'
-    uci set wireless."$cfg".disabled='0'
+    uci set wireless."$cfg".country='LK' || exit 1
+    uci set wireless."$cfg".disabled='0' || exit 1
 
     if [ "$band" = "5g" ]; then
-        uci set wireless."$cfg".channel='36'
-        uci set wireless."$cfg".htmode='VHT80'
+        uci set wireless."$cfg".channel='36' || exit 1
+        uci set wireless."$cfg".htmode='VHT80' || exit 1
     else
-        uci set wireless."$cfg".channel='auto'
-        uci set wireless."$cfg".htmode='HT20'
+        uci set wireless."$cfg".channel='auto' || exit 1
+        uci set wireless."$cfg".htmode='HT20' || exit 1
     fi
 }
 
@@ -157,7 +225,7 @@ configure_ap_iface() {
 
 if [ -f /etc/config/wireless ]; then
     WIFI_CONFIG_FAILED=0
-    config_load wireless
+    config_load wireless || exit 1
     config_foreach configure_radio wifi-device
     config_foreach configure_ap_iface wifi-iface
     if [ "$WIFI_CONFIG_FAILED" -ne 0 ]; then
@@ -173,128 +241,121 @@ fi
 # 5. LAN-Only Management Hardening (Dropbear SSH, ttyd & uHTTPd)
 # ------------------------------------------------------------
 if [ -f /etc/config/dropbear ]; then
-    uci set dropbear.@dropbear[0].Interface='lan'
-    uci commit dropbear
+    uci set dropbear.@dropbear[0].Interface='lan' || exit 1
+    uci commit dropbear || exit 1
 fi
 
 if [ -f /etc/config/ttyd ]; then
-    uci set ttyd.@ttyd[0].interface='@lan'
-    uci set ttyd.@ttyd[0].command='/bin/login'
-    uci commit ttyd
+    uci set ttyd.@ttyd[0].ssl='1' || exit 1
+    uci set ttyd.@ttyd[0].enabled='0' || exit 1
+    uci set ttyd.@ttyd[0].interface='@lan' || exit 1
+    uci set ttyd.@ttyd[0].command='/bin/login' || exit 1
+    uci commit ttyd || exit 1
 fi
 
 if [ -f /etc/config/uhttpd ]; then
-    uci set uhttpd.main.rfc1918_filter='1'
-    uci set uhttpd.main.redirect_https='1'
-    uci commit uhttpd
+    uci set uhttpd.main.rfc1918_filter='1' || exit 1
+    uci set uhttpd.main.redirect_https='1' || exit 1
+    uci commit uhttpd || exit 1
 fi
 
 # ------------------------------------------------------------
 # 6. LuCI Theme (Argon Offline-Safe Defaults)
 # ------------------------------------------------------------
 if [ -f /etc/config/luci ]; then
-    uci set luci.main.mediaurlbase='/luci-static/argon'
-    uci commit luci
+    uci set luci.main.mediaurlbase='/luci-static/argon' || exit 1
+    uci commit luci || exit 1
 fi
 
 if [ -f /etc/config/argon ]; then
-    uci -q batch <<'EOF'
-set argon.@global[0].mode='normal'
-set argon.@global[0].primary='#176b83'
-set argon.@global[0].dark_primary='#64b9ce'
-set argon.@global[0].dark_primary_mode='custom'
-set argon.@global[0].login_style='centered'
-set argon.@global[0].main_background='0'
-set argon.@global[0].online_wallpaper='none'
-set argon.@global[0].bing_background='0'
-set argon.@global[0].blur='0'
-set argon.@global[0].blur_dark='0'
-EOF
-    uci commit argon
+    uci set argon.@global[0].mode='normal' || exit 1
+    uci set argon.@global[0].primary='#176b83' || exit 1
+    uci set argon.@global[0].dark_primary='#64b9ce' || exit 1
+    uci set argon.@global[0].dark_primary_mode='custom' || exit 1
+    uci set argon.@global[0].login_style='centered' || exit 1
+    uci set argon.@global[0].main_background='0' || exit 1
+    uci set argon.@global[0].online_wallpaper='none' || exit 1
+    uci set argon.@global[0].bing_background='0' || exit 1
+    uci set argon.@global[0].blur='0' || exit 1
+    uci set argon.@global[0].blur_dark='0' || exit 1
+    uci commit argon || exit 1
 fi
 
 # ------------------------------------------------------------
 # 7. Lightweight RAM-Only System Statistics (collectd)
 # ------------------------------------------------------------
 if [ -f /etc/config/luci_statistics ]; then
-    uci -q batch <<'EOF'
-set luci_statistics.collectd.Interval='60'
-set luci_statistics.collectd.ReadThreads='1'
-set luci_statistics.collectd_rrdtool.enable='1'
-set luci_statistics.collectd_rrdtool.DataDir='/tmp/rrd'
-set luci_statistics.collectd_rrdtool.backup='0'
-set luci_statistics.collectd_cpu.enable='1'
-set luci_statistics.collectd_memory.enable='1'
-set luci_statistics.collectd_load.enable='1'
-set luci_statistics.collectd_uptime.enable='1'
-set luci_statistics.collectd_interface.enable='1'
-set luci_statistics.collectd_interface.Interfaces='br-lan usb0'
-set luci_statistics.collectd_interface.IgnoreSelected='0'
-set luci_statistics.collectd_iwinfo.enable='0'
-set luci_statistics.collectd_network.enable='0'
-set luci_statistics.collectd_csv.enable='0'
-set luci_statistics.collectd_logfile.enable='0'
-set luci_statistics.collectd_ping.enable='0'
-set luci_statistics.collectd_conntrack.enable='0'
-set luci_statistics.collectd_df.enable='0'
-set luci_statistics.collectd_disk.enable='0'
-set luci_statistics.collectd_dns.enable='0'
-set luci_statistics.collectd_exec.enable='0'
-set luci_statistics.collectd_iptables.enable='0'
-set luci_statistics.collectd_irq.enable='0'
-set luci_statistics.collectd_netlink.enable='0'
-set luci_statistics.collectd_processes.enable='0'
-set luci_statistics.collectd_sensors.enable='0'
-set luci_statistics.collectd_tcpconns.enable='0'
-set luci_statistics.collectd_thermal.enable='0'
-set luci_statistics.collectd_wireless.enable='0'
-EOF
-    uci commit luci_statistics
+    uci set luci_statistics.collectd.Interval='60' || exit 1
+    uci set luci_statistics.collectd.ReadThreads='1' || exit 1
+    uci set luci_statistics.collectd_rrdtool.enable='1' || exit 1
+    uci set luci_statistics.collectd_rrdtool.DataDir='/tmp/rrd' || exit 1
+    uci set luci_statistics.collectd_rrdtool.backup='0' || exit 1
+    uci set luci_statistics.collectd_cpu.enable='1' || exit 1
+    uci set luci_statistics.collectd_memory.enable='1' || exit 1
+    uci set luci_statistics.collectd_load.enable='1' || exit 1
+    uci set luci_statistics.collectd_uptime.enable='1' || exit 1
+    uci set luci_statistics.collectd_interface.enable='1' || exit 1
+    uci set luci_statistics.collectd_interface.Interfaces='br-lan /^(usb[0-9]+)$/' || exit 1
+    uci set luci_statistics.collectd_interface.IgnoreSelected='0' || exit 1
+    for plugin in iwinfo network csv logfile ping conntrack df disk dns exec iptables irq netlink processes sensors tcpconns thermal wireless; do
+        section="luci_statistics.collectd_$plugin"
+        if uci -q get "$section" >/dev/null; then
+            uci set "$section.enable=0" || exit 1
+        fi
+    done
+    uci commit luci_statistics || exit 1
 fi
 
 # ------------------------------------------------------------
 # 8. LTE Modem Tools Defaults (3ginfo-lite, AT Commands, Modemband)
 # ------------------------------------------------------------
 if [ -f /etc/config/modemband ]; then
-    uci -q batch <<'EOF'
-set modemband.@modemband[0].iface='LTE'
-set modemband.@modemband[0].saved_bands='3 8 40'
-set modemband.@modemband[0].wanrestart='0'
-set modemband.@modemband[0].modemrestart='0'
-EOF
-    uci commit modemband
+    uci set modemband.@modemband[0].iface='LTE' || exit 1
+    uci set modemband.@modemband[0].saved_bands='3 8 40' || exit 1
+    uci set modemband.@modemband[0].wanrestart='0' || exit 1
+    uci set modemband.@modemband[0].modemrestart='0' || exit 1
+    uci commit modemband || exit 1
 fi
 
 if [ -f /etc/config/3ginfo ]; then
-    uci -q batch <<'EOF'
-set 3ginfo.@3ginfo[0].network='LTE'
-set 3ginfo.@3ginfo[0].device='/dev/ttyUSB3'
-EOF
-    uci commit 3ginfo
+    uci set 3ginfo.@3ginfo[0].network='LTE' || exit 1
+    uci set 3ginfo.@3ginfo[0].device='/dev/lt72a-at' || exit 1
+    uci commit 3ginfo || exit 1
 fi
 
 if [ -f /etc/config/atcommands ]; then
-    uci set atcommands.@atcommands[0].set_port='/dev/ttyUSB3'
-    uci commit atcommands
+    uci set atcommands.@atcommands[0].set_port='/dev/lt72a-at' || exit 1
+    uci commit atcommands || exit 1
 fi
 
 # ------------------------------------------------------------
 # 9. Enable Built-In CeylonWRT Services
 # ------------------------------------------------------------
 for svc in modemband-restore modem-watchdog modem-leds wifi-led; do
-    [ -x "/etc/init.d/$svc" ] && /etc/init.d/"$svc" enable 2>/dev/null || true
+    [ -x "/etc/init.d/$svc" ] && /etc/init.d/"$svc" enable || fail_setup "$svc"
 done
 
 # ------------------------------------------------------------
 # 10. Provisioning Marker (Preserved Across Configuration Upgrades)
 # ------------------------------------------------------------
-touch /etc/config/techdisk
-uci -q batch <<'EOF'
-set techdisk.meta=techdisk
-set techdisk.meta.edition='Home LTE Edition'
-set techdisk.meta.version='1.0.0'
-set techdisk.meta.initialized='1'
-EOF
-uci commit techdisk
+[ "$(uci -q get network.LTE.proto)" = ncm ] || exit 1
+[ "$(uci -q get "firewall.$wan_section.input")" = REJECT ] || exit 1
+[ "$(uci -q get "firewall.$wan_section.forward")" = REJECT ] || exit 1
+case " $(uci -q get "firewall.$wan_section.network") " in
+    *" LTE "*) ;;
+    *) fail_setup 'LTE not protected by WAN' ;;
+esac
+[ "$(uci -q get uhttpd.main.redirect_https)" = 1 ] || exit 1
+[ "$(uci -q get 'dropbear.@dropbear[0].Interface')" = lan ] || exit 1
+for ap in "$ap24" "$ap5"; do
+    [ "$(uci -q get "wireless.$ap.encryption")" = psk2+ccmp ] &&
+        [ -n "$(uci -q get "wireless.$ap.key")" ] || fail_setup 'wireless readback'
+done
+touch /etc/config/techdisk || exit 1
+uci set techdisk.meta=techdisk || exit 1
+uci set techdisk.meta.edition='Home LTE Edition' || exit 1
+uci set techdisk.meta.version="$TECHDISK_VERSION" || exit 1
+uci set techdisk.meta.initialized='1' || exit 1
+uci commit techdisk || { uci -q revert techdisk; exit 1; }
 
 exit 0

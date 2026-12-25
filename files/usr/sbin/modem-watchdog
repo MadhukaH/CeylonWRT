@@ -1,8 +1,8 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
-# CeylonWRT - Targeted one-shot LTE modem recovery for TOZED LT72-A (Unisoc SL8563, NCM)
+# CeylonWRT - Supervised, bounded LTE modem recovery for TOZED LT72-A (Unisoc SL8563, NCM)
 # Never restarts the full network stack, never disconnects LAN/SSH/Wi-Fi,
-# never reboots the router, and exits cleanly once LTE is up or max retries reached.
+# never reboots the router. The supervisor sleeps between checks.
 
 . /usr/lib/lt72a-modem.sh
 
@@ -11,85 +11,156 @@ MAX_ENUM_WAIT=30
 MAX_ATTEMPTS=3
 RETRY_DELAY=20
 
-# Wait briefly for boot modemband-restore if currently holding its lock
-mkdir -p /var/lock 2>/dev/null
-if [ -e "$LT72A_RESTORE_LOCK" ]; then
-    timeout 150 flock -x "$LT72A_RESTORE_LOCK" true 2>/dev/null || true
-fi
+# A late netifd start can miss both boot and tty hotplug. Only ask the
+# existing locked restore service to act on a confirmed mismatch.
+check_saved_mask() {
+    lt72a_auto_allowed || return 0
+    control="$(lt72a_detect_at_port 1.11 2>/dev/null)" || return 0
+    [ -c "$control" ] || return 0
+    case "$(lt72a_at "$control" "AT+CPIN?" "+CPIN:" 2>/dev/null)" in
+        *"+CPIN: READY"*) ;;
+        *) return 0 ;;
+    esac
+    # Observe fallback without forcing a radio cycle on weak coverage.
+    rat="$(lt72a_access_technology "$control" 2>/dev/null)" || rat=unknown
+    if [ "$rat" != "${last_rat:-}" ]; then
+        case "$rat" in
+            3) logger -t modem-watchdog "EDGE detected; preserving data and checking saved bands." ;;
+            7) logger -t modem-watchdog "LTE access confirmed (AcT 7)." ;;
+            *) logger -t modem-watchdog "Access technology unconfirmed." ;;
+        esac
+        last_rat="$rat"
+    fi
+    saved="$(uci -q get 'modemband.@modemband[0].saved_bands')" || return 0
+    [ -n "$saved" ] || return 0
+    active="$(MODEMBAND_REPORT_ZERO=1 /usr/bin/modemband.sh getbands 2>/dev/null)" || return 0
+    case "$active" in
+        "$saved"|''|ERROR*) return 0 ;;
+        zero-mask|[0-9]*) /usr/sbin/modemband-restore ;;
+    esac
+}
 
-# Verify LTE interface exists in netifd
-if ! ubus call "network.interface.$IFACE" status >/dev/null 2>&1; then
-    logger -t modem-watchdog "Interface '$IFACE' not configured in netifd; exiting."
-    exit 0
-fi
-
-# Stage 1: Wait for USB 1782:4055 enumeration (differentiate cold-boot delay vs unsupported modem)
-waited=0
-usbdir=""
-ncm_dev=""
-while [ "$waited" -lt "$MAX_ENUM_WAIT" ]; do
-    usbdir="$(lt72a_find_usb_dir 2>/dev/null || true)"
-    ncm_dev="$(uci -q get "network.$IFACE.device" 2>/dev/null || true)"
-    if [ "$ncm_dev" = /dev/lt72a-ncm ]; then
-        detected_ncm="$(lt72a_detect_ncm_port 2>/dev/null || true)"
-        if [ -n "$detected_ncm" ] && [ ! -c "$ncm_dev" ]; then
-            ln -sfn "$detected_ncm" "$ncm_dev"
+# Probe in a child so the manual-disconnect exit cannot terminate monitoring.
+# Two bad samples start one bounded recovery. Never cycle on ping/DNS alone.
+monitor_lte() {
+    "$0" --recover || :
+    misses=0
+    ticks=0
+    cooldown=0
+    while sleep 60; do
+        [ "$cooldown" -eq 0 ] || cooldown=$((cooldown - 1))
+        ticks=$((ticks + 1))
+        if [ "$ticks" = 1 ] || [ "$ticks" -ge 16 ]; then
+            check_saved_mask || :
+            ticks=1
         fi
-    fi
-    if [ -n "$usbdir" ] && [ -c "$ncm_dev" ]; then
-        break
-    fi
-    sleep 3
-    waited=$((waited + 3))
-done
-
-if [ -z "$usbdir" ]; then
-    logger -t modem-watchdog "Unsupported or absent modem: USB 1782:4055 not enumerated after ${MAX_ENUM_WAIT}s; exiting safely."
+        if "$0" --probe; then
+            misses=0
+            continue
+        fi
+        misses=$((misses + 1))
+        [ "$misses" -ge 2 ] && [ "$cooldown" -eq 0 ] || continue
+        misses=0
+        lt72a_auto_allowed || continue
+        "$0" --recover || :
+        cooldown=15
+    done
+}
+if [ "${1:-}" = --monitor ]; then
+    monitor_lte
     exit 0
 fi
 
-if [ ! -c "$ncm_dev" ]; then
-    logger -t modem-watchdog "Serial interface '$ncm_dev' missing for USB 1782:4055; exiting safely."
-    exit 0
-fi
+recover_start() {
+    # Wait briefly for boot modemband-restore if currently holding its lock
+    mkdir -p /var/lock 2>/dev/null
+    if [ -e "$LT72A_RESTORE_LOCK" ]; then
+        timeout 150 flock -x "$LT72A_RESTORE_LOCK" true 2>/dev/null || true
+    fi
+
+    # Verify LTE interface exists in netifd
+    if ! ubus call "network.interface.$IFACE" status >/dev/null 2>&1; then
+        logger -t modem-watchdog "Interface '$IFACE' not configured in netifd; exiting."
+        exit 0
+    fi
+
+    lt72a_auto_allowed || exit 0
+    # Stage 1: Wait for USB 1782:4055 enumeration (differentiate cold-boot delay vs unsupported modem)
+    waited=0
+    usbdir=""
+    ncm_dev=""
+    while [ "$waited" -lt "$MAX_ENUM_WAIT" ]; do
+        usbdir="$(lt72a_find_usb_dir 2>/dev/null || true)"
+        ncm_dev="$(uci -q get "network.$IFACE.device" 2>/dev/null || true)"
+        if [ "$ncm_dev" = /dev/lt72a-ncm ]; then
+            detected_ncm="$(lt72a_detect_ncm_port 2>/dev/null || true)"
+            if [ -n "$detected_ncm" ] && [ ! -c "$ncm_dev" ]; then
+                ln -sfn "$detected_ncm" "$ncm_dev"
+            fi
+        fi
+        if [ -n "$usbdir" ] && [ -c "$ncm_dev" ]; then
+            break
+        fi
+        sleep 3
+        waited=$((waited + 3))
+    done
+
+    if [ -z "$usbdir" ]; then
+        logger -t modem-watchdog "Unsupported or absent modem: USB 1782:4055 not enumerated after ${MAX_ENUM_WAIT}s; exiting safely."
+        exit 0
+    fi
+
+    if [ ! -c "$ncm_dev" ]; then
+        logger -t modem-watchdog "Serial interface '$ncm_dev' missing for USB 1782:4055; exiting safely."
+        exit 0
+    fi
 
 # Stage 2: Check SIM & registration status via dedicated AT port (under flock)
-at_port="$(lt72a_detect_at_port 1.11 2>/dev/null || true)"
-if [ -n "$at_port" ] && [ -c "$at_port" ]; then
-    cpin="$(lt72a_at "$at_port" "AT+CPIN?" "CPIN\|CME ERROR" 2>/dev/null | tr -d '\r')"
-    case "$cpin" in
-        *"+CPIN: READY"*) ;;
-        *"CME ERROR: 10"*|*"SIM not inserted"*)
-            logger -t modem-watchdog "SIM absent ($cpin); skipping LTE recovery."
-            exit 0
-            ;;
-        *"SIM PIN"*|*"SIM PUK"*)
-            logger -t modem-watchdog "SIM locked ($cpin); skipping automatic recovery."
-            exit 0
-            ;;
-        *)
-            logger -t modem-watchdog "SIM status unclear ('$cpin'); proceeding cautiously."
-            ;;
-    esac
+    at_port="$(lt72a_detect_at_port 1.11 2>/dev/null || true)"
+    if [ -n "$at_port" ] && [ -c "$at_port" ]; then
+        [ -c /dev/lt72a-at ] || ln -sfn "$at_port" /dev/lt72a-at
+        cpin="$(lt72a_at "$at_port" "AT+CPIN?" "CPIN\|CME ERROR" 2>/dev/null | tr -d '\r')"
+        case "$cpin" in
+            *"+CPIN: READY"*) ;;
+            *"CME ERROR: 10"*|*"SIM not inserted"*)
+                logger -t modem-watchdog "SIM absent ($cpin); skipping LTE recovery."
+                exit 0
+                ;;
+            *"SIM PIN"*|*"SIM PUK"*)
+                logger -t modem-watchdog "SIM locked ($cpin); skipping automatic recovery."
+                exit 0
+                ;;
+            *)
+                logger -t modem-watchdog "SIM state unknown; deferring recovery."
+                exit 0
+                ;;
+        esac
 
-    cereg="$(lt72a_at "$at_port" "AT+CEREG?" "+CEREG:" 2>/dev/null | grep "+CEREG:" | tail -n 1 | tr -d '\r')"
-    reg_stat="$(echo "$cereg" | awk -F',' '{gsub(/[[:space:]]/,"",$2); print $2}')"
-    case "$reg_stat" in
-        1|5)
-            tech="$(lt72a_access_technology "$at_port" 2>/dev/null)" || tech=""
-            case "$tech" in
-                7) logger -t modem-watchdog "LTE SIM registered (CEREG stat=$reg_stat, AcT 7)." ;;
-                3) logger -t modem-watchdog "SIM registered on EDGE (AcT 3); LTE service not confirmed." ;;
-                *) logger -t modem-watchdog "SIM registered; access technology unconfirmed." ;;
-            esac
-            ;;
-        *)
-            logger -t modem-watchdog "SIM registration unconfirmed; waiting 10s before interface check."
-            sleep 10
-            ;;
-    esac
+        cereg="$(lt72a_at "$at_port" "AT+CEREG?" "+CEREG:" 2>/dev/null | grep "+CEREG:" | tail -n 1 | tr -d '\r')"
+        reg_stat="$(echo "$cereg" | awk -F',' '{gsub(/[[:space:]]/,"",$2); print $2}')"
+        case "$reg_stat" in
+            1|5)
+                tech="$(lt72a_access_technology "$at_port" 2>/dev/null)" || tech=""
+                case "$tech" in
+                    7) logger -t modem-watchdog "LTE SIM registered (CEREG stat=$reg_stat, AcT 7)." ;;
+                    3) logger -t modem-watchdog "SIM registered on EDGE (AcT 3); LTE service not confirmed." ;;
+                    *) logger -t modem-watchdog "SIM registered; access technology unconfirmed." ;;
+                esac
+                ;;
+            *)
+                logger -t modem-watchdog "SIM registration unconfirmed; waiting 10s before interface check."
+                sleep 10
+                ;;
+        esac
+    else
+        exit 0
+    fi
+
+# End registration
+}
+if [ "${1:-}" != --probe ]; then
+    recover_start
 fi
-
 # Stage 3: Confirm carrier and the DHCP child after radio cycling.
 # Weak signal or blocked ICMP alone must never trigger a reconnect.
 field() {
@@ -98,7 +169,7 @@ field() {
 
 data_ready() {
     parent="$(ubus call "network.interface.$IFACE" status 2>/dev/null)" || return 1
-    [ "$(field "$parent" '@.autostart')" != false ] || exit 0
+    [ "$(field "$parent" '@.autostart')" = true ] || exit 0
     [ "$(field "$parent" '@.up')" = true ] || return 1
     dev="$(field "$parent" '@.l3_device')"
     case "$dev" in usb[0-9]|usb[0-9][0-9]) ;; *) return 1 ;; esac
@@ -114,6 +185,10 @@ data_ready() {
 }
 
 # Allow registration and DHCP to settle. Require three healthy samples.
+if [ "${1:-}" = --probe ]; then
+    data_ready
+    exit $?
+fi
 attempt=0
 while :; do
     stable=0
@@ -141,15 +216,18 @@ while :; do
         flock -n 9 || exit 0
         data_ready && exit 0
         [ -n "$parent" ] && [ -c "$ncm_dev" ] || exit 0
-        [ "$(field "$parent" '@.pending')" != true ] || exit 0
+        [ "$(field "$parent" '@.autostart')" = true ] || exit 0
+        [ "$(field "$parent" '@.pending')" = false ] || exit 0
+        [ "$(uci -q get network.LTE.auto 2>/dev/null)" != 0 ] || exit 0
         logger -t modem-watchdog "LTE data unavailable; reconnecting LTE only ($attempt/$MAX_ATTEMPTS)."
         if [ "$(field "$parent" '@.available')" = false ]; then
             . /lib/netifd/netifd-proto.sh 2>/dev/null || exit 1
             proto_set_available "$IFACE" 1 2>/dev/null || true
         fi
-        /sbin/ifdown "$IFACE" >/dev/null 2>&1 || true
-        sleep 2
-        /sbin/ifup "$IFACE" >/dev/null 2>&1 || true
-    ) 9>"$LT72A_RESTORE_LOCK"
+        lt72a_auto_allowed || exit 0
+        /sbin/ifdown "$IFACE" >/dev/null 2>&1 || exit 1
+        [ "$(uci -q get network.LTE.auto 2>/dev/null)" != 0 ] || exit 0
+        /sbin/ifup "$IFACE" >/dev/null 2>&1 || exit 1
+    ) 9>"$LT72A_RESTORE_LOCK" || logger -t modem-watchdog "LTE reconnect request failed."
     sleep "$RETRY_DELAY"
 done
