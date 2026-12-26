@@ -179,7 +179,13 @@ data_ready() {
     link_state=unknown
     parent="$(ubus call "network.interface.$IFACE" status 2>/dev/null)" || return 1
     [ "$(field "$parent" '@.autostart')" = true ] || exit 0
-    [ "$(field "$parent" '@.up')" = true ] || return 1
+    if [ "$(field "$parent" '@.up')" != true ]; then
+        if [ "$(field "$parent" '@.available')" = false ] &&
+           [ "$(field "$parent" '@.pending')" = false ] && [ -c "$ncm_dev" ]; then
+            link_state=unavailable
+        fi
+        return 1
+    fi
     dev="$(field "$parent" '@.l3_device')"
     case "$dev" in usb[0-9]|usb[0-9][0-9]) ;; *) return 1 ;; esac
     case "$(cat "/sys/class/net/$dev/carrier" 2>/dev/null)" in
@@ -229,7 +235,7 @@ while :; do
             stable=0
             if [ "$fast" = 1 ]; then
                 case "$link_state" in
-                    no_carrier) ;;
+                    no_carrier|unavailable) ;;
                     dhcp)
                         # Start the lease grace period at carrier arrival.
                         if [ "$dhcp_seen" = 0 ]; then
@@ -243,7 +249,12 @@ while :; do
             fi
         fi
         sample=$((sample + 1))
-        sleep 5
+        # Only shorten confirmed startup outages. Keep full DHCP grace.
+        if [ "$fast" = 1 ] && [ "$window" = 3 ]; then
+            sleep 3
+        else
+            sleep 5
+        fi
     done
     if [ "$attempt" -ge "$MAX_ATTEMPTS" ]; then
         logger -t modem-watchdog "LTE data not stable after $attempt recovery windows."
@@ -255,8 +266,8 @@ while :; do
         flock -n 9 || exit 0
         data_ready && exit 0
         # Carrier may have returned between the last sample and the lock.
-        if [ "$fast" = 1 ] && [ "$window" = 3 ] && [ "$link_state" != no_carrier ]; then
-            exit 0
+        if [ "$fast" = 1 ] && [ "$window" = 3 ]; then
+            case "$link_state" in no_carrier|unavailable) ;; *) exit 0 ;; esac
         fi
         [ -n "$parent" ] && [ -c "$ncm_dev" ] || exit 0
         [ "$(field "$parent" '@.autostart')" = true ] || exit 0

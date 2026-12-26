@@ -1,0 +1,34 @@
+--- a/lib/netifd/proto/ncm.sh
++++ b/lib/netifd/proto/ncm.sh
+@@ -28,0 +29,25 @@
++# CeylonWRT: unsolicited registration reports can precede CGMI.
++ncm_read_vendor() {
++	local response vendor tries=0
++	while [ "$tries" -lt 3 ]; do
++		tries=$((tries + 1))
++		if response="$(gcom -d "$1" -s /etc/gcom/getcardinfo.gcom)"; then
++			vendor="$(printf '%s\n' "$response" | awk '
++				{
++					gsub(/\r/, "")
++					sub(/^[ \t]+/, "")
++					sub(/^\+CGMI:[ \t]*/, "")
++					word = tolower($1)
++					if (word == "error" || word == "ok" || word == "at+cgmi") next
++					if (word ~ /^"?[a-z][a-z0-9_-]*"?$/) { print word; exit }
++				}')"
++			if [ -n "$vendor" ]; then
++				printf '%s\n' "$vendor"
++				return 0
++			fi
++		fi
++		[ "$tries" -lt 3 ] && sleep 1
++	done
++	return 1
++}
++
+@@ -95 +120 @@
+-		manufacturer=$(gcom -d "$device" -s /etc/gcom/getcardinfo.gcom | awk -v RS='\r?\n' 'NF && $0 !~ /AT\+CGMI/ { sub(/\+CGMI: /,""); print tolower($1); exit; }')
++		manufacturer="$(ncm_read_vendor "$device")"
+@@ -266 +291 @@
+-		manufacturer=$(gcom -d "$device" -s /etc/gcom/getcardinfo.gcom | awk 'NF && $0 !~ /AT\+CGMI/ { sub(/\+CGMI: /,""); print tolower($1); exit; }')
++		manufacturer="$(ncm_read_vendor "$device")"

@@ -168,10 +168,17 @@ setbands() {
         sms_tool -d "$port" at "$2" >/dev/null 2>&1 || exit 1
         # Read state under the same lock. Reject failed, contradictory
         # and partial command output. Never repeat a power-down command.
-        radio_is() {
+        radio_state() {
             reply="$(timeout 3 sms_tool -d "$port" at "AT+CFUN?" 2>/dev/null)" || return 1
             states="$(printf "%s\n" "$reply" | tr -d "\r" | grep -E "^[+]CFUN:|ERROR")"
-            [ "$states" = "+CFUN: $1" ] || [ "$states" = "+CFUN:$1" ]
+            case "$states" in
+                "+CFUN: 0"|"+CFUN:0") echo 0 ;;
+                "+CFUN: 1"|"+CFUN:1") echo 1 ;;
+                *) return 1 ;;
+            esac
+        }
+        radio_is() {
+            [ "$(radio_state)" = "$1" ]
         }
         status=0
         if ! sms_tool -d "$port" at "AT+CFUN=0" >/dev/null 2>&1; then
@@ -189,7 +196,10 @@ setbands() {
             if sms_tool -d "$port" at "AT+CFUN=1" >/dev/null 2>&1; then
                 if [ "$status" = 24 ]; then
                     sleep 1
-                    radio_is 1 || exit 20
+                    if ! radio_is 1; then
+                        sleep 2
+                        radio_is 1 || exit 20
+                    fi
                 fi
                 exit "$status"
             fi
@@ -197,7 +207,13 @@ setbands() {
             sleep 2
             # An acknowledgement may be lost during registration. Avoid
             # repeating an enable once a successful query confirms radio on.
-            if radio_is 1; then
+            state="$(radio_state)" || state=unknown
+            # Phase 36 cycle 1: a timed-out disable was confirmed only
+            # after the first failed enable. Do not issue another OFF.
+            if [ "$state" = 0 ] && [ "$status" = 20 ]; then
+                status=24
+            fi
+            if [ "$state" = 1 ]; then
                 # A failed disable with no OFF observation proves nothing.
                 [ "$status" != 20 ] || exit 20
                 sleep 2

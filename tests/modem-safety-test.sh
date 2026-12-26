@@ -214,7 +214,7 @@ watchdog_status() (
 mkdir -p "$tmp/net/usb0"
 sed -n '/^# Stage 3:/,$p' "$root/files/usr/sbin/modem-watchdog" |
     sed -e "s|/sys/class/net|$tmp/net|g" -e 's|/sbin/ifdown|mock_down|g' \
-        -e 's|/sbin/ifup|mock_up|g' > "$tmp/data.sh"
+        -e 's|/sbin/ifup|mock_up|g' -e 's|[.] /lib/netifd/netifd-proto.sh|:|g' > "$tmp/data.sh"
 data_case() (
     # Supply the generated watchdog stage with this test case's environment.
     export IFACE=LTE MAX_ATTEMPTS=3 RETRY_DELAY=20 ncm_dev=/dev/null
@@ -222,6 +222,7 @@ data_case() (
     scenario=$1
     export reg_stat=1
     set -- --startup
+    : > "$tmp/waits"
     : > "$tmp/actions"
     tick=0
     state() {
@@ -238,11 +239,13 @@ data_case() (
     flock() { [ "$scenario" != locked ]; }
     sleep() {
         tick=$((tick+1))
+        echo "$1" >> "$tmp/waits"
         if [ "$scenario" = delayed ] && [ "$tick" -ge 3 ]; then scenario=healthy; fi
         if [ "$scenario" = late_lease ] && [ "$tick" -eq 2 ]; then state up 1; fi
     }
     uci() { echo 1; }
     lt72a_auto_allowed() { [ "$scenario" != disabled ]; }
+    proto_set_available() { echo "$*" > "$tmp/available"; }
     mock_down() { echo "$tick" > "$tmp/tick"; echo "down $1" >> "$tmp/actions"; }
     mock_up() { echo "up $1" >> "$tmp/actions"; if [ "$scenario" != permanent ]; then state up 1; scenario=healthy; fi; }
     ubus() {
@@ -257,11 +260,11 @@ data_case() (
         if [ -s "$tmp/actions" ] && [ "$scenario" != permanent ]; then scenario=healthy; fi
         read -r obj
         case "$2" in
-            @.up) if [ "$obj" = child ] && [[ "$scenario" = late_lease || "$scenario" = child_down || "$scenario" = delayed ]]; then echo false; else echo true; fi ;;
+            @.up) if [[ "$scenario" = unavailable || "$scenario" = pending ]]; then echo false; elif [ "$obj" = child ] && [[ "$scenario" = late_lease || "$scenario" = child_down || "$scenario" = delayed ]]; then echo false; else echo true; fi ;;
             @.l3_device) if [ "$obj" = child ] && [ "$scenario" = wrong ]; then echo usb1; else echo usb0; fi ;;
-            @.available) echo true ;;
+            @.available) if [[ "$scenario" = unavailable || "$scenario" = pending ]]; then echo false; else echo true; fi ;;
             @.autostart) if [ "$scenario" = disabled ]; then echo false; else echo true; fi ;;
-            @.pending) echo false ;;
+            @.pending) if [ "$scenario" = pending ]; then echo true; else echo false; fi ;;
             *ipv4-address*) [ "$scenario" != noaddr ] || return 1; echo 10.0.0.2 ;;
             *) return 1 ;;
         esac
@@ -269,13 +272,14 @@ data_case() (
     result=0
     ( . "$tmp/data.sh" ) || result=$?
     case "$scenario" in
-        locked|disabled) [ ! -s "$tmp/actions" ] ;;
+        pending|locked|disabled) [ ! -s "$tmp/actions" ] ;;
         permanent) [ "$result" -ne 0 ] && [ "$(grep -c '^up LTE$' "$tmp/actions")" -eq 3 ] ;;
         *) [ "$result" -eq 0 ] || return 1
            case "$scenario" in
                unregistered) [ "$(cat "$tmp/tick")" = 9 ] || return 1 ;;
                late_lease) [ "$(cat "$tmp/tick")" = 8 ] || return 1 ;;
-               carrier|stale) [ "$(cat "$tmp/tick")" = 3 ] || return 1 ;;
+               unavailable) [ "$(cat "$tmp/tick")" = 3 ] && [ "$(cat "$tmp/available")" = "LTE 1" ] || return 1 ;;
+               carrier|stale) [ "$(cat "$tmp/tick")" = 3 ] && [ "$(head -3 "$tmp/waits")" = $'3\n3\n3' ] || return 1 ;;
                missing|child_down) [ "$(cat "$tmp/tick")" = 6 ] || return 1 ;;
            esac
            case "$scenario" in
@@ -284,7 +288,7 @@ data_case() (
            esac ;;
     esac
 )
-for data_test in unregistered late_lease stale healthy delayed child_down missing carrier wrong noaddr disabled permanent locked; do
+for data_test in unavailable pending unregistered late_lease stale healthy delayed child_down missing carrier wrong noaddr disabled permanent locked; do
     data_case "$data_test" || { echo "Data recovery failed: $data_test" >&2; exit 1; }
 done
 
@@ -331,6 +335,17 @@ case "$cmd" in
         ;;
     'AT+CFUN?')
         case "$SMS_SCENARIO" in
+            phase36a)
+                case "$(grep -c '^AT+CFUN=1$' "$TEST_DIR/sms-calls" || :)" in
+                    0) echo OK ;;
+                    1) echo '+CFUN: 0' ;;
+                    *) echo '+CFUN: 1' ;;
+                esac ;;
+            phase36b|phase36c)
+                if [ "$(grep -c '^AT+CFUN=1$' "$TEST_DIR/sms-calls")" -lt 3 ]; then
+                    echo '+CME ERROR: 4'; exit 1
+                fi
+                echo '+CFUN: 1' ;;
             observed_cycle|off_only)
                 if [ "$SMS_SCENARIO" = observed_cycle ] && grep -qx 'AT+CFUN=1' "$TEST_DIR/sms-calls"; then
                     echo '+CFUN: 1'
@@ -345,12 +360,14 @@ case "$cmd" in
         esac
         ;;
     AT+CFUN=0)
-        case "$SMS_SCENARIO" in observed_cycle|off_only|conflicting|cfun0_fails|both_fail) exit 1 ;; esac
+        case "$SMS_SCENARIO" in phase36a) exit 2 ;; observed_cycle|off_only|conflicting|cfun0_fails|both_fail) exit 1 ;; esac
         ;;
     AT+CFUN=1)
         attempts="$(grep -c '^AT+CFUN=1$' "$TEST_DIR/sms-calls")"
         case "$SMS_SCENARIO" in
             cold34) [ "$attempts" -ge 3 ] || { echo '+CME ERROR: 4'; exit 1; } ;;
+            phase36a|phase36b) [ "$attempts" -ge 2 ] || { echo '+CME ERROR: 4'; exit 1; } ;;
+            phase36c) echo '+CME ERROR: 4'; exit 1 ;;
             cfun1_retry) [ "$attempts" -ge 3 ] || exit 1 ;;
             ack_lost|cfun1_never|both_fail) exit 1 ;;
         esac
@@ -424,6 +441,18 @@ done
 [ "$(cfun_calls 1)" -eq 3 ] && [ "$(cfun_calls 0)" -eq 1 ] || exit 1
 [ "$(run_setbands reverting '3 8' 0)" -ne 0 ]
 [ ! -e "$tmp/uci-calls" ]
+
+# Phase 36: late OFF, transient error, and three rejected enables.
+for trace in phase36a phase36b phase36c; do
+    [ "$(run_setbands "$trace")" -eq 0 ] || exit 1
+    [ "$(cfun_calls 0)" -eq 1 ] || exit 1
+    case "$trace" in
+        phase36a) grep -qF 'OFF and ON confirmed' "$tmp/log" || exit 1 ;;
+        phase36c) grep -qF 'radio ON twice' "$tmp/log" || exit 1 ;;
+    esac
+    if [ "$trace" = phase36c ]; then expected=3; else expected=2; fi
+    [ "$(cfun_calls 1)" -eq "$expected" ] || exit 1
+done
 
 # 3. A transient AT+CFUN=1 failure is retried until the radio is back on.
 [ "$(run_setbands cfun1_retry)" -eq 0 ] || { echo 'Transient AT+CFUN=1 failure was not recovered' >&2; exit 1; }

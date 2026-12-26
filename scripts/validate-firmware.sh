@@ -121,6 +121,9 @@ PY
     unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" etc/board.d/02_network > "${SQFS_TMP}/02_network"
     verify_sha256 "${SQFS_TMP}/02_network" fb94d98094e5e849cc1288e41c399ee900468e3691fc16af5853a9b699b46a53
 
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" lib/netifd/proto/ncm.sh > "${SQFS_TMP}/ncm.sh"
+    verify_sha256 "${SQFS_TMP}/ncm.sh" 8ca894997b9224d646605dde2ffa5704e863f5138f26cb411293f38814296188
+
     # Check the staged login customization and authentication fields survived packaging.
     LOGIN_TEMPLATE="$(unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/ucode/luci/template/themes/argon/sysauth.ut)"
     LOGIN_FORM="$(unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/ucode/luci/template/themes/argon/login_form.ut)"
