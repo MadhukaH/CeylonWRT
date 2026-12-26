@@ -198,7 +198,9 @@ setbands() {
                     sleep 1
                     if ! radio_is 1; then
                         sleep 2
-                        radio_is 1 || exit 20
+                        # OFF was observed and enable acknowledged. Defer
+                        # further reads outside the 45s write window.
+                        radio_is 1 || exit 26
                     fi
                 fi
                 exit "$status"
@@ -235,6 +237,25 @@ setbands() {
             ;;
         25)
             logger -t modemband "Enable unacknowledged. Disable confirmed and radio ON twice. Checking band mask."
+            ;;
+        26)
+            # RC26 cycle 2: early ON reads returned CME 4 during registration.
+            # Query only. Never resend a write due to a deferred read.
+            _radio=unknown
+            for _pause in 2 3 5; do
+                sleep "$_pause"
+                if _reply="$(timeout 5 flock -x "$LT72A_AT_LOCK" sms_tool -d "$_port" at "AT+CFUN?" 2>/dev/null)"; then
+                    case "$(printf '%s\n' "$_reply" | tr -d "\r" | grep -E "^[+]CFUN:|ERROR")" in
+                        "+CFUN: 1"|"+CFUN:1") _radio=on; break ;;
+                        "+CFUN: 0"|"+CFUN:0") _radio=off ;;
+                    esac
+                fi
+            done
+            if [ "$_radio" != on ]; then
+                logger -t modemband "OFF confirmed and enable acknowledged, but ON verification timed out. Last valid state: $_radio. Band change unverified."
+                return 1
+            fi
+            logger -t modemband "OFF confirmed and enable acknowledged. Delayed ON verified. Checking band mask."
             ;;
         20|21|22)
             case "$_rc" in

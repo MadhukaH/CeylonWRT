@@ -310,7 +310,7 @@ echo "$cmd" >> "$TEST_DIR/sms-calls"
 case "$cmd" in
     AT+SPLBAND=0)
         case "$SMS_SCENARIO" in
-            reverting)
+            reverting|phase39_revert)
                 if [ "$(grep -c '^AT+SPLBAND=0$' "$TEST_DIR/sms-calls")" -eq 1 ]; then
                     echo '+SPLBAND: 0,0,0,132,0'
                 else
@@ -335,6 +335,21 @@ case "$cmd" in
         ;;
     'AT+CFUN?')
         case "$SMS_SCENARIO" in
+            phase39*)
+                count="$(grep -c '^AT+CFUN?$' "$TEST_DIR/sms-calls")"
+                case "$count" in
+                    1) echo '+CFUN: 0' ;;
+                    2|3) echo '+CME ERROR: 4'; exit 1 ;;
+                    *)
+                        case "$SMS_SCENARIO" in
+                            phase39_off) echo '+CFUN: 0' ;;
+                            phase39_error) printf '+CFUN: 1\r\n+CME ERROR: 4\r\n' ;;
+                            phase39_conflict) printf '+CFUN: 1\r\n+CFUN: 0\r\n' ;;
+                            phase39_partial) echo '+CFUN: 1'; exit 1 ;;
+                            phase39_none) echo OK ;;
+                            *) echo '+CFUN: 1' ;;
+                        esac ;;
+                esac ;;
             phase36a)
                 case "$(grep -c '^AT+CFUN=1$' "$TEST_DIR/sms-calls" || :)" in
                     0) echo OK ;;
@@ -360,7 +375,7 @@ case "$cmd" in
         esac
         ;;
     AT+CFUN=0)
-        case "$SMS_SCENARIO" in phase36a) exit 2 ;; observed_cycle|off_only|conflicting|cfun0_fails|both_fail) exit 1 ;; esac
+        case "$SMS_SCENARIO" in phase36a|phase39*) exit 2 ;; observed_cycle|off_only|conflicting|cfun0_fails|both_fail) exit 1 ;; esac
         ;;
     AT+CFUN=1)
         attempts="$(grep -c '^AT+CFUN=1$' "$TEST_DIR/sms-calls")"
@@ -452,6 +467,25 @@ for trace in phase36a phase36b phase36c; do
     esac
     if [ "$trace" = phase36c ]; then expected=3; else expected=2; fi
     [ "$(cfun_calls 1)" -eq "$expected" ] || exit 1
+done
+
+# RC26 cold boot 2: timeout, OFF, enable OK, two CME 4 replies, late ON.
+[ "$(run_setbands phase39 '3 8' 0)" -eq 0 ]
+grep -qF 'Delayed ON verified' "$tmp/log"
+grep -qF 'commit modemband' "$tmp/uci-calls"
+[ "$(cfun_calls 0)" -eq 1 ] && [ "$(cfun_calls 1)" -eq 1 ] || exit 1
+[ "$(grep -c '^AT+CFUN?$' "$tmp/sms-calls")" -eq 4 ]
+[ "$(grep -c '^AT+SPLBAND=0$' "$tmp/sms-calls")" -eq 2 ]
+for broken in phase39_off phase39_none phase39_error phase39_conflict phase39_partial phase39_revert; do
+    [ "$(run_setbands "$broken" '3 8' 0)" -ne 0 ] || exit 1
+    [ ! -e "$tmp/uci-calls" ] || exit 1
+    [ "$(cfun_calls 0)" -eq 1 ] && [ "$(cfun_calls 1)" -eq 1 ] || exit 1
+    [ "$(grep -c '^AT+SPLBAND=1,' "$tmp/sms-calls")" -eq 1 ] || exit 1
+    if [ "$broken" != phase39_revert ]; then
+        grep -qF 'ON verification timed out' "$tmp/log" || exit 1
+        [ "$(grep -c '^AT+CFUN?$' "$tmp/sms-calls")" -eq 6 ] || exit 1
+    fi
+    if grep -qF 'Command error: AT+CFUN=0' "$tmp/log"; then exit 1; fi
 done
 
 # 3. A transient AT+CFUN=1 failure is retried until the radio is back on.
