@@ -87,6 +87,17 @@ run_case() (
     lt72a_detect_at_port() { echo /dev/null; }
     lt72a_at() {
         [ "$SCENARIO" != not_ready ] || return 1
+        case "$2" in
+            'AT+CPIN?')
+                if [ "$SCENARIO" = sim_locked ]; then echo '+CPIN: SIM PIN'; return; fi
+                echo '+CPIN: READY'; return ;;
+            'AT+CFUN?')
+                if [ "$SCENARIO" = radio_off ]; then echo '+CFUN: 0'; return; fi
+                if [ "$SCENARIO" = delayed_radio ] && [ ! -e "$tmp/seen" ]; then
+                    : > "$tmp/seen"; echo '+CFUN: 0'; return
+                fi
+                echo '+CFUN: 1'; return ;;
+        esac
         [ "$2" = 'AT+COPS?' ] || return 0
         echo poll >> "$tmp/polls"
         case "$SCENARIO" in
@@ -117,14 +128,14 @@ run_case() (
     [ ! -f "$tmp/ifup" ] || return 1
     case "$SCENARIO" in
         not_ready) [ ! -e "$tmp/calls" ] && [ "$result" -eq 0 ] ;;
-        query_failed|invalid|empty|truncated|zero_then_error|zero_no_saved|zero_bad_saved)
+        sim_locked|radio_off|query_failed|invalid|empty|truncated|zero_then_error|zero_no_saved|zero_bad_saved)
             [ "$result" -ne 0 ] && ! grep -q setbands "$tmp/calls" ;;
         apply_failed|verify_zero|verify_failed)
             [ "$result" -ne 0 ] && [ "$(grep -c setbands "$tmp/calls")" -eq 1 ] ;;
         match|zero_transient) [ "$result" -eq 0 ] && ! grep -q setbands "$tmp/calls" ;;
-        mismatch) [ "$result" -eq 0 ] && grep -q setbands "$tmp/calls" ;;
+        mismatch|delayed_radio) [ "$result" -eq 0 ] && grep -q setbands "$tmp/calls" ;;
         late_zero) [ "$result" -eq 0 ] && [ "$(cat "$tmp/applied")" = '3 8 40' ] &&
-            [ "$(cat "$tmp/calls")" = $'getbands\ngetbands\ngetbands\nsetbands\ngetbands' ] ;;
+            [ "$(cat "$tmp/calls")" = $'getbands\ngetbands\ngetbands\ngetbands\nsetbands\ngetbands' ] ;;
         zero_reselect) [ "$result" -eq 0 ] && [ "$(wc -l < "$tmp/polls")" -eq 2 ] &&
             [ "$(grep -c setbands "$tmp/calls")" -eq 1 ] && grep -q 'LTE access confirmed' "$tmp/log" ;;
         zero_edge|zero_unknown)
@@ -133,15 +144,15 @@ run_case() (
                 ! grep -q 'LTE access confirmed' "$tmp/log" &&
                 { [ "$SCENARIO" != zero_edge ] || grep -q 'still on EDGE' "$tmp/log"; } ;;
         zero_busy) [ "$result" -eq 0 ] && [ "$(cat "$tmp/applied")" = '3 8 40' ] &&
-            [ "$(cat "$tmp/calls")" = $'getbands\ngetbands\ngetbands\nsetbands\ngetbands' ] ;;
+            [ "$(cat "$tmp/calls")" = $'getbands\ngetbands\ngetbands\ngetbands\nsetbands\ngetbands' ] ;;
         zero_default|zero_custom)
             expected='3 8 40'
             [ "$SCENARIO" != zero_custom ] || expected='3 40'
             [ "$result" -eq 0 ] && [ "$(cat "$tmp/applied")" = "$expected" ] &&
-                [ "$(cat "$tmp/calls")" = $'getbands\ngetbands\nsetbands\ngetbands' ] ;;
+                [ "$(cat "$tmp/calls")" = $'getbands\ngetbands\ngetbands\nsetbands\ngetbands' ] ;;
     esac
 )
-for scenario in not_ready query_failed invalid empty truncated apply_failed match mismatch \
+for scenario in sim_locked radio_off delayed_radio not_ready query_failed invalid empty truncated apply_failed match mismatch \
     late_zero zero_reselect zero_edge zero_unknown \
     zero_busy zero_default zero_custom zero_transient zero_then_error zero_no_saved zero_bad_saved verify_zero verify_failed; do
     run_case "$scenario" || { echo "Restore test failed: $scenario" >&2; exit 1; }
@@ -205,6 +216,8 @@ data_case() (
     export IFACE=LTE MAX_ATTEMPTS=3 RETRY_DELAY=20 ncm_dev=/dev/null
     export LT72A_RESTORE_LOCK="$tmp/restore.lock"
     scenario=$1
+    export tech=7
+    set -- --startup
     : > "$tmp/actions"
     tick=0
     state() {
@@ -221,7 +234,7 @@ data_case() (
     sleep() { tick=$((tick+1)); if [ "$scenario" = delayed ] && [ "$tick" -ge 3 ]; then scenario=healthy; fi; }
     uci() { echo 1; }
     lt72a_auto_allowed() { [ "$scenario" != disabled ]; }
-    mock_down() { echo "down $1" >> "$tmp/actions"; }
+    mock_down() { echo "$tick" > "$tmp/tick"; echo "down $1" >> "$tmp/actions"; }
     mock_up() { echo "up $1" >> "$tmp/actions"; if [ "$scenario" != permanent ]; then state up 1; scenario=healthy; fi; }
     ubus() {
         if [ -s "$tmp/actions" ] && [ "$scenario" != permanent ]; then scenario=healthy; fi
@@ -250,7 +263,11 @@ data_case() (
         locked|disabled) [ ! -s "$tmp/actions" ] ;;
         permanent) [ "$result" -ne 0 ] && [ "$(grep -c '^up LTE$' "$tmp/actions")" -eq 3 ] ;;
         *) [ "$result" -eq 0 ] || return 1
-           case "$1" in
+           case "$scenario" in
+               carrier|stale) [ "$(cat "$tmp/tick")" = 3 ] || return 1 ;;
+               missing|child_down) [ "$(cat "$tmp/tick")" = 6 ] || return 1 ;;
+           esac
+           case "$scenario" in
                healthy|delayed) [ ! -s "$tmp/actions" ] ;;
                *) [ "$(cat "$tmp/actions")" = $'down LTE\nup LTE' ] ;;
            esac ;;
@@ -297,7 +314,7 @@ case "$cmd" in
         ;;
     'AT+CFUN?')
         case "$SMS_SCENARIO" in
-            cfun0_fails) printf '+CFUN: 1\r\nOK\r\n' ;;
+            ack_lost|cfun0_fails) printf '+CFUN: 1\r\nOK\r\n' ;;
             cfun1_never) echo '+CFUN: 0' ;;
             *) echo '+CFUN: 1'; exit 1 ;;
         esac
@@ -309,7 +326,7 @@ case "$cmd" in
         attempts="$(grep -c '^AT+CFUN=1$' "$TEST_DIR/sms-calls")"
         case "$SMS_SCENARIO" in
             cfun1_retry) [ "$attempts" -ge 3 ] || exit 1 ;;
-            cfun1_never|both_fail) exit 1 ;;
+            ack_lost|cfun1_never|both_fail) exit 1 ;;
         esac
         ;;
 esac
@@ -361,6 +378,11 @@ if grep -q 'CFUN' "$tmp/sms-calls"; then
     echo 'Modem reset followed a failed band command' >&2
     exit 1
 fi
+
+# RC22 cycle 2: failed acknowledgement and a confirmed live radio.
+[ "$(run_setbands ack_lost)" -ne 0 ]
+[ "$(cfun_calls 1)" -eq 1 ] && [ ! -e "$tmp/uci-calls" ] || exit 1
+grep -qF 'Requested mask observed after CFUN error' "$tmp/log"
 
 # 3. A transient AT+CFUN=1 failure is retried until the radio is back on.
 [ "$(run_setbands cfun1_retry)" -eq 0 ] || { echo 'Transient AT+CFUN=1 failure was not recovered' >&2; exit 1; }

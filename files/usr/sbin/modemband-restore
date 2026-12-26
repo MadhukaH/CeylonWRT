@@ -71,6 +71,14 @@ read_startup_bands() {
     return 1
 }
 
+# A readable mask can precede a usable SIM and radio on a cold boot.
+radio_ready() {
+    sim="$(lt72a_at "$port" "AT+CPIN?" "+CPIN:" 2>/dev/null)" || return 1
+    printf '%s\n' "$sim" | grep -q '^+CPIN:[[:space:]]*READY[[:space:]]*$' || return 1
+    radio="$(lt72a_at "$port" "AT+CFUN?" "+CFUN:" 2>/dev/null)" || return 1
+    printf '%s\n' "$radio" | grep -q '^+CFUN:[[:space:]]*1[[:space:]]*$'
+}
+
 run_restore() {
     lt72a_auto_allowed || return 0
     # Bounded wait for USB 1782:4055 enumeration and AT port readiness
@@ -138,10 +146,34 @@ run_restore() {
         return 0
     fi
 
+    # Require two stable observations. Re-read after settling so a late
+    # modem initialization or user edit cannot trigger a stale band write.
+    consecutive=0
+    for pause in 0 2 3 5 5; do
+        [ "$pause" = 0 ] || sleep "$pause"
+        lt72a_auto_allowed || return 0
+        if radio_ready; then
+            consecutive=$((consecutive + 1))
+            [ "$consecutive" -lt 2 ] || break
+        else
+            consecutive=0
+        fi
+    done
+    if [ "$consecutive" -lt 2 ]; then
+        logger -t modemband-restore "SIM or radio not ready; deferring band restore."
+        return 1
+    fi
+    current="$(read_active_bands)" || return 1
+    [ "$current" != "$target" ] || return 0
+    if [ "$current" = zero-mask ]; then
+        [ "$saved_valid" = 1 ] || return 1
+        max_attempts=1
+    fi
     logger -t modemband-restore "Band mismatch detected (active='$current', saved='$target'); restoring."
     attempt=1
     while [ "$attempt" -le "$max_attempts" ]; do
         lt72a_auto_allowed || return 0
+        [ "$(uci -q get modemband.@modemband[0].saved_bands)" = "$raw_saved" ] || return 1
         if ! MODEMBAND_NO_SAVE=1 /usr/bin/modemband.sh setbands "$target" >/dev/null 2>&1; then
             logger -t modemband-restore "Band apply not confirmed; stopping automatic retries."
             return 1

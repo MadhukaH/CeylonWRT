@@ -36,7 +36,7 @@ class Policies(unittest.TestCase):
         body = script[script.index("monitor_lte()"):].split("\n}", 1)[0] + "\n}"
         shell(body.replace('"$0"', "worker") + """
 worker() {
-    if [ "$1" = --recover ]; then echo R >> events; return; fi
+    if [ "$1" = --recover ] || [ "$1" = --startup ]; then echo R >> events; return; fi
     [ "$ticks" = 2 ]
 }
 check_saved_mask() { echo M >> events; }

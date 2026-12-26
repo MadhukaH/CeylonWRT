@@ -176,6 +176,12 @@ setbands() {
             fi
             n=$((n + 1))
             sleep 2
+            # An acknowledgement may be lost during registration. Avoid
+            # repeating an enable once a successful query confirms radio on.
+            if [ "$n" -lt 3 ] && reply="$(timeout 3 sms_tool -d "$port" at "AT+CFUN?" 2>/dev/null)" &&
+                printf "%s\n" "$reply" | grep -q "^+CFUN:[[:space:]]*1[[:space:]]*$"; then
+                exit 23
+            fi
         done
         [ "$status" = 0 ] || exit 22
         exit 21
@@ -186,8 +192,9 @@ setbands() {
             logger -t modemband "Band command failed; no radio cycle requested."
             return 1
             ;;
-        20|21|22)
+        20|21|22|23)
             case "$_rc" in
+                23) _failed="CFUN sequence unacknowledged, radio already enabled" ;;
                 20) _failed="AT+CFUN=0" ;;
                 21) _failed="AT+CFUN=1 after 3 attempts" ;;
                 22) _failed="AT+CFUN=0 and AT+CFUN=1 after 3 restart attempts" ;;

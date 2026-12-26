@@ -43,7 +43,7 @@ check_saved_mask() {
 # Probe in a child so the manual-disconnect exit cannot terminate monitoring.
 # Two bad samples start one bounded recovery. Never cycle on ping/DNS alone.
 monitor_lte() {
-    "$0" --recover || :
+    "$0" --startup || :
     misses=0
     ticks=0
     cooldown=0
@@ -115,6 +115,12 @@ recover_start() {
         exit 0
     fi
 
+    # One early check after boot restore has released its lock. A failed
+    # first write otherwise waits for initial data recovery plus a minute.
+    if [ "${1:-}" = --startup ]; then
+        check_saved_mask || :
+    fi
+
 # Stage 2: Check SIM & registration status via dedicated AT port (under flock)
     at_port="$(lt72a_detect_at_port 1.11 2>/dev/null || true)"
     if [ -n "$at_port" ] && [ -c "$at_port" ]; then
@@ -159,7 +165,7 @@ recover_start() {
 # End registration
 }
 if [ "${1:-}" != --probe ]; then
-    recover_start
+    recover_start "$@"
 fi
 # Stage 3: Confirm carrier and the DHCP child after radio cycling.
 # Weak signal or blocked ICMP alone must never trigger a reconnect.
@@ -168,13 +174,19 @@ field() {
 }
 
 data_ready() {
+    link_state=unknown
     parent="$(ubus call "network.interface.$IFACE" status 2>/dev/null)" || return 1
     [ "$(field "$parent" '@.autostart')" = true ] || exit 0
     [ "$(field "$parent" '@.up')" = true ] || return 1
     dev="$(field "$parent" '@.l3_device')"
     case "$dev" in usb[0-9]|usb[0-9][0-9]) ;; *) return 1 ;; esac
-    [ "$(cat "/sys/class/net/$dev/carrier" 2>/dev/null)" = 1 ] || return 1
+    case "$(cat "/sys/class/net/$dev/carrier" 2>/dev/null)" in
+        1) ;;
+        0) link_state=no_carrier; return 1 ;;
+        *) return 1 ;;
+    esac
     [ "$(cat "/sys/class/net/$dev/operstate" 2>/dev/null)" = up ] || return 1
+    link_state=dhcp
     child="$(ubus call network.interface.LTE_4 status 2>/dev/null)" || return 1
     [ "$(field "$child" '@.up')" = true ] || return 1
     [ "$(field "$child" '@.l3_device')" = "$dev" ] || return 1
@@ -193,8 +205,17 @@ attempt=0
 while :; do
     stable=0
     sample=0
-    while [ "$sample" -lt 9 ] || { [ "$stable" -gt 0 ] && [ "$sample" -lt 11 ]; }; do
+    window=9
+    # Shorten only the first registered startup window. Leave delayed
+    # registration and subsequent recovery attempts on conservative timers.
+    fast=0
+    if [ "${1:-}" = --startup ] && [ "$attempt" = 0 ] && [ "${tech:-}" = 7 ]; then
+        fast=1
+        window=3
+    fi
+    while [ "$sample" -lt "$window" ] || { [ "$stable" -gt 0 ] && [ "$sample" -lt "$((window + 2))" ]; }; do
         if data_ready; then
+            if [ "$fast" = 1 ]; then window=9; fi
             stable=$((stable + 1))
             if [ "$stable" -ge 3 ]; then
                 logger -t modem-watchdog "LTE_4 has IPv4 and stable carrier on $dev."
@@ -202,6 +223,13 @@ while :; do
             fi
         else
             stable=0
+            if [ "$fast" = 1 ]; then
+                case "$link_state" in
+                    no_carrier) ;;
+                    dhcp) [ "$window" -ge 6 ] || window=6 ;;
+                    *) window=9 ;;
+                esac
+            fi
         fi
         sample=$((sample + 1))
         sleep 5
