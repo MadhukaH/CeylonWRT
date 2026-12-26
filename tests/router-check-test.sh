@@ -771,6 +771,14 @@ has '^WARN modem reports an all-zero LTE band mask'
 hasnt '^PASS registered on the LTE network'
 hasnt '0C3D4E5F'
 
+begin "LT72-A AcT 16 with a working DHCP lease"
+go sh FAKE_ACT=16
+status 0
+has '^INFO registered \(status 1, AcT 16\); radio mode unspecified'
+has '^PASS LTE has an IPv4 address on its DHCP interface LTE_4'
+hasnt 'unconfirmed|registered on the LTE network|EDGE|0C3D4E5F'
+read_only
+
 begin "registration without an access technology"
 go sh FAKE_ACT=
 status 0

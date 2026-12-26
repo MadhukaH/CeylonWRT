@@ -45,6 +45,10 @@ check_reattachment() {
     # Give the radio time to reselect after CFUN without repeating the radio cycle.
     for poll in 1 2 3 4; do
         tech="$(lt72a_access_technology "$port" 2>/dev/null)" || tech=""
+        if [ "$tech" = 16 ]; then
+            logger -t modemband-restore "AcT 16 after mask verification; data check delegated to watchdog."
+            return 0
+        fi
         if [ "$tech" = 7 ]; then
             logger -t modemband-restore "LTE access confirmed after band restore (AcT 7)."
             return 0
@@ -175,7 +179,14 @@ run_restore() {
         lt72a_auto_allowed || return 0
         [ "$(uci -q get modemband.@modemband[0].saved_bands)" = "$raw_saved" ] || return 1
         if ! MODEMBAND_NO_SAVE=1 /usr/bin/modemband.sh setbands "$target" >/dev/null 2>&1; then
-            logger -t modemband-restore "Band apply not confirmed; stopping automatic retries."
+            # A lost acknowledgement is not proof of a failed mask write.
+            # Record independently observed state without claiming a cycle.
+            if radio_ready && verified="$(read_active_bands)" && [ "$verified" = "$target" ]; then
+                logger -t modemband-restore "Requested bands and live radio observed; cycle unconfirmed. No repeat write."
+                check_reattachment || :
+            else
+                logger -t modemband-restore "Band apply not confirmed; stopping automatic retries."
+            fi
             return 1
         fi
         sleep 5

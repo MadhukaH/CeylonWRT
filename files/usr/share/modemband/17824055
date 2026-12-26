@@ -166,20 +166,37 @@ setbands() {
     timeout 45 flock -x "$LT72A_AT_LOCK" sh -c '
         port="$1"
         sms_tool -d "$port" at "$2" >/dev/null 2>&1 || exit 1
+        # Read state under the same lock. Reject failed, contradictory
+        # and partial command output. Never repeat a power-down command.
+        radio_is() {
+            reply="$(timeout 3 sms_tool -d "$port" at "AT+CFUN?" 2>/dev/null)" || return 1
+            states="$(printf "%s\n" "$reply" | tr -d "\r" | grep -E "^[+]CFUN:|ERROR")"
+            [ "$states" = "+CFUN: $1" ] || [ "$states" = "+CFUN:$1" ]
+        }
         status=0
-        sms_tool -d "$port" at "AT+CFUN=0" >/dev/null 2>&1 || status=20
+        if ! sms_tool -d "$port" at "AT+CFUN=0" >/dev/null 2>&1; then
+            status=20
+            # Some modems transition despite losing the acknowledgement.
+            # Only trust an actual OFF observation followed by a live ON.
+            sleep 1
+            if radio_is 0; then status=24; fi
+        fi
         sleep 1
         n=0
         while [ "$n" -lt 3 ]; do
             if sms_tool -d "$port" at "AT+CFUN=1" >/dev/null 2>&1; then
+                if [ "$status" = 24 ]; then
+                    sleep 1
+                    radio_is 1 || exit 20
+                fi
                 exit "$status"
             fi
             n=$((n + 1))
             sleep 2
             # An acknowledgement may be lost during registration. Avoid
             # repeating an enable once a successful query confirms radio on.
-            if [ "$n" -lt 3 ] && reply="$(timeout 3 sms_tool -d "$port" at "AT+CFUN?" 2>/dev/null)" &&
-                printf "%s\n" "$reply" | grep -q "^+CFUN:[[:space:]]*1[[:space:]]*$"; then
+            if [ "$n" -lt 3 ] && radio_is 1; then
+                [ "$status" != 24 ] || exit 24
                 exit 23
             fi
         done
@@ -191,6 +208,9 @@ setbands() {
         1)
             logger -t modemband "Band command failed; no radio cycle requested."
             return 1
+            ;;
+        24)
+            logger -t modemband "CFUN acknowledgement missing; OFF and ON confirmed by readback. Checking band mask."
             ;;
         20|21|22|23)
             case "$_rc" in

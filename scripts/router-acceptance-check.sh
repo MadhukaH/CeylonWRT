@@ -339,6 +339,7 @@ check_modem() {
     reg="${registration%:*}"
     case "$registration" in
         1:7|5:7) pass "registered on the LTE network (status $reg)" ;;
+        1:16|5:16) info "registered (status $reg, AcT 16); radio mode unspecified, check data separately" ;;
         1:3|5:3) fail "modem is on EDGE (2G, AcT 3), not LTE" ;;
         1:*|5:*) warn "registered (status $reg) but LTE access technology is unconfirmed" ;;
         '') warn "no answer about LTE registration" ;;

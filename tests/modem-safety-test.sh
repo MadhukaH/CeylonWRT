@@ -102,6 +102,7 @@ run_case() (
         echo poll >> "$tmp/polls"
         case "$SCENARIO" in
             zero_unknown) echo '+COPS: 0,0,"operator"'; return ;;
+            zero_act16) act=16 ;;
             zero_edge) act=3 ;;
             zero_reselect) if [ "$(wc -l < "$tmp/polls")" -eq 1 ]; then act=3; else act=7; fi ;;
             *) act=7 ;;
@@ -136,6 +137,8 @@ run_case() (
         mismatch|delayed_radio) [ "$result" -eq 0 ] && grep -q setbands "$tmp/calls" ;;
         late_zero) [ "$result" -eq 0 ] && [ "$(cat "$tmp/applied")" = '3 8 40' ] &&
             [ "$(cat "$tmp/calls")" = $'getbands\ngetbands\ngetbands\ngetbands\nsetbands\ngetbands' ] ;;
+        zero_act16) [ "$result" -eq 0 ] && grep -q "AcT 16" "$tmp/log" &&
+            ! grep -q "LTE access confirmed" "$tmp/log" ;;
         zero_reselect) [ "$result" -eq 0 ] && [ "$(wc -l < "$tmp/polls")" -eq 2 ] &&
             [ "$(grep -c setbands "$tmp/calls")" -eq 1 ] && grep -q 'LTE access confirmed' "$tmp/log" ;;
         zero_edge|zero_unknown)
@@ -153,7 +156,7 @@ run_case() (
     esac
 )
 for scenario in sim_locked radio_off delayed_radio not_ready query_failed invalid empty truncated apply_failed match mismatch \
-    late_zero zero_reselect zero_edge zero_unknown \
+    late_zero zero_act16 zero_reselect zero_edge zero_unknown \
     zero_busy zero_default zero_custom zero_transient zero_then_error zero_no_saved zero_bad_saved verify_zero verify_failed; do
     run_case "$scenario" || { echo "Restore test failed: $scenario" >&2; exit 1; }
 done
@@ -203,6 +206,7 @@ watchdog_status() (
     . "$tmp/registration.sh"
 )
 [[ "$(watchdog_status 3)" == *"registered on EDGE"* ]]
+[[ "$(watchdog_status 16)" == *"AcT 16"* ]]
 [[ "$(watchdog_status 7)" == *"LTE SIM registered"* ]]
 [[ "$(watchdog_status '')" == *"technology unconfirmed"* ]]
 
@@ -216,7 +220,7 @@ data_case() (
     export IFACE=LTE MAX_ATTEMPTS=3 RETRY_DELAY=20 ncm_dev=/dev/null
     export LT72A_RESTORE_LOCK="$tmp/restore.lock"
     scenario=$1
-    export tech=7
+    export reg_stat=1
     set -- --startup
     : > "$tmp/actions"
     tick=0
@@ -227,11 +231,16 @@ data_case() (
     state up 1
     case "$scenario" in
         stale|permanent|locked|disabled) state down 0 ;;
-        carrier) state up 0 ;;
+        unregistered) reg_stat=2; state up 0 ;;
+        late_lease|carrier) state up 0 ;;
     esac
     logger() { :; }
     flock() { [ "$scenario" != locked ]; }
-    sleep() { tick=$((tick+1)); if [ "$scenario" = delayed ] && [ "$tick" -ge 3 ]; then scenario=healthy; fi; }
+    sleep() {
+        tick=$((tick+1))
+        if [ "$scenario" = delayed ] && [ "$tick" -ge 3 ]; then scenario=healthy; fi
+        if [ "$scenario" = late_lease ] && [ "$tick" -eq 2 ]; then state up 1; fi
+    }
     uci() { echo 1; }
     lt72a_auto_allowed() { [ "$scenario" != disabled ]; }
     mock_down() { echo "$tick" > "$tmp/tick"; echo "down $1" >> "$tmp/actions"; }
@@ -248,7 +257,7 @@ data_case() (
         if [ -s "$tmp/actions" ] && [ "$scenario" != permanent ]; then scenario=healthy; fi
         read -r obj
         case "$2" in
-            @.up) if [ "$obj" = child ] && [[ "$scenario" = child_down || "$scenario" = delayed ]]; then echo false; else echo true; fi ;;
+            @.up) if [ "$obj" = child ] && [[ "$scenario" = late_lease || "$scenario" = child_down || "$scenario" = delayed ]]; then echo false; else echo true; fi ;;
             @.l3_device) if [ "$obj" = child ] && [ "$scenario" = wrong ]; then echo usb1; else echo usb0; fi ;;
             @.available) echo true ;;
             @.autostart) if [ "$scenario" = disabled ]; then echo false; else echo true; fi ;;
@@ -264,6 +273,8 @@ data_case() (
         permanent) [ "$result" -ne 0 ] && [ "$(grep -c '^up LTE$' "$tmp/actions")" -eq 3 ] ;;
         *) [ "$result" -eq 0 ] || return 1
            case "$scenario" in
+               unregistered) [ "$(cat "$tmp/tick")" = 9 ] || return 1 ;;
+               late_lease) [ "$(cat "$tmp/tick")" = 8 ] || return 1 ;;
                carrier|stale) [ "$(cat "$tmp/tick")" = 3 ] || return 1 ;;
                missing|child_down) [ "$(cat "$tmp/tick")" = 6 ] || return 1 ;;
            esac
@@ -273,7 +284,7 @@ data_case() (
            esac ;;
     esac
 )
-for data_test in stale healthy delayed child_down missing carrier wrong noaddr disabled permanent locked; do
+for data_test in unregistered late_lease stale healthy delayed child_down missing carrier wrong noaddr disabled permanent locked; do
     data_case "$data_test" || { echo "Data recovery failed: $data_test" >&2; exit 1; }
 done
 
@@ -314,13 +325,20 @@ case "$cmd" in
         ;;
     'AT+CFUN?')
         case "$SMS_SCENARIO" in
+            observed_cycle|off_only)
+                if [ "$SMS_SCENARIO" = observed_cycle ] && grep -qx 'AT+CFUN=1' "$TEST_DIR/sms-calls"; then
+                    echo '+CFUN: 1'
+                else
+                    echo '+CFUN: 0'
+                fi ;;
+            conflicting) printf '+CFUN: 0\r\n+CFUN: 1\r\n' ;;
             ack_lost|cfun0_fails) printf '+CFUN: 1\r\nOK\r\n' ;;
             cfun1_never) echo '+CFUN: 0' ;;
             *) echo '+CFUN: 1'; exit 1 ;;
         esac
         ;;
     AT+CFUN=0)
-        case "$SMS_SCENARIO" in cfun0_fails|both_fail) exit 1 ;; esac
+        case "$SMS_SCENARIO" in observed_cycle|off_only|conflicting|cfun0_fails|both_fail) exit 1 ;; esac
         ;;
     AT+CFUN=1)
         attempts="$(grep -c '^AT+CFUN=1$' "$TEST_DIR/sms-calls")"
@@ -378,6 +396,17 @@ if grep -q 'CFUN' "$tmp/sms-calls"; then
     echo 'Modem reset followed a failed band command' >&2
     exit 1
 fi
+
+# RC23 cycle 1: only accept a lost disable acknowledgement if the
+# transition and requested mask were both observed. Never repeat CFUN=0.
+[ "$(run_setbands observed_cycle)" -eq 0 ]
+[ "$(cfun_calls 0)" -eq 1 ] && [ "$(cfun_calls 1)" -eq 1 ] || exit 1
+grep -qF "OFF and ON confirmed by readback" "$tmp/log"
+[ "$(run_setbands observed_cycle '3 8 40')" -ne 0 ]
+for broken in off_only conflicting; do
+    [ "$(run_setbands "$broken")" -ne 0 ]
+    [ "$(cfun_calls 0)" -eq 1 ] && [ "$(cfun_calls 1)" -ge 1 ] || exit 1
+done
 
 # RC22 cycle 2: failed acknowledgement and a confirmed live radio.
 [ "$(run_setbands ack_lost)" -ne 0 ]

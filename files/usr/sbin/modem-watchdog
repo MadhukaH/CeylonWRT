@@ -26,6 +26,7 @@ check_saved_mask() {
     if [ "$rat" != "${last_rat:-}" ]; then
         case "$rat" in
             3) logger -t modem-watchdog "EDGE detected; preserving data and checking saved bands." ;;
+            16) logger -t modem-watchdog "AcT 16 observed; radio mode unspecified, checking data separately." ;;
             7) logger -t modem-watchdog "LTE access confirmed (AcT 7)." ;;
             *) logger -t modem-watchdog "Access technology unconfirmed." ;;
         esac
@@ -148,6 +149,7 @@ recover_start() {
             1|5)
                 tech="$(lt72a_access_technology "$at_port" 2>/dev/null)" || tech=""
                 case "$tech" in
+                    16) logger -t modem-watchdog "SIM registered (CEREG stat=$reg_stat, AcT 16); radio mode unspecified." ;;
                     7) logger -t modem-watchdog "LTE SIM registered (CEREG stat=$reg_stat, AcT 7)." ;;
                     3) logger -t modem-watchdog "SIM registered on EDGE (AcT 3); LTE service not confirmed." ;;
                     *) logger -t modem-watchdog "SIM registered; access technology unconfirmed." ;;
@@ -206,13 +208,15 @@ while :; do
     stable=0
     sample=0
     window=9
-    # Shorten only the first registered startup window. Leave delayed
-    # registration and subsequent recovery attempts on conservative timers.
+    # A registered modem with no USB carrier can need an NCM reconnect
+    # even when AcT is 16 or temporarily unavailable. Never act on AcT alone.
     fast=0
-    if [ "${1:-}" = --startup ] && [ "$attempt" = 0 ] && [ "${tech:-}" = 7 ]; then
-        fast=1
-        window=3
+    if [ "${1:-}" = --startup ] && [ "$attempt" = 0 ]; then
+        case "${reg_stat:-}" in
+            1|5) fast=1; window=3 ;;
+        esac
     fi
+    dhcp_seen=0
     while [ "$sample" -lt "$window" ] || { [ "$stable" -gt 0 ] && [ "$sample" -lt "$((window + 2))" ]; }; do
         if data_ready; then
             if [ "$fast" = 1 ]; then window=9; fi
@@ -226,7 +230,14 @@ while :; do
             if [ "$fast" = 1 ]; then
                 case "$link_state" in
                     no_carrier) ;;
-                    dhcp) [ "$window" -ge 6 ] || window=6 ;;
+                    dhcp)
+                        # Start the lease grace period at carrier arrival.
+                        if [ "$dhcp_seen" = 0 ]; then
+                            dhcp_seen=1
+                            grace=$((sample + 6))
+                            [ "$grace" -le 9 ] || grace=9
+                            [ "$window" -ge "$grace" ] || window="$grace"
+                        fi ;;
                     *) window=9 ;;
                 esac
             fi
@@ -243,6 +254,10 @@ while :; do
         # Avoid racing a late tty hotplug restore. Recheck under the lock.
         flock -n 9 || exit 0
         data_ready && exit 0
+        # Carrier may have returned between the last sample and the lock.
+        if [ "$fast" = 1 ] && [ "$window" = 3 ] && [ "$link_state" != no_carrier ]; then
+            exit 0
+        fi
         [ -n "$parent" ] && [ -c "$ncm_dev" ] || exit 0
         [ "$(field "$parent" '@.autostart')" = true ] || exit 0
         [ "$(field "$parent" '@.pending')" = false ] || exit 0
