@@ -181,7 +181,9 @@ setbands() {
             sleep 1
             if radio_is 0; then status=24; fi
         fi
-        sleep 1
+        # RC24 cold trace: enable rejected at +1.03 and +3.09 s,
+        # accepted at +5.16 s. Allow settling, retaining bounded retries.
+        sleep 6
         n=0
         while [ "$n" -lt 3 ]; do
             if sms_tool -d "$port" at "AT+CFUN=1" >/dev/null 2>&1; then
@@ -195,9 +197,12 @@ setbands() {
             sleep 2
             # An acknowledgement may be lost during registration. Avoid
             # repeating an enable once a successful query confirms radio on.
-            if [ "$n" -lt 3 ] && radio_is 1; then
-                [ "$status" != 24 ] || exit 24
-                exit 23
+            if radio_is 1; then
+                # A failed disable with no OFF observation proves nothing.
+                [ "$status" != 20 ] || exit 20
+                sleep 2
+                radio_is 1 && exit 25
+                [ "$n" -lt 3 ] || break
             fi
         done
         [ "$status" = 0 ] || exit 22
@@ -212,9 +217,11 @@ setbands() {
         24)
             logger -t modemband "CFUN acknowledgement missing; OFF and ON confirmed by readback. Checking band mask."
             ;;
-        20|21|22|23)
+        25)
+            logger -t modemband "Enable unacknowledged. Disable confirmed and radio ON twice. Checking band mask."
+            ;;
+        20|21|22)
             case "$_rc" in
-                23) _failed="CFUN sequence unacknowledged, radio already enabled" ;;
                 20) _failed="AT+CFUN=0" ;;
                 21) _failed="AT+CFUN=1 after 3 attempts" ;;
                 22) _failed="AT+CFUN=0 and AT+CFUN=1 after 3 restart attempts" ;;
@@ -251,12 +258,18 @@ setbands() {
 
     # Let the modem settle. Repeat reads only, including a stale nonzero mask.
     _applied=""
-    for _delay in 2 3 5; do
+    _matches=0
+    for _delay in 2 3 5 3; do
         sleep "$_delay"
         _applied="$(getbands 2>/dev/null)" || _applied=""
-        [ "$_applied" != "$_clean" ] || break
+        if [ "$_applied" = "$_clean" ]; then
+            _matches=$((_matches + 1))
+            [ "$_matches" -lt 2 ] || break
+        else
+            _matches=0
+        fi
     done
-    if [ "$_applied" != "$_clean" ]; then
+    if [ "$_matches" -lt 2 ]; then
         logger -t modemband "Band apply verification mismatch: wanted='$_clean' got='$_applied'"
         return 1
     fi

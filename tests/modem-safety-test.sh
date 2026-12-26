@@ -306,6 +306,12 @@ echo "$cmd" >> "$TEST_DIR/sms-calls"
 case "$cmd" in
     AT+SPLBAND=0)
         case "$SMS_SCENARIO" in
+            reverting)
+                if [ "$(grep -c '^AT+SPLBAND=0$' "$TEST_DIR/sms-calls")" -eq 1 ]; then
+                    echo '+SPLBAND: 0,0,0,132,0'
+                else
+                    echo '+SPLBAND: 0,128,0,132,0'
+                fi ;;
             settling)
                 if [ "$(grep -c '^AT+SPLBAND=0$' "$TEST_DIR/sms-calls")" -eq 1 ]; then
                     echo '+SPLBAND: 0,0,0,0,0'
@@ -332,6 +338,7 @@ case "$cmd" in
                     echo '+CFUN: 0'
                 fi ;;
             conflicting) printf '+CFUN: 0\r\n+CFUN: 1\r\n' ;;
+            cold34) echo '+CME ERROR: 4'; exit 1 ;;
             ack_lost|cfun0_fails) printf '+CFUN: 1\r\nOK\r\n' ;;
             cfun1_never) echo '+CFUN: 0' ;;
             *) echo '+CFUN: 1'; exit 1 ;;
@@ -343,6 +350,7 @@ case "$cmd" in
     AT+CFUN=1)
         attempts="$(grep -c '^AT+CFUN=1$' "$TEST_DIR/sms-calls")"
         case "$SMS_SCENARIO" in
+            cold34) [ "$attempts" -ge 3 ] || { echo '+CME ERROR: 4'; exit 1; } ;;
             cfun1_retry) [ "$attempts" -ge 3 ] || exit 1 ;;
             ack_lost|cfun1_never|both_fail) exit 1 ;;
         esac
@@ -387,7 +395,7 @@ cfun_calls() { grep -c "^AT+CFUN=$1\$" "$tmp/sms-calls" || true; }
 [ "$(run_setbands settling)" -eq 0 ]
 [ "$(grep -c '^AT+SPLBAND=1,' "$tmp/sms-calls")" -eq 1 ]
 [ "$(cfun_calls 0)" -eq 1 ] && [ "$(cfun_calls 1)" -eq 1 ]
-[ "$(grep -c '^AT+SPLBAND=0$' "$tmp/sms-calls")" -eq 2 ]
+[ "$(grep -c '^AT+SPLBAND=0$' "$tmp/sms-calls")" -eq 3 ]
 
 # 2. A failed band command must not be followed by a modem reset.
 [ "$(run_setbands band_fails)" -ne 0 ] || { echo 'Failed band command accepted' >&2; exit 1; }
@@ -408,10 +416,14 @@ for broken in off_only conflicting; do
     [ "$(cfun_calls 0)" -eq 1 ] && [ "$(cfun_calls 1)" -ge 1 ] || exit 1
 done
 
-# RC22 cycle 2: failed acknowledgement and a confirmed live radio.
-[ "$(run_setbands ack_lost)" -ne 0 ]
+# Acknowledged OFF, missing ON acknowledgement, two live ON reads and stable mask.
+[ "$(run_setbands ack_lost)" -eq 0 ]
 [ "$(cfun_calls 1)" -eq 1 ] && [ ! -e "$tmp/uci-calls" ] || exit 1
-grep -qF 'Requested mask observed after CFUN error' "$tmp/log"
+[ "$(grep -c '^AT+CFUN?$' "$tmp/sms-calls")" -eq 2 ]
+[ "$(run_setbands cold34)" -eq 0 ]
+[ "$(cfun_calls 1)" -eq 3 ] && [ "$(cfun_calls 0)" -eq 1 ] || exit 1
+[ "$(run_setbands reverting '3 8' 0)" -ne 0 ]
+[ ! -e "$tmp/uci-calls" ]
 
 # 3. A transient AT+CFUN=1 failure is retried until the radio is back on.
 [ "$(run_setbands cfun1_retry)" -eq 0 ] || { echo 'Transient AT+CFUN=1 failure was not recovered' >&2; exit 1; }
