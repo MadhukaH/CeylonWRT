@@ -147,7 +147,13 @@ uci() {
     local k
     k="${2%%=*}"
     case "$1" in
-        get) [ -n "${db[$2]}" ] || return 1; echo "${db[$2]}" ;;
+        get)
+            if [ "$problem" = direct ] && [ "$2" = 'dropbear.@dropbear[0].DirectInterface' ]; then echo usb0; return 0; fi
+            if [ "$problem" = extra ] && [ "$2" = 'dropbear.@dropbear[1]' ]; then echo dropbear; return 0; fi
+            if [ "$problem" = stale ] && [[ "$2" == wireless.*.key ]]; then echo weak; return 0; fi
+            if [ "$problem" = partial ] && [ "$2" = wireless.default_radio1.key ]; then echo weak; return 0; fi
+            if [ "$problem" = redirect ] && [ "$2" = uhttpd.main.redirect_https ]; then echo 0; return 0; fi
+            [ -n "${db[$2]}" ] || return 1; echo "${db[$2]}" ;;
         set|add_list) db[$k]="${2#*=}" ;;
         commit)
             [ "$2" != "$problem" ] || return 1
@@ -162,7 +168,7 @@ uci() {
 provision() (
 """ + s + r"""
 )
-for problem in missing guest custom network firewall wireless uhttpd modemband techdisk; do
+for problem in direct extra stale partial redirect missing guest custom network firewall wireless uhttpd modemband techdisk; do
     if provision; then echo "unexpected success $problem" >&2; exit 1; fi
     [ ! -e complete ] || exit 1
 done
@@ -187,9 +193,13 @@ grep -qx fixture complete
             verify = runpy.run_path(str(script))["verify"]
             commit = "a" * 40
             fields = "signed-release-evidence/cgi-io-notices.txt signed-release-evidence/variant-catalog.json signed-release-evidence/signed-source-comparison.json feed-recipes/openwrt-feed.tar feed-recipes/packages-feed.tar feed-recipes/luci.tar downloads/ca-certificates_20261130.tar.xz STABLE_INVENTORY.md file-comparison.json package-manifest.txt signed-release-evidence/target/sha256sums.asc signed-release-evidence/packages/sha256sums.asc signed-release-evidence/framework/openwrt.tar sdk-source.tar.gz corresponding-source.tar.gz"
+            fields += " source-review.json target-build-recipes.tar MediaTek-Ralink-firmware.txt upstream-notice-index.json"
+            for part in ("target", "packages", "archive"):
+                for f in ("sha256sums", "sha256sums.asc", "feeds.buildinfo" if part == "target" else "feeds.conf"):
+                    fields += f" signed-release-evidence/{part}/{f}"
             data = {k: b"fixture" for k in fields.split()}
             data["build-info.json"] = json.dumps(dict(version="1.0.0", git_commit=commit,
-                device_profile="tozed_zlt-s12-pro", openwrt_release="25.12.6")).encode()
+                device_profile="tozed_zlt-s12-pro", openwrt_release="25.12.7", sysupgrade_sha256="c"*64)).encode()
             hashes = {k: hashlib.sha256(v).hexdigest() for k, v in data.items()}
             sums = "".join(f"{h}  ./{k}\n" for k, h in hashes.items()).encode()
             data["SOURCE-SHA256SUMS"] = sums
@@ -199,12 +209,12 @@ grep -qx fixture complete
                     entry = tarfile.TarInfo("sources/" + name)
                     entry.size = len(buf)
                     tar.addfile(entry, io.BytesIO(buf))
-            review = dict(commit=commit, manifest_sha256=hashlib.sha256(sums).hexdigest(),
+            review = dict(commit=commit, review_sha256=hashes["source-review.json"], firmware_sha256="c"*64, manifest_sha256=hashlib.sha256(sums).hexdigest(),
                           pins={"build/" + k: v for k, v in hashes.items()})
             path = root / "config/stable-inputs.json"
             path.write_text(json.dumps(review))
             self.assertEqual(verify(archive), len(hashes))
-            for key in ("commit", "manifest_sha256"):
+            for key in ("commit", "manifest_sha256", "review_sha256", "firmware_sha256"):
                 path.write_text(json.dumps({**review, key: "b" * len(review[key])}))
                 with self.assertRaises(ValueError):
                     verify(archive)

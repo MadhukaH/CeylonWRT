@@ -112,6 +112,7 @@ if command -v node >/dev/null 2>&1; then
     node --test "${REPO_ROOT}/tests/release-clearance.test.cjs" "${REPO_ROOT}/tests/branding.test.cjs" "${REPO_ROOT}/tests/sdk-apks.test.cjs" "${REPO_ROOT}/tests/source-inventory.test.cjs" "${REPO_ROOT}/tests/rc14-source-map.test.cjs" "${REPO_ROOT}/tests/rc14-binary-provenance.test.cjs" "${REPO_ROOT}/tests/rc14-release-source.test.cjs" || ERRORS=$((ERRORS + 1))
 fi
 if command -v python3 >/dev/null 2>&1 && python3 --version >/dev/null 2>&1; then
+    python3 "${REPO_ROOT}/tests/stable-review-test.py" || ERRORS=$((ERRORS + 1))
     python3 "${REPO_ROOT}/tests/phase23-test.py" || ERRORS=$((ERRORS + 1))
     python3 "${REPO_ROOT}/tests/login-design-test.py" || ERRORS=$((ERRORS + 1))
     python3 "${REPO_ROOT}/tests/rc14-source-archive-test.py" || ERRORS=$((ERRORS + 1))

@@ -118,6 +118,7 @@ jobs:
             release-assets/build-info.json >/dev/null
 
           if [[ "$CANDIDATE" == stable ]]; then
+            python3 scripts/stable-review.py --release release-assets
             images=(release-assets/*.bin)
             [[ ${#images[@]} == 1 && -f "${images[0]}" ]]
             jq -e --arg file "$(basename "${images[0]}")" --arg digest "$(sha256sum "${images[0]}" | cut -d' ' -f1)" '

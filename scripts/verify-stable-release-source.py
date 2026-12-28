@@ -47,7 +47,7 @@ def verify(filename):
     info = json.loads(small["build-info.json"])
     if (info["git_commit"] != review["commit"] or info["version"] != "1.0.0"
             or info["device_profile"] != "tozed_zlt-s12-pro"
-            or info["openwrt_release"] != "25.12.6"):
+            or info["openwrt_release"] != "25.12.7"):
         raise ValueError("Unexpected stable build")
     for path in ("build-info.json", "package-manifest.txt", "sdk-source.tar.gz", "corresponding-source.tar.gz"):
         if hashes[path] != review["pins"]["build/" + path]:
@@ -65,10 +65,20 @@ def verify(filename):
                  "sdk-source.tar.gz", "corresponding-source.tar.gz"):
         if name not in hashes:
             raise ValueError("Missing evidence " + name)
+    for entry in ("signed-release-evidence/target/feeds.buildinfo", "signed-release-evidence/target/sha256sums",
+                  "signed-release-evidence/packages/sha256sums", "signed-release-evidence/packages/feeds.conf",
+                  "signed-release-evidence/archive/feeds.conf", "signed-release-evidence/archive/sha256sums",
+                  "signed-release-evidence/archive/sha256sums.asc", "target-build-recipes.tar",
+                  "MediaTek-Ralink-firmware.txt", "upstream-notice-index.json"):
+        if entry not in hashes:
+            raise ValueError("Missing " + entry)
+    if (not hashes.get("source-review.json") or hashes["source-review.json"] != review["review_sha256"]
+            or info["sysupgrade_sha256"] != review["firmware_sha256"]):
+        raise ValueError("Review or firmware mismatch")
     return len(hashes)
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        raise SystemExit("Usage: verify-rc21-release-source.py BUNDLE")
+        raise SystemExit("Usage: verify-stable-release-source.py BUNDLE")
     print("Verified STABLE source entries", verify(sys.argv[1]))

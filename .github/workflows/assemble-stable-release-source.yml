@@ -22,8 +22,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/output"
           run=$(jq -er '.build_run_id | tostring | select(test("^[1-9][0-9]*$"))' config/stable-inputs.json)
           sha=$(jq -er '.commit | select(test("^[a-f0-9]{40}$"))' config/stable-inputs.json)
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg sha "$sha" '.conclusion == "success" and .head_sha == $sha and .path == ".github/workflows/build-firmware.yml"'
-          gh release download v1.0.0-rc14 -p corresponding-upstream-source.tar.gz -O "$RUNNER_TEMP/source/baseline.tar.gz"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg sha "$sha" '.conclusion == "success" and .event == "workflow_dispatch" and .head_sha == $sha and .path == ".github/workflows/build-firmware.yml"'
+          baseline=$(jq -er '.baseline_asset_id | tostring | select(test("^[1-9][0-9]*$"))' config/stable-inputs.json)
+          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$baseline" > "$RUNNER_TEMP/source/baseline.tar.gz"
           gh run download "$run" -n ceylonwrt-v1.0.0-tozed_zlt-s12-pro -D "$RUNNER_TEMP/source/build"
           gh run download "$run" -n sdk-packages-for-build -D "$RUNNER_TEMP/source/sdk"
           (cd "$RUNNER_TEMP/source/build" && sha256sum -c SHA256SUMS)
@@ -33,14 +34,18 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/source"
-          for f in feeds.conf sha256sums sha256sums.asc; do
-            curl -fsSL --retry 4 "https://downloads.openwrt.org/releases/25.12.6/packages/mipsel_24kc/$f" -o "$f"
-          done
-          curl -fsSL --retry 4 https://sources.openwrt.org/ca-certificates_20261130.tar.xz -o ca-certificates_20261130.tar.xz
+          python3 "$GITHUB_WORKSPACE/scripts/stable-review.py" .
           gpg --batch --dearmor -o release.gpg "$GITHUB_WORKSPACE/packages/keys/openwrt-25.12-release.asc"
-          gpgv --keyring ./release.gpg --status-fd 1 sha256sums.asc sha256sums > signature.txt
-          grep -F 'VALIDSIG 92C561DE55AE6552F3C736B82B0151090606D1D9 ' signature.txt
-          grep -F ' *feeds.conf' sha256sums | sha256sum -c -
+          for dir in target feed archive; do
+            (
+              cd "$dir"
+              gpgv --keyring ../release.gpg --status-fd 1 sha256sums.asc sha256sums > signature.txt
+              grep -F 'VALIDSIG 92C561DE55AE6552F3C736B82B0151090606D1D9 ' signature.txt
+              meta=feeds.conf
+              if [[ "$dir" == target ]]; then meta=feeds.buildinfo; fi
+              grep -F " *$meta" sha256sums | grep -F -x "$(sha256sum -b "$meta")"
+            )
+          done
       - name: Assemble and verify the source bundle
         run: |
           set -euo pipefail

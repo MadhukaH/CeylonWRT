@@ -72,6 +72,10 @@ validate_ap() {
     config_get band "$radio" band
     [ "$1" = "default_$radio" ] && [ "$mode" = ap ] && [ "$net" = lan ] ||
         fail_setup 'custom wireless configuration'
+    case "$band" in
+        2g) [ -z "$ap24" ] || fail_setup 'duplicate 2g AP' ;;
+        5g) [ -z "$ap5" ] || fail_setup 'duplicate 5g AP' ;;
+    esac
     config_get encryption "$1" encryption
     config_get ssid "$1" ssid
     case "$encryption:$ssid" in
@@ -101,6 +105,11 @@ wan_section=
 config_foreach find_wan zone
 [ -n "$wan_section" ] || fail_setup 'missing WAN'
 
+# DirectInterface overrides Interface in the OpenWrt Dropbear init script.
+[ -z "$(uci -q get 'dropbear.@dropbear[0].DirectInterface')" ] &&
+    ! uci -q get 'dropbear.@dropbear[1]' >/dev/null ||
+    fail_setup 'custom SSH listeners'
+
 # Generate a device-local passphrase before changing any settings.
 generate_wifi_psk() {
     local psk
@@ -117,8 +126,15 @@ WIFI_PSK=
 if [ -f /etc/config/wireless ]; then
     # Recover a previous committed AP pair after a later service failure.
     WIFI_PSK="$(uci -q get "wireless.$ap24.key")" || WIFI_PSK=
+    other_key="$(uci -q get "wireless.$ap5.key")" || other_key=
+    [ "$WIFI_PSK" = "$other_key" ] || fail_setup 'partial AP credentials'
+    unset other_key
     if [ -n "$WIFI_PSK" ]; then
-        [ "$WIFI_PSK" = "$(uci -q get "wireless.$ap5.key")" ] || fail_setup 'different AP keys'
+        # Only recover a previously provisioned pair, never stale open-network keys.
+        [ "$(uci -q get "wireless.$ap24.encryption")" = psk2+ccmp ] &&
+            [ "$(uci -q get "wireless.$ap5.encryption")" = psk2+ccmp ] &&
+            printf '%s\n' "$WIFI_PSK" | grep -Eq '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$' ||
+            fail_setup 'unexpected retained credentials'
     elif ! WIFI_PSK="$(generate_wifi_psk)"; then
         logger -t ceylonwrt-defaults "Unable to generate Wi-Fi credentials"
         exit 1
@@ -257,6 +273,7 @@ fi
 # ------------------------------------------------------------
 if [ -f /etc/config/dropbear ]; then
     uci set dropbear.@dropbear[0].Interface='lan' || exit 1
+    uci set 'dropbear.@dropbear[0].GatewayPorts=0' || exit 1
     uci commit dropbear || exit 1
 fi
 
@@ -272,6 +289,10 @@ if [ -f /etc/config/uhttpd ]; then
     uci set uhttpd.main.rfc1918_filter='1' || exit 1
     uci set uhttpd.main.redirect_https='1' || exit 1
     uci commit uhttpd || exit 1
+    [ "$(uci -q get uhttpd.main.redirect_https)" = 1 ] &&
+        [ "$(uci -q get uhttpd.main.rfc1918_filter)" = 1 ] &&
+        [ "$(uci -q get 'dropbear.@dropbear[0].GatewayPorts')" = 0 ] ||
+        fail_setup 'management security readback'
 fi
 
 # ------------------------------------------------------------

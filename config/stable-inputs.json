@@ -4,5 +4,8 @@
   "package_count": null,
   "revisions": {},
   "pins": {},
-  "manifest_sha256": null
+  "manifest_sha256": null,
+  "baseline_asset_id": null,
+  "firmware_sha256": null,
+  "review_sha256": null
 }

@@ -8,6 +8,7 @@ import io
 import json
 from pathlib import Path
 import subprocess
+import runpy
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,7 +35,7 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
-def recipes(work, repo, revision, offline):
+def recipes(work, repo, revision, offline, full=False):
     name = "luci.tar" if repo == "luci" else repo + "-feed.tar"
     source = work / name
     if not offline:
@@ -43,11 +44,11 @@ def recipes(work, repo, revision, offline):
         subprocess.run(["git", "init", "-q", str(checkout)], check=True)
         subprocess.run(git + ["remote", "add", "origin", f"https://github.com/openwrt/{repo}.git"], check=True)
         subprocess.run(git + ["fetch", "--depth=1", "--filter=blob:none", "origin", revision], check=True)
-        catalog = json.loads((ROOT / "config/rc14-source-map.json").read_text())
+        catalog = [] if full else json.loads((ROOT / "config/rc14-source-map.json").read_text())
         paths = {str(Path(p["file"]).parent.as_posix()) for p in catalog if p.get("repo") == repo}
         paths.update({"openwrt": ["LICENSES", "include", "scripts"], "packages": ["utils/collectd"],
                       "luci": ["LICENSE", "NOTICE", "luci.mk", "build"]}[repo])
-        subprocess.run(git + ["archive", "--output=" + str(source.resolve()), revision, "--", *sorted(paths)], check=True)
+        subprocess.run(git + ["archive", "--output=" + str(source.resolve()), revision, "--", *([] if full else sorted(paths))], check=True)
     # Normalize git archive timestamps, ownership and optional pax headers.
     buf = io.BytesIO()
     with tarfile.open(source) as src, tarfile.open(fileobj=buf, mode="w") as dst:
@@ -90,12 +91,13 @@ def assemble(work, output, offline, candidate="RC16"):
         })
     revisions = REV.copy()
     if candidate == "STABLE":
+        runpy.run_path(str(ROOT / "scripts/stable-review.py"))["verify"](work / "build")
         review = json.loads((ROOT / "config/stable-inputs.json").read_text())
         run = review["build_run_id"]
         require(str(run).isdigit() and int(run) > 0, "Stable build run")
         require(set(review["pins"]) == set(PINS), "Incomplete stable input pins")
-        require(review["pins"]["baseline.tar.gz"] == PINS["baseline.tar.gz"],
-                "Stable baseline must match the reviewed RC14 target archive")
+        require(review["pins"]["baseline.tar.gz"] != PINS["baseline.tar.gz"],
+                "Reject legacy RC14 baseline")
         require(set(review["revisions"]) == set(REV), "Incomplete feed revisions")
         pins = review["pins"]
         revisions = review["revisions"]
@@ -122,7 +124,7 @@ def assemble(work, output, offline, candidate="RC16"):
     require(info["git_commit"] == report["gitCommit"] and info["sysupgrade_sha256"] == report["firmwareSha256"], "Build")
     if candidate == "STABLE":
         require(info["version"] == "1.0.0" and info["git_commit"] == review["commit"]
-                and info["openwrt_release"] == "25.12.6"
+                and info["openwrt_release"] == "25.12.7"
                 and info["device_profile"] == "tozed_zlt-s12-pro", "Wrong stable target")
     manifest = dict(line.split(" - ") for line in (build / "package-manifest.txt").read_text().splitlines())
     expected_count = review["package_count"] if candidate == "STABLE" else 199
@@ -151,11 +153,26 @@ def assemble(work, output, offline, candidate="RC16"):
                         "MediaTek-Ralink-firmware.txt", "target-build-recipes.tar", "upstream-notice-index.json",
                         "signed-release-evidence/variant-catalog.json", "signed-release-evidence/cgi-io-notices.txt",
                         "signed-release-evidence/openwrt-release-key.asc"):
+                    if candidate == "STABLE" and name == "downloads/ca-certificates_20261130.tar.xz":
+                        continue
                     data = baseline.extractfile(item).read()
                     if name == "signed-release-evidence/target/sha256sums":
                         target = set(data.decode().splitlines())
                     add(name, data)
+        if candidate == "STABLE":
+            for part in ("target", "feed", "archive"):
+                meta = "feeds.buildinfo" if part == "target" else "feeds.conf"
+                for file in ("sha256sums", "sha256sums.asc", meta):
+                    entry = f"signed-release-evidence/{part}/{file}"
+                    content = (work / part / file).read_bytes()
+                    if part == "target":
+                        require(hashes[entry] == hashlib.sha256(content).hexdigest(), entry)
+                    elif part == "archive":
+                        add(entry, content)
+            add("source-review.json", (ROOT / "docs/STABLE_SOURCE_REVIEW.json").read_bytes())
         package_sums = set((work / "sha256sums").read_text().splitlines())
+        if candidate == "STABLE":
+            package_sums.update((work / "archive/sha256sums").read_text().splitlines())
         for row in report["packages"]:
             name, version = row["name"], row["version"]
             require(manifest.pop(name) == version, name)
@@ -172,8 +189,14 @@ def assemble(work, output, offline, candidate="RC16"):
                 identity = sdk["identity"]
             require(len(row["installedIdentity"]) == 40 and identity.startswith(row["installedIdentity"]), name)
         for repo, revision in revisions.items():
-            require(revision in (work / "feeds.conf").read_text(), repo)
-            name, data = recipes(work, repo, revision, offline)
+            if candidate == "STABLE":
+                feed = "base" if repo == "openwrt" else repo
+                lines = (work / "feeds.conf").read_text().splitlines()
+                require(any(line.split()[:2] == ["src-git", feed] and line.endswith("^" + revision)
+                            for line in lines), repo)
+            else:
+                require(revision in (work / "feeds.conf").read_text(), repo)
+            name, data = recipes(work, repo, revision, offline, candidate == "STABLE")
             add("feed-recipes/" + name, data)
         add("downloads/ca-certificates_20261130.tar.xz", (work / "ca-certificates_20261130.tar.xz").read_bytes())
         for name in ("feeds.conf", "sha256sums", "sha256sums.asc"):
@@ -183,7 +206,14 @@ def assemble(work, output, offline, candidate="RC16"):
         add(f"{candidate}_INVENTORY.md", (ROOT / f"docs/{candidate}_INVENTORY.md").read_bytes())
         add("signed-release-evidence/signed-source-comparison.json", (ROOT / f"docs/{candidate}_BINARY_PROVENANCE.json").read_bytes())
         add("file-comparison.json", (ROOT / f"docs/{candidate}_FILE_COMPARISON.json").read_bytes())
-        add("README.txt", f"{candidate} build {run}. Use feed-recipes with signed-release-evidence/packages/feeds.conf, target-build-recipes with target buildinfo and the {candidate} SDK and project archives. Use ca-certificates_20261130. Historical recipe variants, notices and framework snapshots from RC14 are supplementary.\n".encode())
+        if candidate == "STABLE":
+            for row in json.loads((ROOT / "docs/STABLE_SOURCE_REVIEW.json").read_text()):
+                for field in ("notices", "source"):
+                    for entry, digest in row[field].items():
+                        require(entry in hashes and hashes[entry] == digest, entry)
+            add("README.txt", b"OpenWrt 25.12.7. See source-review.json, STABLE_INVENTORY.md and the signed target and package snapshots.\n")
+        else:
+            add("README.txt", f"{candidate} build {run}. Use feed-recipes with signed-release-evidence/packages/feeds.conf, target-build-recipes with target buildinfo and the {candidate} SDK and project archives. Use ca-certificates_20261130. Historical recipe variants, notices and framework snapshots from RC14 are supplementary.\n".encode())
         for path in sorted(hashes):
             if path.startswith("feed-recipes/") or "/" not in path:
                 print("Source entry", path, hashes[path])
