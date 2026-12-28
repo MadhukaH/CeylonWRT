@@ -31,6 +31,8 @@ cp -a "${REPO_ROOT}/files/." "${OUT_FILES}/"
 
 bash "${SCRIPT_DIR}/stage-board.sh" "${EXTRACT_TMP}/02_network.orig" "$OUT_FILES"
 
+python3 "$SCRIPT_DIR/stage-first-login.py" "$OUT_FILES"
+
 # Use the exact protocol script shipped by the approved OpenWrt base.
 ncm="$OUT_FILES/lib/netifd/proto/ncm.sh"
 mkdir -p "$(dirname "$ncm")"

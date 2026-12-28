@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>CeylonWRT | Set root password</title>
+<style>
+body{background:#081a2c;color:white;font:16px/1.5 system-ui;margin:8vh auto;padding:1rem;max-width:24rem}
+strong{color:#ffc340}input,button{box-sizing:border-box;width:100%;font:inherit;padding:.65rem;border:0;border-radius:.4rem;margin:.4rem 0 1rem}
+button{background:#ffc340;color:#081a2c;font-weight:bold}
+</style>
+<strong>CeylonWRT</strong>
+<h1>Set root password</h1>
+<p>Connect directly over a trusted LAN. Use 12 to 64 printable ASCII characters. Choose a unique password.</p>
+<form method="post">
+<label>New password<input type="password" autocomplete="new-password" required minlength="12" maxlength="64"></label>
+<label>Confirm password<input type="password" autocomplete="new-password" required maxlength="64"></label>
+<button disabled>Set password</button>
+</form>
+<p role="status">Enable JavaScript to continue.</p>
+<script src="/setup.js"></script></html>

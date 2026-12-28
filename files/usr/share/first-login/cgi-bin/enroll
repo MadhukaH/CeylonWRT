@@ -1,0 +1,54 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+umask 077
+export LC_ALL=C
+. /usr/lib/first-login.sh
+deny() {
+    printf 'Status: 403 Forbidden\r\nCache-Control: no-store\r\nContent-Type: text/plain\r\n\r\nDenied'
+    exit 0
+}
+ok() {
+    printf 'Content-Type: text/plain\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n\r\n%s' "$1"
+}
+ip=$(setup_ip) || deny
+[ "$HTTPS" = on ] || deny
+case "$HTTP_HOST" in "$ip"|"$ip:443") ;; *) deny ;; esac
+[ "$(root_state)" = empty ] || deny
+dir=/tmp/ceylon-enrollment
+mkdir -p "$dir" || deny
+case "$REQUEST_METHOD" in
+    GET)
+        # Publish one complete nonce per boot even with concurrent requests.
+        cat /proc/sys/kernel/random/uuid > "$dir/nonce.$$" || deny
+        ln "$dir/nonce.$$" "$dir/token" 2>/dev/null
+        rm -f "$dir/nonce.$$"
+        IFS= read -r token < "$dir/token" || deny
+        [ "${#token}" = 36 ] || deny
+        ok "$token"
+        exit 0 ;;
+    POST) ;;
+    *) deny ;;
+esac
+[ "$CONTENT_TYPE" = application/octet-stream ] || deny
+case "$CONTENT_LENGTH" in ''|*[!0-9]*|????*) deny ;; esac
+[ "$CONTENT_LENGTH" -le 167 ] || deny
+IFS= read -r nonce && IFS= read -r pw && IFS= read -r confirm || deny
+[ "${#nonce}" = 36 ] && [ "$CONTENT_LENGTH" = "$((39 + 2 * ${#pw}))" ] || deny
+[ "$pw" = "$confirm" ] && [ "${#pw}" -ge 12 ] && [ "${#pw}" -le 64 ] || deny
+case "$pw" in *[![:space:]]*) ;; *) deny ;; esac
+case "$pw" in *[![:print:]]*) deny ;; esac
+mkdir "$dir/lock" || deny
+trap 'rmdir "$dir/lock"' EXIT
+IFS= read -r token < "$dir/token" || deny
+[ "$nonce" = "$token" ] && [ "$(root_state)" = empty ] || deny
+printf '%s\n%s\n' "$pw" "$pw" | /bin/passwd root >/dev/null 2>&1 || deny
+[ "$(root_state)" = ready ] || deny
+rm -f "$dir/token"
+ok saved
+(
+    sleep 2
+    for service in rpcd dropbear ttyd; do
+        /etc/init.d/"$service" enabled && /etc/init.d/"$service" start
+    done
+    /etc/init.d/uhttpd restart
+) </dev/null >/dev/null 2>&1 &

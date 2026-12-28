@@ -15,3 +15,25 @@ management operations require enrollment, that a legitimate owner can complete
 setup without a shared password, that credentials survive reboot and that the
 terminal remains unavailable until configured. Record the exact tested image,
 method and results here. No clean-device runtime pass has been established.
+
+## Replacement candidate | verification pending
+
+On an isolated trusted Ethernet LAN, open https://192.168.2.1/ directly
+(or the configured static LAN IPv4 address). Verify the device certificate
+before entering a unique 12-64 character printable ASCII password. The first
+LAN client to finish setup owns the router. The nonce protects against
+cross-site submissions, not another client on the same LAN. Do not attach
+untrusted clients during setup. No shared initial password is embedded.
+
+Only an empty root field selects the standalone TLS setup site. It has no
+LuCI, ubus plugin or shell. rpcd, Dropbear and the console wait for a hash.
+ttyd retains its own password guard. Locked accounts cannot enroll. Existing
+hashed installations keep their UCI, password and console login policies.
+After saving, enabled services start and uhttpd restarts. If interrupted,
+reconnect using the saved password after the next normal boot.
+
+The four modified startup scripts derive from the OpenWrt revision and hashes
+in scripts/stage-first-login.py. Retain upstream notices and include these
+sources and the patching script in corresponding source. Verify service denial,
+TLS setup, persistence and normal authenticated access on isolated hardware
+before clearance. Previous candidate evidence does not transfer.

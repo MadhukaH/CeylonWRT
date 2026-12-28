@@ -32,3 +32,4 @@ files/etc/init.d/ttyd
 files/etc/hotplug.d/tty/95-modemband-restore
 files/etc/uci-defaults/99-techdisk-defaults
 files/usr/share/modemband/17824055
+files/usr/share/first-login/cgi-bin/enroll

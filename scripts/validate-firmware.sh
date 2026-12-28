@@ -129,6 +129,28 @@ PY
     unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" etc/init.d/ttyd > "${SQFS_TMP}/ttyd.init"
     cmp "${REPO_ROOT}/files/etc/init.d/ttyd" "${SQFS_TMP}/ttyd.init" || die "Unexpected ttyd service policy"
 
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" etc/init.d/dropbear > "${SQFS_TMP}/login-check"
+    verify_sha256 "${SQFS_TMP}/login-check" f3517ad5468fc103c158e0d0bb5e6e9beaedcad07b790da0c288827359d26410
+    grep -Eq "^-.{2}x.* squashfs-root/etc/init.d/dropbear$" "${SQFS_TMP}/sqfs-list.txt" || die "Missing executable etc/init.d/dropbear"
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" etc/init.d/rpcd > "${SQFS_TMP}/login-check"
+    verify_sha256 "${SQFS_TMP}/login-check" b7b9af71829c71a2c8fde974623d583d30d7ef2ee66ffd5ed0394e7d879acca8
+    grep -Eq "^-.{2}x.* squashfs-root/etc/init.d/rpcd$" "${SQFS_TMP}/sqfs-list.txt" || die "Missing executable etc/init.d/rpcd"
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" etc/init.d/uhttpd > "${SQFS_TMP}/login-check"
+    verify_sha256 "${SQFS_TMP}/login-check" ee2c965432eddc5f08a3e30fabd3890fff83565b44646ab15fed592a083b09a9
+    grep -Eq "^-.{2}x.* squashfs-root/etc/init.d/uhttpd$" "${SQFS_TMP}/sqfs-list.txt" || die "Missing executable etc/init.d/uhttpd"
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/libexec/login.sh > "${SQFS_TMP}/login-check"
+    verify_sha256 "${SQFS_TMP}/login-check" 379227ee5b7d82d81a548695e15db35709de206ac2a61646fe4a803e3a0200d7
+    grep -Eq "^-.{2}x.* squashfs-root/usr/libexec/login.sh$" "${SQFS_TMP}/sqfs-list.txt" || die "Missing executable usr/libexec/login.sh"
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/lib/first-login.sh > "${SQFS_TMP}/login-check"
+    verify_sha256 "${SQFS_TMP}/login-check" e57f391263f5802769e9bc59fde0dfd2db5a07ac136fb827e8bd2de0d1359a27
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/first-login/cgi-bin/enroll > "${SQFS_TMP}/login-check"
+    verify_sha256 "${SQFS_TMP}/login-check" 3903716400330d2e9a78d0f451f47e60b314b02351e22d0a4eb94718e92628fd
+    grep -Eq "^-.{2}x.* squashfs-root/usr/share/first-login/cgi-bin/enroll$" "${SQFS_TMP}/sqfs-list.txt" || die "Missing executable usr/share/first-login/cgi-bin/enroll"
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/first-login/index.html > "${SQFS_TMP}/login-check"
+    verify_sha256 "${SQFS_TMP}/login-check" a00b8d191fb0cbae87db46ed0a9f06de40b3a31d95f24da743cd0e8b069bdc62
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/first-login/setup.js > "${SQFS_TMP}/login-check"
+    verify_sha256 "${SQFS_TMP}/login-check" b616386f40cf0d0a430779bfcd596ca679b031d845eed228eed7950346ed052b
+
     # Check the staged login customization and authentication fields survived packaging.
     LOGIN_TEMPLATE="$(unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/ucode/luci/template/themes/argon/sysauth.ut)"
     LOGIN_FORM="$(unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/ucode/luci/template/themes/argon/login_form.ut)"
