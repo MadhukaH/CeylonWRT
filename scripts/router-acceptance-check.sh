@@ -76,10 +76,10 @@ check_identity() {
     [ -n "$board" ] || board="$(ubus call system board 2>/dev/null | sed -n 's/.*"board_name": *"\([^"]*\)".*/\1/p' | head -n 1)"
     expect "hardware board_name" "$board" "tozed,zlt-s12-pro"
     rel="$(var_of "$R/etc/openwrt_release" DISTRIB_RELEASE)"
-    if [ "$rel" = "25.12.6" ]; then
+    if [ "$rel" = "25.12.7" ]; then
         pass "OpenWrt release: $rel"
     else
-        warn "OpenWrt release is '${rel:-unknown}', 25.12.6 was expected"
+        warn "OpenWrt release is '${rel:-unknown}', 25.12.7 was expected"
     fi
     info "OpenWrt revision: $(var_of "$R/etc/openwrt_release" DISTRIB_REVISION)"
     ver="$(var_of "$R/etc/techdisk-release" TECHDISK_VERSION)"

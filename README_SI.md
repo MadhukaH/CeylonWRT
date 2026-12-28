@@ -26,7 +26,7 @@
 | **RAM / Flash** | 256 MiB DDR3 RAM / 16 MiB SPI NOR (`16,064 KiB` firmware කොටස) |
 | **Wi-Fi / Ethernet** | MT7530 4-port DSA switch, MT7603E (2.4 GHz), MT7612E (5 GHz) |
 | **LTE මොඩමය** | TOZED LT72-A (Unisoc SL8563, USB `1782:4055`, CDC NCM) |
-| **ඉලක්කගත OpenWrt අනුවාදය** | **OpenWrt `25.12.6`** (Linux `6.12.112`, `apk`) |
+| **ඉලක්කගත OpenWrt අනුවාදය** | **OpenWrt `25.12.7`** (Linux `6.12.122`, `apk`) |
 
 ## ප්‍රධාන පහසුකම්
 

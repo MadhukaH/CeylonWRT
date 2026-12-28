@@ -35,7 +35,7 @@ bash "${SCRIPT_DIR}/stage-board.sh" "${EXTRACT_TMP}/02_network.orig" "$OUT_FILES
 ncm="$OUT_FILES/lib/netifd/proto/ncm.sh"
 mkdir -p "$(dirname "$ncm")"
 download_verified \
-    'https://raw.githubusercontent.com/openwrt/openwrt/981c978eff636fc7d81f0ed17b00e2a6317c949a/package/network/utils/comgt/files/ncm.sh' \
+    'https://raw.githubusercontent.com/openwrt/openwrt/be3d18fc70e57c6bda02945756935599bf4bb56b/package/network/utils/comgt/files/ncm.sh' \
     "$EXTRACT_TMP/ncm.orig" 05ac2d246ab6aa1b56e426ad0f17d1267d31c2ae5c952a952ac0b7e967429493
 cp "$EXTRACT_TMP/ncm.orig" "$ncm"
 patch --directory="$OUT_FILES" --strip=1 --fuzz=0 < "$REPO_ROOT/patches/comgt-ncm/001-filter-registration.patch"

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # CeylonWRT - Verify and stage SDK-built native APKv3 packages for ImageBuilder
 #
-# OpenWrt 25.12.6 APKv3 Signing & Trust Model (verified in target/imagebuilder/files/Makefile):
+# OpenWrt 25.12.7 APKv3 Signing & Trust Model (verified in target/imagebuilder/files/Makefile):
 # - Individual OpenWrt .apk archives built by `apk mkpkg` are unsigned ADB containers;
 #   APKv3 cryptographically signs the repository index (`packages.adb`) which embeds
 #   exact package digests.

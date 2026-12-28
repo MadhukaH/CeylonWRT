@@ -14,14 +14,14 @@ on:
         description: "Approved OpenWrt release"
         type: choice
         required: true
-        default: "25.12.6"
+        default: "25.12.7"
         options:
-          - "25.12.6"
+          - "25.12.7"
       firmware_version:
         description: "Semantic firmware version (e.g. 1.0.0 or 1.0.0-rc1)"
         type: string
         required: true
-        default: "1.0.0"
+        default: "1.0.0-rc28"
 
 permissions:
   contents: read

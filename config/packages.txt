@@ -1,4 +1,4 @@
-# CeylonWRT - Curated Package Manifest (OpenWrt 25.12.6, APK)
+# CeylonWRT - Curated Package Manifest (OpenWrt 25.12.7, APK)
 # Target: ramips/mt7621 | Profile: tozed_zlt-s12-pro | Arch: mipsel_24kc
 #
 # Notes:
@@ -12,7 +12,7 @@
 #   kmod-nft-tproxy, kmod-nft-socket, luci-compat, luci-lua-runtime, lua,
 #   passwall/xray/openclash/vpn, samba, ftp, mwan3, sqm, zram, extroot, adguard.
 # - Argon v3.2.2 is pure ucode/JS (no luci-compat / lua required) and depends on
-#   wget-ssl, flock, coreutils, coreutils-timeout (all present in 25.12.6 feeds).
+#   wget-ssl, flock, coreutils, coreutils-timeout (all present in 25.12.7 feeds).
 # - techdisk-lte-band-manager (GPL-2.0-only, PROVIDES:=modemband) replaces
 #   obsy/modemband to guarantee clean open-source redistribution compliance.
 
@@ -21,7 +21,7 @@
 -ppp-mod-pppoe
 -uboot-envtools
 
-# --- LTE Modem Drivers & Tools (Official OpenWrt 25.12.6 Feeds) ---
+# --- LTE Modem Drivers & Tools (Official OpenWrt 25.12.7 Feeds) ---
 kmod-usb-net-cdc-ncm
 kmod-usb-net-huawei-cdc-ncm
 kmod-usb-serial
@@ -31,7 +31,7 @@ comgt-ncm
 luci-proto-ncm
 sms-tool
 
-# --- Core LuCI Web Interface & Terminal (Official OpenWrt 25.12.6 Feeds) ---
+# --- Core LuCI Web Interface & Terminal (Official OpenWrt 25.12.7 Feeds) ---
 luci
 luci-base
 luci-mod-dashboard
@@ -47,10 +47,9 @@ wget-ssl
 curl
 
 # --- Lightweight System Monitoring (RAM-Only /tmp/rrd) ---
-# luci-app-statistics & rrdtool1 come from official 25.12.6 feeds.
-# collectd & collectd-mod-* are built via matching OpenWrt 25.12.6 SDK in CI
-# because upstream 25.12.6 buildbot omitted collectd due to an unrelated
-# collectd-mod-mqtt (mosquitto.h) configure failure.
+# luci-app-statistics & rrdtool1 come from official 25.12.7 feeds.
+# collectd & collectd-mod-* are built via matching OpenWrt 25.12.7 SDK in CI
+# to retain the reviewed plugin set without collectd-mod-mqtt.
 # Note: collectd-mod-iwinfo and collectd-mod-network are included solely to
 # satisfy luci-app-statistics APK dependencies without --force, and remain
 # disabled in /etc/config/luci_statistics for minimal CPU/RAM usage.

@@ -10,7 +10,7 @@ source "${SCRIPT_DIR}/lib/common.sh"
 original="${1:?original board script cache path required}"
 destination="${2:?output directory required}/etc/board.d/02_network"
 download_verified \
-    'https://raw.githubusercontent.com/openwrt/openwrt/981c978eff636fc7d81f0ed17b00e2a6317c949a/target/linux/ramips/mt7621/base-files/etc/board.d/02_network' \
+    'https://raw.githubusercontent.com/openwrt/openwrt/be3d18fc70e57c6bda02945756935599bf4bb56b/target/linux/ramips/mt7621/base-files/etc/board.d/02_network' \
     "$original" 287b0fad2aca1f1c5893f021fdf0f8386180b431a526679fbe80de3879c134fd
 mkdir -p "$(dirname "$destination")"
 # Remove exactly the stock append. Keep the LAN map, modem and other boards.

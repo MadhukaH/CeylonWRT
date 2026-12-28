@@ -31,11 +31,11 @@ While booted normally, hold the physical **Reset** button for ~10 seconds until 
 
 ## Tier 3 — Serial UART + TFTP `initramfs` Recovery (`NOT TESTED`)
 
-> **Honest Test Status:** Official OpenWrt `25.12.6` `initramfs-kernel.bin` (`7,673,212` bytes, SHA-256 `1161e45281648b4a03640b116cf722e0e93d608483e4be6d1b75b6ea528c84d3`) is verified available on `downloads.openwrt.org`. However, **physical UART console and TFTP recovery have NOT been physically tested on hardware by this project** (`NOT TESTED`). Availability of an `initramfs` file alone does not prove bootloader key sequences or TFTP environment variables on every unit.
+> **Honest Test Status:** Official OpenWrt `25.12.7` `initramfs-kernel.bin` (`7,714,296` bytes, SHA-256 `73521d01ff4c14695907dd4d8f792e00da796ca4965029581a5e94c4ab7b8bc2`) is verified available on `downloads.openwrt.org`. However, **physical UART console and TFTP recovery have NOT been physically tested on hardware by this project** (`NOT TESTED`). Availability of an `initramfs` file alone does not prove bootloader key sequences or TFTP environment variables on every unit.
 
 General prerequisites if hardware recovery is ever needed:
 - A **3.3V USB-to-TTL UART** adapter (`115200 8N1`, TX/RX/GND only — do NOT connect VCC).
-- Access to the internal PCB UART header and a local TFTP server hosting `openwrt-25.12.6-ramips-mt7621-tozed_zlt-s12-pro-initramfs-kernel.bin`.
+- Access to the internal PCB UART header and a local TFTP server hosting `openwrt-25.12.7-ramips-mt7621-tozed_zlt-s12-pro-initramfs-kernel.bin`.
 - Booting `initramfs-kernel.bin` into RAM allows running `sysupgrade -n` with a verified firmware image.
 
 ## Tier 4 — Returning to Stock OEM Firmware (`NOT TESTED`)

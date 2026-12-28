@@ -42,7 +42,7 @@ CeylonWRT is **100% independently buildable** from official OpenWrt and public o
 | **Memory / Flash** | 256 MiB DDR3 RAM (~243 MiB usable) / 16 MiB SPI NOR (`16,064 KiB` firmware partition) |
 | **Ethernet & Wi-Fi** | MT7530 4-port DSA switch (`br-lan`), MT7603E (2.4 GHz HT20), MT7612E (5 GHz VHT80) |
 | **Verified Internal Modem** | TOZED LT72-A (Unisoc SL8563, USB `1782:4055`, CDC NCM) |
-| **Target OpenWrt Baseline** | **OpenWrt `25.12.6`** (Linux `6.12.112`, `apk` package manager) |
+| **Target OpenWrt Baseline** | **OpenWrt `25.12.7`** (Linux `6.12.122`, `apk` package manager) |
 
 See [SUPPORTED_DEVICES.md](SUPPORTED_DEVICES.md) for hardware compatibility checks and multi-modem caveats.
 
@@ -88,8 +88,8 @@ The table covers the development tree. Consult the release notes for the feature
 - **Hardware acceptance:** RC21 retained the test settings and recovered LTE on the observed final boot. Re-test the new build on hardware before promoting it.
 - **Not a stable release:** RC21 remains a pre-release. Long-duration testing and fresh installation acceptance are pending.
 - **Modem Hardware:** Custom LTE scripts target **TOZED LT72-A (`1782:4055`)**; other internal modem revisions safely skip LT72-A commands without breaking base routing.
-- **Physical UART/TFTP Recovery:** Official OpenWrt `25.12.6` `initramfs-kernel.bin` is verified available, but physical UART/TFTP recovery has not been exercised on hardware (`NOT TESTED`).
-- **Binary Wi-Fi Firmware:** MediaTek `mt76` Wi-Fi radio firmware blobs included via official OpenWrt `25.12.6` are governed by MediaTek's redistributable binary firmware license (see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)).
+- **Physical UART/TFTP Recovery:** Official OpenWrt `25.12.7` `initramfs-kernel.bin` is verified available, but physical UART/TFTP recovery has not been exercised on hardware (`NOT TESTED`).
+- **Binary Wi-Fi Firmware:** MediaTek `mt76` Wi-Fi radio firmware blobs included via official OpenWrt `25.12.7` are governed by MediaTek's redistributable binary firmware license (see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)).
 
 ## Contributing, Security & Licensing
 

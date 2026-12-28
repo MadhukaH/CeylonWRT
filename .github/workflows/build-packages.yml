@@ -14,9 +14,9 @@ on:
         description: "Approved OpenWrt release"
         type: choice
         required: true
-        default: "25.12.6"
+        default: "25.12.7"
         options:
-          - "25.12.6"
+          - "25.12.7"
 
 permissions:
   contents: read

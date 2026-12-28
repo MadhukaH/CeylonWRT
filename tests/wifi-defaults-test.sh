@@ -57,4 +57,23 @@ printf '%s\n' 'invalid' > "$tmp/uuid"
 if generate_wifi_psk >/dev/null; then echo 'Invalid UUID accepted'; exit 1; fi
 DD_FAIL=1
 if generate_wifi_psk >/dev/null; then echo 'Random initialization failure ignored'; exit 1; fi
+# Exercise mode repair and fail closed without touching the host configuration.
+sed -n '/^protect_wireless() {/,/^}/p' "$src" | sed "s|/etc/config/wireless|$tmp/wireless|g" > "$tmp/protect"
+(
+    # shellcheck source=/dev/null
+    source "$tmp/protect"
+    fail_setup() { exit 1; }
+    if (protect_wireless); then exit 1; fi
+    printf 'retained' > "$tmp/wireless"
+    chmod() { printf '%s %s\n' "$1" "$2" > "$tmp/mode"; }
+    protect_wireless
+    grep -Fxq "0600 $tmp/wireless" "$tmp/mode"
+    [[ "$(cat "$tmp/wireless")" == retained ]]
+    chmod() { return 1; }
+    if (protect_wireless); then exit 1; fi
+)
+awk '/^protect_wireless$/ { guarded=1 }
+     /techdisk.meta.initialized/ { upgrade=guarded }
+     /uci commit wireless/ { getline; fresh=($1=="protect_wireless") }
+     END { exit !(upgrade && fresh) }' "$src"
 echo 'Wi-Fi defaults tests passed.'

@@ -17,6 +17,13 @@ fail_setup() {
     exit 1
 }
 
+# UCI may replace the inode on commit. Protect retained and newly written keys.
+protect_wireless() {
+    [ -f /etc/config/wireless ] && [ ! -L /etc/config/wireless ] &&
+        chmod 0600 /etc/config/wireless || fail_setup 'wireless permissions'
+}
+
+protect_wireless
 # Package-supplied version is authoritative even when retaining older settings.
 . /etc/techdisk-release || exit 1
 [ -n "$TECHDISK_VERSION" ] || exit 1
@@ -234,6 +241,7 @@ if [ -f /etc/config/wireless ]; then
         exit 1
     fi
     uci commit wireless || exit 1
+    protect_wireless
     unset WIFI_PSK WIFI_CONFIG_FAILED
 fi
 

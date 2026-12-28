@@ -27,7 +27,7 @@ ATCOMMANDS_SRC_COMMIT="5bc400c523c9331b19761d3ef95624e244161eb3"
 ATCOMMANDS_PKG_VERSION="1.0.9"
 
 # Official openwrt/packages openwrt-25.12 branch pinned commit for collectd 5.12.3
-# Built via matching 25.12.6 SDK without broken collectd-mod-mqtt
+# Built via matching 25.12.7 SDK without broken collectd-mod-mqtt
 OPENWRT_PACKAGES_REPO="https://github.com/openwrt/packages.git"
 OPENWRT_PACKAGES_COMMIT="eea195a6e57b8a2558d287c54f43dc0e1bbd8092"
 COLLECTD_VERSION="5.12.3"

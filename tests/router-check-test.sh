@@ -271,7 +271,7 @@ build_fixture() {
     mkdir -p "$data" "$fake"/{tmp/sysinfo,etc/rc.d,etc/dropbear,proc,overlay/upper/etc/config,dev,var/lock,usr/lib,usr/share/modemband}
     mkdir -p "$fake/sys/class/leds/green:lan" "$fake/sys/class/leds/green:wifi"
     printf '%s\n' 'tozed,zlt-s12-pro' > "$fake/tmp/sysinfo/board_name"
-    printf '%s\n' "DISTRIB_ID='OpenWrt'" "DISTRIB_RELEASE='25.12.6'" "DISTRIB_REVISION='r00000-0000000000'" > "$fake/etc/openwrt_release"
+    printf '%s\n' "DISTRIB_ID='OpenWrt'" "DISTRIB_RELEASE='25.12.7'" "DISTRIB_REVISION='r00000-0000000000'" > "$fake/etc/openwrt_release"
     printf '%s\n' 'TECHDISK_NAME="CeylonWRT"' 'TECHDISK_VERSION="1.0.0-rc14"' > "$fake/etc/techdisk-release"
     echo '1234.56 7890.12' > "$fake/proc/uptime"
     printf '%s\n' 'root:FAKEHASHVALUE:19000:0:99999:7:::' 'daemon:*:0:0:99999:7:::' > "$fake/etc/shadow"
@@ -369,7 +369,7 @@ wireless.default_radio1.key=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d
 EOF
     cat > "$data/board.json" <<'EOF'
 {
-	"kernel": "6.12.112",
+	"kernel": "6.12.122",
 	"hostname": "CeylonWRT",
 	"model": "TOZED ZLT S12 PRO",
 	"board_name": "tozed,zlt-s12-pro",
@@ -526,7 +526,7 @@ go sh
 status 0
 for line in \
     '^PASS hardware board_name: tozed,zlt-s12-pro$' \
-    '^PASS OpenWrt release: 25.12.6$' \
+    '^PASS OpenWrt release: 25.12.7$' \
     '^PASS CeylonWRT image version: 1.0.0-rc14$' \
     '^PASS hostname: CeylonWRT$' \
     '^PASS LAN address: 192.168.2.1$' \
