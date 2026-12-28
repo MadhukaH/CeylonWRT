@@ -124,6 +124,11 @@ PY
     unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" lib/netifd/proto/ncm.sh > "${SQFS_TMP}/ncm.sh"
     verify_sha256 "${SQFS_TMP}/ncm.sh" 8ca894997b9224d646605dde2ffa5704e863f5138f26cb411293f38814296188
 
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/bin/ttyd > "${SQFS_TMP}/ttyd"
+    grep -aFq 'ttyd: TLS ALPN restricted to HTTP/1.1' "${SQFS_TMP}/ttyd" || die "Missing ttyd TLS patch"
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" etc/init.d/ttyd > "${SQFS_TMP}/ttyd.init"
+    cmp "${REPO_ROOT}/files/etc/init.d/ttyd" "${SQFS_TMP}/ttyd.init" || die "Unexpected ttyd service policy"
+
     # Check the staged login customization and authentication fields survived packaging.
     LOGIN_TEMPLATE="$(unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/ucode/luci/template/themes/argon/sysauth.ut)"
     LOGIN_FORM="$(unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/ucode/luci/template/themes/argon/login_form.ut)"

@@ -96,6 +96,16 @@ echo mock > tls; start_service || exit 1
 grep -q 'ttyd -i br-lan -p 7681 -S .* -O -W /bin/login' args
 """)
 
+    def test_terminal_transport(self):
+        patch = source("patches/ttyd/001-http1-websocket.patch")
+        self.assertIn('+    info.alpn = "http/1.1";', patch)
+        self.assertLess(patch.index("info.alpn"), patch.index("lws_create_vhost"))
+        service = source("files/etc/init.d/ttyd")
+        self.assertIn('command /usr/bin/ttyd -i "$device"', service)
+        self.assertIn('-S -C "$cert" -K "$key" -O -W /bin/login', service)
+        self.assertNotIn("dd of=", service)
+        self.assertIn("ttyd.@ttyd[0].enabled='0'", source("files/etc/uci-defaults/99-techdisk-defaults"))
+
     def test_provisioning(self):
         s = source("files/etc/uci-defaults/99-techdisk-defaults")
         s = s.replace(". /lib/functions.sh", ":").replace(". /etc/techdisk-release", "TECHDISK_VERSION=fixture")

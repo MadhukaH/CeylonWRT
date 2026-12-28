@@ -21,7 +21,7 @@ on:
         description: "Semantic firmware version (e.g. 1.0.0 or 1.0.0-rc1)"
         type: string
         required: true
-        default: "1.0.0-rc28"
+        default: "1.0.0-rc29"
 
 permissions:
   contents: read
@@ -136,6 +136,11 @@ jobs:
           path: dist/
           retention-days: 30
           if-no-files-found: error
+
+      - name: Verify firmware terminal over loopback TLS under MIPS emulation
+        run: |
+          sudo apt-get install -y --no-install-recommends qemu-user
+          python3 tests/ttyd-transport.py
 
       - name: Generate build summary
         run: |

@@ -101,7 +101,7 @@ log_info "Updating OpenWrt SDK feeds ..."
 (
     cd "$SDK_DIR"
     ./scripts/feeds update base packages luci
-    ./scripts/feeds install rrdtool1 libltdl7 libiwinfo collectd
+    ./scripts/feeds install ttyd rrdtool1 libltdl7 libiwinfo collectd
 )
 
 log_info "Pinning collectd recipe (${OPENWRT_PACKAGES_COMMIT}) ..."
@@ -115,6 +115,20 @@ git -C "${SRC_DIR}/openwrt-packages" archive HEAD utils/collectd | tar -x -C "${
 
 rm -rf "${SDK_DIR}/feeds/packages/utils/collectd"
 cp -a "${SRC_DIR}/openwrt-packages/utils/collectd" "${SDK_DIR}/feeds/packages/utils/collectd"
+
+# Use a separate pinned recipe and ship the applied patch with the SDK sources.
+recipe="${SDK_DIR}/feeds/packages/utils/ttyd"
+repo="${SRC_DIR}/openwrt-packages"
+git -C "$repo" fetch --depth 1 --filter=blob:none origin "$TTYD_RECIPE_COMMIT"
+[ "$(git -C "$repo" rev-parse FETCH_HEAD)" = "$TTYD_RECIPE_COMMIT" ] || die "Wrong ttyd recipe"
+rm -rf "$recipe"
+git -C "$repo" archive "$TTYD_RECIPE_COMMIT" utils/ttyd | tar -x -C "${SDK_DIR}/feeds/packages"
+grep -Fxq "PKG_HASH:=$TTYD_SOURCE_SHA256" "$recipe/Makefile" || die "Wrong ttyd source"
+grep -Fxq 'PKG_RELEASE:=1' "$recipe/Makefile" || die "Unexpected ttyd release"
+sed -i 's/^PKG_RELEASE:=1$/PKG_RELEASE:=2/' "$recipe/Makefile"
+mkdir -p "$recipe/patches"
+cp "$REPO_ROOT/patches/ttyd/001-http1-websocket.patch" "$recipe/patches/"
+cp -a "$recipe" "$SDK_SOURCE_DIR/ttyd-recipe"
 
 # 4. Configure SDK cleanly: build ONLY required packages (explicitly omit collectd-mod-mqtt)
 log_info "Configuring OpenWrt ${OPENWRT_RELEASE} SDK ..."
@@ -130,6 +144,7 @@ CONFIG_PACKAGE_luci-app-3ginfo-lite=m
 CONFIG_PACKAGE_luci-app-modemband=m
 CONFIG_PACKAGE_luci-theme-argon=m
 CONFIG_PACKAGE_luci-app-argon-config=m
+CONFIG_PACKAGE_ttyd=m
 CONFIG_PACKAGE_collectd=m
 CONFIG_PACKAGE_collectd-mod-cpu=m
 CONFIG_PACKAGE_collectd-mod-memory=m
@@ -152,6 +167,7 @@ EOF
     make package/luci-app-modemband/compile -j"$(nproc)" V=s
     make package/luci-theme-argon/compile -j"$(nproc)" V=s
     make package/luci-app-argon-config/compile -j"$(nproc)" V=s
+    make package/feeds/packages/ttyd/compile -j"$(nproc)" V=s
     log_info "Building collectd and selected plugins via SDK ..."
     make package/feeds/packages/collectd/compile -j"$(nproc)" V=s
 )
@@ -160,7 +176,7 @@ EOF
 find "${SDK_DIR}/bin/packages/${ARCH_PACKAGES}" -type f \
     \( -name 'techdisk-lte-band-manager-*.apk' -o -name 'luci-app-atcommands-*.apk' \
        -o -name 'luci-app-3ginfo-lite-*.apk' -o -name 'luci-app-modemband-*.apk' \
-       -o -name 'luci-theme-argon-*.apk' -o -name 'luci-app-argon-config-*.apk' -o -name 'collectd-*.apk' \) \
+       -o -name 'luci-theme-argon-*.apk' -o -name 'luci-app-argon-config-*.apk' -o -name 'ttyd-1.7.7-r2.apk' -o -name 'collectd-*.apk' \) \
     -exec cp -v {} "${OUT_APK_DIR}/" \;
 
 APK_COUNT="$(find "$OUT_APK_DIR" -maxdepth 1 -name '*.apk' | wc -l)"
@@ -171,6 +187,9 @@ for f in "${OUT_APK_DIR}"/*.apk; do
     [ "$magic" = "ADBd" ] || die "SDK output $(basename "$f") is not a valid APKv3 (ADBd) package!"
 done
 
+[ -s "$OUT_APK_DIR/ttyd-1.7.7-r2.apk" ] || die "Missing patched ttyd APK"
+verify_sha256 "$SDK_DIR/dl/ttyd-1.7.7.tar.gz" "$TTYD_SOURCE_SHA256"
+cp "$SDK_DIR/dl/ttyd-1.7.7.tar.gz" "$SDK_SOURCE_DIR/"
 collectd_tar="${SDK_DIR}/dl/collectd-${COLLECTD_VERSION}.tar.bz2"
 [ -f "$collectd_tar" ] || die "Collectd source archive missing from SDK download cache."
 verify_sha256 "$collectd_tar" "$COLLECTD_SOURCE_SHA256"

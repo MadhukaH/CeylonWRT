@@ -1,0 +1,13 @@
+--- a/src/server.c
++++ b/src/server.c
+@@ -587,4 +587,10 @@
+   }
+
++  // Keep the HTTP/1.1 Host header required by --check-origin for WebSockets.
++  // Scope ALPN to this TLS listener, leaving the shared context unchanged.
++  if (ssl) {
++    info.alpn = "http/1.1";
++    lwsl_notice("ttyd: TLS ALPN restricted to HTTP/1.1 for WebSocket origin checks\n");
++  }
+   struct lws_vhost *vhost = lws_create_vhost(context, &info);
+   if (vhost == NULL) {

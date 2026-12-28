@@ -40,7 +40,7 @@ log_ok "Confirmed CONFIG_SIGNATURE_CHECK=y in OpenWrt ${OPENWRT_RELEASE} ImageBu
 [ -d "$SDK_PKG_DIR" ] || die "SDK packages directory missing: ${SDK_PKG_DIR}"
 [ -f "${SDK_PKG_DIR}/SHA256SUMS" ] || die "Missing SDK SHA256SUMS."
 (cd "$SDK_PKG_DIR" && sha256sum -c SHA256SUMS)
-for pkg_name in luci-app-3ginfo-lite luci-app-modemband luci-theme-argon luci-app-argon-config luci-app-atcommands techdisk-lte-band-manager; do
+for pkg_name in ttyd luci-app-3ginfo-lite luci-app-modemband luci-theme-argon luci-app-argon-config luci-app-atcommands techdisk-lte-band-manager; do
     candidates=("${SDK_PKG_DIR}/${pkg_name}-"*.apk)
     [ "${#candidates[@]}" -eq 1 ] && [ -f "${candidates[0]}" ] || die "Expected one SDK APK for ${pkg_name}."
 done

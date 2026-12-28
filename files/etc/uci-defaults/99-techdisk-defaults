@@ -28,6 +28,13 @@ protect_wireless
 . /etc/techdisk-release || exit 1
 [ -n "$TECHDISK_VERSION" ] || exit 1
 if [ "$(uci -q get techdisk.meta.initialized)" = 1 ]; then
+    # Only replace the exact RC28 temporary RAM-copy workaround, if retained.
+    if [ -f /rom/etc/init.d/ttyd ] && [ -f /etc/init.d/ttyd ] &&
+        echo '21f3343e3f40e23610c7b15121c1ac0c2041b022d7cb6184bb8ce1e27c305cf8  /etc/init.d/ttyd' |
+            sha256sum -c - >/dev/null 2>&1; then
+        cp -p /rom/etc/init.d/ttyd /etc/init.d/.ttyd-rc29 &&
+            mv -f /etc/init.d/.ttyd-rc29 /etc/init.d/ttyd || exit 1
+    fi
     # Migrate only the old generated values. Leave custom choices alone.
     for opt in '3ginfo.@3ginfo[0].device' 'atcommands.@atcommands[0].set_port'; do
         if [ "$(uci -q get "$opt")" = /dev/ttyUSB3 ]; then

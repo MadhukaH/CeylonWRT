@@ -64,3 +64,9 @@ bash scripts/clean.sh --keep-downloads
 Use version `1.0.0-rc28` for candidate builds. OpenWrt 25.12.7 uses r33553-be3d18fc70. The original ramips board script and comgt NCM script match the previously reviewed hashes. Fresh and preserved-settings provisioning restricts /etc/config/wireless to mode 0600. Check permissions again after LuCI saves on hardware. Existing administrator passwords and SSH keys remain device-specific. Rotate exposed credentials privately.
 
 The historical 25.12.6 source workflows and RC21 clearance do not cover RC28. Stable distribution remains blocked pending new matching source evidence, review and hardware validation.
+
+## RC29 Web Terminal
+
+Use version `1.0.0-rc29`. The SDK rebuilds ttyd 1.7.7-r2 from the pinned OpenWrt packages recipe. The MIT source archive, patched recipe and patch are in sdk-source.tar.gz. Only the terminal TLS listener negotiates HTTP/1.1 so the WebSocket handshake supplies the Host header for origin validation. The LuCI HTTPS server is unchanged.
+
+Fresh installs require explicit opt-in, a root password and the LAN interface. Keep HTTPS configured. The service runs /bin/login with origin checking. A settings-preserving upgrade keeps the enabled flag. Provisioning replaces only the exact known RC28 emergency init script if restored from backup. No runtime binary rewriting is needed. Confirm login in Chrome and verify the LAN listener after reboot on hardware.
