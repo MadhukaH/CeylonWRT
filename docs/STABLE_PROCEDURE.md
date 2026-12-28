@@ -48,3 +48,12 @@ archives. RC21 approval covers only that commit and bundle.
 
 The RC29 24-hour observation was waived by the maintainer. This provides no
 24-hour pass or first-boot evidence for the stable image.
+
+## Evidence inspection before clearance
+
+Run inspect-stable-candidate.yml to compare the original build and SDK with
+the review records. This workflow is read-only and cannot approve a release.
+The stable draft gate requires a factory_first_login object in the clearance
+record with status verified, firmware_sha256 for the tested image and
+evidence_sha256 for the completed docs/STABLE_FIRST_LOGIN.md report.
+Do not sign the current hold report. Changing firmware invalidates the pins.

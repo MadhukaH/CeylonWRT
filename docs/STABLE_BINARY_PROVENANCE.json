@@ -1,0 +1,3190 @@
+{
+  "firmwareSha256": "c3d4ac286e860077c92a65dc67ff80b020a225e96d9ec7267393434e79ef4cce",
+  "gitCommit": "6f4094904c4a98784951824f5e75b97e4bef0ded",
+  "packages": [
+    {
+      "apkSha256": "68af3c5fd83edbd850ac62377e5b9226509cb3a7466fb4c11f81c2b6e4f03665",
+      "installedIdentity": "4ebd4c31669a323b269e8f75e6066f8ffdf2b94b",
+      "name": "apk-mbedtls",
+      "official": [
+        {
+          "identity": "4ebd4c31669a323b269e8f75e6066f8ffdf2b94b11a2ae56b8c4e1356c40c272",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/apk/Makefile",
+      "recipeSha256": "4a65d78e548028f58f16b82f540599d51cbe70133b1fe3e05aec78809e60f31d",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "3.0.5-r3"
+    },
+    {
+      "apkSha256": "9b1d96f60e27b11711ef932f51a575e1a99b3f2e63403be79692adeb305e2a80",
+      "installedIdentity": "8c2d681d7a822391e4f5f566cd25945e6ffea7d3",
+      "name": "base-files",
+      "official": [
+        {
+          "identity": "8c2d681d7a822391e4f5f566cd25945e6ffea7d3f7e92bec432577fac76b203e",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/base-files/Makefile",
+      "recipeSha256": "08103be9602a2a6b4b20d13e2fa5ee646100f03b1356efd3e6d5eaf2a02a9009",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "1722~be3d18fc70"
+    },
+    {
+      "apkSha256": "32037322dc8f3358c17f010d51a8e9501a12836fc8511251fb40c381a998cb53",
+      "installedIdentity": "836d1573ce4093f3c45c1c42107bd31cec7bbc57",
+      "name": "busybox",
+      "official": [
+        {
+          "identity": "836d1573ce4093f3c45c1c42107bd31cec7bbc57ca7b09f8e69f8a23950eb5fa",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/busybox/Makefile",
+      "recipeSha256": "74f803075ab09add194078bd7a290e3f2c8b1574dd8ada3f9a107406a3be78e3",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "1.37.0-r8"
+    },
+    {
+      "apkSha256": "064d437f33e932122be4052be4496bfdd900b9d2bd2994a78a28ac26e0a4ddfc",
+      "installedIdentity": "e0166eb38e9ff794567a0479811d89db7def5762",
+      "name": "ca-bundle",
+      "official": [
+        {
+          "identity": "e0166eb38e9ff794567a0479811d89db7def5762848925003bb05059a3e68d34",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/ca-certificates/Makefile",
+      "recipeSha256": "33d40c1fb3eac5ca7ffb68479169d9247c2fc063d0e7fd6631503a4704a94f5b",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "20261130-r1"
+    },
+    {
+      "apkSha256": "36914087d50bca7c8f1ace4ef14f3c42a5c23940d8b7233757fb5f95bf168e5b",
+      "installedIdentity": "191b24c273481f86202b6fe00e7101c7727be7c2",
+      "name": "cgi-io",
+      "official": [
+        {
+          "identity": "191b24c273481f86202b6fe00e7101c7727be7c2526175d0180c3947c1cac372",
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "recipe": "net/cgi-io/Makefile",
+      "recipeSha256": "edd12f9c47fcba27e34b7211a0f6cc7952033798fd167785f392669b2d341744",
+      "revision": "8d895c05a769f28654ba6e89f6afa875a3fbcb70",
+      "sdk": [],
+      "version": "2026.07.21~31cb3c89-r1"
+    },
+    {
+      "apkSha256": "7fae6e9f4961845685b25c8f2d2d7616935950429385b099c82edf02d40d4c18",
+      "installedIdentity": "5acf8622b97a77db7f288b756e68e60a44100642",
+      "name": "chat",
+      "official": [
+        {
+          "identity": "5acf8622b97a77db7f288b756e68e60a4410064259a76430da3a3077c6d1eceb",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/services/ppp/Makefile",
+      "recipeSha256": "47adcb31c210d0af80484e8fb53e29ce35d2ff1de75077a153d22c45a35504cd",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2.5.2-r5"
+    },
+    {
+      "apkSha256": "a1ff19f53422809e58614657c1702c5b37d577dc626f7120292133a0bc659528",
+      "installedIdentity": "b6dc0c46de9456c185328979abdce0c57317d44e",
+      "name": "collectd",
+      "official": [],
+      "recipe": "feeds/packages/utils/collectd",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "collectd-5.12.3-r1.apk",
+          "identity": "b6dc0c46de9456c185328979abdce0c57317d44e53fa9046db59cb61b40f43b3"
+        }
+      ],
+      "version": "5.12.3-r1"
+    },
+    {
+      "apkSha256": "7143807855774bba600bb0e3f1a279639e0f4d7fd7f5b608be16a2b9b333341b",
+      "installedIdentity": "5850abd43c2e11d67a27218a6bc63317f2d7ddc9",
+      "name": "collectd-mod-cpu",
+      "official": [],
+      "recipe": "feeds/packages/utils/collectd",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "collectd-mod-cpu-5.12.3-r1.apk",
+          "identity": "5850abd43c2e11d67a27218a6bc63317f2d7ddc9f4529a20ff3d718cca41d7a6"
+        }
+      ],
+      "version": "5.12.3-r1"
+    },
+    {
+      "apkSha256": "0f3b4e55e3868a4e0415ad7d6b1368b7d6b7d2b070902cd5e303b569cf5e9dce",
+      "installedIdentity": "83654f2f25238a662ace95f19d0ec397112c6913",
+      "name": "collectd-mod-interface",
+      "official": [],
+      "recipe": "feeds/packages/utils/collectd",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "collectd-mod-interface-5.12.3-r1.apk",
+          "identity": "83654f2f25238a662ace95f19d0ec397112c69137373decae36768cd21a38a11"
+        }
+      ],
+      "version": "5.12.3-r1"
+    },
+    {
+      "apkSha256": "a7421fc71044f1c3e0906de6b250521245edfa70568829afe38dd370fe332a10",
+      "installedIdentity": "ee68aec9d7237b86172628dce1b415ad28479a59",
+      "name": "collectd-mod-iwinfo",
+      "official": [],
+      "recipe": "feeds/packages/utils/collectd",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "collectd-mod-iwinfo-5.12.3-r1.apk",
+          "identity": "ee68aec9d7237b86172628dce1b415ad28479a5931e1b349b3b512531a5c57db"
+        }
+      ],
+      "version": "5.12.3-r1"
+    },
+    {
+      "apkSha256": "4cc0ddb779502aa115a73afce8d58756578f0785ebe7eabd77f8be3ed85333f5",
+      "installedIdentity": "66bc2ac47f78dcc028503524188a0944ba26c632",
+      "name": "collectd-mod-load",
+      "official": [],
+      "recipe": "feeds/packages/utils/collectd",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "collectd-mod-load-5.12.3-r1.apk",
+          "identity": "66bc2ac47f78dcc028503524188a0944ba26c63229cd26cb7fc42f1607af03ec"
+        }
+      ],
+      "version": "5.12.3-r1"
+    },
+    {
+      "apkSha256": "0119bbcb0de77ea597984fc538e9194a6257e3d9927a486f954f0af5af9ab4e3",
+      "installedIdentity": "a7d17ac5b9346114e1034cca1963d8f8f8b9968f",
+      "name": "collectd-mod-memory",
+      "official": [],
+      "recipe": "feeds/packages/utils/collectd",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "collectd-mod-memory-5.12.3-r1.apk",
+          "identity": "a7d17ac5b9346114e1034cca1963d8f8f8b9968fae7fb292eab4ec64ac048cbb"
+        }
+      ],
+      "version": "5.12.3-r1"
+    },
+    {
+      "apkSha256": "32ca6de015609590b31b89b5407fd916da646643f30cef7ba1ea80ef21504528",
+      "installedIdentity": "590368db212dc07fdd8b03d4f5cde189633b0301",
+      "name": "collectd-mod-network",
+      "official": [],
+      "recipe": "feeds/packages/utils/collectd",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "collectd-mod-network-5.12.3-r1.apk",
+          "identity": "590368db212dc07fdd8b03d4f5cde189633b0301bb562d6d341c56086e30d1bb"
+        }
+      ],
+      "version": "5.12.3-r1"
+    },
+    {
+      "apkSha256": "7b108bd892e8be8c61335b5ee089adbd45fd15de3192381e76826d23d5dfd96b",
+      "installedIdentity": "278f186cbaad1d76112e0fd87bdc4bc402e86bf7",
+      "name": "collectd-mod-rrdtool",
+      "official": [],
+      "recipe": "feeds/packages/utils/collectd",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "collectd-mod-rrdtool-5.12.3-r1.apk",
+          "identity": "278f186cbaad1d76112e0fd87bdc4bc402e86bf7e893d1f13e0d0eba0d71fa0a"
+        }
+      ],
+      "version": "5.12.3-r1"
+    },
+    {
+      "apkSha256": "07dac859e757e019857ffd1dd39254c35fbab3fdaf45bf6beee8d5d0cd7d011c",
+      "installedIdentity": "bbd8372b45c4cc792c6d5c8a15bdc9f0a7569d69",
+      "name": "collectd-mod-uptime",
+      "official": [],
+      "recipe": "feeds/packages/utils/collectd",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "collectd-mod-uptime-5.12.3-r1.apk",
+          "identity": "bbd8372b45c4cc792c6d5c8a15bdc9f0a7569d6955eaf69d15126efff2141b99"
+        }
+      ],
+      "version": "5.12.3-r1"
+    },
+    {
+      "apkSha256": "6d0c6244ef1a70997600fdd21aa726b66d0161c27b50b643c4740533a41b2a52",
+      "installedIdentity": "b46a1c232776a97d8d935fae2dbccdf80d6c45fb",
+      "name": "comgt",
+      "official": [
+        {
+          "identity": "b46a1c232776a97d8d935fae2dbccdf80d6c45fbba4e5539d70e9c5753f0223a",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/network/utils/comgt/Makefile",
+      "recipeSha256": "41ae29c709838a7c1673b75ea867f16ac382b7ed9a166f78f65f816e434a6f7a",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "0.32-r37"
+    },
+    {
+      "apkSha256": "c8b80366d6b592bbcf19de808d4f615d40ca63eab8a869d2d56fc41840fdddaf",
+      "installedIdentity": "a262c68b98ab82fa5c0c5d30bd6185df45f8bdba",
+      "name": "comgt-ncm",
+      "official": [
+        {
+          "identity": "a262c68b98ab82fa5c0c5d30bd6185df45f8bdba16fb96954cc536702fd1b12a",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/network/utils/comgt/Makefile",
+      "recipeSha256": "41ae29c709838a7c1673b75ea867f16ac382b7ed9a166f78f65f816e434a6f7a",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "0.32-r37"
+    },
+    {
+      "apkSha256": "83a7e3f961263d0b49faec2b0bca59977b950090ae9215d5bca2513879dca740",
+      "installedIdentity": "c72e63442445d2a41db9cd96e5298d8cb8740444",
+      "name": "coreutils",
+      "official": [
+        {
+          "identity": "c72e63442445d2a41db9cd96e5298d8cb8740444fbfd5b338bcb751b87e7e708",
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "recipe": "utils/coreutils/Makefile",
+      "recipeSha256": "3dbaaf1dc132bb226613cf1985c5793b3706b75fc082d26ee7b94b1b91d6bcf7",
+      "revision": "8d895c05a769f28654ba6e89f6afa875a3fbcb70",
+      "sdk": [],
+      "version": "9.9-r2"
+    },
+    {
+      "apkSha256": "3a08c4a85a49a65cf2f63e1b580b4f4e555ad5b6866644670a7c82b98ddc07a9",
+      "installedIdentity": "6e7326b77d0853d5958e700c71325116af77d87e",
+      "name": "coreutils-timeout",
+      "official": [
+        {
+          "identity": "6e7326b77d0853d5958e700c71325116af77d87e1019dfd1f00701537916dff6",
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "recipe": "utils/coreutils/Makefile",
+      "recipeSha256": "3dbaaf1dc132bb226613cf1985c5793b3706b75fc082d26ee7b94b1b91d6bcf7",
+      "revision": "8d895c05a769f28654ba6e89f6afa875a3fbcb70",
+      "sdk": [],
+      "version": "9.9-r2"
+    },
+    {
+      "apkSha256": "f7905df3fda057cb18bf67dfe2d46b0ae7f7e6e6186746ea9bb7e64e49aa1660",
+      "installedIdentity": "809022a36d680342dab3fe48afb287afaaaf36b9",
+      "name": "curl",
+      "official": [
+        {
+          "identity": "809022a36d680342dab3fe48afb287afaaaf36b944c8b8a88cc60a6030a2a2ee",
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "recipe": "net/curl/Makefile",
+      "recipeSha256": "ba09df63f80f02ea8af8bea8ce0e85dac49b94750ebb6216a6a01cd97a1910e3",
+      "revision": "8d895c05a769f28654ba6e89f6afa875a3fbcb70",
+      "sdk": [],
+      "version": "8.23.0-r1"
+    },
+    {
+      "apkSha256": "0d119f1fc094a85a57373b4869f0d45cff13d1044a88729871105f82bf14986f",
+      "installedIdentity": "a15f1943880c47704700171311a1124fd85f568e",
+      "name": "dnsmasq",
+      "official": [
+        {
+          "identity": "a15f1943880c47704700171311a1124fd85f568e7eb044381651380b9b5cc032",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/services/dnsmasq/Makefile",
+      "recipeSha256": "0bdf3baa60346c762c835cefdf6e2a09cb185adb5322d8df6b6b396c7bb8a719",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2.93-r6"
+    },
+    {
+      "apkSha256": "650afdd7736e27e071609ca6637d4a400115665a09ea293f1bf87b914e29fce5",
+      "installedIdentity": "ea4326b6aa53ea9ed0b2dfe6125fcfe81c9752f9",
+      "name": "dropbear",
+      "official": [
+        {
+          "identity": "ea4326b6aa53ea9ed0b2dfe6125fcfe81c9752f9ec15273e00d4578f90f4cf61",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/network/services/dropbear/Makefile",
+      "recipeSha256": "0e639ccd42ea54b49332468ed9663f0713bab226a30b3ac316a994e289cbac85",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "2026.95-r2"
+    },
+    {
+      "apkSha256": "0c363c2d053ad15dfcab24a72c51032483cf6846d15b0d7338c740f172640cf9",
+      "installedIdentity": "5b1a78e7be66e0a2f63407f4db1130cca83e2263",
+      "name": "firewall4",
+      "official": [
+        {
+          "identity": "5b1a78e7be66e0a2f63407f4db1130cca83e2263e689e0bb398346bb357397ab",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/config/firewall4/Makefile",
+      "recipeSha256": "b3f2ea5ff729b2c2339cc4dd0bc71ec6a8229dda410364afc5c5e498c2fb756d",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2025.03.17~b6e51575-r2"
+    },
+    {
+      "apkSha256": "d91a71c027d90574e352458b605eff32192369e7d8179d45aa2625daca09af3d",
+      "installedIdentity": "742a559a2fdb9f87f77ef4b480a52997645cd030",
+      "name": "flock",
+      "official": [
+        {
+          "identity": "742a559a2fdb9f87f77ef4b480a52997645cd030200bdef9b91f536d33c571bd",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/util-linux/Makefile",
+      "recipeSha256": "64ce8720e223a53a80f766b6fe9958a8494a0b1d378504df6c09c078b0380a0a",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2.41.5-r1"
+    },
+    {
+      "apkSha256": "3e4366488bfc49751ff0ee1cdf72a1f897741bf39a0ff12e2b2fda44c298734c",
+      "installedIdentity": "bfb5864f48637c33460261cc4e858395ec9ec7f0",
+      "name": "fstools",
+      "official": [
+        {
+          "identity": "bfb5864f48637c33460261cc4e858395ec9ec7f0056c0a41cdea656f72bb9ed8",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/system/fstools/Makefile",
+      "recipeSha256": "0323d0b0435a81024c1bd58c55eca12e72fe14c57d41b60a129993c334b1aeda",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "2026.05.23~16718b6e-r1"
+    },
+    {
+      "apkSha256": "e4e908a882e83059df93b6bb29c5102fcb44aaa01a3d22c49c1c938402260ec5",
+      "installedIdentity": "42e872371d8975a1032011451534202c74583567",
+      "name": "fwtool",
+      "official": [
+        {
+          "identity": "42e872371d8975a1032011451534202c74583567e82ebcc673fc0f3a88d5526f",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/system/fwtool/Makefile",
+      "recipeSha256": "8cb952719b21564190a89f49a1b5cc02362f777e3c9756c8c6235e7fc3bed265",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "2025.10.03~04cd252e-r1"
+    },
+    {
+      "apkSha256": "9f9e220699e921fca579bd7332519189bb34640f53410e5c46db39863f347aa2",
+      "installedIdentity": "c9b4739e0ae04214104f3019f1cc1b2624a5fe45",
+      "name": "getrandom",
+      "official": [
+        {
+          "identity": "c9b4739e0ae04214104f3019f1cc1b2624a5fe45ac9dd13f1662494a38b4e4d6",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/ubox/Makefile",
+      "recipeSha256": "04932a8c0add12bc020bd152834cbca5c845db09159e0ff20ec3e38b87a88b24",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2025.10.30~6f78fa49-r1"
+    },
+    {
+      "apkSha256": "d83310b5bdcf1734e74d668441184f25c91b59eeb17115cc6995c3071efa7142",
+      "installedIdentity": "7679f8386a55db11f34b2ee4dee60482d9aa11fd",
+      "name": "hostapd-common",
+      "official": [
+        {
+          "identity": "7679f8386a55db11f34b2ee4dee60482d9aa11fd3f05eccbb1c1c1b33397d0d4",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/services/hostapd/Makefile",
+      "recipeSha256": "c18af94158c6f9a1dbbab3ba69ae6e687b8579a155e5ffa22c8f0da09b60b5d0",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2025.08.26~ca266cc2-r11"
+    },
+    {
+      "apkSha256": "8b98cf36a98fa20f74397804af3af4e11e8090a991c2b8bcea19e4f0ea9c4249",
+      "installedIdentity": "8f17834ee4c9b946d5c0a1f356d79dc2c6e6a8fb",
+      "name": "iw",
+      "official": [
+        {
+          "identity": "8f17834ee4c9b946d5c0a1f356d79dc2c6e6a8fb1d4cf59391975e67497cb4ed",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/utils/iw/Makefile",
+      "recipeSha256": "c57f0c99a72ca9520ff1aabc87e65fc9ed10ea21e7f11c41618ea88da3a3b3b4",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "6.17-r1"
+    },
+    {
+      "apkSha256": "aceeea1119b5ce0214923aebc73812d87bdfd4734125ce35a76f9b6f1ef3a693",
+      "installedIdentity": "4e58fd391164eb12f8d87bcb8ab11ecc0857e51a",
+      "name": "jansson4",
+      "official": [
+        {
+          "identity": "4e58fd391164eb12f8d87bcb8ab11ecc0857e51a8562b949df9aecd3c8c246b6",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/jansson/Makefile",
+      "recipeSha256": "8976aec3a99d7f963be5842a480875ded49916d4072720fe5df2772b2d94201d",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2.14.1-r1"
+    },
+    {
+      "apkSha256": "ec13d7ee7e2c3c9a38349d043e10ca8ca15ec87794add7f9382a170f121b4823",
+      "installedIdentity": "9bdfb98894a32fe5001c467dd55a66e24815aae7",
+      "name": "jshn",
+      "official": [
+        {
+          "identity": "9bdfb98894a32fe5001c467dd55a66e24815aae7c1258e0c734e6227e11b343a",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/libubox/Makefile",
+      "recipeSha256": "c2661cea0c9b7ffe8cb379a53a10c33fbec9fa34fa9cffcf4e17a6a67e573545",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.11.02~ff13b89e-r1"
+    },
+    {
+      "apkSha256": "5f25caedc2f7f0b89cefe58a2e901a4a8d6ea25a83e4775d4571876e896aec60",
+      "installedIdentity": "6a769fdb8dd11852cad985a52cf98df2c75187e1",
+      "name": "jsonfilter",
+      "official": [
+        {
+          "identity": "6a769fdb8dd11852cad985a52cf98df2c75187e1e4c3156123540f947bd872dc",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/jsonfilter/Makefile",
+      "recipeSha256": "e17d023df348f8999a39e02dae43343a3fc78958805a537041b1849e4fc878b3",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.03.16~b9034210-r1"
+    },
+    {
+      "apkSha256": "54ba100507aef6901a8e06a4185ef775edaacbf28b9dac4d30e1aa8d256fec4c",
+      "installedIdentity": "53f64f10bf2546cda788098320bafb247feefddf",
+      "name": "kernel",
+      "official": [
+        {
+          "identity": "53f64f10bf2546cda788098320bafb247feefddf70a18205e7fb6644a0fe1be3",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122~056a353a2942e6b1168b526f60e3c1e1-r1"
+    },
+    {
+      "apkSha256": "3f067a607507037770a6711db9159d03c22b5beab70a7d4a3548de1335717336",
+      "installedIdentity": "08a14339fe64c44160bd8568e66674e6830e6351",
+      "name": "kmod-cfg80211",
+      "official": [
+        {
+          "identity": "08a14339fe64c44160bd8568e66674e6830e6351088ff17257e45f3b6d048a1f",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/mac80211/Makefile",
+      "recipeSha256": "6e20a80d7eeadfb06d202d0ecdbce85c386b57eec7618596569e882028cb7355",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122.6.18.67-r1"
+    },
+    {
+      "apkSha256": "227a11ed7a320faacc6cb6fba8377b08e21ded704f34df2bd825507210c4e1a3",
+      "installedIdentity": "a049f455b919f35ac1e436537044a2f73bbbce08",
+      "name": "kmod-crypto-aead",
+      "official": [
+        {
+          "identity": "a049f455b919f35ac1e436537044a2f73bbbce086d094394eea1825d6533ac8b",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "0085cc92e63208fad73e627d79266a2fa7bb970da9ada70c108d03594b99dabe",
+      "installedIdentity": "f60b29ad146dece31a3592773ca255e88213f62d",
+      "name": "kmod-crypto-authenc",
+      "official": [
+        {
+          "identity": "f60b29ad146dece31a3592773ca255e88213f62dc1e11220ed546d6b99c1f6db",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "6388ac395fc30a82cd31abf291a4cdf719774098abc4a9a842ab567224a2313e",
+      "installedIdentity": "1e403b33f2f08502e0e50e612187a9e103627c75",
+      "name": "kmod-crypto-ccm",
+      "official": [
+        {
+          "identity": "1e403b33f2f08502e0e50e612187a9e103627c75a09ac06ec0344ad299a93fd3",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "3808a75aee0be2e927f48f202b3c712696bdd7a24bcef6fc5ef5ec33619376db",
+      "installedIdentity": "ea65ef8fd9c8b23e1253d6d8dde039d85674d790",
+      "name": "kmod-crypto-cmac",
+      "official": [
+        {
+          "identity": "ea65ef8fd9c8b23e1253d6d8dde039d85674d790e495985e434759e7d55b8108",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "d28e8510ad3580cfa06b1c805d1370a4b3ecc85e436c6ec11cce77ff7a8d494b",
+      "installedIdentity": "ca4d4788db33475f40b377086c97b3b938308e60",
+      "name": "kmod-crypto-crc32c",
+      "official": [
+        {
+          "identity": "ca4d4788db33475f40b377086c97b3b938308e6024239a96b4cab4940016cbed",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "efce0b21e4ebe669778ee392fcfe53df3c5ba3c6b5494094d123ecd65cd66750",
+      "installedIdentity": "e568f315d10839467b9cd548c31fa7e3fde6e8ab",
+      "name": "kmod-crypto-ctr",
+      "official": [
+        {
+          "identity": "e568f315d10839467b9cd548c31fa7e3fde6e8ab02477372b8c8b77a2355d51e",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "e66c412ad7538a19f725c336d1622c3e177b12a7f86688b1823fe9d054058716",
+      "installedIdentity": "093b66d28139abf72d9e695e7574ee5b210c3d99",
+      "name": "kmod-crypto-des",
+      "official": [
+        {
+          "identity": "093b66d28139abf72d9e695e7574ee5b210c3d99c3e7926d6ce789d9fe533430",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "fc5b74abb5c3886296d0e11cbcb6874ac5b042a38fdb05ff2c39cb9cfe433836",
+      "installedIdentity": "4fd59ac6a320d327794b5260efceba314a34eb11",
+      "name": "kmod-crypto-gcm",
+      "official": [
+        {
+          "identity": "4fd59ac6a320d327794b5260efceba314a34eb11943e0ba73192c74953fc407f",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "5226358328bf47733170eb4cf72ef2a9764a0cf2de2bc9dcf23d616ec14b9eb5",
+      "installedIdentity": "f3b1122fb4ef53927ece267b6f6cbb40f6e1a575",
+      "name": "kmod-crypto-geniv",
+      "official": [
+        {
+          "identity": "f3b1122fb4ef53927ece267b6f6cbb40f6e1a57526a0ae28e36aa29598cc96bf",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "cc4f8b46a9dcf57901d6bf1bc5d1dfd04fd2efbbf55150fd4aee7160931f0870",
+      "installedIdentity": "159da81a750a7621c78c1a2afadcf8f41aef6733",
+      "name": "kmod-crypto-gf128",
+      "official": [
+        {
+          "identity": "159da81a750a7621c78c1a2afadcf8f41aef6733e61cfb90d8068fefcbb7b667",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "b7cf629f30e24de690cc897d3daa53e7ff3d8b494aa0496b32df2d8a35477ff2",
+      "installedIdentity": "df83d5b9302c4c7f0769cd0c65beb5a5a546a6e8",
+      "name": "kmod-crypto-ghash",
+      "official": [
+        {
+          "identity": "df83d5b9302c4c7f0769cd0c65beb5a5a546a6e8cb853677ffef008effe1aa03",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "32cc76a02e62298580f8f99d6137bb63311ebb0b3dfa456b1384a206f90c412f",
+      "installedIdentity": "b36d7fca34d34025c694fb6ea85fc25667871689",
+      "name": "kmod-crypto-hash",
+      "official": [
+        {
+          "identity": "b36d7fca34d34025c694fb6ea85fc256678716899caee551860859f4d08779a2",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "043def16259abd203d2f07046df25f9c1795fa75c11a509c174b4b80e2a2ec27",
+      "installedIdentity": "a3b9996e2c634bc85cddc9244f272d6d5bd0e895",
+      "name": "kmod-crypto-hmac",
+      "official": [
+        {
+          "identity": "a3b9996e2c634bc85cddc9244f272d6d5bd0e89537fdff6e93de5eff6c60e0c6",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "1e8b4d5b46adaa01440a485d0ddd90848a3abd688f22f52c6bbb9fe0982f7f4a",
+      "installedIdentity": "ad3ea855eeeb74e4af13c8b74fa7dee98b492014",
+      "name": "kmod-crypto-hw-eip93",
+      "official": [
+        {
+          "identity": "ad3ea855eeeb74e4af13c8b74fa7dee98b492014d086655c7ee0340377b32b0d",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "99f2fcbd61062f03637168e63399271963f404d870a951f67af5686b097c3fc6",
+      "installedIdentity": "7fbcecf875cc76c4040d60843f0894698bbc6cdc",
+      "name": "kmod-crypto-manager",
+      "official": [
+        {
+          "identity": "7fbcecf875cc76c4040d60843f0894698bbc6cdce74755fa3173596d5c5f05c6",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "7a9665ffffbd5628b5d0e5676ac8255ff879ce5fd6de286c7c9c6bcfdb636197",
+      "installedIdentity": "2487dd515deb4e24ee376d2c915ba301a31017ee",
+      "name": "kmod-crypto-md5",
+      "official": [
+        {
+          "identity": "2487dd515deb4e24ee376d2c915ba301a31017ee20881d1016a965b43de6a20a",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "c0c785c3c1c7a45cadf27ac57f3dd167f6eb66ff46fa861313fd8f5ad3180e7a",
+      "installedIdentity": "26c990047333edccdac25e1e9f91da3f15ad5eba",
+      "name": "kmod-crypto-null",
+      "official": [
+        {
+          "identity": "26c990047333edccdac25e1e9f91da3f15ad5ebac6d800842c5f9ce8aa15f381",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "bb8c8f02fbc81210cb240c8ea41e327245061a6e48f339e951892917ffa71080",
+      "installedIdentity": "45e720b821c9c990bed3d327e290e9f1d378af20",
+      "name": "kmod-crypto-rng",
+      "official": [
+        {
+          "identity": "45e720b821c9c990bed3d327e290e9f1d378af208990addc02baeefc17502f02",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "3464d4d38f0d0dae40c3ead3a8504e8fc5f02c66f4b07be2efc98a4669cbecad",
+      "installedIdentity": "4d9d70209f63bac2c08182a18e4aab3cdf4630a4",
+      "name": "kmod-crypto-seqiv",
+      "official": [
+        {
+          "identity": "4d9d70209f63bac2c08182a18e4aab3cdf4630a4e6249c30b45cafc2f765619a",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "0835b5f25d2af2eabde16f7d4d69c2d85f7e36c288f6f70d35f47b88f77d890d",
+      "installedIdentity": "bba28e5a79fa42223e7d64f16ecee314dfff0f82",
+      "name": "kmod-crypto-sha1",
+      "official": [
+        {
+          "identity": "bba28e5a79fa42223e7d64f16ecee314dfff0f8200991b8a6371a32a4a0a5e45",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "fa95e784b005c3d29754344c98c7395b91022165da9d3d09d8439bd78e740852",
+      "installedIdentity": "27d7e7d6e4b20092a4a71ac45744b2612cf75568",
+      "name": "kmod-crypto-sha256",
+      "official": [
+        {
+          "identity": "27d7e7d6e4b20092a4a71ac45744b2612cf755686379d106230fda87b6195e42",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "e30994435d8985f6a3851db29a8de66292f369cd43e2108d5996e437f161a397",
+      "installedIdentity": "3e203e34cf3d124f52b9a69564fb3e938ebcbe10",
+      "name": "kmod-crypto-sha3",
+      "official": [
+        {
+          "identity": "3e203e34cf3d124f52b9a69564fb3e938ebcbe10c955474e8cf75930f5111caf",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "e87dd94e89c0ffbe8f2f9bde48d2e7d3f38da615d4d964260329428dd739403b",
+      "installedIdentity": "05c82d06897648b9a504619bfa7d3fce3422d4c0",
+      "name": "kmod-crypto-sha512",
+      "official": [
+        {
+          "identity": "05c82d06897648b9a504619bfa7d3fce3422d4c031e2e1fab107b48fa66f46d6",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "bb048be1be0282f46f44d0106be57ab807bfb52479c5ccc22c7f96f9d2747420",
+      "installedIdentity": "09f49e14044ad6fbba67f4c0311c7a0cece10fb8",
+      "name": "kmod-gpio-button-hotplug",
+      "official": [
+        {
+          "identity": "09f49e14044ad6fbba67f4c0311c7a0cece10fb839098c9ffffd59e31f2432f1",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/gpio-button-hotplug/Makefile",
+      "recipeSha256": "72c6cba09ebfebd5c5c3b2a0f4b5a17ab25407b7e94f451845ac47ff669a01a3",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r5"
+    },
+    {
+      "apkSha256": "30eb1caf039b3cc7fa926bf9baef05c9f6e597f2b2d65827a8dc1a8097eca323",
+      "installedIdentity": "9c3b9157ece38b8f86970c2ba8ca9ece97acc368",
+      "name": "kmod-leds-gpio",
+      "official": [
+        {
+          "identity": "9c3b9157ece38b8f86970c2ba8ca9ece97acc368c60bc240422b629aa6c6d247",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "af036afdaa729d615eba822446ad041325ece49aa8a641bf419927be5b76e3e1",
+      "installedIdentity": "110cd514387062a60bd66ebc34cbf73315de05d1",
+      "name": "kmod-lib-crc32c",
+      "official": [
+        {
+          "identity": "110cd514387062a60bd66ebc34cbf73315de05d124cc4930f318728227d41126",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "8fa2ca2f5faf61b144d5b0728cde3eb898f80bcb2dbde5f6e73f544e93817e74",
+      "installedIdentity": "44a940b8860094b7158d5c69e8a910933599c399",
+      "name": "kmod-mac80211",
+      "official": [
+        {
+          "identity": "44a940b8860094b7158d5c69e8a910933599c399724a3821c5de2498827fc817",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/mac80211/Makefile",
+      "recipeSha256": "6e20a80d7eeadfb06d202d0ecdbce85c386b57eec7618596569e882028cb7355",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122.6.18.67-r1"
+    },
+    {
+      "apkSha256": "80d28f37900ff58a8c3225003489b18630f5583ae401c36dc8943f08efabacec",
+      "installedIdentity": "e673e087b6f6c744300ced66f82eec1277cb78d7",
+      "name": "kmod-mii",
+      "official": [
+        {
+          "identity": "e673e087b6f6c744300ced66f82eec1277cb78d74a82a1351c9290765b0a1f7a",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "510af7e13d23de472df0b1c8f5e5fd44de14e106aaeb79df73558efe954d0937",
+      "installedIdentity": "5c43cfc0437fc6cc344c775c35700c63c9ae600f",
+      "name": "kmod-mt76-core",
+      "official": [
+        {
+          "identity": "5c43cfc0437fc6cc344c775c35700c63c9ae600f1bf6248fc1a3fafd08fc59b8",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/mt76/Makefile",
+      "recipeSha256": "6aefd344f07936b0151734ac83fd159f052fae338eb4bbdded29d4459e629f9b",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122.2026.03.19~39c960c3-r4"
+    },
+    {
+      "apkSha256": "ebf30a0779542f5dba24b5a2e8ef4d9b3ea4dc43257314458df0e2b67b1b6dab",
+      "installedIdentity": "b4189c68cccdcb1a04170258366d018733068f2b",
+      "name": "kmod-mt7603",
+      "official": [
+        {
+          "identity": "b4189c68cccdcb1a04170258366d018733068f2b142c846a0f9048232d10557c",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/mt76/Makefile",
+      "recipeSha256": "6aefd344f07936b0151734ac83fd159f052fae338eb4bbdded29d4459e629f9b",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122.2026.03.19~39c960c3-r4"
+    },
+    {
+      "apkSha256": "35d10ff0fda651d2da7f6cd5b8368337435a2b36554f5ca6c92f5b51ee9f0794",
+      "installedIdentity": "7b60da8076c378a15571dd9ef6df20126f76b47a",
+      "name": "kmod-mt76x02-common",
+      "official": [
+        {
+          "identity": "7b60da8076c378a15571dd9ef6df20126f76b47a028db58bd224ca18497bf201",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/mt76/Makefile",
+      "recipeSha256": "6aefd344f07936b0151734ac83fd159f052fae338eb4bbdded29d4459e629f9b",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122.2026.03.19~39c960c3-r4"
+    },
+    {
+      "apkSha256": "549af41d5f7aee9825d4732f1d0c948c4313bf9af8d3314294cc7b54962b8c58",
+      "installedIdentity": "2e87d5556efe83c1261f8a4588388672505a449a",
+      "name": "kmod-mt76x2",
+      "official": [
+        {
+          "identity": "2e87d5556efe83c1261f8a4588388672505a449aea3d822e367d92057d2a016a",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/mt76/Makefile",
+      "recipeSha256": "6aefd344f07936b0151734ac83fd159f052fae338eb4bbdded29d4459e629f9b",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122.2026.03.19~39c960c3-r4"
+    },
+    {
+      "apkSha256": "186ca2271db1d914c723a78e799a7b682dbb0d7181ec640453955b4ab5fae817",
+      "installedIdentity": "6db2516b3096d727243998f8d92a1db5f9261ef1",
+      "name": "kmod-mt76x2-common",
+      "official": [
+        {
+          "identity": "6db2516b3096d727243998f8d92a1db5f9261ef1cd7484627b288b430aaa0c83",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/mt76/Makefile",
+      "recipeSha256": "6aefd344f07936b0151734ac83fd159f052fae338eb4bbdded29d4459e629f9b",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122.2026.03.19~39c960c3-r4"
+    },
+    {
+      "apkSha256": "d64842c92a4d0ccad7830cc6620676c3dce77f4d6b8dfe93a656baa7894d9896",
+      "installedIdentity": "1cffa01c6747a250953d07f1e47f839820d7c290",
+      "name": "kmod-nf-conntrack",
+      "official": [
+        {
+          "identity": "1cffa01c6747a250953d07f1e47f839820d7c290ea3f6f309deba2de14bdda13",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "3d882eeef601a770feb2bc5a546c34e63d75af23e156418dc7a295f165d9f72c",
+      "installedIdentity": "5c057df45d649e2196a794b6dca84baa91347909",
+      "name": "kmod-nf-conntrack6",
+      "official": [
+        {
+          "identity": "5c057df45d649e2196a794b6dca84baa9134790939ba0edac4050ce924093154",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "eb33b8df4f81ea27596967121d244f97f2171fc58bda3d45d16302db981a02fd",
+      "installedIdentity": "142fc1c2201bca21cc355e7a53bd3933176a7f2a",
+      "name": "kmod-nf-flow",
+      "official": [
+        {
+          "identity": "142fc1c2201bca21cc355e7a53bd3933176a7f2aa56a47efae8cae872082da30",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "8c13bfefd171d4c62c687d9581961aa86409fd463f89ae9ff932c88ed2bbec7b",
+      "installedIdentity": "abb4ff2a550bb6b9f2207b41b6379e947b9e5024",
+      "name": "kmod-nf-log",
+      "official": [
+        {
+          "identity": "abb4ff2a550bb6b9f2207b41b6379e947b9e5024ef9acee4117a949ae064df94",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "e8fa7e7f298c883cf198fb7e2be47fdf373cf23566954c220f87cb5bb9782fb6",
+      "installedIdentity": "fdd7da00e070d57de4b6f42def71c32f6ee17ba6",
+      "name": "kmod-nf-log6",
+      "official": [
+        {
+          "identity": "fdd7da00e070d57de4b6f42def71c32f6ee17ba6adefa578f423e9a1cc0e4e2f",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "5d11be9978458af0d96b9c24ff56f8452fb95ed124254d2877cc07e8cba2380d",
+      "installedIdentity": "2e7ab750355f2971a57e0f3692ed019d4e8a5333",
+      "name": "kmod-nf-nat",
+      "official": [
+        {
+          "identity": "2e7ab750355f2971a57e0f3692ed019d4e8a53335ec5be2b5bfabaeb8a497bb2",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "021dcbb53b8b0c6363be53a54b6b3e8ab6ee5a027ca38d1dde70e96bb1b4731f",
+      "installedIdentity": "747b04edce92ed14857d2da51ad28f7b1c3834c6",
+      "name": "kmod-nf-reject",
+      "official": [
+        {
+          "identity": "747b04edce92ed14857d2da51ad28f7b1c3834c656ef1936967349995d970820",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "cefe626abe58c6293fc86114db72e920d1a0b9bec18bec7c8e1da6f5f0f66f68",
+      "installedIdentity": "24e54b48d9255459a80938a9b1f3c64f74556874",
+      "name": "kmod-nf-reject6",
+      "official": [
+        {
+          "identity": "24e54b48d9255459a80938a9b1f3c64f74556874e483d5e3e3da9b1960ce411e",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "49cde3e66f40034f28459d92a65a56184f9d9fb00bba2edefad61680e54f2a7b",
+      "installedIdentity": "583a00e1f96dc0e2bf9adc67dbb7c4eb8326bd69",
+      "name": "kmod-nfnetlink",
+      "official": [
+        {
+          "identity": "583a00e1f96dc0e2bf9adc67dbb7c4eb8326bd69018ebc07415e37dbf402ed40",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "5d151e425b50e5b868f759f88e6d924f0e662af72f991a3efda72e7fae6a27ab",
+      "installedIdentity": "bd31d12c6eebd6e615e407edff9a0de9b7294114",
+      "name": "kmod-nft-core",
+      "official": [
+        {
+          "identity": "bd31d12c6eebd6e615e407edff9a0de9b7294114303ca0602810331341647fbe",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "b31480652dbe951d8c2d3a02aa222f0af5ca12dba02aa20151b33d44721f1dce",
+      "installedIdentity": "f2b5883bba1cd960637370ad7d009da70daaea50",
+      "name": "kmod-nft-fib",
+      "official": [
+        {
+          "identity": "f2b5883bba1cd960637370ad7d009da70daaea502626641aa4a25f3812b83644",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "6bcaf23a72b03647c59f168cbbfb592e11ffb87e2445a3b116d7eb33b6d4e564",
+      "installedIdentity": "b875561bef6c857da4cd3c8e34a5f04306d8027a",
+      "name": "kmod-nft-nat",
+      "official": [
+        {
+          "identity": "b875561bef6c857da4cd3c8e34a5f04306d8027a484266a9edbc2de5cc0b10db",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "f84d459bb9e8a86c18d84f1245ea76120b9ef7efbf1dbe5ef9b8a3b22638ffbd",
+      "installedIdentity": "be33a0b8d94127c3f0a8d1fc43fc99f6efcbf438",
+      "name": "kmod-nft-offload",
+      "official": [
+        {
+          "identity": "be33a0b8d94127c3f0a8d1fc43fc99f6efcbf438252602b3c12434ccd9a0bc24",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "4c4693bc643d61900790312aef3549d0b6aa7e855783e1b96c19a2576345182f",
+      "installedIdentity": "1df70dea9e73e982981121577cfafb61abeaba50",
+      "name": "kmod-nls-base",
+      "official": [
+        {
+          "identity": "1df70dea9e73e982981121577cfafb61abeaba500a9821217f482ba987b4e29a",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "6ae5d2e7e84e80afb40e9573ca896766623f183c3c194384f21068442d8ec3db",
+      "installedIdentity": "6672a9274a208798c31adc1a072b146e81eebabc",
+      "name": "kmod-usb-common",
+      "official": [
+        {
+          "identity": "6672a9274a208798c31adc1a072b146e81eebabcf0b7d3d1b857685d864d0606",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "8e3e1792cc853912564026a64ea0c17cf388d788e07ae4cd589ca2e6bf6929b5",
+      "installedIdentity": "2f6af29bf4116f84f23287e3cb8b813a1f2beb54",
+      "name": "kmod-usb-core",
+      "official": [
+        {
+          "identity": "2f6af29bf4116f84f23287e3cb8b813a1f2beb54d2a205cdcebffd66454365c6",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "ca214921bfe7bedf5f48bd6d79727c31de6f30c1719941bb82671796db7960df",
+      "installedIdentity": "c858e0fadd41324bf1cec75b653b462429281730",
+      "name": "kmod-usb-net",
+      "official": [
+        {
+          "identity": "c858e0fadd41324bf1cec75b653b4624292817300abd2a9685c8f1a2f864a00c",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "789f8c95b55c3694f097ec543fd8ce11247a886c20330394d9d1338272b22b87",
+      "installedIdentity": "b6c4c6f3d1b325438f44672960bd1627834065b6",
+      "name": "kmod-usb-net-cdc-ether",
+      "official": [
+        {
+          "identity": "b6c4c6f3d1b325438f44672960bd1627834065b6cf6c75c341aea0740a78c40a",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "b53ecbc78fdc942e26e22a2f48cb2ca3e2b3c044695f6a62da573a2823c72034",
+      "installedIdentity": "c43a8fc06e0f62a2b05b5894d138776ac31bf305",
+      "name": "kmod-usb-net-cdc-ncm",
+      "official": [
+        {
+          "identity": "c43a8fc06e0f62a2b05b5894d138776ac31bf305d0fe7bc7fb13197bfaed4cc3",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "a02f23a20b130f19f6ef8f5173d2cfe3b92aab5b6ba6116e6cb9dca6f9d509f9",
+      "installedIdentity": "cbf06619a9b86c3f0c4f8316e9278567a70ef31f",
+      "name": "kmod-usb-net-huawei-cdc-ncm",
+      "official": [
+        {
+          "identity": "cbf06619a9b86c3f0c4f8316e9278567a70ef31fddf326eed4b08b4397ec38da",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "6d6f07492d5cc6e60baea004b86b14b186521fc13d32916dbeaee9ac88e662e3",
+      "installedIdentity": "8dc94dd0906a71dbebd76bd7e95a9b4025a01560",
+      "name": "kmod-usb-net-qmi-wwan",
+      "official": [
+        {
+          "identity": "8dc94dd0906a71dbebd76bd7e95a9b4025a0156090abf85b3bff966b93e3777f",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "43927be52851dda3156b5b8443283228b9e65af1682af84237887af3eff7c66f",
+      "installedIdentity": "f2f0603a0a544141c52f1c01365addda42cbcb5d",
+      "name": "kmod-usb-serial",
+      "official": [
+        {
+          "identity": "f2f0603a0a544141c52f1c01365addda42cbcb5d016e8ba409747e82a0f9826e",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "b8684380a4d66d9b28b2494b8647b8d36ed25e2e9ac7f77109d9335b72e7ad76",
+      "installedIdentity": "bae8b434b68a29ae26b98c41bab151e6de3b6441",
+      "name": "kmod-usb-serial-option",
+      "official": [
+        {
+          "identity": "bae8b434b68a29ae26b98c41bab151e6de3b6441fea6c4c3789a0e30997c8cae",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "d8908e376d26c800e30c80fb1eff2928a84e2ad2bcb69d236ff0e97be37f80d7",
+      "installedIdentity": "d958d395986c4db924db77025f26ea21d9a16872",
+      "name": "kmod-usb-serial-wwan",
+      "official": [
+        {
+          "identity": "d958d395986c4db924db77025f26ea21d9a1687287b77ed582a5215e397aadf0",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "ee58a55aa81ebeb769121e118c16ca7c43d450b433f3e11bfde9b15c72bbafd0",
+      "installedIdentity": "0546b8228b629cfb4980f6b03689d418afbd0895",
+      "name": "kmod-usb-wdm",
+      "official": [
+        {
+          "identity": "0546b8228b629cfb4980f6b03689d418afbd08957e3cb7d24fbb826ebd8cde17",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "aae6976e5f8978ff1be3edd5914f786153dd69cbc304425e22d61e239b194414",
+      "installedIdentity": "53922dbac5a4344d120d959b71e1d383a20ee392",
+      "name": "kmod-usb-xhci-hcd",
+      "official": [
+        {
+          "identity": "53922dbac5a4344d120d959b71e1d383a20ee392df7968122083569f4bb39c09",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "762340d4020afe284d1c79461105d20e523581b17a0a99647267a8611bf41c7b",
+      "installedIdentity": "1b469487a7b2a27f4411378e077230e2ae95b7bf",
+      "name": "kmod-usb-xhci-mtk",
+      "official": [
+        {
+          "identity": "1b469487a7b2a27f4411378e077230e2ae95b7bfe46902f0e371e4e572ed4ce1",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "f3a631d14277fda0c908bac7fc2ae1cbf4c85dba7fcb8612d938c3fd7d8cba26",
+      "installedIdentity": "c61e18ec861007c6ca562e918365b50f509c9a66",
+      "name": "kmod-usb3",
+      "official": [
+        {
+          "identity": "c61e18ec861007c6ca562e918365b50f509c9a66878f9f045459e4a94167c7c6",
+          "index": "targets/ramips/mt7621/kmods/6.12.122-1-056a353a2942e6b1168b526f60e3c1e1/"
+        }
+      ],
+      "recipe": "package/kernel/linux/Makefile",
+      "recipeSha256": "1863b4e4bff85d5dad50f1805ec14cdd3cd510caa8a0d8ae8e8b965129f239d2",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "6.12.122-r1"
+    },
+    {
+      "apkSha256": "49dcb7509a2ea09a11ab879399654e8498785bbd8bf6ff64238d4c6e9fd7d784",
+      "installedIdentity": "c04c164a68c7dbef1ce90004bef22b77535dd3e5",
+      "name": "libatomic1",
+      "official": [
+        {
+          "identity": "c04c164a68c7dbef1ce90004bef22b77535dd3e5d2afd10861e0a9e345789ca0",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/libs/toolchain/Makefile",
+      "recipeSha256": "17d14826cdaf906214dd3379cfe49bf16e2f7b8b813a2537ef843de1372c1221",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "14.3.0-r5"
+    },
+    {
+      "apkSha256": "27c4c578ad59180f88a498e32580b1d9b952faa44eae3148176cf593f86d80f2",
+      "installedIdentity": "baa4b3756907cf7ff2606da0cb4d16b31159fb50",
+      "name": "libblobmsg-json20260213",
+      "official": [
+        {
+          "identity": "baa4b3756907cf7ff2606da0cb4d16b31159fb503628dd9d2a44a5b980868f4f",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/libubox/Makefile",
+      "recipeSha256": "c2661cea0c9b7ffe8cb379a53a10c33fbec9fa34fa9cffcf4e17a6a67e573545",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.11.02~ff13b89e-r1"
+    },
+    {
+      "apkSha256": "e99a5c2d9966eb936e84c61748adb10bfcc13164f64d667714dcc5612598df28",
+      "installedIdentity": "66f12a1eeaf13eb0dd069b4c317e091e6d40cddc",
+      "name": "libc",
+      "official": [
+        {
+          "identity": "66f12a1eeaf13eb0dd069b4c317e091e6d40cddc4f314230e2bee9dffe009475",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/libs/toolchain/Makefile",
+      "recipeSha256": "17d14826cdaf906214dd3379cfe49bf16e2f7b8b813a2537ef843de1372c1221",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "1.2.5-r5"
+    },
+    {
+      "apkSha256": "3ec079f26f4c2d9d60fa4e7697d0f4800aafc7c6d1ae0769a4d3b9e92d4e609e",
+      "installedIdentity": "df22d7759d13061fa4c6307b8013c2544ca192cd",
+      "name": "libcap",
+      "official": [
+        {
+          "identity": "df22d7759d13061fa4c6307b8013c2544ca192cd07237c93a843d7031b0e46eb",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/libcap/Makefile",
+      "recipeSha256": "29f9f223ca7ed2af351805b16afb33b0644bc4ba91ae257ecd08b8fae8702cc7",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2.69-r1"
+    },
+    {
+      "apkSha256": "bd9625cfd5778d886497bd4f8fa6e8b1df28fe243587255e15573ae1329b8ce9",
+      "installedIdentity": "6b0ca2955490f6a150c9286f34e32e864b1f0107",
+      "name": "libcurl4",
+      "official": [
+        {
+          "identity": "6b0ca2955490f6a150c9286f34e32e864b1f01079175f3b32957911854b0c9ef",
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "recipe": "net/curl/Makefile",
+      "recipeSha256": "ba09df63f80f02ea8af8bea8ce0e85dac49b94750ebb6216a6a01cd97a1910e3",
+      "revision": "8d895c05a769f28654ba6e89f6afa875a3fbcb70",
+      "sdk": [],
+      "version": "8.23.0-r1"
+    },
+    {
+      "apkSha256": "bbe3589517e841305540128ccb8e39cbc3969f08abae55c0ba2e6117a777bf34",
+      "installedIdentity": "86c55fb8f76ba9da30202e237a16f435f7a6037e",
+      "name": "libgcc1",
+      "official": [
+        {
+          "identity": "86c55fb8f76ba9da30202e237a16f435f7a6037ecd3c177b181f28d947419deb",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/libs/toolchain/Makefile",
+      "recipeSha256": "17d14826cdaf906214dd3379cfe49bf16e2f7b8b813a2537ef843de1372c1221",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "14.3.0-r5"
+    },
+    {
+      "apkSha256": "82ed0e28e516f5f3525128872dc10d94b1e135955e166654c52141c201a54680",
+      "installedIdentity": "a0d86970bdc8cee95e526d398a5e003c3df05ce7",
+      "name": "libiwinfo-data",
+      "official": [
+        {
+          "identity": "a0d86970bdc8cee95e526d398a5e003c3df05ce7d86b8e8ffcec799342709191",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/utils/iwinfo/Makefile",
+      "recipeSha256": "15808501900d40c42cd1bb33d9ae2b8d2ba3424959dcb581de64576115febfee",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.12.16~fddb8642-r1"
+    },
+    {
+      "apkSha256": "3d1a5e74b95ca54dc639a3e1ecc78d2a7b10ef5e1547216f19c5a3db4e689219",
+      "installedIdentity": "4c0f5a1157a7a8d53d403606749427d3aeacac35",
+      "name": "libiwinfo20230701",
+      "official": [
+        {
+          "identity": "4c0f5a1157a7a8d53d403606749427d3aeacac351cefb5152a61d684f52c8884",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/utils/iwinfo/Makefile",
+      "recipeSha256": "15808501900d40c42cd1bb33d9ae2b8d2ba3424959dcb581de64576115febfee",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.12.16~fddb8642-r1"
+    },
+    {
+      "apkSha256": "00aeaeda6a7130ab5bf553506d30281d3be4522e8fa9fb451b501a6c013e0f34",
+      "installedIdentity": "1eca71730fc2e10515ab332fdd234893ce51c375",
+      "name": "libjson-c5",
+      "official": [
+        {
+          "identity": "1eca71730fc2e10515ab332fdd234893ce51c375c86bcf07bbebb430bd137ff2",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/libjson-c/Makefile",
+      "recipeSha256": "8d110be85c96a25c542a9685a4fc5968ef2e4255361dabbc8f0b3e0b395828e7",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "0.18-r1"
+    },
+    {
+      "apkSha256": "f93477e2b61ae0fdf61171971ae75bb7d8d48e9803e93b132ea8e5c4cb937cca",
+      "installedIdentity": "bfe06d83c048a8f70c767e8a41ab3684963cb288",
+      "name": "libjson-script20260213",
+      "official": [
+        {
+          "identity": "bfe06d83c048a8f70c767e8a41ab3684963cb288ca08833129870901a2333f21",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/libubox/Makefile",
+      "recipeSha256": "c2661cea0c9b7ffe8cb379a53a10c33fbec9fa34fa9cffcf4e17a6a67e573545",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.11.02~ff13b89e-r1"
+    },
+    {
+      "apkSha256": "a9515eb3c656cba06e8c5fde4e9cf8017019b224d292cfe2c5facf3905f85b98",
+      "installedIdentity": "0db7368d65773a9d4062e564217dec422563c0b3",
+      "name": "libltdl7",
+      "official": [
+        {
+          "identity": "0db7368d65773a9d4062e564217dec422563c0b38b340d330a5d7872ec0dce17",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/libtool/Makefile",
+      "recipeSha256": "f946d06feda862452c293625531f79e0cee8ffa6e98865fc43db08acd3ef1585",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2.5.4-r1"
+    },
+    {
+      "apkSha256": "85e1bc79317fe492907189a72b567cb5265d0037a7f95bd2fd03c9cb36754f54",
+      "installedIdentity": "ed81a0bab680f44ce66df47f04aba24b0b6edf65",
+      "name": "liblucihttp-ucode",
+      "official": [
+        {
+          "identity": "ed81a0bab680f44ce66df47f04aba24b0b6edf65460925cdf21892669a086836",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "contrib/package/lucihttp/Makefile",
+      "recipeSha256": "c1544e9aedba6e7c4052b0f523b77da98677f11cd80a04c2f67c5abd2e4c057a",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "2023.03.15~9b5b683f-r1"
+    },
+    {
+      "apkSha256": "7b641590160e4e1c0f4b7ba7f5b4bb2547334d0e055f444767686fd96e0ea918",
+      "installedIdentity": "d70a1e15f6e84671883877d3bbad86217615c43b",
+      "name": "liblucihttp0",
+      "official": [
+        {
+          "identity": "d70a1e15f6e84671883877d3bbad86217615c43b330eed67e5b0bf7f41460e0e",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "contrib/package/lucihttp/Makefile",
+      "recipeSha256": "c1544e9aedba6e7c4052b0f523b77da98677f11cd80a04c2f67c5abd2e4c057a",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "2023.03.15~9b5b683f-r1"
+    },
+    {
+      "apkSha256": "72466531306e53127531b8fa690bf5fd22998b8d6921d83314f498287586204c",
+      "installedIdentity": "65fc3570780c78d4d4dd53773c39fa2ecc5a1362",
+      "name": "libmbedtls21",
+      "official": [
+        {
+          "identity": "65fc3570780c78d4d4dd53773c39fa2ecc5a1362a9799e6cacfa7d4de852cf0e",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/mbedtls/Makefile",
+      "recipeSha256": "1a8d65061f2bde8c77b4eb7193078f80fa3c589686758a9009680dabd260e941",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "3.6.8-r1"
+    },
+    {
+      "apkSha256": "95d4a9d76c812f8a31cbf3e812cb684f1ef3c71d6043c58396f3907f53a9a8da",
+      "installedIdentity": "eedec9c245ce41cafa80dc80a1c1be1ce34b7b4b",
+      "name": "libmnl0",
+      "official": [
+        {
+          "identity": "eedec9c245ce41cafa80dc80a1c1be1ce34b7b4bd2193971236f90b688d6eae8",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/libmnl/Makefile",
+      "recipeSha256": "5fcfd486e3e19d556ec67de9c8766cf92a84b670121b3c57c1f9624f74243e9f",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "1.0.5-r1"
+    },
+    {
+      "apkSha256": "7b20f433d973ac54211155d5a1c3c97518963f1724b71fcdd6886cb2b0fb0c52",
+      "installedIdentity": "8837072dc38ca94fd41600e3e01bc4e7211fcb46",
+      "name": "libnftnl11",
+      "official": [
+        {
+          "identity": "8837072dc38ca94fd41600e3e01bc4e7211fcb4664ebb66808b1960cabff14a7",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/libnftnl/Makefile",
+      "recipeSha256": "596be80e6869a46143d917ebcce5f8d8f86238705c794f41ffc30090debee1a4",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "1.3.1-r1"
+    },
+    {
+      "apkSha256": "c442afe26097fe4b882d245731bd7ccbfda010fbc5ac1314881e6d959fac7a10",
+      "installedIdentity": "dc9d200b8680b9e1703eab9f53441c646d677339",
+      "name": "libnghttp2-14",
+      "official": [
+        {
+          "identity": "dc9d200b8680b9e1703eab9f53441c646d677339e8005f35a8c2af9b41ffce6f",
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "recipe": "libs/nghttp2/Makefile",
+      "recipeSha256": "4481bf29bd0a3b257311dcc9867bdfcb79dbdc96baa75d119e8eb5209bf52424",
+      "revision": "8d895c05a769f28654ba6e89f6afa875a3fbcb70",
+      "sdk": [],
+      "version": "1.70.0-r1"
+    },
+    {
+      "apkSha256": "dcb3199e708777c0a8ffc10ae3bc78b46adf70e509f7fb9652f0aecebfa5e6e0",
+      "installedIdentity": "5d3b13049a3a38e8b2aa03b95639378e49956b33",
+      "name": "libnl-tiny1",
+      "official": [
+        {
+          "identity": "5d3b13049a3a38e8b2aa03b95639378e49956b33a0e4a21e12a10bdf1b848af3",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/libnl-tiny/Makefile",
+      "recipeSha256": "704352d14e1411854ae1c53c6a51733d0d07fd8cbae0bfa5fb83e1f01d0f5c2c",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2025.12.02~40493a65-r1"
+    },
+    {
+      "apkSha256": "d6b07494a0144db8e9b5970cd54666ce1fc041eac4a70bfafd00411f9466916d",
+      "installedIdentity": "3220d8b87012f7fc1775272f1fe7e658aea026d4",
+      "name": "libopenssl3",
+      "official": [
+        {
+          "identity": "3220d8b87012f7fc1775272f1fe7e658aea026d451d9daa04aa291e2d2201663",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/openssl/Makefile",
+      "recipeSha256": "7aaa86e9ae61a9cd7d382e4d858a70f4aa7b8938d843e04b0dfd544344c1011a",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "3.5.10-r1"
+    },
+    {
+      "apkSha256": "d13c401d1dfbf6d756b745e1f1d5316dae55ffe2ec9e80035abdce3561b7ac72",
+      "installedIdentity": "ad7cc1269775f71fa60ae5187e55b4cf388a0f20",
+      "name": "libpcre2",
+      "official": [
+        {
+          "identity": "ad7cc1269775f71fa60ae5187e55b4cf388a0f20950878d239482dbcdf2b489b",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/pcre2/Makefile",
+      "recipeSha256": "ffcf583508d9ecf682372818f1a17542efdbae6a58f4fb25e0f8543bb9b0383a",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "10.47-r1"
+    },
+    {
+      "apkSha256": "86f4abf3c6456206c61aabf530f8dfa4dc7c2e07d55bb8524186a4b25e4d0d22",
+      "installedIdentity": "352f34734afdf5acb01cb0afcd03571544f0ce2f",
+      "name": "libpthread",
+      "official": [
+        {
+          "identity": "352f34734afdf5acb01cb0afcd03571544f0ce2f623ebd9482ed48c962f9b01b",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/libs/toolchain/Makefile",
+      "recipeSha256": "17d14826cdaf906214dd3379cfe49bf16e2f7b8b813a2537ef843de1372c1221",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "1.2.5-r5"
+    },
+    {
+      "apkSha256": "933f5f0e5fc46be55531e88d2039665e6b01e3e9f49b8622e52548dd60aaa7f7",
+      "installedIdentity": "3066c63cb555066af61d5c08cc269accfc713bca",
+      "name": "librrd1",
+      "official": [
+        {
+          "identity": "3066c63cb555066af61d5c08cc269accfc713bcad7f62487c64aecf9e0dc93bb",
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "recipe": "utils/rrdtool1/Makefile",
+      "recipeSha256": "dca29a1b2616102ac8a1ef21dc32fcfabec91e72070d05c1202c5611a044ab6b",
+      "revision": "8d895c05a769f28654ba6e89f6afa875a3fbcb70",
+      "sdk": [],
+      "version": "1.0.50-r7"
+    },
+    {
+      "apkSha256": "69c96f3c6d04337e9ca569a4b38a7700a92cde0493efc81dfbf685c0dd1aae96",
+      "installedIdentity": "689b6125f645ae0f48c6ee8d8b76c843389b94fd",
+      "name": "librt",
+      "official": [
+        {
+          "identity": "689b6125f645ae0f48c6ee8d8b76c843389b94fd3b35b4119b182a510cf7f25b",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/libs/toolchain/Makefile",
+      "recipeSha256": "17d14826cdaf906214dd3379cfe49bf16e2f7b8b813a2537ef843de1372c1221",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "1.2.5-r5"
+    },
+    {
+      "apkSha256": "33ed0e5de9438ee86f4da03ebfe7f5a24c39a0e9940fab917d4a178fc9362273",
+      "installedIdentity": "8fa7c6d134cd789a01bb10fbd495d1917f2cece4",
+      "name": "libubox20260213",
+      "official": [
+        {
+          "identity": "8fa7c6d134cd789a01bb10fbd495d1917f2cece49827728d384bf770bbb33513",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/libubox/Makefile",
+      "recipeSha256": "c2661cea0c9b7ffe8cb379a53a10c33fbec9fa34fa9cffcf4e17a6a67e573545",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.11.02~ff13b89e-r1"
+    },
+    {
+      "apkSha256": "50a430fffe3797269aaf807123fc62c7b1b2003320c7cac1216600e7d2472f41",
+      "installedIdentity": "24a92a61059b6905791ef3b1bb0b8d13d126d497",
+      "name": "libubus20251202",
+      "official": [
+        {
+          "identity": "24a92a61059b6905791ef3b1bb0b8d13d126d4970aec0a2c22422684c68aa84f",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/ubus/Makefile",
+      "recipeSha256": "3ad819ad571d688af3c3c3c1ba92759eb7974e317ac39848a5e99ffbdb99f3f5",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.06.28~24864e78-r2"
+    },
+    {
+      "apkSha256": "2b11ee9832bdba97c806df63fdc4cd6e5b989ff27d69206f27dd3defec473d72",
+      "installedIdentity": "526bc0037e520b6b0c2acce373440a568caf36f1",
+      "name": "libuci20250120",
+      "official": [
+        {
+          "identity": "526bc0037e520b6b0c2acce373440a568caf36f17bcc23c4445e6ba0da1907a3",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/uci/Makefile",
+      "recipeSha256": "548a58ea67abe65de6482e3eef8c6d044f6e65c351b092b3c3ee07216d98d055",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2025.12.02~66127cd7-r1"
+    },
+    {
+      "apkSha256": "5e55258fbec96ba3d2282184948b4eb31920cbf1af72c49a9e1b32cc72b9329b",
+      "installedIdentity": "9d923badf690449a2eb1f8f40910a5c5c63a9eeb",
+      "name": "libuclient20201210",
+      "official": [
+        {
+          "identity": "9d923badf690449a2eb1f8f40910a5c5c63a9eebff8bda7f478edc3ede66ebdb",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/uclient/Makefile",
+      "recipeSha256": "4dd0f70a657f203b38024927f1a3cca394b09475757dc72090922485c7868af8",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.06.07~daad21fa-r2"
+    },
+    {
+      "apkSha256": "69a7cebd408fe27d1e925b5e3d59d10079d3742f5082b88edbc6488dcff5d7bc",
+      "installedIdentity": "e11ffa19c233969cedd33ff7f6a8ae72aa7af48e",
+      "name": "libucode20230711",
+      "official": [
+        {
+          "identity": "e11ffa19c233969cedd33ff7f6a8ae72aa7af48e98136cfc422f673ffec95331",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/ucode/Makefile",
+      "recipeSha256": "17d87ef9a60d2ca536a6a813c851721ae02a50028389dcc448504a32e3eac316",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.07.09~b885dd0f-r5"
+    },
+    {
+      "apkSha256": "e4025c9fde18c39b01379a39c20f9901226bb68113cb16e8eedb015bc4628f77",
+      "installedIdentity": "719449d0a3e43e264d9424add594c8705b0ff95d",
+      "name": "libudebug",
+      "official": [
+        {
+          "identity": "719449d0a3e43e264d9424add594c8705b0ff95d282f0d84774f4c707aad0012",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/udebug/Makefile",
+      "recipeSha256": "99b7848f03ffdebae35c37d65082647c6822070b4c31d053e22fe0981d1ada36",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.01.16~875e1a7a"
+    },
+    {
+      "apkSha256": "a7a31a5abf7ded0e032a0d624a2e04b6e643a56b191850d26606e32c5ada1821",
+      "installedIdentity": "3cb686d60ddbc04acc58f852756935d67c23c010",
+      "name": "libustream-mbedtls20201210",
+      "official": [
+        {
+          "identity": "3cb686d60ddbc04acc58f852756935d67c23c010d0e872e06ad9aac31186c2eb",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/ustream-ssl/Makefile",
+      "recipeSha256": "b0d00a92ea689c2a240320a7766f8c8df62a18edb3c74e7bbbfe4e2bc7d6b6d6",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.03.01~99f1c0db-r2"
+    },
+    {
+      "apkSha256": "f2de3dccd1363bd3704097b28be971fbc443567083600277154fdba22ba5f94e",
+      "installedIdentity": "53a1144daab3e6242457ba1d92bbb7fb7484d942",
+      "name": "libuv1",
+      "official": [
+        {
+          "identity": "53a1144daab3e6242457ba1d92bbb7fb7484d942ac62607aee74b65a4f0066e2",
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "recipe": "libs/libuv/Makefile",
+      "recipeSha256": "ee848f81d38e6d9a0609eb42390e9d89759662cbc7de97139f1478ac0659103f",
+      "revision": "8d895c05a769f28654ba6e89f6afa875a3fbcb70",
+      "sdk": [],
+      "version": "1.48.0-r1"
+    },
+    {
+      "apkSha256": "2a4119b123456bd4f6dfe5dc20889a9a003c74bced88d91d43b99f948847e61b",
+      "installedIdentity": "7674b80578619f9d7cda21a6c3a8c9dd2ae8a637",
+      "name": "libwebsockets-full",
+      "official": [
+        {
+          "identity": "7674b80578619f9d7cda21a6c3a8c9dd2ae8a637badcb41b0f2b518c64a6d927",
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "recipe": "libs/libwebsockets/Makefile",
+      "recipeSha256": "77127182c3daf9693e49be7d388f71ac2cc6fd93e9a889a143cb9160b3988877",
+      "revision": "8d895c05a769f28654ba6e89f6afa875a3fbcb70",
+      "sdk": [],
+      "version": "4.4.1-r1"
+    },
+    {
+      "apkSha256": "e0d34635ebe48b0097a3c112c0e280aa64729c9e60703ae629ad9eb6b2c25fa4",
+      "installedIdentity": "8d5cee2b8dfee12c00e1614813ebe6bb69368de3",
+      "name": "logd",
+      "official": [
+        {
+          "identity": "8d5cee2b8dfee12c00e1614813ebe6bb69368de3c0e7a1267d8eb1f35e3c1db4",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/ubox/Makefile",
+      "recipeSha256": "04932a8c0add12bc020bd152834cbca5c845db09159e0ff20ec3e38b87a88b24",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2025.10.30~6f78fa49-r1"
+    },
+    {
+      "apkSha256": "feaf5eadcff3c8aff6e2e2b3c9b814af1989fcf9152f0c44a96ad5daa0d0c2df",
+      "installedIdentity": "dbbbcf67aaadc80d8b8c86962c495e64505132c1",
+      "name": "luci",
+      "official": [
+        {
+          "identity": "dbbbcf67aaadc80d8b8c86962c495e64505132c1a0751e8ec2ae97c18bf25017",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "collections/luci/Makefile",
+      "recipeSha256": "84fc459378fa796b4e8e7fd867444a089d5be8cc582f0f57ade699590bda2402",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "89774e551f8fdc190de7022bc0d54906e55124a926c31c59d88c93f03676c0f5",
+      "installedIdentity": "3b7ed3c7e56819994047fcf7999b4994af0aff66",
+      "name": "luci-app-3ginfo-lite",
+      "official": [],
+      "recipe": "feeds/base/luci-app-3ginfo-lite",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "luci-app-3ginfo-lite-1.0.76-r20250609.apk",
+          "identity": "3b7ed3c7e56819994047fcf7999b4994af0aff6691fe58d5a7a16c2672513606"
+        }
+      ],
+      "version": "1.0.76-r20250609"
+    },
+    {
+      "apkSha256": "5d4491bf6b77166366c6a7a5928b994a94ecefb70e0e22b396f35dcc6dd39a76",
+      "installedIdentity": "7b58538e7a3f86e448a96f278a1bc64469b57fa6",
+      "name": "luci-app-argon-config",
+      "official": [],
+      "recipe": "feeds/base/luci-app-argon-config",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "luci-app-argon-config-3.2.2-r20261214.apk",
+          "identity": "7b58538e7a3f86e448a96f278a1bc64469b57fa62a0b104c6e20c5132442f552"
+        }
+      ],
+      "version": "3.2.2-r20261214"
+    },
+    {
+      "apkSha256": "6bbb34e3902689ffce395c688124d6c49759abe0599403142752038c2492b8b3",
+      "installedIdentity": "50136ad527375f25b6d35f549e03ac8b98f26a14",
+      "name": "luci-app-atcommands",
+      "official": [],
+      "recipe": "feeds/base/luci-app-atcommands",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "luci-app-atcommands-1.0.9-r20241111.apk",
+          "identity": "50136ad527375f25b6d35f549e03ac8b98f26a14ceec95d3b09e8a086a733a66"
+        }
+      ],
+      "version": "1.0.9-r20241111"
+    },
+    {
+      "apkSha256": "3392cd036dda5b6955e36da4bf5cf8e810ad9513ddba4ebbd3771b50c7273608",
+      "installedIdentity": "0d9fb0afc72ff16cc7ba1cc359f728a59754eafb",
+      "name": "luci-app-firewall",
+      "official": [
+        {
+          "identity": "0d9fb0afc72ff16cc7ba1cc359f728a59754eafbd7656cc92cd4c86b30dad8ec",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "applications/luci-app-firewall/Makefile",
+      "recipeSha256": "00badd5d4995786561b3466ce5b2b5ee4f09357b03d2452098084411552647b8",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "74b99d77871cd960e0981f66aa5dc0965978c750a4bf2a2d3ea16f089b5396f6",
+      "installedIdentity": "f6f85b9a76aba3d34e8c7c50bb9c8ebc1cb326c7",
+      "name": "luci-app-modemband",
+      "official": [],
+      "recipe": "feeds/base/luci-app-modemband",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "luci-app-modemband-1.0.31-r20260215.apk",
+          "identity": "f6f85b9a76aba3d34e8c7c50bb9c8ebc1cb326c7cc42b83c0d5ba0c8fdcf9c4e"
+        }
+      ],
+      "version": "1.0.31-r20260215"
+    },
+    {
+      "apkSha256": "b3b2e2003ec8804165e719f1902526d5a359fc17e93f9d45ac5b79f5091a2759",
+      "installedIdentity": "20eb9b4c4804b176b27224d7f3292bbc55bf35c2",
+      "name": "luci-app-package-manager",
+      "official": [
+        {
+          "identity": "20eb9b4c4804b176b27224d7f3292bbc55bf35c2183d455bf6f0e02c1fc38c3f",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "applications/luci-app-package-manager/Makefile",
+      "recipeSha256": "234561b56808263cc060896e0576d15b22a624c9be288cd118e00b784d571e58",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "6811ce5d7ac82711b403323a9b06e3639c46dfea9581de70f9f630420b2dac65",
+      "installedIdentity": "8966262f148050588f7264f41eec8ce89a2db7dd",
+      "name": "luci-app-statistics",
+      "official": [
+        {
+          "identity": "8966262f148050588f7264f41eec8ce89a2db7ddc1dbd5fc6320fcdfe420b06d",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "applications/luci-app-statistics/Makefile",
+      "recipeSha256": "a68a1306a8adb6950a0aac0ad870b0fd68750fcdea743db86cf44e922c4a09f4",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "bed033aa43b8dd525904f08b66a112965a74942c93860d869b3a520e7e97baf5",
+      "installedIdentity": "a911bde8cdc7717f6e06ba2bf2733d7eec5522df",
+      "name": "luci-app-ttyd",
+      "official": [
+        {
+          "identity": "a911bde8cdc7717f6e06ba2bf2733d7eec5522df2d977de864a11c395ec91b11",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "applications/luci-app-ttyd/Makefile",
+      "recipeSha256": "6ca09499a2f9fcdc0900cd2ebbda64467ffe42abf59d78a263fbc67cd2b46a38",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "4333b4aeec75851d2e61e89aa640783957a4756dfed6015d114bea83edb91e9b",
+      "installedIdentity": "d1bb71df649b4aaf38ac6a6ef4faa591ea8dac83",
+      "name": "luci-base",
+      "official": [
+        {
+          "identity": "d1bb71df649b4aaf38ac6a6ef4faa591ea8dac833c49f9bc9a3136f147e67313",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "modules/luci-base/Makefile",
+      "recipeSha256": "4a933ee77787783219bdeae45b03d89a6c3b5f1512e8ad8bc68d19f4b250c9bc",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "6768876c9b246bc43a33fd3e342b37d2a4af81c7c9ddc98a9d9e28669ead37d4",
+      "installedIdentity": "a28948e58243d5eff55a155ee6e85d2891dc319b",
+      "name": "luci-lib-uqr",
+      "official": [
+        {
+          "identity": "a28948e58243d5eff55a155ee6e85d2891dc319b982f2d8126fe8cb5c248495e",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "libs/luci-lib-uqr/Makefile",
+      "recipeSha256": "8512ed53567209aec9f7fd28d8402d7cbf0eab83c64f51d5e2cb11876d907743",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "3fa371fdd8062f1ad79b8c7756a6e1d7db68cc50d4cd718af6bb7fd183663546",
+      "installedIdentity": "7cc4b05e5929082f211161294b6bc48673ee4915",
+      "name": "luci-light",
+      "official": [
+        {
+          "identity": "7cc4b05e5929082f211161294b6bc48673ee491565cf6b669240476e7d7c5632",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "collections/luci-light/Makefile",
+      "recipeSha256": "1d02f3bad127162339bcc49524c383a18c336f9ff832b391fa499184e974fbc6",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "ac9572bc220ff55a8e2dead591e97f75c41e5f73b97b1fb7153895027467e21e",
+      "installedIdentity": "5df9444a1aa071b09d249cc49c13083c2aa03edd",
+      "name": "luci-mod-admin-full",
+      "official": [
+        {
+          "identity": "5df9444a1aa071b09d249cc49c13083c2aa03edd8635efc1b561f59a9390c523",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "modules/luci-mod-admin-full/Makefile",
+      "recipeSha256": "c64544d6700cc3068b8708f84b66dfdcdc2f49730cc99aae2d3c75fbdd130205",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "d2401dc96145cbfb4f300cb6d9119ad4693e4295709b91be4fc08203c4177b86",
+      "installedIdentity": "b86cbab6b9e4f755c844097bbbd3cecdeeb9af12",
+      "name": "luci-mod-dashboard",
+      "official": [
+        {
+          "identity": "b86cbab6b9e4f755c844097bbbd3cecdeeb9af12bb0f145ae75029ee691f2274",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "modules/luci-mod-dashboard/Makefile",
+      "recipeSha256": "4fd298e9fd500ea09d89a248abf4dc0df26b73ae8bf921946bc66d25dae89f98",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "0bcdb70b9dfcdb5e6749ac7c455f4986b7ab7596a43128537c012a160de9af47",
+      "installedIdentity": "4ca0a70b3326900ad8973bc2fbc4c7d9cfed1765",
+      "name": "luci-mod-network",
+      "official": [
+        {
+          "identity": "4ca0a70b3326900ad8973bc2fbc4c7d9cfed1765638618dda08540982e9e6598",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "modules/luci-mod-network/Makefile",
+      "recipeSha256": "6655bfdd158af34233396a24fac0a3f671e543553f8c14b377ac2948932d09d6",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "53aaa503705ad2732cc73cc14b2fb31ceeef4cf254553c10c4b29ccac08d6f14",
+      "installedIdentity": "99dc405087ec76ee13d3e0dabfa2f8a863381fb4",
+      "name": "luci-mod-status",
+      "official": [
+        {
+          "identity": "99dc405087ec76ee13d3e0dabfa2f8a863381fb4ed98938e177955d88d3c4274",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "modules/luci-mod-status/Makefile",
+      "recipeSha256": "912800ee5a94aa7bf70ef5fb12d1f7fa5e058d123965bc745ff5ac02e701dcdb",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "1d8ea520e635c0af4cb245ef19f902b97d6ff5c2dbd91860056e1e027e192877",
+      "installedIdentity": "bf1bbb2ee313a20a99c9ca954fa0e287dfe5ed8e",
+      "name": "luci-mod-system",
+      "official": [
+        {
+          "identity": "bf1bbb2ee313a20a99c9ca954fa0e287dfe5ed8eeeebf00940b2c1a7c84276cc",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "modules/luci-mod-system/Makefile",
+      "recipeSha256": "315224a6aed5598eb229533eb73cc846e79f9d1f6fba4d1e75587910ef95cfe7",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "5601050e147c0bfc207b48ed7bc98a97905e3082e6787a3fe12a708a2b35d782",
+      "installedIdentity": "cb37cc0c229d5654490fbd075f0a39853a9f01a9",
+      "name": "luci-proto-ipv6",
+      "official": [
+        {
+          "identity": "cb37cc0c229d5654490fbd075f0a39853a9f01a96f7317978572cde523256887",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "protocols/luci-proto-ipv6/Makefile",
+      "recipeSha256": "e00c6cc2b3f7a18af1cd85406ae452ed2afe1a28dbc09e9b398869a0bb5a1967",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "c8e8247fc17e53cb2f1626fa930426ec156fe036eb22dbca18890c0f211a5d0e",
+      "installedIdentity": "2e0d8e5f02cc9f506921197042b142f2908733bb",
+      "name": "luci-proto-ncm",
+      "official": [
+        {
+          "identity": "2e0d8e5f02cc9f506921197042b142f2908733bbcb21178166a8c7a71d050a8a",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "protocols/luci-proto-ncm/Makefile",
+      "recipeSha256": "6203b51b2b65ba17fee72aaf92a229566906f9e303487e60d474413bfde36eaa",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "70f46d19f1c457bc558a7c510a4d3f573fe0f2ac25374a06a144fa4af337a0ae",
+      "installedIdentity": "4b2e1cf85608466decb6aa2d0ed1c09117c12c51",
+      "name": "luci-proto-ppp",
+      "official": [
+        {
+          "identity": "4b2e1cf85608466decb6aa2d0ed1c09117c12c51bcfb429366ec5fc1e5a1c2c1",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "protocols/luci-proto-ppp/Makefile",
+      "recipeSha256": "f76b0e6571895ccb6afbc99ff2a011097454965d12368f25830be645d0f49804",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "cd626a32948c4bec588004cf3adb547247bca2f2d5b26e8350ac78139f3121e4",
+      "installedIdentity": "8524d5bb7aeabee752e7cdbae887a1a9addb1853",
+      "name": "luci-theme-argon",
+      "official": [],
+      "recipe": "feeds/base/luci-theme-argon",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "luci-theme-argon-3.2.2-r20261214.apk",
+          "identity": "8524d5bb7aeabee752e7cdbae887a1a9addb18536781859de249799bd577da14"
+        }
+      ],
+      "version": "3.2.2-r20261214"
+    },
+    {
+      "apkSha256": "256ed704f3133bdb1a5cb0397149cdcd2f3f0c9953df2746a09d203b2a83db38",
+      "installedIdentity": "3a261b56ac509ca76d1404c6a3c33a2688b0a99c",
+      "name": "luci-theme-bootstrap",
+      "official": [
+        {
+          "identity": "3a261b56ac509ca76d1404c6a3c33a2688b0a99c22231546adc2bb4d03e0f7cc",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "themes/luci-theme-bootstrap/Makefile",
+      "recipeSha256": "b27851b081fb50afec0f1c901dca6195191089084cd7844ac9e25cfbacbbafb5",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "26.360.27089~eb5f9cd"
+    },
+    {
+      "apkSha256": "27b7d10c394f29fe006450df15a6e3dbbc0c838ba41b14bcb8f660e852371ac8",
+      "installedIdentity": "bc3d16785c2e6696d57c39cc51d65acc14781f46",
+      "name": "mtd",
+      "official": [
+        {
+          "identity": "bc3d16785c2e6696d57c39cc51d65acc14781f46609269da3205fb1a77a66c65",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/system/mtd/Makefile",
+      "recipeSha256": "f32e476858f10520da6c9204ee4fafb975a20ca70a9b009483bdfdaef40da70b",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "27"
+    },
+    {
+      "apkSha256": "4a0f385462881749feea8cf49b9188d09fd218321851566ba35f8ecef842c7d2",
+      "installedIdentity": "0d00426ddfce7423bc3508f657ce5d7c08e6796d",
+      "name": "netifd",
+      "official": [
+        {
+          "identity": "0d00426ddfce7423bc3508f657ce5d7c08e6796d1a9aba13a43d2500713a7bf6",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/config/netifd/Makefile",
+      "recipeSha256": "131aee70397ba8bb778bf34ee44efdc728026c0ca4609264346b62185efde6f6",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.02.26~cbb83a18-r2"
+    },
+    {
+      "apkSha256": "3d49cb8ea8a49297cdb2b3bde1a061e70668a48916e7d730a1a3c471daafe336",
+      "installedIdentity": "20a36ea9896981b8bdd0ecb4b5be578bb0fafff0",
+      "name": "nftables-json",
+      "official": [
+        {
+          "identity": "20a36ea9896981b8bdd0ecb4b5be578bb0fafff0b878adc6b2cd53c28fc3d89e",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/utils/nftables/Makefile",
+      "recipeSha256": "dd597d283b726bc21fd1f7ae12865069cd56fc03a706ccc76d3999f1b6c4b82e",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "1.1.6-r2"
+    },
+    {
+      "apkSha256": "64c3b1abb899af1895bf3e139f1e345f29478255d47046f6c8aa762a260087fd",
+      "installedIdentity": "09dd45642fc54bdd68484d9da644b1997eb8be6b",
+      "name": "odhcp6c",
+      "official": [
+        {
+          "identity": "09dd45642fc54bdd68484d9da644b1997eb8be6b1685a07c4cbc5f5b84e28678",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/ipv6/odhcp6c/Makefile",
+      "recipeSha256": "e372adf9032b386bbd8c6b40ed5480cdb6b54308680d966568d4703c1dfcb0cd",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.06.27~10a52220-r3"
+    },
+    {
+      "apkSha256": "5b77034deb00ad9850b58c3ddd6bb80c89d6cd8ee44d322766993b99ed07f071",
+      "installedIdentity": "c9a33f32898fd8bfab93af200b50ab392e6d6f43",
+      "name": "odhcpd-ipv6only",
+      "official": [
+        {
+          "identity": "c9a33f32898fd8bfab93af200b50ab392e6d6f4397dad7d17268a5051f6fdab5",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/services/odhcpd/Makefile",
+      "recipeSha256": "7a12a0e5f62d2109624d96232e2467a58023fd669518cb2960bd74ef0d64d215",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.12.14~f2d9ebda-r1"
+    },
+    {
+      "apkSha256": "9cb8374803ae13c507ec57bdb0f48736f36ec6ebbdf52158f4a3eb2db32ce7ff",
+      "installedIdentity": "c9001a33deed48413ac95451173db89e22eed25b",
+      "name": "openwrt-keyring",
+      "official": [
+        {
+          "identity": "c9001a33deed48413ac95451173db89e22eed25b72f0ff84bc9bc77dcdd67351",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/openwrt-keyring/Makefile",
+      "recipeSha256": "8a32d80d9528363302c5f1ccacd0e657e436a71154db7a17645c4f28a115a6d8",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2025.12.10~f0670054-r1"
+    },
+    {
+      "apkSha256": "8df553719f847f1731c856e35a262ebd2e3b7c3f5b2c500616fb37c5154a8099",
+      "installedIdentity": "91de36d53ce711ce8b704d90a633cb245e2a3da1",
+      "name": "procd",
+      "official": [
+        {
+          "identity": "91de36d53ce711ce8b704d90a633cb245e2a3da1d4bc8fc75498d14344771eb2",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/procd/Makefile",
+      "recipeSha256": "6e36eb2178a69a51759ee7ff9caf92a8361e4294d7bd63552c80859543ec5dd1",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.03.13~58eb263d-r2"
+    },
+    {
+      "apkSha256": "6c31b6b3de8c51863f77d8176ced880882ccba4f94ac6cd307b24ac681803717",
+      "installedIdentity": "cb7af55db818151bb96882da61a0a13bf9095119",
+      "name": "procd-seccomp",
+      "official": [
+        {
+          "identity": "cb7af55db818151bb96882da61a0a13bf9095119f99b893c34179071dd15c05f",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/procd/Makefile",
+      "recipeSha256": "6e36eb2178a69a51759ee7ff9caf92a8361e4294d7bd63552c80859543ec5dd1",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.03.13~58eb263d-r2"
+    },
+    {
+      "apkSha256": "37d8f899808f9724469910befc0dfb3b14c5fd40a463f86224da95d55dad11b1",
+      "installedIdentity": "7bad3f7a9c5aeffd6c0ae0d621fa113390df8a14",
+      "name": "procd-ujail",
+      "official": [
+        {
+          "identity": "7bad3f7a9c5aeffd6c0ae0d621fa113390df8a14023acf2e5a29b78697c1e37f",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/procd/Makefile",
+      "recipeSha256": "6e36eb2178a69a51759ee7ff9caf92a8361e4294d7bd63552c80859543ec5dd1",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.03.13~58eb263d-r2"
+    },
+    {
+      "apkSha256": "4af3750a2af5a24a4d7f8a39cbd9856ce4f9389cfdf6879017f492e58fdad8cb",
+      "installedIdentity": "7e53d21981e478931bd6373f062e816565aeb629",
+      "name": "px5g-mbedtls",
+      "official": [
+        {
+          "identity": "7e53d21981e478931bd6373f062e816565aeb6292478e01d0a9cd3ed3ffef109",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/px5g-mbedtls/Makefile",
+      "recipeSha256": "337da3e8a9debec1b60183c453ef21729c3945e51e5f121a7bf3d99029eb150a",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "13"
+    },
+    {
+      "apkSha256": "4fae4213f03b445a993921a29595bf880d342dac75f40e5b24564ec1f0bf43e2",
+      "installedIdentity": "56e11120e991ef131787c8d16feb3574ce99d1f4",
+      "name": "rpcd",
+      "official": [
+        {
+          "identity": "56e11120e991ef131787c8d16feb3574ce99d1f48b61710e3c849b8e2cdddfdc",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/rpcd/Makefile",
+      "recipeSha256": "990d3a55b49eb5f6aa7483b256a4a7b955dd47f288122bea5f61b0ffaab6ae50",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.10.04~d99f703e-r1"
+    },
+    {
+      "apkSha256": "791b13229ae4a9fc633a77181478388a986eacce004d9df0db96953d61260a5c",
+      "installedIdentity": "dcd8ec6748b0ddb74bd217a8ae5d23061ed285dd",
+      "name": "rpcd-mod-file",
+      "official": [
+        {
+          "identity": "dcd8ec6748b0ddb74bd217a8ae5d23061ed285ddab0bf3b5f4cb281b9d32f12f",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/rpcd/Makefile",
+      "recipeSha256": "990d3a55b49eb5f6aa7483b256a4a7b955dd47f288122bea5f61b0ffaab6ae50",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.10.04~d99f703e-r1"
+    },
+    {
+      "apkSha256": "26fb9769e629ce9942e9f8eed02255bb195307ec54a457133654f5f3fa854eaf",
+      "installedIdentity": "213a997d8d99c97f085b719c8ae8a95f172baa78",
+      "name": "rpcd-mod-iwinfo",
+      "official": [
+        {
+          "identity": "213a997d8d99c97f085b719c8ae8a95f172baa78d59603c6550ef994943f2792",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/rpcd/Makefile",
+      "recipeSha256": "990d3a55b49eb5f6aa7483b256a4a7b955dd47f288122bea5f61b0ffaab6ae50",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.10.04~d99f703e-r1"
+    },
+    {
+      "apkSha256": "b65eb50c0e89d2e653e3955f4eb5785b7d28a8ed5d714f221e2aa9814a5a121b",
+      "installedIdentity": "a6a2337d965a853a6b897f29df87cb513eb9f737",
+      "name": "rpcd-mod-luci",
+      "official": [
+        {
+          "identity": "a6a2337d965a853a6b897f29df87cb513eb9f737a4ce405bdd23656ef858855a",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "libs/rpcd-mod-luci/Makefile",
+      "recipeSha256": "daac6e98f1e832cbb70a00d50afbd0349bdb7eeb3aeaba09e9bae575379eac5f",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "20240305-r1"
+    },
+    {
+      "apkSha256": "6165f8b21fe37edabb7a6c4bdaa3f6dd4dce1733bee6811abf3bb0d2312837b5",
+      "installedIdentity": "6688a521367d7d63b1e1b0677f92e558c220b3c4",
+      "name": "rpcd-mod-rrdns",
+      "official": [
+        {
+          "identity": "6688a521367d7d63b1e1b0677f92e558c220b3c4c7e2701b8b8e7afef477c19e",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "libs/rpcd-mod-rrdns/Makefile",
+      "recipeSha256": "773d219e749f7161525257696b4e68a9f3c1da9b3b1fbd28e9a6002147631133",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "20170710"
+    },
+    {
+      "apkSha256": "32e7f87b7d53f2dc78b4eb314c0f406d4e1e5c2b575dc0edd68cd158e8a4d6d2",
+      "installedIdentity": "b394499baec24712376f34aa85ff909ecc34b571",
+      "name": "rpcd-mod-ucode",
+      "official": [
+        {
+          "identity": "b394499baec24712376f34aa85ff909ecc34b57157a6f3d465cbb63905256b30",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/rpcd/Makefile",
+      "recipeSha256": "990d3a55b49eb5f6aa7483b256a4a7b955dd47f288122bea5f61b0ffaab6ae50",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.10.04~d99f703e-r1"
+    },
+    {
+      "apkSha256": "0de9b9d133c03e88cca3d33ee00034d8901d7b3ef7a552406c1637e075a14bf1",
+      "installedIdentity": "0ed8765bb19fe40107ec09605f1cb747ef6b497f",
+      "name": "rrdtool1",
+      "official": [
+        {
+          "identity": "0ed8765bb19fe40107ec09605f1cb747ef6b497fe88660fd3f87eef3d35369a9",
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "recipe": "utils/rrdtool1/Makefile",
+      "recipeSha256": "dca29a1b2616102ac8a1ef21dc32fcfabec91e72070d05c1202c5611a044ab6b",
+      "revision": "8d895c05a769f28654ba6e89f6afa875a3fbcb70",
+      "sdk": [],
+      "version": "1.0.50-r7"
+    },
+    {
+      "apkSha256": "08cbb8723cfd14eaedc0b5623b4b0769a91554c94f7cb5dec3c51449df2f07fc",
+      "installedIdentity": "3e97dcdcda5d77aa483bb8d6055df262cc6b7796",
+      "name": "sms-tool",
+      "official": [
+        {
+          "identity": "3e97dcdcda5d77aa483bb8d6055df262cc6b77962c636141b9418bb34051ede2",
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "recipe": "utils/sms-tool/Makefile",
+      "recipeSha256": "7c34c028924c412549932bf5689c565403e1a6b4271657e21afcf4b5cd502d9d",
+      "revision": "8d895c05a769f28654ba6e89f6afa875a3fbcb70",
+      "sdk": [],
+      "version": "2025.08.23~491ffdb0-r1"
+    },
+    {
+      "apkSha256": "55e01829bba3667db728b0ac1578df4a45c2ae94df258f6b2ca8564120ecfa28",
+      "installedIdentity": "ba7bc7ced40bfba18be92db1babe3ea59b831137",
+      "name": "techdisk-lte-band-manager",
+      "official": [],
+      "recipe": "feeds/base/techdisk-lte-band-manager",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "techdisk-lte-band-manager-1.0.0-r2.apk",
+          "identity": "ba7bc7ced40bfba18be92db1babe3ea59b8311370c5fb3c5dc4316078cfbee03"
+        }
+      ],
+      "version": "1.0.0-r2"
+    },
+    {
+      "apkSha256": "4523edc51dc70a6384d8e637cc87694a3f66f442e8809ae1ca40324df0f63be5",
+      "installedIdentity": "5774c1c86eedf496b1a8298aa894ae72ed9e0725",
+      "name": "ttyd",
+      "official": [],
+      "recipe": "feeds/packages/utils/ttyd",
+      "recipeSha256": "",
+      "revision": "SDK + project source",
+      "sdk": [
+        {
+          "file": "ttyd-1.7.7-r2.apk",
+          "identity": "5774c1c86eedf496b1a8298aa894ae72ed9e07258a0f364279981ef824b762fd"
+        }
+      ],
+      "version": "1.7.7-r2"
+    },
+    {
+      "apkSha256": "6566a9202f2c56547c5de40ee4e26191845ba8459f1b439ab22c15835f895992",
+      "installedIdentity": "bd517a9f5901c88c42bc73f7b92398deea9c2f53",
+      "name": "ubi-utils",
+      "official": [
+        {
+          "identity": "bd517a9f5901c88c42bc73f7b92398deea9c2f530d27b9a6f563e20e2e6403f0",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/utils/mtd-utils/Makefile",
+      "recipeSha256": "857b2499f2b673d10ef432261d6e5fa92cdab127335c9c0b380d4a8de6ab1e77",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "2.3.0-r1"
+    },
+    {
+      "apkSha256": "b127614d78664047ebfe8d9deb8254653bc45d78ebfefd4beb8460a7f411db6f",
+      "installedIdentity": "9a0e36276cd348f3b7291c77c5286b17bf8bb999",
+      "name": "ubox",
+      "official": [
+        {
+          "identity": "9a0e36276cd348f3b7291c77c5286b17bf8bb999aea65ea0040fbab94194c7fc",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/ubox/Makefile",
+      "recipeSha256": "04932a8c0add12bc020bd152834cbca5c845db09159e0ff20ec3e38b87a88b24",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2025.10.30~6f78fa49-r1"
+    },
+    {
+      "apkSha256": "1abb7c72d705c6c8702a1904ff400fda9428b95d28994afbc331399a714367cd",
+      "installedIdentity": "d350b41561bdfc0e9741e4ca3bbcc2a483a916ca",
+      "name": "ubus",
+      "official": [
+        {
+          "identity": "d350b41561bdfc0e9741e4ca3bbcc2a483a916ca6046dbade23551cfb54abc00",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/ubus/Makefile",
+      "recipeSha256": "3ad819ad571d688af3c3c3c1ba92759eb7974e317ac39848a5e99ffbdb99f3f5",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.06.28~24864e78-r2"
+    },
+    {
+      "apkSha256": "069821b035ae58fe159c104e5ca4b30adb3260546d315cbbba40db5b72a2d034",
+      "installedIdentity": "6f813b72e70a1c30770cf15258b00e2b3cfac1fb",
+      "name": "ubusd",
+      "official": [
+        {
+          "identity": "6f813b72e70a1c30770cf15258b00e2b3cfac1fbd15a98cb9d5817943f42c5ea",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/ubus/Makefile",
+      "recipeSha256": "3ad819ad571d688af3c3c3c1ba92759eb7974e317ac39848a5e99ffbdb99f3f5",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.06.28~24864e78-r2"
+    },
+    {
+      "apkSha256": "abc8399a33e97097e0231a8c5829b5be999ab372fc3cbfaebed5b744cf77bc1a",
+      "installedIdentity": "962ca9d71d91d5b0c0c880bda941fc0e818b46cb",
+      "name": "uci",
+      "official": [
+        {
+          "identity": "962ca9d71d91d5b0c0c880bda941fc0e818b46cbcb1b262fe2f674098e7499af",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/uci/Makefile",
+      "recipeSha256": "548a58ea67abe65de6482e3eef8c6d044f6e65c351b092b3c3ee07216d98d055",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2025.12.02~66127cd7-r1"
+    },
+    {
+      "apkSha256": "c82e9450f56870126f3e55c3fcf8b23453d86c925c537545135edd9fe6360760",
+      "installedIdentity": "b15c2f0df0ae5dd8ea38a9b7fa74a6c02e0b5387",
+      "name": "uclient-fetch",
+      "official": [
+        {
+          "identity": "b15c2f0df0ae5dd8ea38a9b7fa74a6c02e0b5387c948fa22870431ee16bf2c95",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/uclient/Makefile",
+      "recipeSha256": "4dd0f70a657f203b38024927f1a3cca394b09475757dc72090922485c7868af8",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.06.07~daad21fa-r2"
+    },
+    {
+      "apkSha256": "af50b6b442ba67a2a6551f40b6b71bb8bf4eb7c3fa391c2be12e9eece1920e64",
+      "installedIdentity": "e5a14524860e4e4dff611c9f814fc0969d24bec9",
+      "name": "ucode",
+      "official": [
+        {
+          "identity": "e5a14524860e4e4dff611c9f814fc0969d24bec97573a4a71689aece0ba1a327",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/ucode/Makefile",
+      "recipeSha256": "17d87ef9a60d2ca536a6a813c851721ae02a50028389dcc448504a32e3eac316",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.07.09~b885dd0f-r5"
+    },
+    {
+      "apkSha256": "0ab5f03757e826be76ba8a69ed0ed34341144e8de25419373bfa4d75c9ff2bda",
+      "installedIdentity": "c85f3f71cd0be8ee4d3e4ab445ca68d76b5e70c4",
+      "name": "ucode-mod-digest",
+      "official": [
+        {
+          "identity": "c85f3f71cd0be8ee4d3e4ab445ca68d76b5e70c4041134a721a1a94969c5c600",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/ucode/Makefile",
+      "recipeSha256": "17d87ef9a60d2ca536a6a813c851721ae02a50028389dcc448504a32e3eac316",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.07.09~b885dd0f-r5"
+    },
+    {
+      "apkSha256": "59326daeb559be895e38c11c232611677845d00c2dad4e9961b0f92670bd1361",
+      "installedIdentity": "67f5c6eae1e599d9b49de53fc09e853d6265e88d",
+      "name": "ucode-mod-fs",
+      "official": [
+        {
+          "identity": "67f5c6eae1e599d9b49de53fc09e853d6265e88d839a086f270f6552eaea9cf6",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/ucode/Makefile",
+      "recipeSha256": "17d87ef9a60d2ca536a6a813c851721ae02a50028389dcc448504a32e3eac316",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.07.09~b885dd0f-r5"
+    },
+    {
+      "apkSha256": "7e168c893824d0d07acfb816e7577ca0cc1fab1acdcb15c91fdc89f4717ebf06",
+      "installedIdentity": "a6ce79d970cc6bdb17f924ab126d00d066287509",
+      "name": "ucode-mod-html",
+      "official": [
+        {
+          "identity": "a6ce79d970cc6bdb17f924ab126d00d0662875093137aa5be4446f84c4c7e880",
+          "index": "packages/mipsel_24kc/luci/"
+        }
+      ],
+      "recipe": "contrib/package/ucode-mod-html/Makefile",
+      "recipeSha256": "ee5bff26b443d6e6b9761dba58007b4e73a4270f6374df4a7e3c683816ea5756",
+      "revision": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+      "sdk": [],
+      "version": "1"
+    },
+    {
+      "apkSha256": "b426aa3868050e89851bc2fda0a0259bb063708affd9465ae388a3a4c93586fc",
+      "installedIdentity": "57efd83c47cecb4331dd1fdd0b79d01f7ba5829f",
+      "name": "ucode-mod-log",
+      "official": [
+        {
+          "identity": "57efd83c47cecb4331dd1fdd0b79d01f7ba5829f75308b585b3c70d809a4f9f3",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/ucode/Makefile",
+      "recipeSha256": "17d87ef9a60d2ca536a6a813c851721ae02a50028389dcc448504a32e3eac316",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.07.09~b885dd0f-r5"
+    },
+    {
+      "apkSha256": "7f61f3b186b41c98f557e7389eb0ebf987efd0bcfc929421e72760d4f19e8829",
+      "installedIdentity": "b6e347e7cb17b3c89769f2962a02c5153f6c6c27",
+      "name": "ucode-mod-math",
+      "official": [
+        {
+          "identity": "b6e347e7cb17b3c89769f2962a02c5153f6c6c2709c37906564c120e28ebdd0a",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/ucode/Makefile",
+      "recipeSha256": "17d87ef9a60d2ca536a6a813c851721ae02a50028389dcc448504a32e3eac316",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.07.09~b885dd0f-r5"
+    },
+    {
+      "apkSha256": "d71fd19d71659cb4a08f8f53c32c0efc10bc94767689ddfc3d5353cb91cb2829",
+      "installedIdentity": "a39bb719e58ceb738edcdf6c2db0bfb2e48caac4",
+      "name": "ucode-mod-nl80211",
+      "official": [
+        {
+          "identity": "a39bb719e58ceb738edcdf6c2db0bfb2e48caac411bb507564642a92f43600c9",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/ucode/Makefile",
+      "recipeSha256": "17d87ef9a60d2ca536a6a813c851721ae02a50028389dcc448504a32e3eac316",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.07.09~b885dd0f-r5"
+    },
+    {
+      "apkSha256": "0356ca577f00ce7cf34bca7331f38d0141f4744778cf6b4aca3c4f8b51e6d1c1",
+      "installedIdentity": "9d7b48e0cd05998c3bea3a9d5d723d67389981fd",
+      "name": "ucode-mod-rtnl",
+      "official": [
+        {
+          "identity": "9d7b48e0cd05998c3bea3a9d5d723d67389981fdf7bb3e1cd1304756d48f0fcc",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/ucode/Makefile",
+      "recipeSha256": "17d87ef9a60d2ca536a6a813c851721ae02a50028389dcc448504a32e3eac316",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.07.09~b885dd0f-r5"
+    },
+    {
+      "apkSha256": "0cb6e6c2f856e554d4ee199560a9374bb28b69c45a1824be7e74f0f8e2f4788a",
+      "installedIdentity": "448cbf9b1cdffca7cf3715e9137724c02775397d",
+      "name": "ucode-mod-ubus",
+      "official": [
+        {
+          "identity": "448cbf9b1cdffca7cf3715e9137724c02775397d879a81b2ec88614c36932053",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/ucode/Makefile",
+      "recipeSha256": "17d87ef9a60d2ca536a6a813c851721ae02a50028389dcc448504a32e3eac316",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.07.09~b885dd0f-r5"
+    },
+    {
+      "apkSha256": "09df4c71c335d9145c6b9c06f9f53576c49b176f5f1ff3ab2010f911ceb66737",
+      "installedIdentity": "8eedabbd0921af10e436478bbfe18c3ede706773",
+      "name": "ucode-mod-uci",
+      "official": [
+        {
+          "identity": "8eedabbd0921af10e436478bbfe18c3ede706773de36a54b5ec4d9035c653585",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/ucode/Makefile",
+      "recipeSha256": "17d87ef9a60d2ca536a6a813c851721ae02a50028389dcc448504a32e3eac316",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.07.09~b885dd0f-r5"
+    },
+    {
+      "apkSha256": "9798e54ebd0bb98bfaaff191b1dd66d49f71d44b46bc881487d7769f1a84e6c3",
+      "installedIdentity": "e38daf40c4031affd65e2d0e5da9c89ae6e21095",
+      "name": "ucode-mod-uloop",
+      "official": [
+        {
+          "identity": "e38daf40c4031affd65e2d0e5da9c89ae6e2109575e93b9a69930af662f8a155",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/utils/ucode/Makefile",
+      "recipeSha256": "17d87ef9a60d2ca536a6a813c851721ae02a50028389dcc448504a32e3eac316",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.07.09~b885dd0f-r5"
+    },
+    {
+      "apkSha256": "5a5b61db2d23ad9658e1b527bb6f4ead9421fb28261d0dc1f2193619cd4a4640",
+      "installedIdentity": "2b60ef3a1d04bddfa34429a730ab49e3cca88b0e",
+      "name": "uhttpd",
+      "official": [
+        {
+          "identity": "2b60ef3a1d04bddfa34429a730ab49e3cca88b0efcc8c257fac5c492ea4e255f",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/services/uhttpd/Makefile",
+      "recipeSha256": "62fb2f145975c39632beffaff0a84f583323a274c1c503e7ee2d390221db1016",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.11.05~93b05e0b-r3"
+    },
+    {
+      "apkSha256": "277ea379c9276d9f0331749fa12244b68a0c4d4a513c28ef3b34652af2bef817",
+      "installedIdentity": "bb583e30b02494457f18362465267823ddced82b",
+      "name": "uhttpd-mod-ubus",
+      "official": [
+        {
+          "identity": "bb583e30b02494457f18362465267823ddced82b8ec99660b91f6f2fd6d99494",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/services/uhttpd/Makefile",
+      "recipeSha256": "62fb2f145975c39632beffaff0a84f583323a274c1c503e7ee2d390221db1016",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.11.05~93b05e0b-r3"
+    },
+    {
+      "apkSha256": "7ea5105a276e346f7b7f04317c4821fdb39469a6b9969b9c5e36f0fd4afbc7ce",
+      "installedIdentity": "cbd537e2dd71095383bc29593a26febeae208e0f",
+      "name": "uqmi",
+      "official": [
+        {
+          "identity": "cbd537e2dd71095383bc29593a26febeae208e0faaef7f4245cb534f6c865124",
+          "index": "targets/ramips/mt7621/packages/"
+        }
+      ],
+      "recipe": "package/network/utils/uqmi/Makefile",
+      "recipeSha256": "f24d94618fff5d71f739f84242c1e7712cbf4f819cd86ff5370eab7a39499523",
+      "revision": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "sdk": [],
+      "version": "2025.07.30~7914da43-r2"
+    },
+    {
+      "apkSha256": "2440ab3f126afc2889d1c25b3981d433ae1d2d0bfc91a8132af67f63aab78d65",
+      "installedIdentity": "ee3f8c46380aca374c4e3fe868bd4a73dce39de7",
+      "name": "urandom-seed",
+      "official": [
+        {
+          "identity": "ee3f8c46380aca374c4e3fe868bd4a73dce39de722faf809eb05772377acc045",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/urandom-seed/Makefile",
+      "recipeSha256": "0e9bb066025a18ad7379bf2ef32951116c3aa73a84c1fefc817b03488885f23a",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "3"
+    },
+    {
+      "apkSha256": "2af5bb36d04d36f5e864d0420830c409fdf8954ee099b6b025caf8d65ba62938",
+      "installedIdentity": "da40e238989a45d420a93ee54cab09abb15762da",
+      "name": "urngd",
+      "official": [
+        {
+          "identity": "da40e238989a45d420a93ee54cab09abb15762dad68124568ed747e914bef2ae",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/urngd/Makefile",
+      "recipeSha256": "1f16ed34e7143d22b27917f63623431f6851ab0d6dd78295d561474315e2cbc8",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2025.10.03~f17e33d9-r1"
+    },
+    {
+      "apkSha256": "648eee6c3aa402d34fd4057758580977faccc5623a629c1396043972612e0551",
+      "installedIdentity": "b38ee208dc73925773978e76e987381f6574a8af",
+      "name": "usign",
+      "official": [
+        {
+          "identity": "b38ee208dc73925773978e76e987381f6574a8af0986549682e3f071e192d60f",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/system/usign/Makefile",
+      "recipeSha256": "6fc94d1d8a78b0db66236ff2389572507fe61a4212d95f96942c349b5b690ba7",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2025.10.03~c4c72b1b-r1"
+    },
+    {
+      "apkSha256": "8421e465793493f35deeacc38150f4a02d027a610beac443408c8b16275507f6",
+      "installedIdentity": "1413e0e9f01bf0b064895f73b1ee9a106cfb411c",
+      "name": "wget-ssl",
+      "official": [
+        {
+          "identity": "1413e0e9f01bf0b064895f73b1ee9a106cfb411c97797e149e970bb97fae6d76",
+          "index": "packages/mipsel_24kc/packages/"
+        }
+      ],
+      "recipe": "net/wget/Makefile",
+      "recipeSha256": "514693ba166e2e2bee6d18632a508885712be2a1314c00b0b8fd1c563161e08a",
+      "revision": "8d895c05a769f28654ba6e89f6afa875a3fbcb70",
+      "sdk": [],
+      "version": "1.25.0-r3"
+    },
+    {
+      "apkSha256": "2382779426d0e33e05e030bb31199d401b4a0a5704bf17e389ae5d53688334a7",
+      "installedIdentity": "7f68bd68f700eb3eeb6a1dd950b17d45a2498637",
+      "name": "wifi-scripts",
+      "official": [
+        {
+          "identity": "7f68bd68f700eb3eeb6a1dd950b17d45a24986375e2aed3ed8540b3f5a7326c7",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/config/wifi-scripts/Makefile",
+      "recipeSha256": "cd6bde0342543cc2ded8e2392d4499bc32fab0e850db35341c00e41dcc3b7487",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "1.0-r2"
+    },
+    {
+      "apkSha256": "839afb3fb4a8d0a10ed84ae244ca4b291bb256918d8ccefafc382606bfe3ead6",
+      "installedIdentity": "4fd2954e0f6738424b7c3f339d1b32690ca9dcd3",
+      "name": "wireless-regdb",
+      "official": [
+        {
+          "identity": "4fd2954e0f6738424b7c3f339d1b32690ca9dcd388f4ec495b79e879e9f9c634",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/firmware/wireless-regdb/Makefile",
+      "recipeSha256": "e5fca0afcce671bbd4e9aded31b96f8bd7cef747a774ac46c5e290e53fca9583",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2026.09.03-r1"
+    },
+    {
+      "apkSha256": "fdae82083ec57b7b320141ad24a7fdd12224070550b02301ef4f95e4d666963c",
+      "installedIdentity": "67d17f249c04051d72b9c6edb7a91d36bb2f4a97",
+      "name": "wpad-basic-mbedtls",
+      "official": [
+        {
+          "identity": "67d17f249c04051d72b9c6edb7a91d36bb2f4a97f0f1ee7ed741368c672702fa",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/services/hostapd/Makefile",
+      "recipeSha256": "c18af94158c6f9a1dbbab3ba69ae6e687b8579a155e5ffa22c8f0da09b60b5d0",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2025.08.26~ca266cc2-r11"
+    },
+    {
+      "apkSha256": "080c11c7cb870b84cf3775985ac10ec541501e4db7e2d606d22ae84b88525bc9",
+      "installedIdentity": "abcc17cad75a42c41faae358777c229ea3d53bca",
+      "name": "wwan",
+      "official": [
+        {
+          "identity": "abcc17cad75a42c41faae358777c229ea3d53bca39f20ed5f88c757333101592",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/network/utils/wwan/Makefile",
+      "recipeSha256": "5aef5adc2c81343db1bdf029dd039f5ba8a59ecd6b970137898b9ad2d154f975",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "2019.04.29-r6"
+    },
+    {
+      "apkSha256": "03bdfa73522d16e95a2aaa2eb3a2d9ff8a19956aa634691a23c614aa8b39b912",
+      "installedIdentity": "4c6b8e4b09a108030a0c57dae2c672c5de9bd915",
+      "name": "zlib",
+      "official": [
+        {
+          "identity": "4c6b8e4b09a108030a0c57dae2c672c5de9bd915f64db2c096f188bfaa244569",
+          "index": "packages/mipsel_24kc/base/"
+        }
+      ],
+      "recipe": "package/libs/zlib/Makefile",
+      "recipeSha256": "43b5e3bcc3c0bb5f6587580e73b6231516dc8381ef322451da195a9ca0c33a67",
+      "revision": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "sdk": [],
+      "version": "1.3.2-r2"
+    }
+  ]
+}

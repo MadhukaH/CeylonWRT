@@ -68,6 +68,12 @@ jobs:
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}" > "${RUNNER_TEMP}/source-run.json"
           if [[ "$REL_TAG" == v1.0.0 ]]; then
             candidate=stable
+            jq -e --slurpfile cfg config/stable-inputs.json '
+              .factory_first_login.status == "verified" and
+              .factory_first_login.firmware_sha256 == $cfg[0].firmware_sha256 and
+              (.factory_first_login.evidence_sha256 | test("^[a-f0-9]{64}$"))' config/release-clearance.json >/dev/null
+            test -s docs/STABLE_FIRST_LOGIN.md
+            test "$(sha256sum docs/STABLE_FIRST_LOGIN.md | cut -d' ' -f1)" = "$(jq -r .factory_first_login.evidence_sha256 config/release-clearance.json)"
             jq -e --arg id "$RUN_ID" '(.build_run_id | tostring) == $id' config/stable-inputs.json
             jq -e --arg id "$SOURCE_RUN_ID" '.status == "approved" and .release_tag == "v1.0.0" and
               (.source_run_id | tostring) == $id' config/release-clearance.json

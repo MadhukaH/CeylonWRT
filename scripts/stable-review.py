@@ -39,13 +39,13 @@ def verify(build, root=ROOT):
     rows = json.loads(review.read_text())
     check(len(lines) == len(packages) == cfg["package_count"] == len(rows) == 199, "Count")
     for row in rows:
-        check(packages.pop(row["name"]) == row["version"] and row["reviewed"] is True and
+        check(packages.pop(row["name"]) == row["version"] and
               row["firmware_sha256"] == cfg["firmware_sha256"], "Package mismatch")
+        check(row["reviewed"] is True and row["decision"] == "approved", "Rights pending")
         for key in ("license", "decision"):
             value = row[key]
             check(isinstance(value, str) and value.strip() and value.lower().strip() not in
                   {"unknown", "pending", "hold", "noassertion", "none"}, key)
-        check(row["decision"] == "approved", "Rights pending")
         for key in ("source", "notices"):
             paths = row[key]
             check(isinstance(paths, dict) and paths, key)

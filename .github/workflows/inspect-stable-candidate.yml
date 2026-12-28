@@ -1,0 +1,32 @@
+name: Inspect stable candidate evidence (read-only)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify original build and inspect the factory image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(jq -er '.build_run_id | tostring | select(test("^[1-9][0-9]*$"))' config/stable-inputs.json)
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --slurpfile cfg config/stable-inputs.json '
+            .path == ".github/workflows/build-firmware.yml" and .conclusion == "success"
+            and .event == "workflow_dispatch" and .head_sha == $cfg[0].commit' >/dev/null
+          if ! command -v unsquashfs >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends squashfs-tools
+          fi
+          gh run download "$run" -n ceylonwrt-v1.0.0-tozed_zlt-s12-pro -D "$RUNNER_TEMP/build"
+          gh run download "$run" -n sdk-packages-for-build -D "$RUNNER_TEMP/sdk"
+          python3 scripts/check-stable-evidence.py "$RUNNER_TEMP/build" "$RUNNER_TEMP/sdk" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -23,6 +23,10 @@ jobs:
           run=$(jq -er '.build_run_id | tostring | select(test("^[1-9][0-9]*$"))' config/stable-inputs.json)
           sha=$(jq -er '.commit | select(test("^[a-f0-9]{40}$"))' config/stable-inputs.json)
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg sha "$sha" '.conclusion == "success" and .event == "workflow_dispatch" and .head_sha == $sha and .path == ".github/workflows/build-firmware.yml"'
+          jq -e 'length == 199 and all(.[]; .reviewed == true and .decision == "approved")' docs/STABLE_SOURCE_REVIEW.json >/dev/null || {
+            echo '::error::Package rights review is pending. Use Inspect stable candidate evidence for read-only checks.'
+            exit 1
+          }
           baseline=$(jq -er '.baseline_asset_id | tostring | select(test("^[1-9][0-9]*$"))' config/stable-inputs.json)
           gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$baseline" > "$RUNNER_TEMP/source/baseline.tar.gz"
           gh run download "$run" -n ceylonwrt-v1.0.0-tozed_zlt-s12-pro -D "$RUNNER_TEMP/source/build"

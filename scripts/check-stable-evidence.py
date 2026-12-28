@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: GPL-2.0-only
+"""Read-only validation of candidate evidence. Never approves or assembles a release."""
+import base64
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def require(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+
+def sha(p):
+    with p.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def indexed(rows, versions):
+    require(len(rows) == len(versions), 'Package count')
+    result = {row['name']: row for row in rows}
+    require(set(result) == set(versions), 'Missing or duplicate package')
+    require(all(row['version'] == versions[n] for n, row in result.items()), 'Version mismatch')
+    return result
+
+
+def review(build, sdk, read):
+    cfg = json.loads((ROOT/'config/stable-inputs.json').read_text())
+    for path, expected in cfg['pins'].items():
+        if path.startswith('build/'):
+            require(sha(build/path[6:]) == expected, path)
+    info = json.loads((build/'build-info.json').read_text())
+    image, = build.glob('*.bin')
+    require(info['version'] == '1.0.0' and info['openwrt_release'] == '25.12.7'
+            and info['device_profile'] == 'tozed_zlt-s12-pro'
+            and info['git_commit'] == cfg['commit'] and info['sysupgrade_file'] == image.name
+            and sha(image) == info['sysupgrade_sha256'] == cfg['firmware_sha256'], 'Wrong candidate')
+    require(sha(sdk/'sdk-source.tar.gz') == cfg['pins']['build/sdk-source.tar.gz'], 'SDK archive')
+    lines = (build/'package-manifest.txt').read_text().splitlines()
+    versions = dict(line.split(' - ', 1) for line in lines)
+    require(len(lines) == len(versions) == cfg['package_count'] == 199, 'Manifest')
+    docs = ROOT/'docs'
+    prov = json.loads((docs/'STABLE_BINARY_PROVENANCE.json').read_text())
+    require(prov['gitCommit'] == cfg['commit'] and prov['firmwareSha256'] == cfg['firmware_sha256'], 'Provenance')
+    packages = indexed(prov['packages'], versions)
+    comparison = indexed(json.loads((docs/'STABLE_FILE_COMPARISON.json').read_text()), versions)
+    table = docs/'STABLE_SOURCE_REVIEW.json'
+    require(sha(table) == cfg['review_sha256'], 'Source review pin')
+    rights = indexed(json.loads(table.read_text()), versions)
+    db = []
+    for block in read('lib/apk/db/installed').decode().split('\n\n'):
+        row = dict(line.split(':', 1) for line in block.splitlines() if line[:2] in ('P:', 'V:', 'L:', 'C:'))
+        if 'P' in row:
+            db.append(row)
+    require(len(db) == 199 and {r['P']: r['V'] for r in db} == versions, 'ROM database')
+    wanted = set()
+    for row in db:
+        n = row['P']
+        p, c, r = packages[n], comparison[n], rights[n]
+        require(c['missing'] == c['skipped'] == 0 and r['license'] == row['L']
+                and r['firmware_sha256'] == cfg['firmware_sha256'] and r['source'] and r['notices'], n)
+        require(row['C'].startswith('Q1') and base64.b64decode(row['C'][2:], validate=True).hex()
+                == p['installedIdentity'] and len(p['installedIdentity']) == 40, n)
+        origin, = p['sdk'] + p['official']
+        require(origin['identity'].startswith(p['installedIdentity']), n)
+        if p['sdk']:
+            filename = n + '-' + row['V'] + '.apk'
+            require(origin['file'] == filename and sha(sdk/filename) == p['apkSha256'], n)
+            wanted.add(filename)
+    require(wanted == {p.name for p in sdk.glob('*.apk')} and len(wanted) == 16, 'SDK set')
+    print('Verified 199 installed records, declared licenses and metadata prefixes, 16 SDK hashes')
+    print('Pending rights decisions:', sum(r['decision'] != 'approved' or r['reviewed'] is not True
+                                            for r in rights.values()))
+    shadow = read('etc/shadow').splitlines()
+    root, = [line for line in shadow if line.startswith(b'root:')]
+    print('Factory root field unset:', not root.split(b':')[1])
+    print('rpcd uses root shadow:', b'$p$root' in read('etc/config/rpcd'))
+    require(b'/etc/shadow' in read('etc/init.d/ttyd'), 'Terminal password guard')
+    print('Evidence only. This job does not establish first-login enforcement or release approval.')
+
+
+if __name__ == '__main__':
+    build, sdk = map(Path, sys.argv[1:])
+    image, = build.glob('*.bin')
+    cfg = json.loads((ROOT/'config/stable-inputs.json').read_text())
+    require(sha(image) == cfg['firmware_sha256'], 'Unreviewed image')
+    with tempfile.TemporaryDirectory() as tmp:
+        data = image.read_bytes()
+        sq = Path(tmp)/'root.sqfs'
+        sq.write_bytes(data[data.index(b'hsqs'):])
+        review(build, sdk, lambda name: subprocess.check_output(['unsquashfs', '-cat', sq, name]))

@@ -1,0 +1,1908 @@
+[
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "apk-mbedtls",
+    "skipped": 0,
+    "version": "3.0.5-r3"
+  },
+  {
+    "changes": [
+      {
+        "file": "etc/banner",
+        "package": "base-files",
+        "rom_sha256": "821213e594d2e0ffa80929d16f7d86412aaf16c4dd911355324941dbc2335d7f",
+        "source_match_or_review": "files/etc/banner"
+      },
+      {
+        "file": "etc/group",
+        "package": "base-files",
+        "rom_sha256": "3c38383528b304d1ba11a1d5cd56556fefdd6f1ea0928a0d9996c6f9596c57f9",
+        "source_match_or_review": "generated account database, unchanged against RC29"
+      },
+      {
+        "file": "etc/passwd",
+        "package": "base-files",
+        "rom_sha256": "341cd968137702a34a30768909e35489e48249ebd7ec0dd0841dd4323bf37ecc",
+        "source_match_or_review": "generated account database, unchanged against RC29"
+      },
+      {
+        "file": "etc/shadow",
+        "package": "base-files",
+        "rom_sha256": "53ebc3912b36fb6c0b64b9cbf6c0d83bc5d16c688a89d0e767fbb9acad43ade5",
+        "source_match_or_review": "generated account database, unchanged against RC29"
+      },
+      {
+        "file": "etc/board.d/02_network",
+        "package": "base-files",
+        "rom_sha256": "fb94d98094e5e849cc1288e41c399ee900468e3691fc16af5853a9b699b46a53",
+        "source_match_or_review": "exact build script pin"
+      }
+    ],
+    "entries": 124,
+    "links": 6,
+    "missing": 0,
+    "name": "base-files",
+    "skipped": 0,
+    "version": "1722~be3d18fc70"
+  },
+  {
+    "changes": [
+      {
+        "file": "usr/bin/flock",
+        "package": "busybox",
+        "rom_sha256": "",
+        "source_match_or_review": "/usr/bin/util-linux-flock"
+      }
+    ],
+    "entries": 128,
+    "links": 118,
+    "missing": 0,
+    "name": "busybox",
+    "skipped": 0,
+    "version": "1.37.0-r8"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "ca-bundle",
+    "skipped": 0,
+    "version": "20261130-r1"
+  },
+  {
+    "changes": [],
+    "entries": 5,
+    "links": 4,
+    "missing": 0,
+    "name": "cgi-io",
+    "skipped": 0,
+    "version": "2026.07.21~31cb3c89-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "chat",
+    "skipped": 0,
+    "version": "2.5.2-r5"
+  },
+  {
+    "changes": [],
+    "entries": 5,
+    "links": 0,
+    "missing": 0,
+    "name": "collectd",
+    "skipped": 0,
+    "version": "5.12.3-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "collectd-mod-cpu",
+    "skipped": 0,
+    "version": "5.12.3-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "collectd-mod-interface",
+    "skipped": 0,
+    "version": "5.12.3-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "collectd-mod-iwinfo",
+    "skipped": 0,
+    "version": "5.12.3-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "collectd-mod-load",
+    "skipped": 0,
+    "version": "5.12.3-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "collectd-mod-memory",
+    "skipped": 0,
+    "version": "5.12.3-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "collectd-mod-network",
+    "skipped": 0,
+    "version": "5.12.3-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "collectd-mod-rrdtool",
+    "skipped": 0,
+    "version": "5.12.3-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "collectd-mod-uptime",
+    "skipped": 0,
+    "version": "5.12.3-r1"
+  },
+  {
+    "changes": [],
+    "entries": 14,
+    "links": 1,
+    "missing": 0,
+    "name": "comgt",
+    "skipped": 0,
+    "version": "0.32-r37"
+  },
+  {
+    "changes": [
+      {
+        "file": "lib/netifd/proto/ncm.sh",
+        "package": "comgt-ncm",
+        "rom_sha256": "8ca894997b9224d646605dde2ffa5704e863f5138f26cb411293f38814296188",
+        "source_match_or_review": "replayed from APK"
+      }
+    ],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "comgt-ncm",
+    "skipped": 0,
+    "version": "0.32-r37"
+  },
+  {
+    "changes": [],
+    "entries": 0,
+    "links": 0,
+    "missing": 0,
+    "name": "coreutils",
+    "skipped": 0,
+    "version": "9.9-r2"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "coreutils-timeout",
+    "skipped": 0,
+    "version": "9.9-r2"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "curl",
+    "skipped": 0,
+    "version": "8.23.0-r1"
+  },
+  {
+    "changes": [],
+    "entries": 12,
+    "links": 0,
+    "missing": 0,
+    "name": "dnsmasq",
+    "skipped": 0,
+    "version": "2.93-r6"
+  },
+  {
+    "changes": [],
+    "entries": 8,
+    "links": 2,
+    "missing": 0,
+    "name": "dropbear",
+    "skipped": 0,
+    "version": "2026.95-r2"
+  },
+  {
+    "changes": [],
+    "entries": 23,
+    "links": 1,
+    "missing": 0,
+    "name": "firewall4",
+    "skipped": 0,
+    "version": "2025.03.17~b6e51575-r2"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "flock",
+    "skipped": 0,
+    "version": "2.41.5-r1"
+  },
+  {
+    "changes": [],
+    "entries": 5,
+    "links": 2,
+    "missing": 0,
+    "name": "fstools",
+    "skipped": 0,
+    "version": "2026.05.23~16718b6e-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "fwtool",
+    "skipped": 0,
+    "version": "2025.10.03~04cd252e-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "getrandom",
+    "skipped": 0,
+    "version": "2025.10.30~6f78fa49-r1"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 0,
+    "missing": 0,
+    "name": "hostapd-common",
+    "skipped": 0,
+    "version": "2025.08.26~ca266cc2-r11"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "iw",
+    "skipped": 0,
+    "version": "6.17-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "jansson4",
+    "skipped": 0,
+    "version": "2.14.1-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "jshn",
+    "skipped": 0,
+    "version": "2026.11.02~ff13b89e-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "jsonfilter",
+    "skipped": 0,
+    "version": "2026.03.16~b9034210-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kernel",
+    "skipped": 0,
+    "version": "6.12.122~056a353a2942e6b1168b526f60e3c1e1-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-cfg80211",
+    "skipped": 0,
+    "version": "6.12.122.6.18.67-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "kmod-crypto-aead",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-authenc",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-ccm",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-cmac",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 1,
+    "missing": 0,
+    "name": "kmod-crypto-crc32c",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-ctr",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-des",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-gcm",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-geniv",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-gf128",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-ghash",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "kmod-crypto-hash",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-hmac",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-hw-eip93",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "kmod-crypto-manager",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-md5",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-null",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-rng",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-seqiv",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-sha1",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-sha256",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-sha3",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-crypto-sha512",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 1,
+    "missing": 0,
+    "name": "kmod-gpio-button-hotplug",
+    "skipped": 0,
+    "version": "6.12.122-r5"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 1,
+    "missing": 0,
+    "name": "kmod-leds-gpio",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-lib-crc32c",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-mac80211",
+    "skipped": 0,
+    "version": "6.12.122.6.18.67-r1"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 1,
+    "missing": 0,
+    "name": "kmod-mii",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-mt76-core",
+    "skipped": 0,
+    "version": "6.12.122.2026.03.19~39c960c3-r4"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-mt7603",
+    "skipped": 0,
+    "version": "6.12.122.2026.03.19~39c960c3-r4"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-mt76x02-common",
+    "skipped": 0,
+    "version": "6.12.122.2026.03.19~39c960c3-r4"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-mt76x2",
+    "skipped": 0,
+    "version": "6.12.122.2026.03.19~39c960c3-r4"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-mt76x2-common",
+    "skipped": 0,
+    "version": "6.12.122.2026.03.19~39c960c3-r4"
+  },
+  {
+    "changes": [],
+    "entries": 5,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nf-conntrack",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 0,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nf-conntrack6",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nf-flow",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nf-log",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 0,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nf-log6",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nf-nat",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nf-reject",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nf-reject6",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nfnetlink",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 13,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nft-core",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 5,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nft-fib",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nft-nat",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nft-offload",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-nls-base",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 1,
+    "missing": 0,
+    "name": "kmod-usb-common",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 1,
+    "missing": 0,
+    "name": "kmod-usb-core",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-usb-net",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-usb-net-cdc-ether",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-usb-net-cdc-ncm",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-usb-net-huawei-cdc-ncm",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-usb-net-qmi-wwan",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-usb-serial",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-usb-serial-option",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-usb-serial-wwan",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "kmod-usb-wdm",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 1,
+    "missing": 0,
+    "name": "kmod-usb-xhci-hcd",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 1,
+    "missing": 0,
+    "name": "kmod-usb-xhci-mtk",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 1,
+    "missing": 0,
+    "name": "kmod-usb3",
+    "skipped": 0,
+    "version": "6.12.122-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "libatomic1",
+    "skipped": 0,
+    "version": "14.3.0-r5"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "libblobmsg-json20260213",
+    "skipped": 0,
+    "version": "2026.11.02~ff13b89e-r1"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 2,
+    "missing": 0,
+    "name": "libc",
+    "skipped": 0,
+    "version": "1.2.5-r5"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 2,
+    "missing": 0,
+    "name": "libcap",
+    "skipped": 0,
+    "version": "2.69-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "libcurl4",
+    "skipped": 0,
+    "version": "8.23.0-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "libgcc1",
+    "skipped": 0,
+    "version": "14.3.0-r5"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "libiwinfo-data",
+    "skipped": 0,
+    "version": "2026.12.16~fddb8642-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "libiwinfo20230701",
+    "skipped": 0,
+    "version": "2026.12.16~fddb8642-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "libjson-c5",
+    "skipped": 0,
+    "version": "0.18-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "libjson-script20260213",
+    "skipped": 0,
+    "version": "2026.11.02~ff13b89e-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "libltdl7",
+    "skipped": 0,
+    "version": "2.5.4-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "liblucihttp-ucode",
+    "skipped": 0,
+    "version": "2023.03.15~9b5b683f-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "liblucihttp0",
+    "skipped": 0,
+    "version": "2023.03.15~9b5b683f-r1"
+  },
+  {
+    "changes": [],
+    "entries": 6,
+    "links": 3,
+    "missing": 0,
+    "name": "libmbedtls21",
+    "skipped": 0,
+    "version": "3.6.8-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "libmnl0",
+    "skipped": 0,
+    "version": "1.0.5-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "libnftnl11",
+    "skipped": 0,
+    "version": "1.3.1-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "libnghttp2-14",
+    "skipped": 0,
+    "version": "1.70.0-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "libnl-tiny1",
+    "skipped": 0,
+    "version": "2025.12.02~40493a65-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "libopenssl3",
+    "skipped": 0,
+    "version": "3.5.10-r1"
+  },
+  {
+    "changes": [],
+    "entries": 6,
+    "links": 4,
+    "missing": 0,
+    "name": "libpcre2",
+    "skipped": 0,
+    "version": "10.47-r1"
+  },
+  {
+    "changes": [],
+    "entries": 0,
+    "links": 0,
+    "missing": 0,
+    "name": "libpthread",
+    "skipped": 0,
+    "version": "1.2.5-r5"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "librrd1",
+    "skipped": 0,
+    "version": "1.0.50-r7"
+  },
+  {
+    "changes": [],
+    "entries": 0,
+    "links": 0,
+    "missing": 0,
+    "name": "librt",
+    "skipped": 0,
+    "version": "1.2.5-r5"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "libubox20260213",
+    "skipped": 0,
+    "version": "2026.11.02~ff13b89e-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "libubus20251202",
+    "skipped": 0,
+    "version": "2026.06.28~24864e78-r2"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "libuci20250120",
+    "skipped": 0,
+    "version": "2025.12.02~66127cd7-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "libuclient20201210",
+    "skipped": 0,
+    "version": "2026.06.07~daad21fa-r2"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "libucode20230711",
+    "skipped": 0,
+    "version": "2026.07.09~b885dd0f-r5"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "libudebug",
+    "skipped": 0,
+    "version": "2026.01.16~875e1a7a"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "libustream-mbedtls20201210",
+    "skipped": 0,
+    "version": "2026.03.01~99f1c0db-r2"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 2,
+    "missing": 0,
+    "name": "libuv1",
+    "skipped": 0,
+    "version": "1.48.0-r1"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 1,
+    "missing": 0,
+    "name": "libwebsockets-full",
+    "skipped": 0,
+    "version": "4.4.1-r1"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 0,
+    "missing": 0,
+    "name": "logd",
+    "skipped": 0,
+    "version": "2025.10.30~6f78fa49-r1"
+  },
+  {
+    "changes": [],
+    "entries": 0,
+    "links": 0,
+    "missing": 0,
+    "name": "luci",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [
+      {
+        "file": "usr/share/3ginfo-lite/3ginfo.sh",
+        "package": "luci-app-3ginfo-lite",
+        "rom_sha256": "85879143d86468acdf6733acfb9659e1e89158f2206310a2d385567a2ea82ade",
+        "source_match_or_review": "exact build script pin"
+      },
+      {
+        "file": "www/luci-static/resources/view/modem/3gdetail.js",
+        "package": "luci-app-3ginfo-lite",
+        "rom_sha256": "37a2460e24ac8822691ad138e84d0e62667b86f93a2ab274c8f9cfc30e2071e1",
+        "source_match_or_review": "replayed from APK"
+      }
+    ],
+    "entries": 90,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-app-3ginfo-lite",
+    "skipped": 0,
+    "version": "1.0.76-r20250609"
+  },
+  {
+    "changes": [],
+    "entries": 0,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-app-argon-config",
+    "skipped": 0,
+    "version": "3.2.2-r20261214"
+  },
+  {
+    "changes": [],
+    "entries": 9,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-app-atcommands",
+    "skipped": 0,
+    "version": "1.0.9-r20241111"
+  },
+  {
+    "changes": [],
+    "entries": 10,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-app-firewall",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [
+      {
+        "file": "usr/share/luci/menu.d/luci-app-modemband.json",
+        "package": "luci-app-modemband",
+        "rom_sha256": "fbdd3056dddff039205723e95082439b65ffe51c6dc6840dad048386a01bb160",
+        "source_match_or_review": "replayed from APK"
+      }
+    ],
+    "entries": 19,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-app-modemband",
+    "skipped": 0,
+    "version": "1.0.31-r20260215"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-app-package-manager",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 126,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-app-statistics",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-app-ttyd",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 76,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-base",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-lib-uqr",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 0,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-light",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 0,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-mod-admin-full",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 24,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-mod-dashboard",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 17,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-mod-network",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 33,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-mod-status",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 22,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-mod-system",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 8,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-proto-ipv6",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-proto-ncm",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 5,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-proto-ppp",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [
+      {
+        "file": "usr/share/ucode/luci/template/themes/argon/head_meta.ut",
+        "package": "luci-theme-argon",
+        "rom_sha256": "43faf3e1826782d835ee833dac46f52ed38f57d207ab7593ae0e16de33236c25",
+        "source_match_or_review": "replayed from APK"
+      },
+      {
+        "file": "usr/share/ucode/luci/template/themes/argon/header.ut",
+        "package": "luci-theme-argon",
+        "rom_sha256": "a357d8bbbbe4e4b836f0bc3898da654fab5e6665ebd964fa5d39a0eba69ab888",
+        "source_match_or_review": "replayed from APK"
+      },
+      {
+        "file": "usr/share/ucode/luci/template/themes/argon/sysauth.ut",
+        "package": "luci-theme-argon",
+        "rom_sha256": "29ba6553817e497e86a3600683e0f22098a3cf2eb8c34c4f907eee4cb10bdf4d",
+        "source_match_or_review": "replayed from APK"
+      },
+      {
+        "file": "www/luci-static/argon/css/admin.css",
+        "package": "luci-theme-argon",
+        "rom_sha256": "9a4356f46b8b1774b1dc9b49c75f6887c1a0c09ff2208f6f84009f0d84b68c15",
+        "source_match_or_review": "replayed from APK"
+      },
+      {
+        "file": "www/luci-static/argon/css/base.css",
+        "package": "luci-theme-argon",
+        "rom_sha256": "1013a37cc6691cce438eeada116887393e0f8c92f49c79042f04e2c75c248130",
+        "source_match_or_review": "replayed from APK"
+      },
+      {
+        "file": "www/luci-static/argon/img/argon.svg",
+        "package": "luci-theme-argon",
+        "rom_sha256": "19b3860cbc7774922e6b0122b9bbbdfa0b84af765ba1b2daae35e780200cbabb",
+        "source_match_or_review": "files/www/luci-static/techdisk/favicon.svg"
+      },
+      {
+        "file": "www/luci-static/resources/argon/branding.js",
+        "package": "luci-theme-argon",
+        "rom_sha256": "0eba9da04703b54c54ec554adee2d78a78370ea5ec193506654d24779983ee12",
+        "source_match_or_review": "replayed from APK"
+      }
+    ],
+    "entries": 103,
+    "links": 0,
+    "missing": 0,
+    "name": "luci-theme-argon",
+    "skipped": 0,
+    "version": "3.2.2-r20261214"
+  },
+  {
+    "changes": [],
+    "entries": 14,
+    "links": 4,
+    "missing": 0,
+    "name": "luci-theme-bootstrap",
+    "skipped": 0,
+    "version": "26.360.27089~eb5f9cd"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "mtd",
+    "skipped": 0,
+    "version": "27"
+  },
+  {
+    "changes": [],
+    "entries": 20,
+    "links": 1,
+    "missing": 0,
+    "name": "netifd",
+    "skipped": 0,
+    "version": "2026.02.26~cbb83a18-r2"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 2,
+    "missing": 0,
+    "name": "nftables-json",
+    "skipped": 0,
+    "version": "1.1.6-r2"
+  },
+  {
+    "changes": [],
+    "entries": 5,
+    "links": 0,
+    "missing": 0,
+    "name": "odhcp6c",
+    "skipped": 0,
+    "version": "2026.06.27~10a52220-r3"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 0,
+    "missing": 0,
+    "name": "odhcpd-ipv6only",
+    "skipped": 0,
+    "version": "2026.12.14~f2d9ebda-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "openwrt-keyring",
+    "skipped": 0,
+    "version": "2025.12.10~f0670054-r1"
+  },
+  {
+    "changes": [],
+    "entries": 11,
+    "links": 0,
+    "missing": 0,
+    "name": "procd",
+    "skipped": 0,
+    "version": "2026.03.13~58eb263d-r2"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 1,
+    "missing": 0,
+    "name": "procd-seccomp",
+    "skipped": 0,
+    "version": "2026.03.13~58eb263d-r2"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "procd-ujail",
+    "skipped": 0,
+    "version": "2026.03.13~58eb263d-r2"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "px5g-mbedtls",
+    "skipped": 0,
+    "version": "13"
+  },
+  {
+    "changes": [],
+    "entries": 5,
+    "links": 0,
+    "missing": 0,
+    "name": "rpcd",
+    "skipped": 0,
+    "version": "2026.10.04~d99f703e-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "rpcd-mod-file",
+    "skipped": 0,
+    "version": "2026.10.04~d99f703e-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "rpcd-mod-iwinfo",
+    "skipped": 0,
+    "version": "2026.10.04~d99f703e-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "rpcd-mod-luci",
+    "skipped": 0,
+    "version": "20240305-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "rpcd-mod-rrdns",
+    "skipped": 0,
+    "version": "20170710"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "rpcd-mod-ucode",
+    "skipped": 0,
+    "version": "2026.10.04~d99f703e-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "rrdtool1",
+    "skipped": 0,
+    "version": "1.0.50-r7"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "sms-tool",
+    "skipped": 0,
+    "version": "2025.08.23~491ffdb0-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "techdisk-lte-band-manager",
+    "skipped": 0,
+    "version": "1.0.0-r2"
+  },
+  {
+    "changes": [
+      {
+        "file": "etc/init.d/ttyd",
+        "package": "ttyd",
+        "rom_sha256": "d4f61cc56d861399430292cb8301aaabcffd61ba9591d4570c5740760cb2ce60",
+        "source_match_or_review": "files/etc/init.d/ttyd"
+      }
+    ],
+    "entries": 3,
+    "links": 0,
+    "missing": 0,
+    "name": "ttyd",
+    "skipped": 0,
+    "version": "1.7.7-r2"
+  },
+  {
+    "changes": [],
+    "entries": 16,
+    "links": 0,
+    "missing": 0,
+    "name": "ubi-utils",
+    "skipped": 0,
+    "version": "2.3.0-r1"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 0,
+    "missing": 0,
+    "name": "ubox",
+    "skipped": 0,
+    "version": "2025.10.30~6f78fa49-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "ubus",
+    "skipped": 0,
+    "version": "2026.06.28~24864e78-r2"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "ubusd",
+    "skipped": 0,
+    "version": "2026.06.28~24864e78-r2"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "uci",
+    "skipped": 0,
+    "version": "2025.12.02~66127cd7-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "uclient-fetch",
+    "skipped": 0,
+    "version": "2026.06.07~daad21fa-r2"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 2,
+    "missing": 0,
+    "name": "ucode",
+    "skipped": 0,
+    "version": "2026.07.09~b885dd0f-r5"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "ucode-mod-digest",
+    "skipped": 0,
+    "version": "2026.07.09~b885dd0f-r5"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "ucode-mod-fs",
+    "skipped": 0,
+    "version": "2026.07.09~b885dd0f-r5"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "ucode-mod-html",
+    "skipped": 0,
+    "version": "1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "ucode-mod-log",
+    "skipped": 0,
+    "version": "2026.07.09~b885dd0f-r5"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "ucode-mod-math",
+    "skipped": 0,
+    "version": "2026.07.09~b885dd0f-r5"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "ucode-mod-nl80211",
+    "skipped": 0,
+    "version": "2026.07.09~b885dd0f-r5"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "ucode-mod-rtnl",
+    "skipped": 0,
+    "version": "2026.07.09~b885dd0f-r5"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "ucode-mod-ubus",
+    "skipped": 0,
+    "version": "2026.07.09~b885dd0f-r5"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "ucode-mod-uci",
+    "skipped": 0,
+    "version": "2026.07.09~b885dd0f-r5"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "ucode-mod-uloop",
+    "skipped": 0,
+    "version": "2026.07.09~b885dd0f-r5"
+  },
+  {
+    "changes": [],
+    "entries": 4,
+    "links": 0,
+    "missing": 0,
+    "name": "uhttpd",
+    "skipped": 0,
+    "version": "2026.11.05~93b05e0b-r3"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "uhttpd-mod-ubus",
+    "skipped": 0,
+    "version": "2026.11.05~93b05e0b-r3"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "uqmi",
+    "skipped": 0,
+    "version": "2025.07.30~7914da43-r2"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 0,
+    "missing": 0,
+    "name": "urandom-seed",
+    "skipped": 0,
+    "version": "3"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 0,
+    "missing": 0,
+    "name": "urngd",
+    "skipped": 0,
+    "version": "2025.10.03~f17e33d9-r1"
+  },
+  {
+    "changes": [],
+    "entries": 2,
+    "links": 1,
+    "missing": 0,
+    "name": "usign",
+    "skipped": 0,
+    "version": "2025.10.03~c4c72b1b-r1"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "wget-ssl",
+    "skipped": 0,
+    "version": "1.25.0-r3"
+  },
+  {
+    "changes": [],
+    "entries": 31,
+    "links": 0,
+    "missing": 0,
+    "name": "wifi-scripts",
+    "skipped": 0,
+    "version": "1.0-r2"
+  },
+  {
+    "changes": [],
+    "entries": 1,
+    "links": 0,
+    "missing": 0,
+    "name": "wireless-regdb",
+    "skipped": 0,
+    "version": "2026.09.03-r1"
+  },
+  {
+    "changes": [],
+    "entries": 5,
+    "links": 2,
+    "missing": 0,
+    "name": "wpad-basic-mbedtls",
+    "skipped": 0,
+    "version": "2025.08.26~ca266cc2-r11"
+  },
+  {
+    "changes": [],
+    "entries": 355,
+    "links": 0,
+    "missing": 0,
+    "name": "wwan",
+    "skipped": 0,
+    "version": "2019.04.29-r6"
+  },
+  {
+    "changes": [],
+    "entries": 3,
+    "links": 2,
+    "missing": 0,
+    "name": "zlib",
+    "skipped": 0,
+    "version": "1.3.2-r2"
+  }
+]
