@@ -17,9 +17,9 @@ with tempfile.TemporaryDirectory() as tmp:
     sq = Path(tmp)/'rom'
     sq.write_bytes(raw[raw.index(b'hsqs'):])
     root = Path(tmp)/'fs'
-    sp.run(['unsquashfs','-no-xattrs','-d',root,sq],check=True)
+    sp.run(['unsquashfs','-no-xattrs','-d',root,sq,'bin','sbin','lib','usr','etc','tmp','var'],check=True)
     tag = 'enrollment-' + secrets.token_hex(6)
-    archive = sp.check_output(['tar','-C',root,'-cf','-','.'])
+    archive = sp.check_output(['tar','--owner=0','--group=0','-C',root,'-cf','-','.'])
     sp.run(['docker','import','--platform=linux/mipsle','-',tag],input=archive,check=True)
 
 def docker(*args, **kw):
