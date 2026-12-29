@@ -27,7 +27,7 @@ project files matched the build commit. This is not a reproducible build claim.
 ## Rights review
 
 STABLE_SOURCE_REVIEW.json lists declared licenses and candidate evidence.
-A matching hash establishes integrity only. Phase 62 recorded 23 build-specific package decisions. Phase 63 recorded 59 more. Phase 64 added 33. See STABLE_PHASE64.md for the remaining 84. Indexes and recipe trees are supporting
+A matching hash establishes integrity only. Phase 62 recorded 23 build-specific package decisions. Phase 63 recorded 59 more. Phase 64 added 33. Phase 65 added 23. See STABLE_PHASE65.md for the remaining 61. Indexes and recipe trees are supporting
 evidence. Where a package lacks a standalone grant, inspect individual files
 before relying on a declaration. Retain attribution and notices for modified
 files, including Argon assets, NCM, ttyd and modem applications. Check SDK

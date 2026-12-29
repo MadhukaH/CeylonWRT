@@ -85,7 +85,7 @@
     "version": "2026.07.21~31cb3c89-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "BSD-4-Clause",
     "name": "chat",
@@ -97,8 +97,8 @@
       "notices/downloads/ppp-2.5.2.tar.zst/ppp-2.5.2/pppd/plugins/pppoatm/COPYING": "1822ead9d2854adfbd282322b29730a3fec4cc67f6f6a2e487aad3476e3afd59",
       "notices/downloads/ppp-2.5.2.tar.zst/ppp-2.5.2/pppd/plugins/radius/COPYRIGHT": "e679371727407fac17ba44b9dcb1420e288d0c05357c0cdd5bd07fb4d41e3301"
     },
-    "reviewed": false,
-    "scope": "Package declaration and chat.c notice differ. Retain both and check scope.",
+    "reviewed": true,
+    "scope": "MIT for sole chat.c translation unit per Automake and original notice. BSD-4-Clause umbrella metadata retained. No pppd linkage. Do not generalize to other PPP components.",
     "source": {
       "downloads/ppp-2.5.2.tar.zst": "381668ce1547afeaf599f08ae37935bfd3d5841747c62bca5a870c11e3e9bedb",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -154,15 +154,15 @@
     "version": "5.12.3-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT GPL-2.0-or-later",
     "name": "collectd-mod-iwinfo",
     "notices": {
       "notices/sdk/collectd-5.12.3/COPYING": "ed0409b2b1c30566dab5fcdaf46ee70e140c99788e22f0267645a9357b476ae4"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Plugin added in SDK patch under GPL-2.0-only. Preserve plugin JSON and SDK changes. Do not apply daemon MIT or package later-version language.",
     "source": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
       "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
@@ -475,15 +475,15 @@
     "version": "2025.08.26~ca266cc2-r11"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0",
     "name": "iw",
     "notices": {
       "notices/downloads/iw-6.17.tar.xz/iw-6.17/COPYING": "5932fb70481e128940168a5fdf133e6454293c0865c7e757874b235cb6daa2af"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Retain upstream ISC terms and nl80211 notice alongside GPLv2 recipe requirements. Include all source, five patches and version generation.",
     "source": {
       "downloads/iw-6.17.tar.xz": "7d182e498289ab39b257da6780d562e415377107f50358ee5b55b8cfe40b1e33",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -507,15 +507,15 @@
     "version": "2.14.1-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "jshn",
     "notices": {
       "notices/downloads/libubox-2026.11.02~ff13b89e.tar.zst/libubox-2026.11.02~ff13b89e/debian/copyright": "f957700a3f105a45e6b34ae4268f63eb9f825d9c22656b95fb5d159419804626"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "ISC per package and executable header. Exact upstream companion script. Keep notices.",
     "source": {
       "downloads/libubox-2026.11.02~ff13b89e.tar.zst": "85cd7eb507b6f48922aab16c1dd6b5ce62493dbb1c7369536b73a350c94e1a15",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -882,7 +882,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-rng",
@@ -891,8 +891,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route explicitly offered by dual headers and rng SPDX. Include Linux source, patches, configuration and scripts.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -990,7 +990,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0",
     "name": "kmod-gpio-button-hotplug",
@@ -998,8 +998,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "GPLv2 per OpenWrt out-of-tree driver header, package recipe and module tag. Include Kbuild and matching kernel inputs.",
     "source": {
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
     },
@@ -1726,7 +1726,7 @@
     "version": "1.2.5-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "libcap",
@@ -1736,8 +1736,8 @@
       "notices/downloads/libcap-2.69.tar.xz/libcap-2.69/pam_cap/License": "018163f725c6a553035d5e475fe2449966a94413b57ce6c1dceec0c8d3ab2bc3",
       "notices/downloads/libcap-2.69.tar.xz/libcap-2.69/psx/License": "279fa656c62857d42952b86a0789b98669ca1cb4b324a8d9e91397c174af4c14"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPL-2.0-only choice for libcap.so under dual License. Include generators, execable sources, patches and build inputs. PAM modules excluded.",
     "source": {
       "downloads/libcap-2.69.tar.xz": "f311f8f3dad84699d0566d1d6f7ec943a9298b28f714cae3c931dfd57492d7eb",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -1783,15 +1783,15 @@
     "version": "14.3.0-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0",
     "name": "libiwinfo-data",
     "notices": {
       "notices/downloads/libiwinfo-2026.12.16~fddb8642.tar.zst/libiwinfo-2026.12.16~fddb8642/COPYING": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Exact upstream data installed under package GPLv2 declaration. Preserve download, recipe and notices. No private keys or authority to sign.",
     "source": {
       "downloads/libiwinfo-2026.12.16~fddb8642.tar.zst": "9ceaf9c84fe8fe7baae2ec0e751f9d6bc94e0f3520faae80e2ade1da13bceae9",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -1799,15 +1799,15 @@
     "version": "2026.12.16~fddb8642-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0",
     "name": "libiwinfo20230701",
     "notices": {
       "notices/downloads/libiwinfo-2026.12.16~fddb8642.tar.zst/libiwinfo-2026.12.16~fddb8642/COPYING": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 for iwinfo library and possible backends. Retain multi-radio patch and source build selection.",
     "source": {
       "downloads/libiwinfo-2026.12.16~fddb8642.tar.zst": "9ceaf9c84fe8fe7baae2ec0e751f9d6bc94e0f3520faae80e2ade1da13bceae9",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -1896,7 +1896,7 @@
     "version": "2023.03.15~9b5b683f-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-or-later",
     "name": "libmbedtls21",
@@ -1904,8 +1904,8 @@
       "notices/downloads/mbedtls-3.6.8.tar.bz2/mbedtls-3.6.8/LICENSE": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b",
       "notices/downloads/mbedtls-3.6.8.tar.bz2/mbedtls-3.6.8/framework/LICENSE": "11402351e38392230bb8934ba1095c0c0049a296c0f8821f76e4672dff54b490"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Use GPL-2.0-or-later option for 3.6.8 libraries, preserving dual text, framework notices, build configuration and test patch. Review linked consumers separately.",
     "source": {
       "downloads/mbedtls-3.6.8.tar.bz2": "bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2066,15 +2066,15 @@
     "version": "1.2.5-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "libubox20260213",
     "notices": {
       "notices/downloads/libubox-2026.11.02~ff13b89e.tar.zst/libubox-2026.11.02~ff13b89e/debian/copyright": "f957700a3f105a45e6b34ae4268f63eb9f825d9c22656b95fb5d159419804626"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Preserve ISC source notices and additional AVL BSD conditions per CMake list. Include original headers and implementation notices.",
     "source": {
       "downloads/libubox-2026.11.02~ff13b89e.tar.zst": "85cd7eb507b6f48922aab16c1dd6b5ce62493dbb1c7369536b73a350c94e1a15",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2132,7 +2132,7 @@
     "version": "2026.06.07~daad21fa-r2"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "libucode20230711",
@@ -2141,8 +2141,8 @@
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright": "666383f694f7ddd0ce09251d74b2d84165867274cc4a4985aef23b2e75f5ee0c",
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c": "3e283e6ec0e98a3bd1a29f46181d1719d6018eef510781e8bd1b1a6866a16aeb"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "ISC per CMake target and file headers. Keep ISC notices and all feed changes including source and types patches.",
     "source": {
       "downloads/ucode-2026.07.09~b885dd0f.tar.zst": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2183,7 +2183,7 @@
     "version": "2026.03.01~99f1c0db-r2"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT",
     "name": "libuv1",
@@ -2192,8 +2192,8 @@
       "notices/downloads/libuv-v1.48.0.tar.gz/libuv-v1.48.0/LICENSE-docs": "cce5d01fa4a83b794271bd2c28cffdf99afd43c803e6ddefddae39b591ea7448",
       "notices/downloads/libuv-v1.48.0.tar.gz/libuv-v1.48.0/LICENSE-extra": "262c44bd2cdba037e6d2a82fba15f5800d292bc993a6f5d6b6ea487744d02836"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "MIT with additional terms in LICENSE-extra. Retain upstream notices for common and Unix source including possible optional files. Documentation excluded.",
     "source": {
       "downloads/libuv-v1.48.0.tar.gz": "7f1db8ac368d89d1baf163bac1ea5fe5120697a73910c8ae6b2fffb3551d59fb",
       "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
@@ -2477,7 +2477,7 @@
     "version": "26.360.27089~eb5f9cd"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-mod-status",
@@ -2485,8 +2485,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Apache-2.0 per LuCI recipe. Retain attribution, originals and change records for compiled, compressed and minified files.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
@@ -2573,7 +2573,7 @@
     "version": "3.2.2-r20261214"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-theme-bootstrap",
@@ -2581,8 +2581,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Apache-2.0 per LuCI recipe. Retain attribution, originals and change records for compiled, compressed and minified files.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
@@ -2670,7 +2670,7 @@
     "version": "2026.12.14~f2d9ebda-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0",
     "name": "openwrt-keyring",
@@ -2678,8 +2678,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Exact upstream data installed under package GPLv2 declaration. Preserve download, recipe and notices. No private keys or authority to sign.",
     "source": {
       "downloads/openwrt-keyring-2025.12.10~f0670054.tar.zst": "a8e0c09678109c576a54ed5101ac83131015533da899c10d9e276c200cf97b1b",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2738,7 +2738,7 @@
     "version": "2026.03.13~58eb263d-r2"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "LGPL-2.1",
     "name": "px5g-mbedtls",
@@ -2746,8 +2746,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "LGPL-2.1 utility source and recipe. Supply build inputs and allow library replacement.",
     "source": {
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
@@ -2985,7 +2985,7 @@
     "version": "2026.06.28~24864e78-r2"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "LGPL-2.1",
     "name": "uci",
@@ -2993,8 +2993,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "GPLv2 CLI with GPLv2-or-later shell wrapper. Preserve editable files, corresponding source and linked LGPL library replacement rights.",
     "source": {
       "downloads/uci-2025.12.02~66127cd7.tar.zst": "ff23a9825aeac8da14a7142e985d598043c0287a463279f24863c580622bf18d",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3019,7 +3019,7 @@
     "version": "2026.06.07~daad21fa-r2"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "ucode",
@@ -3028,8 +3028,8 @@
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright": "666383f694f7ddd0ce09251d74b2d84165867274cc4a4985aef23b2e75f5ee0c",
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c": "3e283e6ec0e98a3bd1a29f46181d1719d6018eef510781e8bd1b1a6866a16aeb"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "ISC per CMake target and file headers. Keep ISC notices and all feed changes including source and types patches.",
     "source": {
       "downloads/ucode-2026.07.09~b885dd0f.tar.zst": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3232,7 +3232,7 @@
     "version": "2026.11.05~93b05e0b-r3"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "uhttpd-mod-ubus",
@@ -3240,8 +3240,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "ISC module plus exact recipe defaults helper. Preserve notices. Parent service changes separately accounted.",
     "source": {
       "downloads/uhttpd-2026.11.05~93b05e0b.tar.zst": "8305c6d4c63aa3c8f6471c55256a378dd9ee3b2898e0b3c096540ba4ec23f2db",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3266,7 +3266,7 @@
     "version": "2025.07.30~7914da43-r2"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "urandom-seed",
@@ -3274,8 +3274,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Project scripts and data per explicit GPLv2 recipe. Preserve full editable recipe tree including generated-name mappings and install rules.",
     "source": {
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
@@ -3333,7 +3333,7 @@
     "version": "1.25.0-r3"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0",
     "name": "wifi-scripts",
@@ -3341,8 +3341,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Project scripts and data per explicit GPLv2 recipe. Preserve full editable recipe tree including generated-name mappings and install rules.",
     "source": {
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
@@ -3382,7 +3382,7 @@
     "version": "2025.08.26~ca266cc2-r11"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0",
     "name": "wwan",
@@ -3390,8 +3390,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Project scripts and data per explicit GPLv2 recipe. Preserve full editable recipe tree including generated-name mappings and install rules.",
     "source": {
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },

@@ -1,0 +1,4284 @@
+{
+  "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
+  "notices_sha256": "e54764c3e3ac8348a45dd48e9e219cf5628e21d0cc7884a3bdd034128d754440",
+  "packages": {
+    "apk-mbedtls": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0-only",
+      "dynamic": {
+        "usr/bin/apk": [
+          "libmbedcrypto.so.16",
+          "libz.so.1",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "ef87ad6bae3dcccc61d88b9a13387f25c19c8c9ba840c04ddf892bad43b1c8fb",
+      "patch_targets": [
+        "b/doc/apk-add.8.scd",
+        "b/src/app_add.c",
+        "b/src/app_list.c",
+        "b/src/database.c",
+        "b/src/genhelp.lua",
+        "b/src/genhelp_apk.lua"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libmbedcrypto.so.16": [
+          "libmbedtls21"
+        ],
+        "libz.so.1": [
+          "zlib"
+        ]
+      },
+      "recipe": "package/system/apk/Makefile",
+      "sources": [
+        "downloads/apk-3.0.5.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "base-files": {
+      "assessment": "Trace ROM modifications and preserve change notices for etc/banner, etc/group, etc/passwd. Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 6 differences.",
+      "changes": [
+        "etc/banner",
+        "etc/group",
+        "etc/passwd",
+        "etc/shadow",
+        "etc/board.d/02_network",
+        "usr/libexec/login.sh"
+      ],
+      "declared": "GPL-2.0",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/base-files/Makefile",
+      "sources": [
+        "corresponding-source.tar.gz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "busybox": {
+      "assessment": "Resolve usr/bin/flock ownership with util-linux, map compiled applet configuration and 30 patches. Preserve bundled exceptions.",
+      "changes": [
+        "usr/bin/flock"
+      ],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "bin/busybox": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "f1e409f79b5aa14a6260f98624a13c0355efab0e0f664345f06b7c4899b2b193",
+      "patch_targets": [
+        "b/archival/Config.src",
+        "b/archival/libarchive/Kbuild.src",
+        "b/archival/libarchive/data_extract_all.c",
+        "b/archival/libarchive/get_header_tar.c",
+        "b/archival/libarchive/header_list.c",
+        "b/archival/libarchive/header_verbose_list.c",
+        "b/archival/libarchive/unsafe_prefix.c",
+        "b/archival/libarchive/unsafe_symlink_target.c",
+        "b/archival/tar.c",
+        "b/archival/unzip.c",
+        "b/editors/awk.c",
+        "b/include/bb_archive.h",
+        "b/libbb/dump.c",
+        "b/libbb/hash_md5_sha.c",
+        "b/libbb/printable_string.c",
+        "b/loginutils/chpasswd.c",
+        "b/loginutils/cryptpw.c",
+        "b/loginutils/login.c",
+        "b/loginutils/passwd.c",
+        "b/miscutils/lock.c",
+        "b/networking/libiproute/iplink.c",
+        "b/networking/netmsg.c",
+        "b/networking/nslookup.c",
+        "b/networking/traceroute.c",
+        "b/networking/udhcp/d6_dhcpc.c",
+        "b/networking/udhcp/dhcpc.c",
+        "b/networking/udhcp/domain_codec.c",
+        "b/scripts/Kbuild.include",
+        "b/scripts/kconfig/lxdialog/check-lxdialog.sh",
+        "b/testsuite/cpio.tests",
+        "b/testsuite/hexdump.tests",
+        "b/testsuite/tar.tests"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "package/utils/busybox/Makefile",
+      "sources": [
+        "corresponding-source.tar.gz",
+        "downloads/busybox-1.37.0.tar.bz2",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "ca-bundle": {
+      "assessment": "Match generated certificate set to dated source, exclusions and MPL notices.",
+      "changes": [],
+      "declared": "GPL-2.0-or-later MPL-2.0",
+      "dynamic": {},
+      "patch_set_sha256": "8d932921d72b9a24690cecc0cd853ba2a85deacc328ea9750edf5fcd94077e09",
+      "patch_targets": [
+        "b/mozilla/certdata2pem.py"
+      ],
+      "providers": {},
+      "recipe": "package/system/ca-certificates/Makefile",
+      "sources": [
+        "downloads/ca-certificates_20261130.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "cgi-io": {
+      "assessment": "Resolve unmarked util.c and util.h for 31cb3c89 via author clarification or documented build-specific determination. Issue 31846 and PR 31853 still open.",
+      "changes": [],
+      "declared": "GPL-2.0-or-later",
+      "dynamic": {
+        "usr/libexec/cgi-io": [
+          "libubox.so.20260213",
+          "libubus.so.20251202",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libubus.so.20251202": [
+          "libubus20251202"
+        ]
+      },
+      "recipe": "net/cgi-io/Makefile",
+      "sources": [
+        "downloads/cgi-io-2026.07.21~31cb3c89.tar.zst",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "chat": {
+      "assessment": "MIT for sole chat.c translation unit per Automake and original notice. BSD-4-Clause umbrella metadata retained. No pppd linkage. Do not generalize to other PPP components.",
+      "changes": [],
+      "declared": "BSD-4-Clause",
+      "dynamic": {
+        "usr/sbin/chat": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "6a1202984ba1cdfd7c42595444a2b7e0989c2cef5bcc88915330f8b85efce61e",
+      "patch_targets": [
+        "b/configure.ac",
+        "b/pppd/Makefile.am",
+        "b/pppd/demand.c",
+        "b/pppd/ipcp.c",
+        "b/pppd/ipv6cp.c",
+        "b/pppd/lcp.c",
+        "b/pppd/main.c",
+        "b/pppd/multilink.c",
+        "b/pppd/options.c",
+        "b/pppd/pcap_pcc.c",
+        "b/pppd/pcap_pcc.h",
+        "b/pppd/plugins/Makefile.am",
+        "b/pppd/plugins/pppoatm/pppoatm.c",
+        "b/pppd/plugins/pppoe/plugin.c",
+        "b/pppd/plugins/pppol2tp/pppol2tp.c",
+        "b/pppd/plugins/pptp/Makefile.am",
+        "b/pppd/plugins/pptp/dirutil.c",
+        "b/pppd/plugins/pptp/dirutil.h",
+        "b/pppd/plugins/pptp/orckit_quirks.c",
+        "b/pppd/plugins/pptp/orckit_quirks.h",
+        "b/pppd/plugins/pptp/pppd-pptp.8",
+        "b/pppd/plugins/pptp/pptp.c",
+        "b/pppd/plugins/pptp/pptp_callmgr.c",
+        "b/pppd/plugins/pptp/pptp_callmgr.h",
+        "b/pppd/plugins/pptp/pptp_ctrl.c",
+        "b/pppd/plugins/pptp/pptp_ctrl.h",
+        "b/pppd/plugins/pptp/pptp_msg.h",
+        "b/pppd/plugins/pptp/pptp_options.h",
+        "b/pppd/plugins/pptp/pptp_quirks.c",
+        "b/pppd/plugins/pptp/pptp_quirks.h",
+        "b/pppd/plugins/pptp/util.c",
+        "b/pppd/plugins/pptp/util.h",
+        "b/pppd/plugins/pptp/vector.c",
+        "b/pppd/plugins/pptp/vector.h",
+        "b/pppd/plugins/radius/config.c",
+        "b/pppd/plugins/radius/options.h",
+        "b/pppd/pppd-private.h",
+        "b/pppd/session.c",
+        "b/pppd/sys-linux.c",
+        "b/pppd/tty.c",
+        "b/pppdump/pppdump.c"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "package/network/services/ppp/Makefile",
+      "sources": [
+        "downloads/ppp-2.5.2.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "chat/chat.c",
+        "chat/Makefile.am"
+      ]
+    },
+    "collectd": {
+      "assessment": "Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.",
+      "changes": [],
+      "declared": "MIT GPL-2.0-or-later",
+      "dynamic": {
+        "usr/sbin/collectd": [
+          "libz.so.1",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libz.so.1": [
+          "zlib"
+        ]
+      },
+      "recipe": "feeds/packages/utils/collectd",
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "collectd-mod-iwinfo": {
+      "assessment": "Plugin added in SDK patch under GPL-2.0-only. Preserve plugin JSON and SDK changes. Do not apply daemon MIT or package later-version language.",
+      "changes": [],
+      "declared": "MIT GPL-2.0-or-later",
+      "dynamic": {
+        "usr/lib/collectd/iwinfo.so": [
+          "libiwinfo.so.20230701",
+          "libz.so.1",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libiwinfo.so.20230701": [
+          "libiwinfo20230701"
+        ],
+        "libz.so.1": [
+          "zlib"
+        ]
+      },
+      "recipe": "feeds/packages/utils/collectd",
+      "sdk_patch_sha256": "afdd62673afcd9aa6eaeac25e760531d9a5b13425b6961019915ccbcd24ba388",
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "approved",
+      "units": [
+        "./collectd-recipe/utils/collectd/patches/900-add-iwinfo-plugin.patch"
+      ]
+    },
+    "comgt": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0+",
+      "dynamic": {
+        "usr/bin/comgt": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "caf43e661e65ca5f53df5cd42c3d60b16ec7aaf3466f1839ffe373e3fc811124",
+      "patch_targets": [
+        "b/Makefile",
+        "b/comgt.c"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "package/network/utils/comgt/Makefile",
+      "sources": [
+        "downloads/comgt.0.32.tgz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "comgt-ncm": {
+      "assessment": "Trace ROM modifications and preserve change notices for lib/netifd/proto/ncm.sh. Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 1 differences.",
+      "changes": [
+        "lib/netifd/proto/ncm.sh"
+      ],
+      "declared": "GPL-2.0+",
+      "dynamic": {},
+      "patch_set_sha256": "caf43e661e65ca5f53df5cd42c3d60b16ec7aaf3466f1839ffe373e3fc811124",
+      "patch_targets": [
+        "b/Makefile",
+        "b/comgt.c"
+      ],
+      "providers": {},
+      "recipe": "package/network/utils/comgt/Makefile",
+      "sources": [
+        "corresponding-source.tar.gz",
+        "downloads/comgt.0.32.tgz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "coreutils-timeout": {
+      "assessment": "Check gnulib objects and GPLv3 build and installation information obligations.",
+      "changes": [],
+      "declared": "GPL-3.0-or-later",
+      "dynamic": {
+        "usr/libexec/timeout-coreutils": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "91e15bf04943e8f1551a1ab04e8ce3750d685b046b361fe3ed2da9bf8257b984",
+      "patch_targets": [
+        "b/Makefile.am",
+        "b/Makefile.in",
+        "b/src/copy-file-data.c"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "utils/coreutils/Makefile",
+      "sources": [
+        "downloads/coreutils-9.9.tar.xz",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "dnsmasq": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "usr/sbin/dnsmasq": [
+          "libubox.so.20260213",
+          "libubus.so.20251202",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "56032f43493f7d2c46fd846f4f5d6ee375bbccc0839019c4ba32a48a7223c4e1",
+      "patch_targets": [
+        "b/src/blockdata.c",
+        "b/src/cache.c",
+        "b/src/dnsmasq.c",
+        "b/src/dnsmasq.h",
+        "b/src/dnssec.c",
+        "b/src/edns0.c",
+        "b/src/forward.c",
+        "b/src/ipset.c",
+        "b/src/loop.c",
+        "b/src/radv.c",
+        "b/src/rfc1035.c",
+        "b/src/rfc2131.c",
+        "b/src/rfc3315.c",
+        "b/src/tftp.c",
+        "b/src/ubus.c",
+        "b/src/util.c"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libubus.so.20251202": [
+          "libubus20251202"
+        ]
+      },
+      "recipe": "package/network/services/dnsmasq/Makefile",
+      "sources": [
+        "downloads/dnsmasq-2.93.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "dropbear": {
+      "assessment": "Trace ROM modifications and preserve change notices for etc/init.d/dropbear. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences.",
+      "changes": [
+        "etc/init.d/dropbear"
+      ],
+      "declared": "MIT",
+      "dynamic": {
+        "usr/sbin/dropbear": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "3899cc9631c2cbb980574b46aa8587a932635d7639e23215b365c20a738089ad",
+      "patch_targets": [
+        "b/Makefile.in",
+        "b/configure.ac",
+        "b/libtomcrypt/src/headers/tomcrypt_dropbear.h",
+        "b/src/cli-runopts.c",
+        "b/src/dbutil.h",
+        "b/src/svr-auth.c",
+        "b/src/svr-authpubkey.c"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "package/network/services/dropbear/Makefile",
+      "sources": [
+        "downloads/dropbear-2026.95.tar.bz2",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "firewall4": {
+      "assessment": "Check per-file terms. Header index is not a grant. Header index has no hits. Inspect source and templates manually.",
+      "changes": [],
+      "declared": "ISC",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/network/config/firewall4/Makefile",
+      "sources": [
+        "downloads/firewall4-2025.03.17~b6e51575.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "flock": {
+      "assessment": "Confirm static helper objects and MIT notices for util-linux-flock. Only libc and libgcc appear as direct dependencies.",
+      "changes": [],
+      "declared": "MIT",
+      "dynamic": {
+        "usr/bin/util-linux-flock": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "package/utils/util-linux/Makefile",
+      "sources": [
+        "downloads/util-linux-2.41.5.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "fstools": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "lib/libfstools.so": [
+          "libubox.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "sbin/factoryreset": [
+          "libfstools.so",
+          "libubox.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "sbin/mount_root": [
+          "libfstools.so",
+          "libubox.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libfstools.so": [
+          "fstools"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ]
+      },
+      "recipe": "package/system/fstools/Makefile",
+      "sources": [
+        "downloads/fstools-2026.05.23~16718b6e.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "hostapd-common": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": [],
+      "declared": "BSD-3-Clause",
+      "dynamic": {},
+      "patch_set_sha256": "fbed30a2685fce5934bcb0b2af2e9f2f8e4068e639b0ad4c1799134dccb7a3a8",
+      "patch_targets": [
+        "b/hostapd/Makefile",
+        "b/hostapd/config_file.c",
+        "b/hostapd/ctrl_iface.c",
+        "b/hostapd/defconfig",
+        "b/hostapd/hostapd_cli.c",
+        "b/hostapd/main.c",
+        "b/src/ap/acs.c",
+        "b/src/ap/acs.h",
+        "b/src/ap/airtime_policy.c",
+        "b/src/ap/ap_config.c",
+        "b/src/ap/ap_config.h",
+        "b/src/ap/ap_drv_ops.c",
+        "b/src/ap/ap_drv_ops.h",
+        "b/src/ap/apup.c",
+        "b/src/ap/apup.h",
+        "b/src/ap/beacon.c",
+        "b/src/ap/ctrl_iface_ap.c",
+        "b/src/ap/dfs.c",
+        "b/src/ap/drv_callbacks.c",
+        "b/src/ap/hostapd.c",
+        "b/src/ap/hostapd.h",
+        "b/src/ap/hw_features.c",
+        "b/src/ap/ieee802_11.c",
+        "b/src/ap/ieee802_11.h",
+        "b/src/ap/ieee802_11_eht.c",
+        "b/src/ap/ieee802_11_ht.c",
+        "b/src/ap/ieee802_11_vht.c",
+        "b/src/ap/ieee802_1x.c",
+        "b/src/ap/rrm.c",
+        "b/src/ap/sta_info.c",
+        "b/src/ap/sta_info.h",
+        "b/src/ap/vlan_full.c",
+        "b/src/ap/vlan_init.c",
+        "b/src/ap/wnm_ap.c",
+        "b/src/ap/wpa_auth.c",
+        "b/src/ap/wpa_auth_ft.c",
+        "b/src/ap/wpa_auth_glue.c",
+        "b/src/ap/wps_hostapd.c",
+        "b/src/ap/x_snoop.c",
+        "b/src/common/defs.h",
+        "b/src/common/dpp_crypto.c",
+        "b/src/common/hw_features_common.c",
+        "b/src/common/ieee802_11_defs.h",
+        "b/src/common/sae.c",
+        "b/src/common/wpa_ctrl.c",
+        "b/src/crypto/Makefile",
+        "b/src/crypto/crypto_mbedtls.c",
+        "b/src/crypto/crypto_module_tests.c",
+        "b/src/crypto/tls_mbedtls.c",
+        "b/src/drivers/driver.h",
+        "b/src/drivers/driver_nl80211.c",
+        "b/src/drivers/driver_nl80211.h",
+        "b/src/drivers/driver_nl80211_capa.c",
+        "b/src/drivers/driver_nl80211_event.c",
+        "b/src/drivers/driver_nl80211_monitor.c",
+        "b/src/drivers/driver_nl80211_scan.c",
+        "b/src/drivers/drivers.c",
+        "b/src/drivers/drivers.mak",
+        "b/src/drivers/netlink.c",
+        "b/src/drivers/rfkill.h",
+        "b/src/radius/radius.c",
+        "b/src/radius/radius.h",
+        "b/src/radius/radius_client.c",
+        "b/src/radius/radius_client.h",
+        "b/src/radius/radius_das.c",
+        "b/src/radius/radius_das.h",
+        "b/src/radius/radius_server.c",
+        "b/src/rsn_supp/wpa.c",
+        "b/src/tls/Makefile",
+        "b/src/utils/eloop.c",
+        "b/src/utils/eloop.h",
+        "b/src/utils/uloop.c",
+        "b/src/utils/wpa_debug.c",
+        "b/src/utils/wpa_debug.h",
+        "b/tests/Makefile",
+        "b/tests/build/build-wpa_supplicant-mbedtls.config",
+        "b/tests/hwsim/example-hostapd.config",
+        "b/tests/hwsim/example-wpa_supplicant.config",
+        "b/tests/hwsim/test_ap_eap.py",
+        "b/tests/hwsim/test_ap_ft.py",
+        "b/tests/hwsim/test_authsrv.py",
+        "b/tests/hwsim/test_dpp.py",
+        "b/tests/hwsim/test_erp.py",
+        "b/tests/hwsim/test_fils.py",
+        "b/tests/hwsim/test_pmksa_cache.py",
+        "b/tests/hwsim/test_sae.py",
+        "b/tests/hwsim/test_suite_b.py",
+        "b/tests/hwsim/test_wpas_ctrl.py",
+        "b/tests/hwsim/utils.py",
+        "b/tests/test-crypto_module.c",
+        "b/tests/test-https.c",
+        "b/tests/test-https_server.c",
+        "b/wpa_supplicant/Makefile",
+        "b/wpa_supplicant/ap.c",
+        "b/wpa_supplicant/bss.c",
+        "b/wpa_supplicant/config.c",
+        "b/wpa_supplicant/config_file.c",
+        "b/wpa_supplicant/config_ssid.h",
+        "b/wpa_supplicant/ctrl_iface.c",
+        "b/wpa_supplicant/ctrl_iface_unix.c",
+        "b/wpa_supplicant/defconfig",
+        "b/wpa_supplicant/eapol_test.c",
+        "b/wpa_supplicant/events.c",
+        "b/wpa_supplicant/main.c",
+        "b/wpa_supplicant/mesh.c",
+        "b/wpa_supplicant/mesh_rsn.c",
+        "b/wpa_supplicant/wpa_cli.c",
+        "b/wpa_supplicant/wpa_priv.c",
+        "b/wpa_supplicant/wpa_supplicant.c",
+        "b/wpa_supplicant/wpa_supplicant_i.h",
+        "b/wpa_supplicant/wps_supplicant.c",
+        "b/wpa_supplicant/wps_supplicant.h"
+      ],
+      "providers": {},
+      "recipe": "package/network/services/hostapd/Makefile",
+      "sources": [
+        "downloads/hostapd-2025.08.26~ca266cc2.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "iw": {
+      "assessment": "Retain upstream ISC terms and nl80211 notice alongside GPLv2 recipe requirements. Include all source, five patches and version generation.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "usr/sbin/iw": [
+          "libnl-tiny.so.1",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e734ba984d8eb33753d51aedb604393b969d1918068d449d8843f1ce7caab127",
+      "patch_targets": [
+        "b/Makefile",
+        "b/event.c",
+        "b/info.c",
+        "b/interface.c",
+        "b/phy.c",
+        "b/scan.c",
+        "b/station.c",
+        "b/survey.c",
+        "b/util.c"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libnl-tiny.so.1": [
+          "libnl-tiny1"
+        ]
+      },
+      "recipe": "package/network/utils/iw/Makefile",
+      "sources": [
+        "downloads/iw-6.17.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "ap.c",
+        "bitrate.c",
+        "bloom.c",
+        "coalesce.c",
+        "connect.c",
+        "cqm.c",
+        "event.c",
+        "ftm.c",
+        "genl.c",
+        "hwsim.c",
+        "ibss.c",
+        "info.c",
+        "interface.c",
+        "iw.c",
+        "keys.c",
+        "link.c",
+        "measurements.c",
+        "mesh.c",
+        "mgmt.c",
+        "mpath.c",
+        "mpp.c",
+        "nan.c",
+        "ocb.c",
+        "offch.c",
+        "p2p.c",
+        "phy.c",
+        "ps.c",
+        "reason.c",
+        "reg.c",
+        "roc.c",
+        "sar.c",
+        "scan.c",
+        "sections.c",
+        "sha256.c",
+        "station.c",
+        "status.c",
+        "survey.c",
+        "util.c",
+        "vendor.c",
+        "wowlan.c"
+      ]
+    },
+    "jshn": {
+      "assessment": "ISC per package and executable header. Exact upstream companion script. Keep notices.",
+      "changes": [],
+      "declared": "ISC",
+      "dynamic": {
+        "usr/bin/jshn": [
+          "libblobmsg_json.so.20260213",
+          "libjson-c.so.5",
+          "libubox.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libblobmsg_json.so.20260213": [
+          "libblobmsg-json20260213"
+        ],
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjson-c.so.5": [
+          "libjson-c5"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ]
+      },
+      "recipe": "package/libs/libubox/Makefile",
+      "sources": [
+        "downloads/libubox-2026.11.02~ff13b89e.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "jshn.c",
+        "sh/jshn.sh"
+      ]
+    },
+    "kernel": {
+      "assessment": "Map built-in modules, target kernel config, patches and embedded firmware to exact kernel build and scripts.",
+      "changes": [],
+      "declared": "GPL-2.0-only",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/kernel/linux/Makefile",
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-cfg80211": {
+      "assessment": "Map compat.ko and cfg80211.ko to backports and selected wireless patch series.",
+      "changes": [],
+      "declared": "GPL-2.0-only",
+      "dynamic": {},
+      "patch_set_sha256": "881ecb9a70c04311813ae0de8b781e21b58d8d4bb6acb72855d3042e8b367a5b",
+      "patch_targets": [
+        "b/Kconfig.sources",
+        "b/Makefile",
+        "b/Makefile.kernel",
+        "b/Makefile.real",
+        "b/backport-include/asm/unaligned.h",
+        "b/backport-include/net/genetlink.h",
+        "b/backport-include/net/sock.h",
+        "b/compat/Makefile",
+        "b/compat/backport-genetlink.c",
+        "b/compat/main.c",
+        "b/drivers/bus/mhi/host/trace.h",
+        "b/drivers/net/wireless/ath/Kconfig",
+        "b/drivers/net/wireless/ath/Makefile",
+        "b/drivers/net/wireless/ath/ath.h",
+        "b/drivers/net/wireless/ath/ath10k/Kconfig",
+        "b/drivers/net/wireless/ath/ath10k/Makefile",
+        "b/drivers/net/wireless/ath/ath10k/core.c",
+        "b/drivers/net/wireless/ath/ath10k/core.h",
+        "b/drivers/net/wireless/ath/ath10k/htt.h",
+        "b/drivers/net/wireless/ath/ath10k/leds.c",
+        "b/drivers/net/wireless/ath/ath10k/mac.c",
+        "b/drivers/net/wireless/ath/ath10k/pci.c",
+        "b/drivers/net/wireless/ath/ath10k/snoc.c",
+        "b/drivers/net/wireless/ath/ath10k/thermal.h",
+        "b/drivers/net/wireless/ath/ath10k/trace.h",
+        "b/drivers/net/wireless/ath/ath11k/Kconfig",
+        "b/drivers/net/wireless/ath/ath11k/Makefile",
+        "b/drivers/net/wireless/ath/ath11k/ahb.c",
+        "b/drivers/net/wireless/ath/ath11k/core.c",
+        "b/drivers/net/wireless/ath/ath11k/core.h",
+        "b/drivers/net/wireless/ath/ath11k/hal.c",
+        "b/drivers/net/wireless/ath/ath11k/hif.h",
+        "b/drivers/net/wireless/ath/ath11k/hw.c",
+        "b/drivers/net/wireless/ath/ath11k/hw.h",
+        "b/drivers/net/wireless/ath/ath11k/mac.c",
+        "b/drivers/net/wireless/ath/ath11k/mhi.c",
+        "b/drivers/net/wireless/ath/ath11k/mhi.h",
+        "b/drivers/net/wireless/ath/ath11k/pci.c",
+        "b/drivers/net/wireless/ath/ath11k/pcic.c",
+        "b/drivers/net/wireless/ath/ath11k/qmi.c",
+        "b/drivers/net/wireless/ath/ath11k/qmi.h",
+        "b/drivers/net/wireless/ath/ath11k/reg.c",
+        "b/drivers/net/wireless/ath/ath11k/reg.h",
+        "b/drivers/net/wireless/ath/ath11k/thermal.h",
+        "b/drivers/net/wireless/ath/ath11k/trace.h",
+        "b/drivers/net/wireless/ath/ath11k/wmi.c",
+        "b/drivers/net/wireless/ath/ath12k/Kconfig",
+        "b/drivers/net/wireless/ath/ath12k/Makefile",
+        "b/drivers/net/wireless/ath/ath12k/ce.h",
+        "b/drivers/net/wireless/ath/ath12k/core.c",
+        "b/drivers/net/wireless/ath/ath12k/core.h",
+        "b/drivers/net/wireless/ath/ath12k/mac.c",
+        "b/drivers/net/wireless/ath/ath12k/pci.c",
+        "b/drivers/net/wireless/ath/ath12k/thermal.c",
+        "b/drivers/net/wireless/ath/ath12k/thermal.h",
+        "b/drivers/net/wireless/ath/ath12k/trace.h",
+        "b/drivers/net/wireless/ath/ath12k/wmi.c",
+        "b/drivers/net/wireless/ath/ath12k/wmi.h",
+        "b/drivers/net/wireless/ath/ath5k/ath5k.h",
+        "b/drivers/net/wireless/ath/ath5k/base.c",
+        "b/drivers/net/wireless/ath/ath5k/debug.c",
+        "b/drivers/net/wireless/ath/ath5k/dma.c",
+        "b/drivers/net/wireless/ath/ath5k/initvals.c",
+        "b/drivers/net/wireless/ath/ath5k/mac80211-ops.c",
+        "b/drivers/net/wireless/ath/ath5k/pci.c",
+        "b/drivers/net/wireless/ath/ath5k/reset.c",
+        "b/drivers/net/wireless/ath/ath6kl/trace.h",
+        "b/drivers/net/wireless/ath/ath9k/Kconfig",
+        "b/drivers/net/wireless/ath/ath9k/Makefile",
+        "b/drivers/net/wireless/ath/ath9k/ani.h",
+        "b/drivers/net/wireless/ath/ath9k/ar5008_phy.c",
+        "b/drivers/net/wireless/ath/ath9k/ar9002_phy.h",
+        "b/drivers/net/wireless/ath/ath9k/ar9003_phy.c",
+        "b/drivers/net/wireless/ath/ath9k/ath9k.h",
+        "b/drivers/net/wireless/ath/ath9k/channel.c",
+        "b/drivers/net/wireless/ath/ath9k/common-debug.c",
+        "b/drivers/net/wireless/ath/ath9k/common-debug.h",
+        "b/drivers/net/wireless/ath/ath9k/common.c",
+        "b/drivers/net/wireless/ath/ath9k/debug.c",
+        "b/drivers/net/wireless/ath/ath9k/gpio.c",
+        "b/drivers/net/wireless/ath/ath9k/hsr.c",
+        "b/drivers/net/wireless/ath/ath9k/hsr.h",
+        "b/drivers/net/wireless/ath/ath9k/htc_drv_debug.c",
+        "b/drivers/net/wireless/ath/ath9k/htc_drv_init.c",
+        "b/drivers/net/wireless/ath/ath9k/hw-ops.h",
+        "b/drivers/net/wireless/ath/ath9k/hw.c",
+        "b/drivers/net/wireless/ath/ath9k/hw.h",
+        "b/drivers/net/wireless/ath/ath9k/init.c",
+        "b/drivers/net/wireless/ath/ath9k/mac.c",
+        "b/drivers/net/wireless/ath/ath9k/main.c",
+        "b/drivers/net/wireless/ath/ath9k/pci.c",
+        "b/drivers/net/wireless/ath/ath9k/phy.h",
+        "b/drivers/net/wireless/ath/carl9170/debug.c",
+        "b/drivers/net/wireless/ath/regd.c",
+        "b/drivers/net/wireless/ath/regd_common.h",
+        "b/drivers/net/wireless/ath/trace.h",
+        "b/drivers/net/wireless/broadcom/b43/Kconfig",
+        "b/drivers/net/wireless/broadcom/b43/Makefile",
+        "b/drivers/net/wireless/broadcom/b43/b43.h",
+        "b/drivers/net/wireless/broadcom/b43/debugfs.c",
+        "b/drivers/net/wireless/broadcom/b43/dma.h",
+        "b/drivers/net/wireless/broadcom/b43/main.c",
+        "b/drivers/net/wireless/broadcom/b43/pio.h",
+        "b/drivers/net/wireless/broadcom/b43legacy/debugfs.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/Kconfig",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/debug.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/tracepoint.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmsmac/brcms_trace_brcmsmac.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmsmac/brcms_trace_brcmsmac_msg.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmsmac/brcms_trace_brcmsmac_tx.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmsmac/channel.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/include/chipcommon.h",
+        "b/drivers/net/wireless/intel/iwlwifi/iwl-devtrace-msg.h",
+        "b/drivers/net/wireless/intel/iwlwifi/iwl-devtrace.h",
+        "b/drivers/net/wireless/intel/iwlwifi/mld/thermal.c",
+        "b/drivers/net/wireless/intel/iwlwifi/mvm/tt.c",
+        "b/drivers/net/wireless/marvell/libertas/cfg.c",
+        "b/drivers/net/wireless/marvell/libertas/main.c",
+        "b/drivers/net/wireless/marvell/mwifiex/cmdevt.c",
+        "b/drivers/net/wireless/marvell/mwifiex/decl.h",
+        "b/drivers/net/wireless/marvell/mwifiex/main.h",
+        "b/drivers/net/wireless/marvell/mwifiex/sta_cmdresp.c",
+        "b/drivers/net/wireless/marvell/mwifiex/uap_cmd.c",
+        "b/drivers/net/wireless/marvell/mwl8k.c",
+        "b/drivers/net/wireless/mediatek/mt7601u/usb.h",
+        "b/drivers/net/wireless/ralink/rt2x00/Kconfig",
+        "b/drivers/net/wireless/ralink/rt2x00/Makefile",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800.h",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800lib.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800lib.h",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800mmio.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800pci.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800soc.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800usb.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2x00.h",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2x00dev.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2x00eeprom.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2x00leds.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2x00queue.h",
+        "b/drivers/net/wireless/realtek/rtw88/rtw8822b.c",
+        "b/drivers/net/wireless/realtek/rtw88/rtw8822b.h",
+        "b/drivers/net/wireless/realtek/rtw88/usb.c",
+        "b/drivers/net/wireless/realtek/rtw89/Kconfig",
+        "b/drivers/net/wireless/realtek/rtw89/Makefile",
+        "b/drivers/net/wireless/realtek/rtw89/core.c",
+        "b/drivers/net/wireless/realtek/rtw89/core.h",
+        "b/drivers/net/wireless/realtek/rtw89/fw.c",
+        "b/drivers/net/wireless/realtek/rtw89/fw.h",
+        "b/drivers/net/wireless/realtek/rtw89/mac.c",
+        "b/drivers/net/wireless/realtek/rtw89/mac.h",
+        "b/drivers/net/wireless/realtek/rtw89/pci.c",
+        "b/drivers/net/wireless/realtek/rtw89/pci.h",
+        "b/drivers/net/wireless/realtek/rtw89/phy.c",
+        "b/drivers/net/wireless/realtek/rtw89/reg.h",
+        "b/drivers/net/wireless/realtek/rtw89/regd.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8851b.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8851bu.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852a.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852au.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852b.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852bt.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852bu.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852c.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852c.h",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852cu.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8922a.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8922au.c",
+        "b/drivers/net/wireless/realtek/rtw89/sar.c",
+        "b/drivers/net/wireless/realtek/rtw89/txrx.h",
+        "b/drivers/net/wireless/realtek/rtw89/usb.c",
+        "b/drivers/net/wireless/realtek/rtw89/usb.h",
+        "b/drivers/net/wireless/virtual/mac80211_hwsim.c",
+        "b/include/linux/ath5k_platform.h",
+        "b/include/linux/ieee80211-eht.h",
+        "b/include/linux/ieee80211.h",
+        "b/include/net/cfg80211.h",
+        "b/include/net/mac80211.h",
+        "b/include/trace/events/qrtr.h",
+        "b/kconf/Makefile",
+        "b/kconf/conf.c",
+        "b/kconf/confdata.c",
+        "b/local-symbols",
+        "b/net/mac80211/airtime.c",
+        "b/net/mac80211/cfg.c",
+        "b/net/mac80211/chan.c",
+        "b/net/mac80211/debugfs.c",
+        "b/net/mac80211/debugfs_key.c",
+        "b/net/mac80211/debugfs_netdev.c",
+        "b/net/mac80211/debugfs_sta.c",
+        "b/net/mac80211/driver-ops.h",
+        "b/net/mac80211/eht.c",
+        "b/net/mac80211/ieee80211_i.h",
+        "b/net/mac80211/iface.c",
+        "b/net/mac80211/main.c",
+        "b/net/mac80211/offchannel.c",
+        "b/net/mac80211/rate.c",
+        "b/net/mac80211/rate.h",
+        "b/net/mac80211/rc80211_minstrel_ht.c",
+        "b/net/mac80211/rc80211_minstrel_ht.h",
+        "b/net/mac80211/rx.c",
+        "b/net/mac80211/scan.c",
+        "b/net/mac80211/sta_info.c",
+        "b/net/mac80211/trace.h",
+        "b/net/mac80211/tx.c",
+        "b/net/mac80211/util.c",
+        "b/net/wireless/ap.c",
+        "b/net/wireless/chan.c",
+        "b/net/wireless/core.c",
+        "b/net/wireless/core.h",
+        "b/net/wireless/mlme.c",
+        "b/net/wireless/reg.c",
+        "b/net/wireless/sysfs.c",
+        "b/net/wireless/trace.h",
+        "b/net/wireless/util.c"
+      ],
+      "providers": {},
+      "recipe": "package/kernel/mac80211/Makefile",
+      "sources": [
+        "downloads/backports-6.18.67.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-crypto-hw-eip93": {
+      "assessment": "Locate target-added eip93 source and match aggregate objects in patched tree.",
+      "changes": [],
+      "declared": "GPL-2.0-only",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/kernel/linux/Makefile",
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-crypto-rng": {
+      "assessment": "GPLv2 route explicitly offered by dual headers and rng SPDX. Include Linux source, patches, configuration and scripts.",
+      "changes": [],
+      "declared": "GPL-2.0-only",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/kernel/linux/Makefile",
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "crypto/drbg.c",
+        "crypto/jitterentropy.c",
+        "crypto/jitterentropy-kcapi.c",
+        "crypto/rng.c"
+      ]
+    },
+    "kmod-gpio-button-hotplug": {
+      "assessment": "GPLv2 per OpenWrt out-of-tree driver header, package recipe and module tag. Include Kbuild and matching kernel inputs.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/kernel/gpio-button-hotplug/Makefile",
+      "sources": [
+        "target-build-recipes.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "src/gpio-button-hotplug.c"
+      ]
+    },
+    "kmod-mac80211": {
+      "assessment": "Map mac80211.ko to selected backport configuration and applied patch series.",
+      "changes": [],
+      "declared": "GPL-2.0-only",
+      "dynamic": {},
+      "patch_set_sha256": "881ecb9a70c04311813ae0de8b781e21b58d8d4bb6acb72855d3042e8b367a5b",
+      "patch_targets": [
+        "b/Kconfig.sources",
+        "b/Makefile",
+        "b/Makefile.kernel",
+        "b/Makefile.real",
+        "b/backport-include/asm/unaligned.h",
+        "b/backport-include/net/genetlink.h",
+        "b/backport-include/net/sock.h",
+        "b/compat/Makefile",
+        "b/compat/backport-genetlink.c",
+        "b/compat/main.c",
+        "b/drivers/bus/mhi/host/trace.h",
+        "b/drivers/net/wireless/ath/Kconfig",
+        "b/drivers/net/wireless/ath/Makefile",
+        "b/drivers/net/wireless/ath/ath.h",
+        "b/drivers/net/wireless/ath/ath10k/Kconfig",
+        "b/drivers/net/wireless/ath/ath10k/Makefile",
+        "b/drivers/net/wireless/ath/ath10k/core.c",
+        "b/drivers/net/wireless/ath/ath10k/core.h",
+        "b/drivers/net/wireless/ath/ath10k/htt.h",
+        "b/drivers/net/wireless/ath/ath10k/leds.c",
+        "b/drivers/net/wireless/ath/ath10k/mac.c",
+        "b/drivers/net/wireless/ath/ath10k/pci.c",
+        "b/drivers/net/wireless/ath/ath10k/snoc.c",
+        "b/drivers/net/wireless/ath/ath10k/thermal.h",
+        "b/drivers/net/wireless/ath/ath10k/trace.h",
+        "b/drivers/net/wireless/ath/ath11k/Kconfig",
+        "b/drivers/net/wireless/ath/ath11k/Makefile",
+        "b/drivers/net/wireless/ath/ath11k/ahb.c",
+        "b/drivers/net/wireless/ath/ath11k/core.c",
+        "b/drivers/net/wireless/ath/ath11k/core.h",
+        "b/drivers/net/wireless/ath/ath11k/hal.c",
+        "b/drivers/net/wireless/ath/ath11k/hif.h",
+        "b/drivers/net/wireless/ath/ath11k/hw.c",
+        "b/drivers/net/wireless/ath/ath11k/hw.h",
+        "b/drivers/net/wireless/ath/ath11k/mac.c",
+        "b/drivers/net/wireless/ath/ath11k/mhi.c",
+        "b/drivers/net/wireless/ath/ath11k/mhi.h",
+        "b/drivers/net/wireless/ath/ath11k/pci.c",
+        "b/drivers/net/wireless/ath/ath11k/pcic.c",
+        "b/drivers/net/wireless/ath/ath11k/qmi.c",
+        "b/drivers/net/wireless/ath/ath11k/qmi.h",
+        "b/drivers/net/wireless/ath/ath11k/reg.c",
+        "b/drivers/net/wireless/ath/ath11k/reg.h",
+        "b/drivers/net/wireless/ath/ath11k/thermal.h",
+        "b/drivers/net/wireless/ath/ath11k/trace.h",
+        "b/drivers/net/wireless/ath/ath11k/wmi.c",
+        "b/drivers/net/wireless/ath/ath12k/Kconfig",
+        "b/drivers/net/wireless/ath/ath12k/Makefile",
+        "b/drivers/net/wireless/ath/ath12k/ce.h",
+        "b/drivers/net/wireless/ath/ath12k/core.c",
+        "b/drivers/net/wireless/ath/ath12k/core.h",
+        "b/drivers/net/wireless/ath/ath12k/mac.c",
+        "b/drivers/net/wireless/ath/ath12k/pci.c",
+        "b/drivers/net/wireless/ath/ath12k/thermal.c",
+        "b/drivers/net/wireless/ath/ath12k/thermal.h",
+        "b/drivers/net/wireless/ath/ath12k/trace.h",
+        "b/drivers/net/wireless/ath/ath12k/wmi.c",
+        "b/drivers/net/wireless/ath/ath12k/wmi.h",
+        "b/drivers/net/wireless/ath/ath5k/ath5k.h",
+        "b/drivers/net/wireless/ath/ath5k/base.c",
+        "b/drivers/net/wireless/ath/ath5k/debug.c",
+        "b/drivers/net/wireless/ath/ath5k/dma.c",
+        "b/drivers/net/wireless/ath/ath5k/initvals.c",
+        "b/drivers/net/wireless/ath/ath5k/mac80211-ops.c",
+        "b/drivers/net/wireless/ath/ath5k/pci.c",
+        "b/drivers/net/wireless/ath/ath5k/reset.c",
+        "b/drivers/net/wireless/ath/ath6kl/trace.h",
+        "b/drivers/net/wireless/ath/ath9k/Kconfig",
+        "b/drivers/net/wireless/ath/ath9k/Makefile",
+        "b/drivers/net/wireless/ath/ath9k/ani.h",
+        "b/drivers/net/wireless/ath/ath9k/ar5008_phy.c",
+        "b/drivers/net/wireless/ath/ath9k/ar9002_phy.h",
+        "b/drivers/net/wireless/ath/ath9k/ar9003_phy.c",
+        "b/drivers/net/wireless/ath/ath9k/ath9k.h",
+        "b/drivers/net/wireless/ath/ath9k/channel.c",
+        "b/drivers/net/wireless/ath/ath9k/common-debug.c",
+        "b/drivers/net/wireless/ath/ath9k/common-debug.h",
+        "b/drivers/net/wireless/ath/ath9k/common.c",
+        "b/drivers/net/wireless/ath/ath9k/debug.c",
+        "b/drivers/net/wireless/ath/ath9k/gpio.c",
+        "b/drivers/net/wireless/ath/ath9k/hsr.c",
+        "b/drivers/net/wireless/ath/ath9k/hsr.h",
+        "b/drivers/net/wireless/ath/ath9k/htc_drv_debug.c",
+        "b/drivers/net/wireless/ath/ath9k/htc_drv_init.c",
+        "b/drivers/net/wireless/ath/ath9k/hw-ops.h",
+        "b/drivers/net/wireless/ath/ath9k/hw.c",
+        "b/drivers/net/wireless/ath/ath9k/hw.h",
+        "b/drivers/net/wireless/ath/ath9k/init.c",
+        "b/drivers/net/wireless/ath/ath9k/mac.c",
+        "b/drivers/net/wireless/ath/ath9k/main.c",
+        "b/drivers/net/wireless/ath/ath9k/pci.c",
+        "b/drivers/net/wireless/ath/ath9k/phy.h",
+        "b/drivers/net/wireless/ath/carl9170/debug.c",
+        "b/drivers/net/wireless/ath/regd.c",
+        "b/drivers/net/wireless/ath/regd_common.h",
+        "b/drivers/net/wireless/ath/trace.h",
+        "b/drivers/net/wireless/broadcom/b43/Kconfig",
+        "b/drivers/net/wireless/broadcom/b43/Makefile",
+        "b/drivers/net/wireless/broadcom/b43/b43.h",
+        "b/drivers/net/wireless/broadcom/b43/debugfs.c",
+        "b/drivers/net/wireless/broadcom/b43/dma.h",
+        "b/drivers/net/wireless/broadcom/b43/main.c",
+        "b/drivers/net/wireless/broadcom/b43/pio.h",
+        "b/drivers/net/wireless/broadcom/b43legacy/debugfs.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/Kconfig",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/debug.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/tracepoint.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmsmac/brcms_trace_brcmsmac.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmsmac/brcms_trace_brcmsmac_msg.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmsmac/brcms_trace_brcmsmac_tx.h",
+        "b/drivers/net/wireless/broadcom/brcm80211/brcmsmac/channel.c",
+        "b/drivers/net/wireless/broadcom/brcm80211/include/chipcommon.h",
+        "b/drivers/net/wireless/intel/iwlwifi/iwl-devtrace-msg.h",
+        "b/drivers/net/wireless/intel/iwlwifi/iwl-devtrace.h",
+        "b/drivers/net/wireless/intel/iwlwifi/mld/thermal.c",
+        "b/drivers/net/wireless/intel/iwlwifi/mvm/tt.c",
+        "b/drivers/net/wireless/marvell/libertas/cfg.c",
+        "b/drivers/net/wireless/marvell/libertas/main.c",
+        "b/drivers/net/wireless/marvell/mwifiex/cmdevt.c",
+        "b/drivers/net/wireless/marvell/mwifiex/decl.h",
+        "b/drivers/net/wireless/marvell/mwifiex/main.h",
+        "b/drivers/net/wireless/marvell/mwifiex/sta_cmdresp.c",
+        "b/drivers/net/wireless/marvell/mwifiex/uap_cmd.c",
+        "b/drivers/net/wireless/marvell/mwl8k.c",
+        "b/drivers/net/wireless/mediatek/mt7601u/usb.h",
+        "b/drivers/net/wireless/ralink/rt2x00/Kconfig",
+        "b/drivers/net/wireless/ralink/rt2x00/Makefile",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800.h",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800lib.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800lib.h",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800mmio.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800pci.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800soc.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2800usb.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2x00.h",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2x00dev.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2x00eeprom.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2x00leds.c",
+        "b/drivers/net/wireless/ralink/rt2x00/rt2x00queue.h",
+        "b/drivers/net/wireless/realtek/rtw88/rtw8822b.c",
+        "b/drivers/net/wireless/realtek/rtw88/rtw8822b.h",
+        "b/drivers/net/wireless/realtek/rtw88/usb.c",
+        "b/drivers/net/wireless/realtek/rtw89/Kconfig",
+        "b/drivers/net/wireless/realtek/rtw89/Makefile",
+        "b/drivers/net/wireless/realtek/rtw89/core.c",
+        "b/drivers/net/wireless/realtek/rtw89/core.h",
+        "b/drivers/net/wireless/realtek/rtw89/fw.c",
+        "b/drivers/net/wireless/realtek/rtw89/fw.h",
+        "b/drivers/net/wireless/realtek/rtw89/mac.c",
+        "b/drivers/net/wireless/realtek/rtw89/mac.h",
+        "b/drivers/net/wireless/realtek/rtw89/pci.c",
+        "b/drivers/net/wireless/realtek/rtw89/pci.h",
+        "b/drivers/net/wireless/realtek/rtw89/phy.c",
+        "b/drivers/net/wireless/realtek/rtw89/reg.h",
+        "b/drivers/net/wireless/realtek/rtw89/regd.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8851b.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8851bu.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852a.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852au.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852b.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852bt.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852bu.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852c.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852c.h",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8852cu.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8922a.c",
+        "b/drivers/net/wireless/realtek/rtw89/rtw8922au.c",
+        "b/drivers/net/wireless/realtek/rtw89/sar.c",
+        "b/drivers/net/wireless/realtek/rtw89/txrx.h",
+        "b/drivers/net/wireless/realtek/rtw89/usb.c",
+        "b/drivers/net/wireless/realtek/rtw89/usb.h",
+        "b/drivers/net/wireless/virtual/mac80211_hwsim.c",
+        "b/include/linux/ath5k_platform.h",
+        "b/include/linux/ieee80211-eht.h",
+        "b/include/linux/ieee80211.h",
+        "b/include/net/cfg80211.h",
+        "b/include/net/mac80211.h",
+        "b/include/trace/events/qrtr.h",
+        "b/kconf/Makefile",
+        "b/kconf/conf.c",
+        "b/kconf/confdata.c",
+        "b/local-symbols",
+        "b/net/mac80211/airtime.c",
+        "b/net/mac80211/cfg.c",
+        "b/net/mac80211/chan.c",
+        "b/net/mac80211/debugfs.c",
+        "b/net/mac80211/debugfs_key.c",
+        "b/net/mac80211/debugfs_netdev.c",
+        "b/net/mac80211/debugfs_sta.c",
+        "b/net/mac80211/driver-ops.h",
+        "b/net/mac80211/eht.c",
+        "b/net/mac80211/ieee80211_i.h",
+        "b/net/mac80211/iface.c",
+        "b/net/mac80211/main.c",
+        "b/net/mac80211/offchannel.c",
+        "b/net/mac80211/rate.c",
+        "b/net/mac80211/rate.h",
+        "b/net/mac80211/rc80211_minstrel_ht.c",
+        "b/net/mac80211/rc80211_minstrel_ht.h",
+        "b/net/mac80211/rx.c",
+        "b/net/mac80211/scan.c",
+        "b/net/mac80211/sta_info.c",
+        "b/net/mac80211/trace.h",
+        "b/net/mac80211/tx.c",
+        "b/net/mac80211/util.c",
+        "b/net/wireless/ap.c",
+        "b/net/wireless/chan.c",
+        "b/net/wireless/core.c",
+        "b/net/wireless/core.h",
+        "b/net/wireless/mlme.c",
+        "b/net/wireless/reg.c",
+        "b/net/wireless/sysfs.c",
+        "b/net/wireless/trace.h",
+        "b/net/wireless/util.c"
+      ],
+      "providers": {},
+      "recipe": "package/kernel/mac80211/Makefile",
+      "sources": [
+        "downloads/backports-6.18.67.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-nf-flow": {
+      "assessment": "Confirm unmarked nf_flow_table_offload.c via Linux tree grant and applied patches.",
+      "changes": [],
+      "declared": "GPL-2.0-only",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/kernel/linux/Makefile",
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-nft-core": {
+      "assessment": "Confirm nft_chain_filter.c coverage and configuration-selected units against patched Kbuild.",
+      "changes": [],
+      "declared": "GPL-2.0-only",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/kernel/linux/Makefile",
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-nls-base": {
+      "assessment": "Trace legacy fs/nls/nls_base.c grant and modifications beyond module tag.",
+      "changes": [],
+      "declared": "GPL-2.0-only",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/kernel/linux/Makefile",
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "libatomic1": {
+      "assessment": "GCC COPYING3 and COPYING.RUNTIME Check GCC Runtime Library Exception eligibility and compilation evidence. Preserve COPYING3 and COPYING.RUNTIME.",
+      "changes": [],
+      "declared": "GPL-3.0-with-GCC-exception",
+      "dynamic": {
+        "lib/libatomic.so.1.2.0": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "package/libs/toolchain/Makefile",
+      "sources": [
+        "downloads/gcc-14.3.0.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "libc": {
+      "assessment": "Preserve musl COPYRIGHT plus complete embedded BSD, MIT and permissive notices for MIPS math, regex, crypt and network sources. GCC label alone insufficient.",
+      "changes": [],
+      "declared": "GPL-3.0-with-GCC-exception",
+      "dynamic": {
+        "lib/libc.so": []
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/libs/toolchain/Makefile",
+      "sources": [
+        "downloads/musl-1.2.5.tar.gz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "libcap": {
+      "assessment": "GPL-2.0-only choice for libcap.so under dual License. Include generators, execable sources, patches and build inputs. PAM modules excluded.",
+      "changes": [],
+      "declared": "GPL-2.0-only",
+      "dynamic": {
+        "usr/lib/libcap.so.2.69": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "300b802f4e2e7d50cd07cd8844a3dd3d2cd4b8d355b61bee3d4efd5d12dd8689",
+      "patch_targets": [
+        "b/Make.Rules",
+        "b/Makefile",
+        "b/progs/mkcapshdoc.sh"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "package/libs/libcap/Makefile",
+      "sources": [
+        "downloads/libcap-2.69.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "libcap/cap_alloc.c",
+        "libcap/cap_proc.c",
+        "libcap/cap_extint.c",
+        "libcap/cap_flag.c",
+        "libcap/cap_text.c",
+        "libcap/cap_file.c"
+      ]
+    },
+    "libgcc1": {
+      "assessment": "GCC COPYING3 and COPYING.RUNTIME Check GCC Runtime Library Exception eligibility and compilation evidence. Preserve COPYING3 and COPYING.RUNTIME.",
+      "changes": [],
+      "declared": "GPL-3.0-with-GCC-exception",
+      "dynamic": {
+        "lib/libgcc_s.so.1": [
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ]
+      },
+      "recipe": "package/libs/toolchain/Makefile",
+      "sources": [
+        "downloads/gcc-14.3.0.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "libiwinfo-data": {
+      "assessment": "Exact upstream data installed under package GPLv2 declaration. Preserve download, recipe and notices. No private keys or authority to sign.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {},
+      "patch_set_sha256": "75be508c242fa2e0d1b16388f245414e092b5fe0f26864055a55eccd388ee932",
+      "patch_targets": [
+        "b/api/nl80211.h",
+        "b/iwinfo_nl80211.c"
+      ],
+      "providers": {},
+      "recipe": "package/network/utils/iwinfo/Makefile",
+      "sources": [
+        "downloads/libiwinfo-2026.12.16~fddb8642.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "devices.txt"
+      ]
+    },
+    "libiwinfo20230701": {
+      "assessment": "GPLv2 for iwinfo library and possible backends. Retain multi-radio patch and source build selection.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "usr/lib/libiwinfo.so.20230701": [
+          "libuci.so.20250120",
+          "libubox.so.20260213",
+          "libubus.so.20251202",
+          "libnl-tiny.so.1",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "75be508c242fa2e0d1b16388f245414e092b5fe0f26864055a55eccd388ee932",
+      "patch_targets": [
+        "b/api/nl80211.h",
+        "b/iwinfo_nl80211.c"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libnl-tiny.so.1": [
+          "libnl-tiny1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libubus.so.20251202": [
+          "libubus20251202"
+        ],
+        "libuci.so.20250120": [
+          "libuci20250120"
+        ]
+      },
+      "recipe": "package/network/utils/iwinfo/Makefile",
+      "sources": [
+        "downloads/libiwinfo-2026.12.16~fddb8642.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "iwinfo_lib.c",
+        "iwinfo_madwifi.c",
+        "iwinfo_nl80211.c",
+        "iwinfo_utils.c",
+        "iwinfo_wext.c",
+        "iwinfo_wext_scan.c",
+        "iwinfo_wl.c"
+      ]
+    },
+    "libltdl7": {
+      "assessment": "Check libltdl-specific LGPL terms and exception rather than top-level libtool GPL alone.",
+      "changes": [],
+      "declared": "GPL-2.0+",
+      "dynamic": {
+        "usr/lib/libltdl.so.7.3.3": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "package/libs/libtool/Makefile",
+      "sources": [
+        "downloads/libtool-2.5.4.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libmbedtls21": {
+      "assessment": "Use GPL-2.0-or-later option for 3.6.8 libraries, preserving dual text, framework notices, build configuration and test patch. Review linked consumers separately.",
+      "changes": [],
+      "declared": "GPL-2.0-or-later",
+      "dynamic": {
+        "usr/lib/libmbedcrypto.so.3.6.8": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/lib/libmbedtls.so.3.6.8": [
+          "libmbedx509.so.7",
+          "libmbedcrypto.so.16",
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/lib/libmbedx509.so.3.6.8": [
+          "libmbedcrypto.so.16",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "bca7216dcd91f64d18ce35093d6f1e8733a5110d5494201302ee70926db87400",
+      "patch_targets": [
+        "b/programs/CMakeLists.txt"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libmbedcrypto.so.16": [
+          "libmbedtls21"
+        ],
+        "libmbedx509.so.7": [
+          "libmbedtls21"
+        ]
+      },
+      "recipe": "package/libs/mbedtls/Makefile",
+      "sources": [
+        "downloads/mbedtls-3.6.8.tar.bz2",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "library/aes.c",
+        "library/aesce.c",
+        "library/aesni.c",
+        "library/aria.c",
+        "library/asn1parse.c",
+        "library/asn1write.c",
+        "library/base64.c",
+        "library/bignum.c",
+        "library/bignum_core.c",
+        "library/bignum_mod.c",
+        "library/bignum_mod_raw.c",
+        "library/block_cipher.c",
+        "library/camellia.c",
+        "library/ccm.c",
+        "library/chacha20.c",
+        "library/chachapoly.c",
+        "library/cipher.c",
+        "library/cipher_wrap.c",
+        "library/cmac.c",
+        "library/constant_time.c",
+        "library/ctr_drbg.c",
+        "library/debug.c",
+        "library/des.c",
+        "library/dhm.c",
+        "library/ecdh.c",
+        "library/ecdsa.c",
+        "library/ecjpake.c",
+        "library/ecp.c",
+        "library/ecp_curves.c",
+        "library/ecp_curves_new.c",
+        "library/entropy.c",
+        "library/entropy_poll.c",
+        "library/error.c",
+        "library/gcm.c",
+        "library/hkdf.c",
+        "library/hmac_drbg.c",
+        "library/lmots.c",
+        "library/lms.c",
+        "library/md.c",
+        "library/md5.c",
+        "library/memory_buffer_alloc.c",
+        "library/mps_reader.c",
+        "library/mps_trace.c",
+        "library/net_sockets.c",
+        "library/nist_kw.c",
+        "library/oid.c",
+        "library/padlock.c",
+        "library/pem.c",
+        "library/pk.c",
+        "library/pk_ecc.c",
+        "library/pk_wrap.c",
+        "library/pkcs12.c",
+        "library/pkcs5.c",
+        "library/pkcs7.c",
+        "library/pkparse.c",
+        "library/pkwrite.c",
+        "library/platform.c",
+        "library/platform_util.c",
+        "library/poly1305.c",
+        "library/psa_crypto.c",
+        "library/psa_crypto_aead.c",
+        "library/psa_crypto_cipher.c",
+        "library/psa_crypto_client.c",
+        "library/psa_crypto_driver_wrappers_no_static.c",
+        "library/psa_crypto_ecp.c",
+        "library/psa_crypto_ffdh.c",
+        "library/psa_crypto_hash.c",
+        "library/psa_crypto_mac.c",
+        "library/psa_crypto_pake.c",
+        "library/psa_crypto_random.c",
+        "library/psa_crypto_rsa.c",
+        "library/psa_crypto_se.c",
+        "library/psa_crypto_slot_management.c",
+        "library/psa_crypto_storage.c",
+        "library/psa_its_file.c",
+        "library/psa_util.c",
+        "library/ripemd160.c",
+        "library/rsa.c",
+        "library/rsa_alt_helpers.c",
+        "library/sha1.c",
+        "library/sha256.c",
+        "library/sha3.c",
+        "library/sha512.c",
+        "library/ssl_cache.c",
+        "library/ssl_ciphersuites.c",
+        "library/ssl_client.c",
+        "library/ssl_cookie.c",
+        "library/ssl_debug_helpers_generated.c",
+        "library/ssl_msg.c",
+        "library/ssl_ticket.c",
+        "library/ssl_tls.c",
+        "library/ssl_tls12_client.c",
+        "library/ssl_tls12_server.c",
+        "library/ssl_tls13_client.c",
+        "library/ssl_tls13_generic.c",
+        "library/ssl_tls13_keys.c",
+        "library/ssl_tls13_server.c",
+        "library/threading.c",
+        "library/timing.c",
+        "library/version.c",
+        "library/version_features.c",
+        "library/x509.c",
+        "library/x509_create.c",
+        "library/x509_crl.c",
+        "library/x509_crt.c",
+        "library/x509_csr.c",
+        "library/x509write.c",
+        "library/x509write_crt.c",
+        "library/x509write_csr.c"
+      ]
+    },
+    "libnftnl11": {
+      "assessment": "Check aggregate license scope of unmarked expr/osf.c, expr/synproxy.c and flow_offload.c.",
+      "changes": [],
+      "declared": "GPL-2.0-or-later",
+      "dynamic": {
+        "usr/lib/libnftnl.so.11.7.0": [
+          "libmnl.so.0",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libmnl.so.0": [
+          "libmnl0"
+        ]
+      },
+      "recipe": "package/libs/libnftnl/Makefile",
+      "sources": [
+        "downloads/libnftnl-1.3.1.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libnl-tiny1": {
+      "assessment": "CMake includes unmarked unl.c. Confirm coverage before relying on library-wide LGPL declaration.",
+      "changes": [],
+      "declared": "LGPL-2.1",
+      "dynamic": {
+        "usr/lib/libnl-tiny.so.1": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "package/libs/libnl-tiny/Makefile",
+      "sources": [
+        "downloads/libnl-tiny-2025.12.02~40493a65.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libopenssl3": {
+      "assessment": "Check compiled providers, imported sources, configuration, nine patches and consumers including ttyd and wget-ssl. Keep Apache change records.",
+      "changes": [],
+      "declared": "Apache-2.0",
+      "dynamic": {
+        "usr/lib/libcrypto.so.3": [
+          "libatomic.so.1",
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/lib/libssl.so.3": [
+          "libcrypto.so.3",
+          "libatomic.so.1",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "daa45cf88d9981e13eb9ebd094697b117bcaf20c6f8a6342fa8a55bac7c22108",
+      "patch_targets": [
+        "b/Configurations/25-openwrt.conf",
+        "b/Configure",
+        "b/apps/openssl.cnf",
+        "b/build.info",
+        "b/crypto/build.info",
+        "b/engines/e_devcrypto.c",
+        "b/include/openssl/ssl.h.in",
+        "b/providers/implementations/ciphers/cipher_aes_siv.c",
+        "b/ssl/ssl_ciph.c"
+      ],
+      "providers": {
+        "libatomic.so.1": [
+          "libatomic1"
+        ],
+        "libc.so": [
+          "libc"
+        ],
+        "libcrypto.so.3": [
+          "libopenssl3"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "package/libs/openssl/Makefile",
+      "sources": [
+        "downloads/openssl-3.5.10.tar.gz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libpcre2": {
+      "assessment": "COPYING refers to LICENCE. Verify delivery of the full referenced terms and the embedded SLJIT license for this configuration.",
+      "changes": [],
+      "declared": "BSD-3-Clause",
+      "dynamic": {
+        "usr/lib/libpcre2-8.so.0.15.0": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/lib/libpcre2-posix.so.3.0.7": [
+          "libpcre2-8.so.0",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libpcre2-8.so.0": [
+          "libpcre2"
+        ]
+      },
+      "recipe": "package/libs/pcre2/Makefile",
+      "sources": [
+        "downloads/pcre2-10.47.tar.bz2",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "librrd1": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0-or-later",
+      "dynamic": {
+        "usr/lib/librrd.so.0.0.0": [
+          "libz.so.1",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "c3949b62fa52faa239a3f65f1b8a0e80a5d97baaced64dddbc5bbcc9c7d5b9e0",
+      "patch_targets": [
+        "b/Makefile.am",
+        "b/configure",
+        "b/contrib/trytime/trytime.c",
+        "b/doc/Makefile.am",
+        "b/src/parsetime.c",
+        "b/src/rrd.h",
+        "b/src/rrd_cgi.c",
+        "b/src/rrd_create.c",
+        "b/src/rrd_dump.c",
+        "b/src/rrd_fetch.c",
+        "b/src/rrd_first.c",
+        "b/src/rrd_format.h",
+        "b/src/rrd_graph.c",
+        "b/src/rrd_graph.h",
+        "b/src/rrd_last.c",
+        "b/src/rrd_tool.c",
+        "b/src/rrd_tool.h",
+        "b/src/rrd_update.c",
+        "b/src/rrd_xport.c"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libz.so.1": [
+          "zlib"
+        ]
+      },
+      "recipe": "utils/rrdtool1/Makefile",
+      "sources": [
+        "downloads/rrdtool-1.0.50.tar.gz",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "libubox20260213": {
+      "assessment": "Preserve ISC source notices and additional AVL BSD conditions per CMake list. Include original headers and implementation notices.",
+      "changes": [],
+      "declared": "ISC",
+      "dynamic": {
+        "lib/libubox.so.20260213": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "package/libs/libubox/Makefile",
+      "sources": [
+        "downloads/libubox-2026.11.02~ff13b89e.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "avl.c",
+        "avl-cmp.c",
+        "blob.c",
+        "blobmsg.c",
+        "uloop.c",
+        "usock.c",
+        "ustream.c",
+        "ustream-fd.c",
+        "vlist.c",
+        "utils.c",
+        "safe_list.c",
+        "runqueue.c",
+        "md5.c",
+        "kvlist.c",
+        "ulog.c",
+        "base64.c",
+        "udebug.c",
+        "udebug-remote.c"
+      ]
+    },
+    "libucode20230711": {
+      "assessment": "ISC per CMake target and file headers. Keep ISC notices and all feed changes including source and types patches.",
+      "changes": [],
+      "declared": "ISC",
+      "dynamic": {
+        "usr/lib/libucode.so.20230711": [
+          "libjson-c.so.5",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "8c5e74bc6523cf02053e4df203eba79c1467a69bdd04db46973defd78e93d1b3",
+      "patch_targets": [
+        "b/compiler.c",
+        "b/include/ucode/source.h",
+        "b/include/ucode/types.h",
+        "b/lib.c",
+        "b/lib/socket.c",
+        "b/lib/ubus.c",
+        "b/lib/uloop.c",
+        "b/program.c",
+        "b/source.c",
+        "b/tests/custom/04_modules/17_source_file_closed",
+        "b/tests/custom/08_lib_socket/01_fileno_close",
+        "b/types.c"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjson-c.so.5": [
+          "libjson-c5"
+        ]
+      },
+      "recipe": "package/utils/ucode/Makefile",
+      "sources": [
+        "downloads/ucode-2026.07.09~b885dd0f.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "lexer.c",
+        "lib.c",
+        "vm.c",
+        "chunk.c",
+        "vallist.c",
+        "compiler.c",
+        "source.c",
+        "types.c",
+        "program.c",
+        "platform.c"
+      ]
+    },
+    "libudebug": {
+      "assessment": "CMake uses lib.c and lib-pcap.c. Confirm unmarked units under package GPL declaration.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "usr/lib/libudebug.so": [
+          "libubox.so.20260213",
+          "libubus.so.20251202",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libubus.so.20251202": [
+          "libubus20251202"
+        ]
+      },
+      "recipe": "package/libs/udebug/Makefile",
+      "sources": [
+        "downloads/udebug-2026.01.16~875e1a7a.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libuv1": {
+      "assessment": "MIT with additional terms in LICENSE-extra. Retain upstream notices for common and Unix source including possible optional files. Documentation excluded.",
+      "changes": [],
+      "declared": "MIT",
+      "dynamic": {
+        "usr/lib/libuv.so.1.0.0": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "libs/libuv/Makefile",
+      "sources": [
+        "downloads/libuv-v1.48.0.tar.gz",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "src/fs-poll.c",
+        "src/idna.c",
+        "src/inet.c",
+        "src/random.c",
+        "src/strscpy.c",
+        "src/strtok.c",
+        "src/thread-common.c",
+        "src/threadpool.c",
+        "src/timer.c",
+        "src/unix/aix-common.c",
+        "src/unix/aix.c",
+        "src/unix/async.c",
+        "src/unix/bsd-ifaddrs.c",
+        "src/unix/bsd-proctitle.c",
+        "src/unix/core.c",
+        "src/unix/cygwin.c",
+        "src/unix/darwin-proctitle.c",
+        "src/unix/darwin.c",
+        "src/unix/dl.c",
+        "src/unix/freebsd.c",
+        "src/unix/fs.c",
+        "src/unix/fsevents.c",
+        "src/unix/getaddrinfo.c",
+        "src/unix/getnameinfo.c",
+        "src/unix/haiku.c",
+        "src/unix/hurd.c",
+        "src/unix/ibmi.c",
+        "src/unix/kqueue.c",
+        "src/unix/linux.c",
+        "src/unix/loop-watcher.c",
+        "src/unix/loop.c",
+        "src/unix/netbsd.c",
+        "src/unix/no-fsevents.c",
+        "src/unix/no-proctitle.c",
+        "src/unix/openbsd.c",
+        "src/unix/os390-proctitle.c",
+        "src/unix/os390-syscalls.c",
+        "src/unix/os390.c",
+        "src/unix/pipe.c",
+        "src/unix/poll.c",
+        "src/unix/posix-hrtime.c",
+        "src/unix/posix-poll.c",
+        "src/unix/process.c",
+        "src/unix/procfs-exepath.c",
+        "src/unix/proctitle.c",
+        "src/unix/qnx.c",
+        "src/unix/random-devurandom.c",
+        "src/unix/random-getentropy.c",
+        "src/unix/random-getrandom.c",
+        "src/unix/random-sysctl-linux.c",
+        "src/unix/signal.c",
+        "src/unix/stream.c",
+        "src/unix/sunos.c",
+        "src/unix/sysinfo-loadavg.c",
+        "src/unix/sysinfo-memory.c",
+        "src/unix/tcp.c",
+        "src/unix/thread.c",
+        "src/unix/tty.c",
+        "src/unix/udp.c",
+        "src/uv-common.c",
+        "src/uv-data-getter-setters.c",
+        "src/version.c"
+      ]
+    },
+    "libwebsockets-full": {
+      "assessment": "Verify built event backends and imported code. Review direct OpenSSL, libuv, libcap and libubox linkage.",
+      "changes": [],
+      "declared": "MIT",
+      "dynamic": {
+        "usr/lib/libwebsockets-evlib_uloop.so": [
+          "libwebsockets.so.20",
+          "libubox.so.20260213",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libcap.so.2",
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/lib/libwebsockets-evlib_uv.so": [
+          "libwebsockets.so.20",
+          "libuv.so.1",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libcap.so.2",
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/lib/libwebsockets.so.20": [
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libcap.so.2",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libcap.so.2": [
+          "libcap"
+        ],
+        "libcrypto.so.3": [
+          "libopenssl3"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libssl.so.3": [
+          "libopenssl3"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libuv.so.1": [
+          "libuv1"
+        ],
+        "libwebsockets.so.20": [
+          "libwebsockets-full"
+        ]
+      },
+      "recipe": "libs/libwebsockets/Makefile",
+      "sources": [
+        "downloads/libwebsockets-4.4.1.tar.gz",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "logd": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "sbin/logd": [
+          "libubox.so.20260213",
+          "libubus.so.20251202",
+          "libudebug.so",
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/libexec/logread-ubox": [
+          "libubox.so.20260213",
+          "libubus.so.20251202",
+          "libjson-c.so.5",
+          "libblobmsg_json.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libblobmsg_json.so.20260213": [
+          "libblobmsg-json20260213"
+        ],
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjson-c.so.5": [
+          "libjson-c5"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libubus.so.20251202": [
+          "libubus20251202"
+        ],
+        "libudebug.so": [
+          "libudebug"
+        ]
+      },
+      "recipe": "package/system/ubox/Makefile",
+      "sources": [
+        "downloads/ubox-2025.10.30~6f78fa49.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-app-3ginfo-lite": {
+      "assessment": "Trace ROM modifications and preserve change notices for usr/share/3ginfo-lite/3ginfo.sh, www/luci-static/resources/view/modem/3gdetail.js. Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 2 differences.",
+      "changes": [
+        "usr/share/3ginfo-lite/3ginfo.sh",
+        "www/luci-static/resources/view/modem/3gdetail.js"
+      ],
+      "declared": "GPL-3.0",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "feeds/base/luci-app-3ginfo-lite",
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "luci-app-atcommands": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-3.0",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "feeds/base/luci-app-atcommands",
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "luci-app-modemband": {
+      "assessment": "Trace ROM modifications and preserve change notices for usr/share/luci/menu.d/luci-app-modemband.json. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences.",
+      "changes": [
+        "usr/share/luci/menu.d/luci-app-modemband.json"
+      ],
+      "declared": "MIT",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "feeds/base/luci-app-modemband",
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "luci-base": {
+      "assessment": "Trace compiled core.so and minified JS, LEMON and bundled third-party assets.",
+      "changes": [],
+      "declared": "Apache-2.0",
+      "dynamic": {
+        "usr/lib/ucode/luci/core.so": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "modules/luci-base/Makefile",
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-lib-uqr": {
+      "assessment": "Trace modified stripped Nayuki and Anthony Fu inputs and preserve both MIT notices.",
+      "changes": [],
+      "declared": "MIT",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "libs/luci-lib-uqr/Makefile",
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-mod-dashboard": {
+      "assessment": "Confirm icon SVG provenance alongside Apache code license.",
+      "changes": [],
+      "declared": "Apache-2.0",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "modules/luci-mod-dashboard/Makefile",
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-mod-status": {
+      "assessment": "Apache-2.0 per LuCI recipe. Retain attribution, originals and change records for compiled, compressed and minified files.",
+      "changes": [],
+      "declared": "Apache-2.0",
+      "dynamic": {
+        "usr/bin/luci-bwc": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "modules/luci-mod-status/Makefile",
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "src/luci-bwc.c",
+        "root/usr/libexec/syslog-wrapper",
+        "root/usr/share/luci/menu.d/luci-mod-status.json",
+        "root/usr/share/rpcd/acl.d/luci-mod-status-index.json",
+        "root/usr/share/rpcd/acl.d/luci-mod-status.json",
+        "ucode/template/admin_status/index.ut",
+        "htdocs/luci-static/resources/svg/bandwidth.svg",
+        "htdocs/luci-static/resources/svg/channel_analysis.svg",
+        "htdocs/luci-static/resources/svg/connections.svg",
+        "htdocs/luci-static/resources/svg/load.svg",
+        "htdocs/luci-static/resources/svg/wifirate.svg",
+        "htdocs/luci-static/resources/svg/wireless.svg",
+        "htdocs/luci-static/resources/view/status/bandwidth.js",
+        "htdocs/luci-static/resources/view/status/channel_analysis.js",
+        "htdocs/luci-static/resources/view/status/connections.js",
+        "htdocs/luci-static/resources/view/status/dmesg.js",
+        "htdocs/luci-static/resources/view/status/include/10_system.js",
+        "htdocs/luci-static/resources/view/status/include/20_memory.js",
+        "htdocs/luci-static/resources/view/status/include/25_storage.js",
+        "htdocs/luci-static/resources/view/status/include/29_ports.js",
+        "htdocs/luci-static/resources/view/status/include/30_network.js",
+        "htdocs/luci-static/resources/view/status/include/40_dhcp.js",
+        "htdocs/luci-static/resources/view/status/include/50_dsl.js",
+        "htdocs/luci-static/resources/view/status/include/60_wifi.js",
+        "htdocs/luci-static/resources/view/status/index.js",
+        "htdocs/luci-static/resources/view/status/iptables.js",
+        "htdocs/luci-static/resources/view/status/load.js",
+        "htdocs/luci-static/resources/view/status/nftables.js",
+        "htdocs/luci-static/resources/view/status/processes.js",
+        "htdocs/luci-static/resources/view/status/routes.js",
+        "htdocs/luci-static/resources/view/status/routesj.js",
+        "htdocs/luci-static/resources/view/status/syslog.js",
+        "htdocs/luci-static/resources/view/status/wireless.js"
+      ]
+    },
+    "luci-theme-argon": {
+      "assessment": "Compare modified templates with SDK inputs and identify non-project fonts, icons and JS licenses separately from branding.",
+      "changes": [
+        "usr/share/ucode/luci/template/themes/argon/head_meta.ut",
+        "usr/share/ucode/luci/template/themes/argon/header.ut",
+        "usr/share/ucode/luci/template/themes/argon/sysauth.ut",
+        "www/luci-static/argon/css/admin.css",
+        "www/luci-static/argon/css/base.css",
+        "www/luci-static/argon/img/argon.svg",
+        "www/luci-static/resources/argon/branding.js"
+      ],
+      "declared": "Apache-2.0 MIT",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "feeds/base/luci-theme-argon",
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "luci-theme-bootstrap": {
+      "assessment": "Apache-2.0 per LuCI recipe. Retain attribution, originals and change records for compiled, compressed and minified files.",
+      "changes": [],
+      "declared": "Apache-2.0",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "themes/luci-theme-bootstrap/Makefile",
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "root/etc/uci-defaults/30_luci-theme-bootstrap",
+        "ucode/template/themes/bootstrap/footer.ut",
+        "ucode/template/themes/bootstrap/header.ut",
+        "ucode/template/themes/bootstrap/sysauth.ut",
+        "htdocs/luci-static/bootstrap/cascade.css",
+        "htdocs/luci-static/bootstrap/logo.svg",
+        "htdocs/luci-static/bootstrap/logo_48.png",
+        "htdocs/luci-static/bootstrap/mobile.css",
+        "htdocs/luci-static/resources/menu-bootstrap.js",
+        "htdocs/luci-static/resources/view/bootstrap/sysauth.js"
+      ]
+    },
+    "mtd": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0+",
+      "dynamic": {
+        "sbin/mtd": [
+          "libubox.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ]
+      },
+      "recipe": "package/system/mtd/Makefile",
+      "sources": [
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "netifd": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "sbin/netifd": [
+          "libubox.so.20260213",
+          "libubus.so.20251202",
+          "libuci.so.20250120",
+          "libjson-c.so.5",
+          "libblobmsg_json.so.20260213",
+          "libudebug.so",
+          "libucode.so.20230711",
+          "libnl-tiny.so.1",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libblobmsg_json.so.20260213": [
+          "libblobmsg-json20260213"
+        ],
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjson-c.so.5": [
+          "libjson-c5"
+        ],
+        "libnl-tiny.so.1": [
+          "libnl-tiny1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libubus.so.20251202": [
+          "libubus20251202"
+        ],
+        "libuci.so.20250120": [
+          "libuci20250120"
+        ],
+        "libucode.so.20230711": [
+          "libucode20230711"
+        ],
+        "libudebug.so": [
+          "libudebug"
+        ]
+      },
+      "recipe": "package/network/config/netifd/Makefile",
+      "sources": [
+        "downloads/netifd-2026.02.26~cbb83a18.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "nftables-json": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "usr/lib/libnftables.so.1.1.0": [
+          "libmnl.so.0",
+          "libnftnl.so.11",
+          "libjansson.so.4",
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/sbin/nft": [
+          "libnftables.so.1",
+          "libmnl.so.0",
+          "libnftnl.so.11",
+          "libjansson.so.4",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "2774a71b471cb9ef56ea2286d997315c2c44e726b3503b5ba1a335e29d19b730",
+      "patch_targets": [
+        "b/Makefile.am",
+        "b/configure.ac",
+        "b/nftversion.h.in"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjansson.so.4": [
+          "jansson4"
+        ],
+        "libmnl.so.0": [
+          "libmnl0"
+        ],
+        "libnftables.so.1": [
+          "nftables-json"
+        ],
+        "libnftnl.so.11": [
+          "libnftnl11"
+        ]
+      },
+      "recipe": "package/network/utils/nftables/Makefile",
+      "sources": [
+        "downloads/nftables-1.1.6.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "odhcp6c": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "usr/sbin/odhcp6c": [
+          "libubox.so.20260213",
+          "libubus.so.20251202",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libubus.so.20251202": [
+          "libubus20251202"
+        ]
+      },
+      "recipe": "package/network/ipv6/odhcp6c/Makefile",
+      "sources": [
+        "downloads/odhcp6c-2026.06.27~10a52220.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "odhcpd-ipv6only": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "usr/sbin/odhcpd": [
+          "libuci.so.20250120",
+          "libubox.so.20260213",
+          "libnl-tiny.so.1",
+          "libjson-c.so.5",
+          "libubus.so.20251202",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjson-c.so.5": [
+          "libjson-c5"
+        ],
+        "libnl-tiny.so.1": [
+          "libnl-tiny1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libubus.so.20251202": [
+          "libubus20251202"
+        ],
+        "libuci.so.20250120": [
+          "libuci20250120"
+        ]
+      },
+      "recipe": "package/network/services/odhcpd/Makefile",
+      "sources": [
+        "downloads/odhcpd-2026.12.14~f2d9ebda.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "openwrt-keyring": {
+      "assessment": "Exact upstream data installed under package GPLv2 declaration. Preserve download, recipe and notices. No private keys or authority to sign.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/system/openwrt-keyring/Makefile",
+      "sources": [
+        "downloads/openwrt-keyring-2025.12.10~f0670054.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "apk/openwrt-25.12.pem"
+      ]
+    },
+    "procd": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "lib/libsetlbf.so": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "sbin/askfirst": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "sbin/init": [
+          "libubox.so.20260213",
+          "libubus.so.20251202",
+          "libjson-c.so.5",
+          "libblobmsg_json.so.20260213",
+          "libjson_script.so.20260213",
+          "libudebug.so",
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "sbin/procd": [
+          "libubox.so.20260213",
+          "libubus.so.20251202",
+          "libjson-c.so.5",
+          "libblobmsg_json.so.20260213",
+          "libjson_script.so.20260213",
+          "libudebug.so",
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "sbin/udevtrigger": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "sbin/upgraded": [
+          "libubox.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "5b275a3a7c607fb85ba4b1dc7cb79639f5ba7c0c0ac6f73fd06e46958000c992",
+      "patch_targets": [
+        "b/hotplug-dispatch.c",
+        "b/plug/hotplug.c"
+      ],
+      "providers": {
+        "libblobmsg_json.so.20260213": [
+          "libblobmsg-json20260213"
+        ],
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjson-c.so.5": [
+          "libjson-c5"
+        ],
+        "libjson_script.so.20260213": [
+          "libjson-script20260213"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libubus.so.20251202": [
+          "libubus20251202"
+        ],
+        "libudebug.so": [
+          "libudebug"
+        ]
+      },
+      "recipe": "package/system/procd/Makefile",
+      "sources": [
+        "downloads/procd-2026.03.13~58eb263d.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "procd-seccomp": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "lib/libpreload-seccomp.so": [
+          "libubox.so.20260213",
+          "libblobmsg_json.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "lib/libpreload-trace.so": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "sbin/utrace": [
+          "libubox.so.20260213",
+          "libjson-c.so.5",
+          "libblobmsg_json.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "5b275a3a7c607fb85ba4b1dc7cb79639f5ba7c0c0ac6f73fd06e46958000c992",
+      "patch_targets": [
+        "b/hotplug-dispatch.c",
+        "b/plug/hotplug.c"
+      ],
+      "providers": {
+        "libblobmsg_json.so.20260213": [
+          "libblobmsg-json20260213"
+        ],
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjson-c.so.5": [
+          "libjson-c5"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ]
+      },
+      "recipe": "package/system/procd/Makefile",
+      "sources": [
+        "downloads/procd-2026.03.13~58eb263d.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "procd-ujail": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "sbin/ujail": [
+          "libubox.so.20260213",
+          "libubus.so.20251202",
+          "libuci.so.20250120",
+          "libblobmsg_json.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "5b275a3a7c607fb85ba4b1dc7cb79639f5ba7c0c0ac6f73fd06e46958000c992",
+      "patch_targets": [
+        "b/hotplug-dispatch.c",
+        "b/plug/hotplug.c"
+      ],
+      "providers": {
+        "libblobmsg_json.so.20260213": [
+          "libblobmsg-json20260213"
+        ],
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libubus.so.20251202": [
+          "libubus20251202"
+        ],
+        "libuci.so.20250120": [
+          "libuci20250120"
+        ]
+      },
+      "recipe": "package/system/procd/Makefile",
+      "sources": [
+        "downloads/procd-2026.03.13~58eb263d.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "px5g-mbedtls": {
+      "assessment": "LGPL-2.1 utility source and recipe. Supply build inputs and allow library replacement.",
+      "changes": [],
+      "declared": "LGPL-2.1",
+      "dynamic": {
+        "usr/sbin/px5g": [
+          "libmbedtls.so.21",
+          "libmbedx509.so.7",
+          "libmbedcrypto.so.16",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libmbedcrypto.so.16": [
+          "libmbedtls21"
+        ],
+        "libmbedtls.so.21": [
+          "libmbedtls21"
+        ],
+        "libmbedx509.so.7": [
+          "libmbedtls21"
+        ]
+      },
+      "recipe": "package/utils/px5g-mbedtls/Makefile",
+      "sources": [
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "px5g-mbedtls.c"
+      ]
+    },
+    "rpcd": {
+      "assessment": "Trace ROM modifications and preserve change notices for etc/init.d/rpcd. Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences.",
+      "changes": [
+        "etc/init.d/rpcd"
+      ],
+      "declared": "ISC",
+      "dynamic": {
+        "sbin/rpcd": [
+          "libubox.so.20260213",
+          "libubus.so.20251202",
+          "libuci.so.20250120",
+          "libblobmsg_json.so.20260213",
+          "libjson-c.so.5",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libblobmsg_json.so.20260213": [
+          "libblobmsg-json20260213"
+        ],
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjson-c.so.5": [
+          "libjson-c5"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libubus.so.20251202": [
+          "libubus20251202"
+        ],
+        "libuci.so.20250120": [
+          "libuci20250120"
+        ]
+      },
+      "recipe": "package/system/rpcd/Makefile",
+      "sources": [
+        "downloads/rpcd-2026.10.04~d99f703e.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "rrdtool1": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0-or-later",
+      "dynamic": {
+        "usr/bin/rrdtool": [
+          "librrd.so.0",
+          "libz.so.1",
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/bin/rrdupdate": [
+          "librrd.so.0",
+          "libz.so.1",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "c3949b62fa52faa239a3f65f1b8a0e80a5d97baaced64dddbc5bbcc9c7d5b9e0",
+      "patch_targets": [
+        "b/Makefile.am",
+        "b/configure",
+        "b/contrib/trytime/trytime.c",
+        "b/doc/Makefile.am",
+        "b/src/parsetime.c",
+        "b/src/rrd.h",
+        "b/src/rrd_cgi.c",
+        "b/src/rrd_create.c",
+        "b/src/rrd_dump.c",
+        "b/src/rrd_fetch.c",
+        "b/src/rrd_first.c",
+        "b/src/rrd_format.h",
+        "b/src/rrd_graph.c",
+        "b/src/rrd_graph.h",
+        "b/src/rrd_last.c",
+        "b/src/rrd_tool.c",
+        "b/src/rrd_tool.h",
+        "b/src/rrd_update.c",
+        "b/src/rrd_xport.c"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "librrd.so.0": [
+          "librrd1"
+        ],
+        "libz.so.1": [
+          "zlib"
+        ]
+      },
+      "recipe": "utils/rrdtool1/Makefile",
+      "sources": [
+        "downloads/rrdtool-1.0.50.tar.gz",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "sms-tool": {
+      "assessment": "Confirm permission for lemoda-derived pdu_lib/ucs2_to_utf8.c and imported decoder under Apache recipe.",
+      "changes": [],
+      "declared": "Apache-2.0",
+      "dynamic": {
+        "usr/bin/sms_tool": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "utils/sms-tool/Makefile",
+      "sources": [
+        "downloads/sms-tool-2025.08.23~491ffdb0.tar.zst",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "ttyd": {
+      "assessment": "Trace modified ttyd init wrapper, embedded web client sources and OpenSSL plus libwebsockets terms.",
+      "changes": [
+        "etc/init.d/ttyd"
+      ],
+      "declared": "MIT",
+      "dynamic": {
+        "usr/bin/ttyd": [
+          "libz.so.1",
+          "libwebsockets.so.20",
+          "libjson-c.so.5",
+          "libuv.so.1",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libcap.so.2",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libcap.so.2": [
+          "libcap"
+        ],
+        "libcrypto.so.3": [
+          "libopenssl3"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjson-c.so.5": [
+          "libjson-c5"
+        ],
+        "libssl.so.3": [
+          "libopenssl3"
+        ],
+        "libuv.so.1": [
+          "libuv1"
+        ],
+        "libwebsockets.so.20": [
+          "libwebsockets-full"
+        ],
+        "libz.so.1": [
+          "zlib"
+        ]
+      },
+      "recipe": "feeds/packages/utils/ttyd",
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "ubi-utils": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPLv2",
+      "dynamic": {
+        "usr/sbin/ubiattach": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/sbin/ubiblock": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/sbin/ubicrc32": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/sbin/ubidetach": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/sbin/ubiformat": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/sbin/ubihealthd": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/sbin/ubimkvol": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/sbin/ubinfo": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/sbin/ubinize": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/sbin/ubirename": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/sbin/ubirmvol": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/sbin/ubirsvol": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "usr/sbin/ubiupdatevol": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "529ddccd4fe44488bdc23bce560a5ebfbea3318969657c54f5ce27e04599fdd3",
+      "patch_targets": [
+        "b/Makefile.am",
+        "b/ubifs-utils/Makemodule.am",
+        "b/ubifs-utils/common/atomic.h",
+        "b/ubifs-utils/common/defs.h",
+        "b/ubifs-utils/common/devtable.c",
+        "b/ubifs-utils/fsck.ubifs/extract_files.c",
+        "b/ubifs-utils/libubifs/journal.c",
+        "b/ubifs-utils/libubifs/ubifs.h"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ]
+      },
+      "recipe": "package/utils/mtd-utils/Makefile",
+      "sources": [
+        "downloads/mtd-utils-2.3.0.tar.bz2",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "ubox": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "lib/libvalidate.so": [
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "sbin/kmodloader": [
+          "libubox.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ],
+        "sbin/validate_data": [
+          "libubox.so.20260213",
+          "libuci.so.20250120",
+          "libvalidate.so",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libuci.so.20250120": [
+          "libuci20250120"
+        ],
+        "libvalidate.so": [
+          "ubox"
+        ]
+      },
+      "recipe": "package/system/ubox/Makefile",
+      "sources": [
+        "downloads/ubox-2025.10.30~6f78fa49.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "uci": {
+      "assessment": "GPLv2 CLI with GPLv2-or-later shell wrapper. Preserve editable files, corresponding source and linked LGPL library replacement rights.",
+      "changes": [],
+      "declared": "LGPL-2.1",
+      "dynamic": {
+        "sbin/uci": [
+          "libuci.so.20250120",
+          "libubox.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libuci.so.20250120": [
+          "libuci20250120"
+        ]
+      },
+      "recipe": "package/system/uci/Makefile",
+      "sources": [
+        "downloads/uci-2025.12.02~66127cd7.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "cli.c",
+        "files/lib/config/uci.sh"
+      ]
+    },
+    "ucode": {
+      "assessment": "ISC per CMake target and file headers. Keep ISC notices and all feed changes including source and types patches.",
+      "changes": [],
+      "declared": "ISC",
+      "dynamic": {
+        "usr/bin/ucode": [
+          "libucode.so.20230711",
+          "libjson-c.so.5",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "8c5e74bc6523cf02053e4df203eba79c1467a69bdd04db46973defd78e93d1b3",
+      "patch_targets": [
+        "b/compiler.c",
+        "b/include/ucode/source.h",
+        "b/include/ucode/types.h",
+        "b/lib.c",
+        "b/lib/socket.c",
+        "b/lib/ubus.c",
+        "b/lib/uloop.c",
+        "b/program.c",
+        "b/source.c",
+        "b/tests/custom/04_modules/17_source_file_closed",
+        "b/tests/custom/08_lib_socket/01_fileno_close",
+        "b/types.c"
+      ],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjson-c.so.5": [
+          "libjson-c5"
+        ],
+        "libucode.so.20230711": [
+          "libucode20230711"
+        ]
+      },
+      "recipe": "package/utils/ucode/Makefile",
+      "sources": [
+        "downloads/ucode-2026.07.09~b885dd0f.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "main.c"
+      ]
+    },
+    "uhttpd": {
+      "assessment": "Trace ROM modifications and preserve change notices for etc/init.d/uhttpd. Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences.",
+      "changes": [
+        "etc/init.d/uhttpd"
+      ],
+      "declared": "ISC",
+      "dynamic": {
+        "usr/sbin/uhttpd": [
+          "libubox.so.20260213",
+          "libjson_script.so.20260213",
+          "libblobmsg_json.so.20260213",
+          "libjson-c.so.5",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libblobmsg_json.so.20260213": [
+          "libblobmsg-json20260213"
+        ],
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjson-c.so.5": [
+          "libjson-c5"
+        ],
+        "libjson_script.so.20260213": [
+          "libjson-script20260213"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ]
+      },
+      "recipe": "package/network/services/uhttpd/Makefile",
+      "sources": [
+        "downloads/uhttpd-2026.11.05~93b05e0b.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "uhttpd-mod-ubus": {
+      "assessment": "ISC module plus exact recipe defaults helper. Preserve notices. Parent service changes separately accounted.",
+      "changes": [],
+      "declared": "ISC",
+      "dynamic": {
+        "usr/lib/uhttpd_ubus.so": [
+          "libubus.so.20251202",
+          "libubox.so.20260213",
+          "libblobmsg_json.so.20260213",
+          "libjson-c.so.5",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libblobmsg_json.so.20260213": [
+          "libblobmsg-json20260213"
+        ],
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjson-c.so.5": [
+          "libjson-c5"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libubus.so.20251202": [
+          "libubus20251202"
+        ]
+      },
+      "recipe": "package/network/services/uhttpd/Makefile",
+      "sources": [
+        "downloads/uhttpd-2026.11.05~93b05e0b.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "ubus.c",
+        "files/ubus.default"
+      ]
+    },
+    "uqmi": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {
+        "sbin/uqmi": [
+          "libubox.so.20260213",
+          "libblobmsg_json.so.20260213",
+          "libjson-c.so.5",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libblobmsg_json.so.20260213": [
+          "libblobmsg-json20260213"
+        ],
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libjson-c.so.5": [
+          "libjson-c5"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ]
+      },
+      "recipe": "package/network/utils/uqmi/Makefile",
+      "sources": [
+        "downloads/uqmi-2025.07.30~7914da43.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "urandom-seed": {
+      "assessment": "Project scripts and data per explicit GPLv2 recipe. Preserve full editable recipe tree including generated-name mappings and install rules.",
+      "changes": [],
+      "declared": "GPL-2.0-only",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/system/urandom-seed/Makefile",
+      "sources": [
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "files/etc/init.d/urandom_seed",
+        "files/lib/preinit/81_urandom_seed",
+        "files/sbin/urandom_seed"
+      ]
+    },
+    "urngd": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "declared": "GPL-2.0 BSD-3-Clause",
+      "dynamic": {
+        "sbin/urngd": [
+          "libubox.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ]
+      },
+      "recipe": "package/system/urngd/Makefile",
+      "sources": [
+        "downloads/urngd-2025.10.03~f17e33d9.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "usign": {
+      "assessment": "Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": [],
+      "declared": "ISC",
+      "dynamic": {
+        "usr/bin/usign": [
+          "libubox.so.20260213",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ]
+      },
+      "recipe": "package/system/usign/Makefile",
+      "sources": [
+        "downloads/usign-2025.10.03~c4c72b1b.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "wget-ssl": {
+      "assessment": "Confirm GPLv3 installation information and linked OpenSSL and PCRE2 notices.",
+      "changes": [],
+      "declared": "GPL-3.0-or-later",
+      "dynamic": {
+        "usr/libexec/wget-ssl": [
+          "libpcre2-8.so.0",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libz.so.1",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {
+        "libc.so": [
+          "libc"
+        ],
+        "libcrypto.so.3": [
+          "libopenssl3"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libpcre2-8.so.0": [
+          "libpcre2"
+        ],
+        "libssl.so.3": [
+          "libopenssl3"
+        ],
+        "libz.so.1": [
+          "zlib"
+        ]
+      },
+      "recipe": "net/wget/Makefile",
+      "sources": [
+        "downloads/wget-1.25.0.tar.gz",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "wifi-scripts": {
+      "assessment": "Project scripts and data per explicit GPLv2 recipe. Preserve full editable recipe tree including generated-name mappings and install rules.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/network/config/wifi-scripts/Makefile",
+      "sources": [
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "files/etc/hotplug.d/ieee80211/10-wifi-detect",
+        "files/etc/hotplug.d/ieee80211/11-ath12k-trigger",
+        "files/etc/rc.button/wps",
+        "files/etc/rc.wps/40-wps_ap",
+        "files/etc/rc.wps/50-wps_sta",
+        "files/lib/netifd/hostapd.sh",
+        "files/lib/netifd/netifd-wireless.sh",
+        "files/lib/netifd/wireless-device.uc",
+        "files/lib/netifd/wireless.uc",
+        "files-ucode/lib/netifd/wireless/mac80211.sh",
+        "files/lib/wifi/mac80211.uc",
+        "files/sbin/wifi",
+        "files-ucode/usr/bin/iwinfo",
+        "files/usr/share/hostap/common.uc",
+        "files/usr/share/hostap/wdev.uc",
+        "files/usr/share/hostap/wifi-detect.uc",
+        "files-ucode/usr/share/iso3166.json",
+        "files-ucode/usr/share/schema/wireless.wifi-device.json",
+        "files-ucode/usr/share/schema/wireless.wifi-iface.json",
+        "files-ucode/usr/share/schema/wireless.wifi-station.json",
+        "files-ucode/usr/share/schema/wireless.wifi-vlan.json",
+        "files-ucode/usr/share/ucode/iwinfo.uc",
+        "files-ucode/usr/share/ucode/wifi/ap.uc",
+        "files-ucode/usr/share/ucode/wifi/common.uc",
+        "files-ucode/usr/share/ucode/wifi/hostapd.uc",
+        "files-ucode/usr/share/ucode/wifi/iface.uc",
+        "files-ucode/usr/share/ucode/wifi/netifd.uc",
+        "files-ucode/usr/share/ucode/wifi/supplicant.uc",
+        "files/usr/share/ucode/wifi/utils.uc",
+        "files-ucode/usr/share/ucode/wifi/validate.uc",
+        "files-ucode/usr/share/wifi_devices.json"
+      ]
+    },
+    "wpad-basic-mbedtls": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": [],
+      "declared": "BSD-3-Clause",
+      "dynamic": {
+        "usr/sbin/wpad": [
+          "libmbedcrypto.so.16",
+          "libmbedx509.so.7",
+          "libmbedtls.so.21",
+          "libubox.so.20260213",
+          "libubus.so.20251202",
+          "libblobmsg_json.so.20260213",
+          "libucode.so.20230711",
+          "libnl-tiny.so.1",
+          "libudebug.so",
+          "libgcc_s.so.1",
+          "libc.so"
+        ]
+      },
+      "patch_set_sha256": "fbed30a2685fce5934bcb0b2af2e9f2f8e4068e639b0ad4c1799134dccb7a3a8",
+      "patch_targets": [
+        "b/hostapd/Makefile",
+        "b/hostapd/config_file.c",
+        "b/hostapd/ctrl_iface.c",
+        "b/hostapd/defconfig",
+        "b/hostapd/hostapd_cli.c",
+        "b/hostapd/main.c",
+        "b/src/ap/acs.c",
+        "b/src/ap/acs.h",
+        "b/src/ap/airtime_policy.c",
+        "b/src/ap/ap_config.c",
+        "b/src/ap/ap_config.h",
+        "b/src/ap/ap_drv_ops.c",
+        "b/src/ap/ap_drv_ops.h",
+        "b/src/ap/apup.c",
+        "b/src/ap/apup.h",
+        "b/src/ap/beacon.c",
+        "b/src/ap/ctrl_iface_ap.c",
+        "b/src/ap/dfs.c",
+        "b/src/ap/drv_callbacks.c",
+        "b/src/ap/hostapd.c",
+        "b/src/ap/hostapd.h",
+        "b/src/ap/hw_features.c",
+        "b/src/ap/ieee802_11.c",
+        "b/src/ap/ieee802_11.h",
+        "b/src/ap/ieee802_11_eht.c",
+        "b/src/ap/ieee802_11_ht.c",
+        "b/src/ap/ieee802_11_vht.c",
+        "b/src/ap/ieee802_1x.c",
+        "b/src/ap/rrm.c",
+        "b/src/ap/sta_info.c",
+        "b/src/ap/sta_info.h",
+        "b/src/ap/vlan_full.c",
+        "b/src/ap/vlan_init.c",
+        "b/src/ap/wnm_ap.c",
+        "b/src/ap/wpa_auth.c",
+        "b/src/ap/wpa_auth_ft.c",
+        "b/src/ap/wpa_auth_glue.c",
+        "b/src/ap/wps_hostapd.c",
+        "b/src/ap/x_snoop.c",
+        "b/src/common/defs.h",
+        "b/src/common/dpp_crypto.c",
+        "b/src/common/hw_features_common.c",
+        "b/src/common/ieee802_11_defs.h",
+        "b/src/common/sae.c",
+        "b/src/common/wpa_ctrl.c",
+        "b/src/crypto/Makefile",
+        "b/src/crypto/crypto_mbedtls.c",
+        "b/src/crypto/crypto_module_tests.c",
+        "b/src/crypto/tls_mbedtls.c",
+        "b/src/drivers/driver.h",
+        "b/src/drivers/driver_nl80211.c",
+        "b/src/drivers/driver_nl80211.h",
+        "b/src/drivers/driver_nl80211_capa.c",
+        "b/src/drivers/driver_nl80211_event.c",
+        "b/src/drivers/driver_nl80211_monitor.c",
+        "b/src/drivers/driver_nl80211_scan.c",
+        "b/src/drivers/drivers.c",
+        "b/src/drivers/drivers.mak",
+        "b/src/drivers/netlink.c",
+        "b/src/drivers/rfkill.h",
+        "b/src/radius/radius.c",
+        "b/src/radius/radius.h",
+        "b/src/radius/radius_client.c",
+        "b/src/radius/radius_client.h",
+        "b/src/radius/radius_das.c",
+        "b/src/radius/radius_das.h",
+        "b/src/radius/radius_server.c",
+        "b/src/rsn_supp/wpa.c",
+        "b/src/tls/Makefile",
+        "b/src/utils/eloop.c",
+        "b/src/utils/eloop.h",
+        "b/src/utils/uloop.c",
+        "b/src/utils/wpa_debug.c",
+        "b/src/utils/wpa_debug.h",
+        "b/tests/Makefile",
+        "b/tests/build/build-wpa_supplicant-mbedtls.config",
+        "b/tests/hwsim/example-hostapd.config",
+        "b/tests/hwsim/example-wpa_supplicant.config",
+        "b/tests/hwsim/test_ap_eap.py",
+        "b/tests/hwsim/test_ap_ft.py",
+        "b/tests/hwsim/test_authsrv.py",
+        "b/tests/hwsim/test_dpp.py",
+        "b/tests/hwsim/test_erp.py",
+        "b/tests/hwsim/test_fils.py",
+        "b/tests/hwsim/test_pmksa_cache.py",
+        "b/tests/hwsim/test_sae.py",
+        "b/tests/hwsim/test_suite_b.py",
+        "b/tests/hwsim/test_wpas_ctrl.py",
+        "b/tests/hwsim/utils.py",
+        "b/tests/test-crypto_module.c",
+        "b/tests/test-https.c",
+        "b/tests/test-https_server.c",
+        "b/wpa_supplicant/Makefile",
+        "b/wpa_supplicant/ap.c",
+        "b/wpa_supplicant/bss.c",
+        "b/wpa_supplicant/config.c",
+        "b/wpa_supplicant/config_file.c",
+        "b/wpa_supplicant/config_ssid.h",
+        "b/wpa_supplicant/ctrl_iface.c",
+        "b/wpa_supplicant/ctrl_iface_unix.c",
+        "b/wpa_supplicant/defconfig",
+        "b/wpa_supplicant/eapol_test.c",
+        "b/wpa_supplicant/events.c",
+        "b/wpa_supplicant/main.c",
+        "b/wpa_supplicant/mesh.c",
+        "b/wpa_supplicant/mesh_rsn.c",
+        "b/wpa_supplicant/wpa_cli.c",
+        "b/wpa_supplicant/wpa_priv.c",
+        "b/wpa_supplicant/wpa_supplicant.c",
+        "b/wpa_supplicant/wpa_supplicant_i.h",
+        "b/wpa_supplicant/wps_supplicant.c",
+        "b/wpa_supplicant/wps_supplicant.h"
+      ],
+      "providers": {
+        "libblobmsg_json.so.20260213": [
+          "libblobmsg-json20260213"
+        ],
+        "libc.so": [
+          "libc"
+        ],
+        "libgcc_s.so.1": [
+          "libgcc1"
+        ],
+        "libmbedcrypto.so.16": [
+          "libmbedtls21"
+        ],
+        "libmbedtls.so.21": [
+          "libmbedtls21"
+        ],
+        "libmbedx509.so.7": [
+          "libmbedtls21"
+        ],
+        "libnl-tiny.so.1": [
+          "libnl-tiny1"
+        ],
+        "libubox.so.20260213": [
+          "libubox20260213"
+        ],
+        "libubus.so.20251202": [
+          "libubus20251202"
+        ],
+        "libucode.so.20230711": [
+          "libucode20230711"
+        ],
+        "libudebug.so": [
+          "libudebug"
+        ]
+      },
+      "recipe": "package/network/services/hostapd/Makefile",
+      "sources": [
+        "downloads/hostapd-2025.08.26~ca266cc2.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "wwan": {
+      "assessment": "Project scripts and data per explicit GPLv2 recipe. Preserve full editable recipe tree including generated-name mappings and install rules.",
+      "changes": [],
+      "declared": "GPL-2.0",
+      "dynamic": {},
+      "patch_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch_targets": [],
+      "providers": {},
+      "recipe": "package/network/utils/wwan/Makefile",
+      "sources": [
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved",
+      "units": [
+        "files/wwan.usb",
+        "files/wwan.usbmisc",
+        "files/wwan.sh",
+        "files/data/0421-03a7",
+        "files/data/0421-060d",
+        "files/data/0421-060e",
+        "files/data/0421-0612",
+        "files/data/0421-0619",
+        "files/data/0421-061e",
+        "files/data/0421-0623",
+        "files/data/0421-0629",
+        "files/data/0421-062d",
+        "files/data/0421-062f",
+        "files/data/0421-0638",
+        "files/data/05c6-0016",
+        "files/data/05c6-0023",
+        "files/data/05c6-00a0",
+        "files/data/05c6-6000",
+        "files/data/05c6-9000",
+        "files/data/07d1-3e01",
+        "files/data/07d1-3e02",
+        "files/data/07d1-7e11",
+        "files/data/0af0-4005",
+        "files/data/0af0-6901",
+        "files/data/0af0-7201",
+        "files/data/0af0-8120",
+        "files/data/0af0-9200",
+        "files/data/0b3c-c000",
+        "files/data/0b3c-c001",
+        "files/data/0b3c-c002",
+        "files/data/0b3c-c003",
+        "files/data/0b3c-c004",
+        "files/data/0b3c-c005",
+        "files/data/0b3c-c00a",
+        "files/data/0b3c-c00b",
+        "files/data/0bdb-1900",
+        "files/data/0bdb-1902",
+        "files/data/0bdb-190a",
+        "files/data/0bdb-190d",
+        "files/data/0bdb-1910",
+        "files/data/0c88-17da",
+        "files/data/0c88-180a",
+        "files/data/0e8d-00a5",
+        "files/data/0f3d-68a2",
+        "files/data/0f3d-68aa",
+        "files/data/1004-6124",
+        "files/data/1004-6141",
+        "files/data/1004-6157",
+        "files/data/1004-618f",
+        "files/data/106c-3711",
+        "files/data/106c-3714",
+        "files/data/106c-3715",
+        "files/data/106c-3716",
+        "files/data/106c-3717",
+        "files/data/106c-3718",
+        "files/data/106c-3721",
+        "files/data/1199-0017",
+        "files/data/1199-0018",
+        "files/data/1199-0019",
+        "files/data/1199-0020",
+        "files/data/1199-0021",
+        "files/data/1199-0022",
+        "files/data/1199-0023",
+        "files/data/1199-0024",
+        "files/data/1199-0025",
+        "files/data/1199-0026",
+        "files/data/1199-0027",
+        "files/data/1199-0028",
+        "files/data/1199-0112",
+        "files/data/1199-0120",
+        "files/data/1199-0218",
+        "files/data/1199-0220",
+        "files/data/1199-0224",
+        "files/data/1199-0301",
+        "files/data/1199-6802",
+        "files/data/1199-6803",
+        "files/data/1199-6804",
+        "files/data/1199-6805",
+        "files/data/1199-6808",
+        "files/data/1199-6809",
+        "files/data/1199-6813",
+        "files/data/1199-6815",
+        "files/data/1199-6816",
+        "files/data/1199-6820",
+        "files/data/1199-6821",
+        "files/data/1199-6822",
+        "files/data/1199-6833",
+        "files/data/1199-6834",
+        "files/data/1199-6835",
+        "files/data/1199-6838",
+        "files/data/1199-6839",
+        "files/data/1199-683a",
+        "files/data/1199-683b",
+        "files/data/1199-6850",
+        "files/data/1199-6851",
+        "files/data/1199-6852",
+        "files/data/1199-6853",
+        "files/data/1199-6855",
+        "files/data/1199-6856",
+        "files/data/1199-6859",
+        "files/data/1199-685a",
+        "files/data/1199-6880",
+        "files/data/1199-6890",
+        "files/data/1199-6891",
+        "files/data/1199-6892",
+        "files/data/1199-6893",
+        "files/data/1199-68a2",
+        "files/data/1199-68aa",
+        "files/data/1199-68c0",
+        "files/data/12d1-1035",
+        "files/data/12d1-1404",
+        "files/data/12d1-1406",
+        "files/data/12d1-140b",
+        "files/data/12d1-140c",
+        "files/data/12d1-1412",
+        "files/data/12d1-141b",
+        "files/data/12d1-1433",
+        "files/data/12d1-1436",
+        "files/data/12d1-1444",
+        "files/data/12d1-144e",
+        "files/data/12d1-1464",
+        "files/data/12d1-1465",
+        "files/data/12d1-1491",
+        "files/data/12d1-14a5",
+        "files/data/12d1-14a8",
+        "files/data/12d1-14ac",
+        "files/data/12d1-14ae",
+        "files/data/12d1-14c6",
+        "files/data/12d1-14c8",
+        "files/data/12d1-14c9",
+        "files/data/12d1-14ca",
+        "files/data/12d1-14cb",
+        "files/data/12d1-14cc",
+        "files/data/12d1-14cf",
+        "files/data/12d1-14d2",
+        "files/data/12d1-1506",
+        "files/data/12d1-150a",
+        "files/data/12d1-150c",
+        "files/data/12d1-150f",
+        "files/data/12d1-151b",
+        "files/data/12d1-151d",
+        "files/data/12d1-156c",
+        "files/data/12d1-1576",
+        "files/data/12d1-1577",
+        "files/data/12d1-1578",
+        "files/data/12d1-1589",
+        "files/data/12d1-1c05",
+        "files/data/12d1-1c07",
+        "files/data/12d1-1c08",
+        "files/data/12d1-1c10",
+        "files/data/12d1-1c12",
+        "files/data/12d1-1c1e",
+        "files/data/12d1-1c1f",
+        "files/data/12d1-1c23",
+        "files/data/12d1-1f16",
+        "files/data/1410-1400",
+        "files/data/1410-1410",
+        "files/data/1410-1420",
+        "files/data/1410-1430",
+        "files/data/1410-1450",
+        "files/data/1410-2100",
+        "files/data/1410-2110",
+        "files/data/1410-2120",
+        "files/data/1410-2130",
+        "files/data/1410-2400",
+        "files/data/1410-2410",
+        "files/data/1410-2420",
+        "files/data/1410-4100",
+        "files/data/1410-4400",
+        "files/data/1410-6000",
+        "files/data/1410-6001",
+        "files/data/1410-6002",
+        "files/data/1410-6010",
+        "files/data/1410-7001",
+        "files/data/1410-7003",
+        "files/data/1410-7030",
+        "files/data/1410-7031",
+        "files/data/1410-7041",
+        "files/data/1410-7042",
+        "files/data/1410-9011",
+        "files/data/1410-b001",
+        "files/data/1529-3100",
+        "files/data/16d5-6202",
+        "files/data/16d5-6501",
+        "files/data/16d5-6502",
+        "files/data/16d5-6603",
+        "files/data/16d5-900d",
+        "files/data/16d8-5141",
+        "files/data/16d8-5533",
+        "files/data/16d8-5543",
+        "files/data/16d8-5553",
+        "files/data/16d8-6002",
+        "files/data/16d8-6006",
+        "files/data/16d8-6007",
+        "files/data/16d8-6008",
+        "files/data/16d8-6522",
+        "files/data/16d8-6523",
+        "files/data/16d8-6532",
+        "files/data/16d8-6533",
+        "files/data/16d8-6543",
+        "files/data/16d8-680a",
+        "files/data/19d2-0001",
+        "files/data/19d2-0002",
+        "files/data/19d2-0015",
+        "files/data/19d2-0016",
+        "files/data/19d2-0017",
+        "files/data/19d2-0018",
+        "files/data/19d2-0019",
+        "files/data/19d2-0022",
+        "files/data/19d2-0024",
+        "files/data/19d2-0025",
+        "files/data/19d2-0031",
+        "files/data/19d2-0033",
+        "files/data/19d2-0037",
+        "files/data/19d2-0039",
+        "files/data/19d2-0042",
+        "files/data/19d2-0052",
+        "files/data/19d2-0055",
+        "files/data/19d2-0057",
+        "files/data/19d2-0063",
+        "files/data/19d2-0064",
+        "files/data/19d2-0066",
+        "files/data/19d2-0073",
+        "files/data/19d2-0079",
+        "files/data/19d2-0082",
+        "files/data/19d2-0086",
+        "files/data/19d2-0091",
+        "files/data/19d2-0094",
+        "files/data/19d2-0104",
+        "files/data/19d2-0108",
+        "files/data/19d2-0116",
+        "files/data/19d2-0117",
+        "files/data/19d2-0121",
+        "files/data/19d2-0124",
+        "files/data/19d2-0128",
+        "files/data/19d2-0142",
+        "files/data/19d2-0143",
+        "files/data/19d2-0152",
+        "files/data/19d2-0157",
+        "files/data/19d2-0167",
+        "files/data/19d2-0170",
+        "files/data/19d2-0199",
+        "files/data/19d2-0257",
+        "files/data/19d2-0265",
+        "files/data/19d2-0284",
+        "files/data/19d2-0326",
+        "files/data/19d2-1003",
+        "files/data/19d2-1008",
+        "files/data/19d2-1010",
+        "files/data/19d2-1015",
+        "files/data/19d2-1018",
+        "files/data/19d2-1172",
+        "files/data/19d2-1173",
+        "files/data/19d2-1176",
+        "files/data/19d2-1177",
+        "files/data/19d2-1181",
+        "files/data/19d2-1203",
+        "files/data/19d2-1208",
+        "files/data/19d2-1211",
+        "files/data/19d2-1212",
+        "files/data/19d2-1217",
+        "files/data/19d2-1218",
+        "files/data/19d2-1220",
+        "files/data/19d2-1222",
+        "files/data/19d2-1245",
+        "files/data/19d2-1252",
+        "files/data/19d2-1254",
+        "files/data/19d2-1256",
+        "files/data/19d2-1270",
+        "files/data/19d2-1401",
+        "files/data/19d2-1402",
+        "files/data/19d2-1426",
+        "files/data/19d2-1512",
+        "files/data/19d2-1515",
+        "files/data/19d2-1518",
+        "files/data/19d2-1519",
+        "files/data/19d2-1522",
+        "files/data/19d2-1525",
+        "files/data/19d2-1527",
+        "files/data/19d2-1537",
+        "files/data/19d2-1538",
+        "files/data/19d2-1544",
+        "files/data/19d2-2002",
+        "files/data/19d2-2003",
+        "files/data/19d2-ffdd",
+        "files/data/19d2-ffe4",
+        "files/data/19d2-ffe9",
+        "files/data/19d2-fff1",
+        "files/data/19d2-fffb",
+        "files/data/19d2-fffc",
+        "files/data/19d2-fffd",
+        "files/data/19d2-fffe",
+        "files/data/19d2-ffff",
+        "files/data/1a8d-1002",
+        "files/data/1a8d-1003",
+        "files/data/1a8d-1007",
+        "files/data/1a8d-1009",
+        "files/data/1a8d-100c",
+        "files/data/1a8d-100d",
+        "files/data/1a8d-2006",
+        "files/data/1bbb-0000",
+        "files/data/1bbb-0012",
+        "files/data/1bbb-0017",
+        "files/data/1bbb-0052",
+        "files/data/1bbb-00b7",
+        "files/data/1bbb-00ca",
+        "files/data/1bbb-011e",
+        "files/data/1bbb-0203",
+        "files/data/1c9e-6060",
+        "files/data/1c9e-6061",
+        "files/data/1c9e-9000",
+        "files/data/1c9e-9603",
+        "files/data/1c9e-9605",
+        "files/data/1c9e-9607",
+        "files/data/1c9e-9801",
+        "files/data/1c9e-9900",
+        "files/data/1e0e-9000",
+        "files/data/1e0e-9100",
+        "files/data/1e0e-9200",
+        "files/data/1e0e-ce16",
+        "files/data/1e0e-cefe",
+        "files/data/1e2d-0053",
+        "files/data/1e2d-005b",
+        "files/data/2001-7d00",
+        "files/data/2001-7d01",
+        "files/data/2001-7d02",
+        "files/data/2001-7d03",
+        "files/data/211f-6801",
+        "files/data/2357-0201",
+        "files/data/2357-0202",
+        "files/data/2357-0203",
+        "files/data/2357-9000",
+        "files/data/2c7c-0125",
+        "files/data/413c-8114",
+        "files/data/413c-8115",
+        "files/data/413c-8116",
+        "files/data/413c-8117",
+        "files/data/413c-8118",
+        "files/data/413c-8128",
+        "files/data/413c-8129",
+        "files/data/413c-8133",
+        "files/data/413c-8134",
+        "files/data/413c-8135",
+        "files/data/413c-8136",
+        "files/data/413c-8137",
+        "files/data/413c-8138",
+        "files/data/413c-8147",
+        "files/data/413c-8180",
+        "files/data/413c-8181",
+        "files/data/413c-8182",
+        "files/data/413c-8186",
+        "files/data/413c-8194",
+        "files/data/413c-8195",
+        "files/data/413c-8196",
+        "files/data/413c-819b"
+      ]
+    }
+  }
+}
