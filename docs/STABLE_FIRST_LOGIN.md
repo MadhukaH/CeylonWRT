@@ -37,3 +37,13 @@ in scripts/stage-first-login.py. Retain upstream notices and include these
 sources and the patching script in corresponding source. Verify service denial,
 TLS setup, persistence and normal authenticated access on isolated hardware
 before clearance. Previous candidate evidence does not transfer.
+
+## Isolated MIPS test
+
+[Run 52491820637](https://github.com/MadhukaH/CeylonWRT/actions/runs/52491820637)
+tested build 52360782599 using the extracted firmware in a network-isolated
+container. Actual CGI, UCI and BusyBox passwd ran with a synthetic LAN record
+and CGI variables. HTTP, invalid nonce, short password and replay were denied.
+Valid enrollment changed the state to ready. The shadow digest survived
+container restart. This does not test browser TLS, procd daemon transitions,
+physical flash or a clean board boot. Keep the factory gate on hold.
