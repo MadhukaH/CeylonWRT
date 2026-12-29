@@ -114,6 +114,13 @@ def review(build, sdk, read):
                 [change['rom_sha256'] for row in comparison.values()
                  for change in row['changes'] if change['file'] == path], path)
     print('Verified factory setup assets and four ROM guards')
+    brand = json.loads((docs/'STABLE_BRANDING.json').read_text())
+    require(brand['firmware_sha256'] == cfg['firmware_sha256'] and len(brand['sha256']) == 8,
+            'Branding review scope')
+    for filename, digest in brand['sha256'].items():
+        require(Path(filename).name == filename and
+                hashlib.sha256(read('www/luci-static/techdisk/'+filename)).hexdigest() == digest, filename)
+    require(sha(docs/'STABLE_PARTIAL_NOTICES.txt') == "4fbf700d6034cc8c7b6501ea3e25c304071c37afca5b1828122dd6d544083034", 'Phase 62 notices')
     print('Evidence only. This job does not establish first-login enforcement or release approval.')
 
 

@@ -285,15 +285,15 @@
     "version": "0.32-r37"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-3.0-or-later",
     "name": "coreutils",
     "notices": {
       "notices/downloads/coreutils-9.9.tar.xz/coreutils-9.9/COPYING": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Installed ROM only: sole owned file is empty coreutils.list. No standalone code or library in this record. Dependencies, actual providers, standalone APKs and project overlays excluded.",
     "source": {
       "downloads/coreutils-9.9.tar.xz": "19bcb6ca867183c57d77155eae946c5eced88183143b45ca51ad7d26c628ca75",
       "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
@@ -317,15 +317,15 @@
     "version": "9.9-r2"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT",
     "name": "curl",
     "notices": {
       "notices/downloads/curl-8.23.0.tar.xz/curl-8.23.0/COPYING": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Carry curl COPYING including advertising restriction. The MIT package field is shorthand. No-docs build patch retained.",
     "source": {
       "downloads/curl-8.23.0.tar.xz": "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5",
       "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
@@ -491,15 +491,15 @@
     "version": "6.17-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT",
     "name": "jansson4",
     "notices": {
       "notices/downloads/jansson-2.14.1.tar.gz/jansson-2.14.1/LICENSE": "150d90904cd8de73609bb177b42edd3867b07b4b7b786dbba319f30de39fcda2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Keep the complete project LICENSE including Lucent terms with copies and supporting documentation. CMake patch in recipe tree.",
     "source": {
       "downloads/jansson-2.14.1.tar.gz": "979210eaffdffbcf54cfc34d047fccde13f21b529a381df26db871d886f729a4",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -1186,7 +1186,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nf-conntrack6",
@@ -1195,8 +1195,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Installed ROM only: sole owned file is empty kmod-nf-conntrack6.list. No standalone code or library in this record. Dependencies, actual providers, standalone APKs and project overlays excluded.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1240,7 +1240,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nf-log6",
@@ -1249,8 +1249,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Installed ROM only: sole owned file is empty kmod-nf-log6.list. No standalone code or library in this record. Dependencies, actual providers, standalone APKs and project overlays excluded.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1745,15 +1745,15 @@
     "version": "2.69-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT",
     "name": "libcurl4",
     "notices": {
       "notices/downloads/curl-8.23.0.tar.xz/curl-8.23.0/COPYING": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Carry curl COPYING with its own permission and advertising restriction for the shared library. Linked libraries separate.",
     "source": {
       "downloads/curl-8.23.0.tar.xz": "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5",
       "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
@@ -1815,15 +1815,15 @@
     "version": "2026.12.16~fddb8642-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT",
     "name": "libjson-c5",
     "notices": {
       "notices/downloads/json-c-0.18-nodoc.tar.gz/json-c-0.18/COPYING": "74c1e6ca5eba76b54d0ad00d4815c8315c1b3bc45ff99de61d103dc92486284c"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Retain both MIT blocks in COPYING including Haszlakiewicz and Metaparadigm notices. Build patches in recipe tree.",
     "source": {
       "downloads/json-c-0.18-nodoc.tar.gz": "602cdefc1d2aab8318fc0814b7ce7d59e72514d4276ca3eff92f35f86cf1c160",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -1945,7 +1945,7 @@
     "version": "1.3.1-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT",
     "name": "libnghttp2-14",
@@ -1954,8 +1954,8 @@
       "notices/downloads/nghttp2-1.70.0.tar.xz/nghttp2-1.70.0/tests/munit/COPYING": "551a04ab9278e48e3d4ef8b0381ad54e54e84fac1a225c50247fa3669dfdef75",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Keep nghttp2 library COPYING including both attributions. Test suite and CLI outside this scope.",
     "source": {
       "downloads/nghttp2-1.70.0.tar.xz": "e05cb1388eaca3830aded4ccf20044b6e1ac1a61411dcca11b0437c4285c8bc2",
       "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
@@ -2017,15 +2017,15 @@
     "version": "10.47-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-3.0-with-GCC-exception",
     "name": "libpthread",
     "notices": {
       "notices/downloads/musl-1.2.5.tar.gz/musl-1.2.5/COPYRIGHT": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
     },
-    "reviewed": false,
-    "scope": "musl components, review COPYRIGHT separately from inherited toolchain declaration",
+    "reviewed": true,
+    "scope": "Installed ROM only: sole owned file is empty libpthread.list. No standalone code or library in this record. Dependencies, actual providers, standalone APKs and project overlays excluded.",
     "source": {
       "downloads/musl-1.2.5.tar.gz": "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -2050,15 +2050,15 @@
     "version": "1.0.50-r7"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-3.0-with-GCC-exception",
     "name": "librt",
     "notices": {
       "notices/downloads/musl-1.2.5.tar.gz/musl-1.2.5/COPYRIGHT": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
     },
-    "reviewed": false,
-    "scope": "musl components, review COPYRIGHT separately from inherited toolchain declaration",
+    "reviewed": true,
+    "scope": "Installed ROM only: sole owned file is empty librt.list. No standalone code or library in this record. Dependencies, actual providers, standalone APKs and project overlays excluded.",
     "source": {
       "downloads/musl-1.2.5.tar.gz": "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -2236,7 +2236,7 @@
     "version": "2025.10.30~6f78fa49-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci",
@@ -2244,8 +2244,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Installed ROM only: sole owned file is empty luci.list. No standalone code or library in this record. Dependencies, actual providers, standalone APKs and project overlays excluded.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
@@ -2268,15 +2268,15 @@
     "version": "1.0.76-r20250609"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-app-argon-config",
     "notices": {
       "notices/sdk/argon/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Installed ROM only: sole owned file is empty luci-app-argon-config.list. No standalone code or library in this record. Dependencies, actual providers, standalone APKs and project overlays excluded.",
     "source": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
       "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
@@ -2413,7 +2413,7 @@
     "version": "26.360.27089~eb5f9cd"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-light",
@@ -2421,15 +2421,15 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Installed ROM only: sole owned file is empty luci-light.list. No standalone code or library in this record. Dependencies, actual providers, standalone APKs and project overlays excluded.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
     "version": "26.360.27089~eb5f9cd"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-mod-admin-full",
@@ -2437,8 +2437,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Installed ROM only: sole owned file is empty luci-mod-admin-full.list. No standalone code or library in this record. Dependencies, actual providers, standalone APKs and project overlays excluded.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
@@ -2887,15 +2887,15 @@
     "version": "2025.08.23~491ffdb0-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "techdisk-lte-band-manager",
     "notices": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Verbatim shell source in ROM. Retain GPL-2.0-only headers and LICENSE, Makefile and source in corresponding-source.tar.gz. Dependencies separate.",
     "source": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
       "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
@@ -3037,7 +3037,7 @@
     "version": "2026.07.09~b885dd0f-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "ucode-mod-digest",
@@ -3046,8 +3046,8 @@
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright": "666383f694f7ddd0ce09251d74b2d84165867274cc4a4985aef23b2e75f5ee0c",
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c": "3e283e6ec0e98a3bd1a29f46181d1719d6018eef510781e8bd1b1a6866a16aeb"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Keep ISC notice from lib/digest.c alongside upstream LICENSE. Include pinned recipe patches. Shared libraries and other modules excluded.",
     "source": {
       "downloads/ucode-2026.07.09~b885dd0f.tar.zst": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3055,7 +3055,7 @@
     "version": "2026.07.09~b885dd0f-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "ucode-mod-fs",
@@ -3064,8 +3064,8 @@
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright": "666383f694f7ddd0ce09251d74b2d84165867274cc4a4985aef23b2e75f5ee0c",
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c": "3e283e6ec0e98a3bd1a29f46181d1719d6018eef510781e8bd1b1a6866a16aeb"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Keep ISC notice from lib/fs.c alongside upstream LICENSE. Include pinned recipe patches. Shared libraries and other modules excluded.",
     "source": {
       "downloads/ucode-2026.07.09~b885dd0f.tar.zst": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3089,7 +3089,7 @@
     "version": "1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "ucode-mod-log",
@@ -3098,8 +3098,8 @@
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright": "666383f694f7ddd0ce09251d74b2d84165867274cc4a4985aef23b2e75f5ee0c",
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c": "3e283e6ec0e98a3bd1a29f46181d1719d6018eef510781e8bd1b1a6866a16aeb"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Keep ISC notice from lib/log.c alongside upstream LICENSE. Include pinned recipe patches. Shared libraries and other modules excluded.",
     "source": {
       "downloads/ucode-2026.07.09~b885dd0f.tar.zst": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3107,7 +3107,7 @@
     "version": "2026.07.09~b885dd0f-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "ucode-mod-math",
@@ -3116,8 +3116,8 @@
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright": "666383f694f7ddd0ce09251d74b2d84165867274cc4a4985aef23b2e75f5ee0c",
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c": "3e283e6ec0e98a3bd1a29f46181d1719d6018eef510781e8bd1b1a6866a16aeb"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Keep ISC notice from lib/math.c alongside upstream LICENSE. Include pinned recipe patches. Shared libraries and other modules excluded.",
     "source": {
       "downloads/ucode-2026.07.09~b885dd0f.tar.zst": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3135,7 +3135,7 @@
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c": "3e283e6ec0e98a3bd1a29f46181d1719d6018eef510781e8bd1b1a6866a16aeb"
     },
     "reviewed": false,
-    "scope": "",
+    "scope": "ISC metadata differs from Apache-2.0 file header. Verify module and included headers, NOTICE and modification requirements.",
     "source": {
       "downloads/ucode-2026.07.09~b885dd0f.tar.zst": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3153,7 +3153,7 @@
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c": "3e283e6ec0e98a3bd1a29f46181d1719d6018eef510781e8bd1b1a6866a16aeb"
     },
     "reviewed": false,
-    "scope": "",
+    "scope": "ISC metadata differs from Apache-2.0 file header. Verify module and included headers, NOTICE and modification requirements.",
     "source": {
       "downloads/ucode-2026.07.09~b885dd0f.tar.zst": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3161,7 +3161,7 @@
     "version": "2026.07.09~b885dd0f-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "ucode-mod-ubus",
@@ -3170,8 +3170,8 @@
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright": "666383f694f7ddd0ce09251d74b2d84165867274cc4a4985aef23b2e75f5ee0c",
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c": "3e283e6ec0e98a3bd1a29f46181d1719d6018eef510781e8bd1b1a6866a16aeb"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Keep ISC notice from lib/ubus.c alongside upstream LICENSE. Include pinned recipe patches. Shared libraries and other modules excluded.",
     "source": {
       "downloads/ucode-2026.07.09~b885dd0f.tar.zst": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3179,7 +3179,7 @@
     "version": "2026.07.09~b885dd0f-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "ucode-mod-uci",
@@ -3188,8 +3188,8 @@
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright": "666383f694f7ddd0ce09251d74b2d84165867274cc4a4985aef23b2e75f5ee0c",
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c": "3e283e6ec0e98a3bd1a29f46181d1719d6018eef510781e8bd1b1a6866a16aeb"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Keep ISC notice from lib/uci.c alongside upstream LICENSE. Include pinned recipe patches. Shared libraries and other modules excluded.",
     "source": {
       "downloads/ucode-2026.07.09~b885dd0f.tar.zst": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3197,7 +3197,7 @@
     "version": "2026.07.09~b885dd0f-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "ucode-mod-uloop",
@@ -3206,8 +3206,8 @@
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright": "666383f694f7ddd0ce09251d74b2d84165867274cc4a4985aef23b2e75f5ee0c",
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c": "3e283e6ec0e98a3bd1a29f46181d1719d6018eef510781e8bd1b1a6866a16aeb"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Keep ISC notice from lib/uloop.c alongside upstream LICENSE. Include pinned recipe patches. Shared libraries and other modules excluded.",
     "source": {
       "downloads/ucode-2026.07.09~b885dd0f.tar.zst": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3398,7 +3398,7 @@
     "version": "2019.04.29-r6"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Zlib",
     "name": "zlib",
@@ -3407,8 +3407,8 @@
       "notices/downloads/zlib-1.3.2.tar.xz/zlib-1.3.2/contrib/dotzlib/LICENSE_1_0.txt": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951",
       "notices/downloads/zlib-1.3.2.tar.xz/zlib-1.3.2/contrib/minizip/LICENSE.Info-Zip": "fc686023047ce5ce3a18a9b8a777156f0e475929d3de06bac279f3c025d2b2ca"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Keep LICENSE. Preserve attribution, do not misrepresent origin and mark altered sources. No recipe patch identified.",
     "source": {
       "downloads/zlib-1.3.2.tar.xz": "d7a0654783a4da529d1bb793b7ad9c3318020af77667bcae35f95d0e42a792f3",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"

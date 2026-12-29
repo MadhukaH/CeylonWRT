@@ -1,0 +1,15 @@
+{
+  "directory": "/www/luci-static/techdisk/",
+  "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
+  "scope": "Maintainer confirmed redistribution with CeylonWRT of the logo, mobile and desktop backgrounds and legacy login-background.jpg. Applies to the shipped representations below. No general relicensing or ownership finding.",
+  "sha256": {
+    "ceylonwrt-icon-dark.svg": "e16a95de65a2c16ab0dfe8861a35bc260519ababaf6daae4daac075fa3584d83",
+    "ceylonwrt-icon.png": "3ae1dd271229b19f91c9b6f0455e84813c288d2156a4deea57ced2e4c21270a0",
+    "ceylonwrt-logo-on-dark.png": "0f6854fa28960bd62d91c30317f28056d4d5db1fdc4e1cbee9d732d8e3e8eecb",
+    "ceylonwrt-logo.png": "1ec88b6a3707165daeb08ec28ef2354aa5c859527945e45a0416980e9d36177c",
+    "favicon.svg": "19b3860cbc7774922e6b0122b9bbbdfa0b84af765ba1b2daae35e780200cbabb",
+    "login-background.jpg": "b85fd47de9dfa1798404a2309033f9e0d0c5e5cc8efb644d2b0b2715a063c2f9",
+    "login-desktop.webp": "0ce7708c0e179232f7649b3e2157a4df11872278a9e29300190029a8bd8abfcb",
+    "login-mobile.webp": "935da4490389e9938954de2eaafa7fc5a58033c00aa401f7b2e0080a0554396f"
+  }
+}

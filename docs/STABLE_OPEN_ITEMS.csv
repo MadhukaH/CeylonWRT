@@ -1,0 +1,177 @@
+Package,Declaration,Group,Remaining work
+apk-mbedtls,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+base-files,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 6 differences."
+busybox,GPL-2.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 1 differences."
+ca-bundle,GPL-2.0-or-later MPL-2.0,Scope determination,Keep generated certificate data and MPL source provenance separate from the GPL recipe.
+cgi-io,GPL-2.0-or-later,External determination,"unmarked util files, ISC/MIT notices, GPL recipe Check per-file terms. Header index is not a grant. Retain ISC and MIT terms. Resolve new utility contributions independently of recipe metadata."
+chat,BSD-4-Clause,Scope determination,Package declaration and chat.c notice differ. Retain both and check scope. chat.c carries MIT SPDX. Reconcile BSD-4-Clause package metadata with all linked objects and advertising obligations.
+collectd,MIT GPL-2.0-or-later,Scope determination,Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.
+collectd-mod-cpu,MIT GPL-2.0-or-later,Scope determination,Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.
+collectd-mod-interface,MIT GPL-2.0-or-later,Scope determination,Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.
+collectd-mod-iwinfo,MIT GPL-2.0-or-later,Scope determination,Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.
+collectd-mod-load,MIT GPL-2.0-or-later,Scope determination,Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.
+collectd-mod-memory,MIT GPL-2.0-or-later,Scope determination,Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.
+collectd-mod-network,MIT GPL-2.0-or-later,Scope determination,Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.
+collectd-mod-rrdtool,MIT GPL-2.0-or-later,Scope determination,Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.
+collectd-mod-uptime,MIT GPL-2.0-or-later,Scope determination,Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.
+comgt,GPL-2.0+,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+comgt-ncm,GPL-2.0+,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 1 differences."
+coreutils-timeout,GPL-3.0-or-later,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+dnsmasq,GPL-2.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+dropbear,MIT,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences."
+firewall4,ISC,Scope determination,Check per-file terms. Header index is not a grant. Header index has no hits. Inspect source and templates manually.
+flock,MIT,Scope determination,Top-level util-linux COPYING covers multiple tools. Verify sys-utils/flock.c and linked libraries.
+fstools,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+fwtool,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+getrandom,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+hostapd-common,BSD-3-Clause,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+iw,GPL-2.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+jshn,ISC,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+jsonfilter,ISC,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+kernel,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-cfg80211,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-aead,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-authenc,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-ccm,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-cmac,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-crc32c,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-ctr,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-des,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-gcm,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-geniv,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-gf128,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-ghash,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-hash,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-hmac,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-hw-eip93,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-manager,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-md5,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-null,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-rng,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-seqiv,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-sha1,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-sha256,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-sha3,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-crypto-sha512,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-gpio-button-hotplug,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-leds-gpio,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-lib-crc32c,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-mac80211,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-mii,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-mt76-core,BSD-3-Clause-Clear,Blob terms mapped,Retain firmware/LICENSE for unchanged radio firmware. Review driver objects separately from firmware and reconcile BSD variant.
+kmod-mt7603,BSD-3-Clause-Clear,Blob terms mapped,Retain firmware/LICENSE for unchanged radio firmware. Review driver objects separately from firmware and reconcile BSD variant.
+kmod-mt76x02-common,BSD-3-Clause-Clear,Blob terms mapped,Retain firmware/LICENSE for unchanged radio firmware. Review driver objects separately from firmware and reconcile BSD variant.
+kmod-mt76x2,BSD-3-Clause-Clear,Blob terms mapped,Retain firmware/LICENSE for unchanged radio firmware. Review driver objects separately from firmware and reconcile BSD variant.
+kmod-mt76x2-common,BSD-3-Clause-Clear,Blob terms mapped,Retain firmware/LICENSE for unchanged radio firmware. Review driver objects separately from firmware and reconcile BSD variant.
+kmod-nf-conntrack,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-nf-flow,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-nf-log,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-nf-nat,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-nf-reject,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-nf-reject6,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-nfnetlink,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-nft-core,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-nft-fib,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-nft-nat,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-nft-offload,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-nls-base,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb-common,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb-core,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb-net,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb-net-cdc-ether,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb-net-cdc-ncm,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb-net-huawei-cdc-ncm,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb-net-qmi-wwan,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb-serial,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb-serial-option,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb-serial-wwan,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb-wdm,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb-xhci-hcd,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb-xhci-mtk,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+kmod-usb3,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+libatomic1,GPL-3.0-with-GCC-exception,Scope determination,GCC COPYING3 and COPYING.RUNTIME Check GCC Runtime Library Exception eligibility and compilation evidence. Preserve COPYING3 and COPYING.RUNTIME.
+libblobmsg-json20260213,ISC,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+libc,GPL-3.0-with-GCC-exception,Scope determination,"musl components, review COPYRIGHT separately from inherited toolchain declaration musl COPYRIGHT specifies MIT with component exceptions. Do not rely on inherited GCC metadata."
+libcap,GPL-2.0-only,Scope determination,Check selected GPL route against the upstream dual license and embedded notices.
+libgcc1,GPL-3.0-with-GCC-exception,Scope determination,GCC COPYING3 and COPYING.RUNTIME Check GCC Runtime Library Exception eligibility and compilation evidence. Preserve COPYING3 and COPYING.RUNTIME.
+libiwinfo-data,GPL-2.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+libiwinfo20230701,GPL-2.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+libjson-script20260213,ISC,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+libltdl7,GPL-2.0+,Scope determination,Check library exception and linked components separately from libtool.
+liblucihttp-ucode,ISC,Header conflict,"MIT root LICENSE versus ISC file headers. Retain both and map compiled sources. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+liblucihttp0,ISC,Header conflict,"MIT root LICENSE versus ISC file headers. Retain both and map compiled sources. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+libmbedtls21,GPL-2.0-or-later,Scope determination,Identify the selected upstream licensing route and retain exceptions.
+libmnl0,LGPL-2.1+,Source obligations,"Verify replacement or relink route, library source and modifications."
+libnftnl11,GPL-2.0-or-later,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+libnl-tiny1,LGPL-2.1,Source obligations,"Check per-file terms. Header index is not a grant. Verify replacement or relink route, library source and modifications."
+libopenssl3,Apache-2.0,Source obligations,Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+libpcre2,BSD-3-Clause,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+librrd1,GPL-2.0-or-later,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+libubox20260213,ISC,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+libubus20251202,LGPL-2.1,Source obligations,"Verify replacement or relink route, library source and modifications."
+libuci20250120,LGPL-2.1,Source obligations,"Check per-file terms. Header index is not a grant. Verify replacement or relink route, library source and modifications."
+libuclient20201210,ISC,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+libucode20230711,ISC,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+libudebug,GPL-2.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+libustream-mbedtls20201210,ISC,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+libuv1,MIT,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+libwebsockets-full,MIT,Scope determination,MIT text contains third-party exceptions. Identify compiled third-party objects.
+logd,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+luci-app-3ginfo-lite,GPL-3.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 2 differences."
+luci-app-atcommands,GPL-3.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+luci-app-firewall,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+luci-app-modemband,MIT,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences."
+luci-app-package-manager,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+luci-app-statistics,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+luci-app-ttyd,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+luci-base,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+luci-lib-uqr,MIT,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+luci-mod-dashboard,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+luci-mod-network,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+luci-mod-status,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+luci-mod-system,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+luci-proto-ipv6,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+luci-proto-ncm,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+luci-proto-ppp,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+luci-theme-argon,Apache-2.0 MIT,Scope determination,Apache text found. Map MIT assets and modified templates separately. Account for 7 differences.
+luci-theme-bootstrap,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+mtd,GPL-2.0+,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+netifd,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+nftables-json,GPL-2.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+odhcp6c,GPL-2.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+odhcpd-ipv6only,GPL-2.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+openwrt-keyring,GPL-2.0,Scope determination,Check per-file terms. Header index is not a grant. Identify permission for distributing public key material separately from build scripts.
+procd,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+procd-seccomp,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+procd-ujail,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+px5g-mbedtls,LGPL-2.1,Source obligations,"Check per-file terms. Header index is not a grant. Verify replacement or relink route, library source and modifications."
+rpcd,ISC,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences."
+rpcd-mod-file,ISC,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+rpcd-mod-iwinfo,ISC,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+rpcd-mod-luci,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+rpcd-mod-rrdns,Apache-2.0,Source obligations,Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+rpcd-mod-ucode,ISC,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+rrdtool1,GPL-2.0-or-later,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+sms-tool,Apache-2.0,Source obligations,Preserve attribution and applicable NOTICE. Mark modifications and verify assets.
+ttyd,MIT,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences."
+ubi-utils,GPLv2,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+ubox,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+ubus,LGPL-2.1,Source obligations,"Verify replacement or relink route, library source and modifications."
+ubusd,LGPL-2.1,Source obligations,"Verify replacement or relink route, library source and modifications."
+uci,LGPL-2.1,Source obligations,"Check per-file terms. Header index is not a grant. Verify replacement or relink route, library source and modifications."
+uclient-fetch,ISC,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+ucode,ISC,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+ucode-mod-html,ISC,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+ucode-mod-nl80211,ISC,Header conflict,"ISC metadata differs from Apache-2.0 file header. Verify module and included headers, NOTICE and modification requirements. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+ucode-mod-rtnl,ISC,Header conflict,"ISC metadata differs from Apache-2.0 file header. Verify module and included headers, NOTICE and modification requirements. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+uhttpd,ISC,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences."
+uhttpd-mod-ubus,ISC,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+uqmi,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+urandom-seed,GPL-2.0-only,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+urngd,GPL-2.0 BSD-3-Clause,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+usign,ISC,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+wget-ssl,GPL-3.0-or-later,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+wifi-scripts,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+wireless-regdb,ISC,Scope determination,"Check signed database, signing keys and regulatory data terms separately."
+wpad-basic-mbedtls,BSD-3-Clause,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+wwan,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."

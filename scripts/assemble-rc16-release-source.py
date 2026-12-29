@@ -170,6 +170,9 @@ def assemble(work, output, offline, candidate="RC16"):
                     elif part == "archive":
                         add(entry, content)
             add("source-review.json", (ROOT / "docs/STABLE_SOURCE_REVIEW.json").read_bytes())
+            partial = (ROOT / "docs/STABLE_PARTIAL_NOTICES.txt").read_bytes()
+            require(hashlib.sha256(partial).hexdigest() == "4fbf700d6034cc8c7b6501ea3e25c304071c37afca5b1828122dd6d544083034", "Changed package notices")
+            add("phase62-notices.txt", partial)
         package_sums = set((work / "sha256sums").read_text().splitlines())
         if candidate == "STABLE":
             package_sums.update((work / "archive/sha256sums").read_text().splitlines())

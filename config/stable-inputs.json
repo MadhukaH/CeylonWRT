@@ -16,7 +16,7 @@
     "sha256sums": "aed1fc05a21075a55c95eae398525ddbe2d34b9f95e8e7bb01ccdbad8f8e8de1",
     "sha256sums.asc": "d48ec92ab1e229aab22b404feeb338eb83ebe61436f7e2045763c865a8a86664"
   },
-  "review_sha256": "9460c3abb4a9feb66f057c7d4b578f0f26d97a8eeda5ef113b40857accb50057",
+  "review_sha256": "663e0a4ef87a90da7728dbff333f9d720e007ccfff31e7ffa28692a1c2d7963e",
   "revisions": {
     "luci": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
     "openwrt": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
