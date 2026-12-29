@@ -33,7 +33,8 @@ for attempt in range(20):
     time.sleep(1)
     try:
         if get(url)[0]==404:
-            assert b'Set root password' not in get('/')[1]
+            code, page = get('/')
+            assert code == 200 and b'/cgi-bin/luci' in page
             print('TLS enrollment switched to normal web root')
             break
     except (OSError,http.client.HTTPException):
