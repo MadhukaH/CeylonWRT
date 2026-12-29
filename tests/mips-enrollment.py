@@ -83,7 +83,8 @@ try:
             trace=shell('cat /tmp/transitions')
             assert all(s in trace for s in (b'rpcd start',b'dropbear start',b'uhttpd restart'))
             assert shell(state).strip()==b'ready'
-            print('HTTPS and service requests passed')
+            assert b'session' in shell('ubus list session')
+            print('HTTPS, rpcd session object and service requests passed')
         finally:
             print(shell('cat /tmp/transitions; tail -5 /tmp/test.log; true').decode(errors='replace'))
 finally:
