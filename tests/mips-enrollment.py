@@ -72,7 +72,7 @@ try:
                 '-subj','/CN=localhost','-addext','subjectAltName=IP:127.0.0.1',
                 '-keyout',key,'-out',cert],check=True,stderr=sp.DEVNULL)
         for f in (cert,key):
-            docker('cp',str(f),tag+':/etc/'+f.name)
+            shell('umask 077; cat >/etc/'+f.name, f.read_bytes())
         shell('cat >/etc/rc.common; chmod 755 /etc/rc.common',Path('tests/enrollment-rc').read_bytes())
         shell("printf \"config interface 'lan'\\n option ipaddr '127.0.0.1'\\n\" >/etc/config/network; mkdir -p /var/run/ubus")
         docker('exec','-d',tag,'/sbin/ubusd')
