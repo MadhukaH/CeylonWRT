@@ -35,3 +35,9 @@ jobs:
           python3 tests/first-login.py
           python3 tests/stable-review-test.py
           node --test tests/release-clearance.test.cjs
+      - name: MIPS enrollment in disposable offline container
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-user-static
+          sudo systemctl restart systemd-binfmt
+          python3 tests/mips-enrollment.py "$RUNNER_TEMP/build"
