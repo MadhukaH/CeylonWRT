@@ -1,0 +1,1514 @@
+{
+  "build": {
+    "fonts": {
+      "www/luci-static/argon/fonts/GoogleSans-Regular.woff2": {
+        "family": "Google Sans",
+        "fsType": 0,
+        "license_url": "https://www.google.com/fonts/license/googlesans",
+        "sha256": "9f6445c6bd91325575450f32dd35f9af8e380269bf4d0fbf79a645ab3e24bfbd",
+        "version": "Version 1.020"
+      },
+      "www/luci-static/argon/fonts/TypoGraphica.woff2": {
+        "family": "TypoGraphica",
+        "fsType": 8,
+        "license_url": "www.sharkshock.net/license",
+        "sha256": "b6d740a1f662d38df0300a8cfc337bca60a00bfe2c95f28ed81ceccae98d17f6",
+        "version": "Version 3.00 June 29, 2017"
+      }
+    },
+    "fragments": {
+      "package/utils/busybox/Config-defaults.in": "24cce9902ffc37f7e0284bf15f462902c03c889ac82e1045333e1ce8d0e2f222",
+      "target/linux/generic/config-6.12": "cd0a99057cfadd611fbe2c6360b3356f8def1a2de50a8f3191cc62e22bedf4f5",
+      "target/linux/ramips/mt7621/config-6.12": "7c340c4d4195b9b4157ef49679cb91af305a407b22455630b6c9aad531933039"
+    },
+    "kernel": {
+      "banner": "Linux version 6.12.122 (builder@buildhost) (mipsel-openwrt-linux-musl-gcc (OpenWrt GCC 14.3.0 r33553-be3d18fc70) 14.3.0, GNU ld (GNU Binutils) 2.44) #0 SMP Sat Dec 19 16:48:45 2026",
+      "ikconfig": false,
+      "offset": 5772,
+      "sha256": "3ef0a772a3c4b4a15a4d7a19861361d6d4eaf17902b8397830391d555e39b8d8"
+    },
+    "profile": [
+      "CONFIG_TARGET_ramips=y",
+      "CONFIG_TARGET_ramips_mt7621=y",
+      "CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_tozed_zlt-s12-pro=y",
+      "CONFIG_TARGET_DEVICE_PACKAGES_ramips_mt7621_DEVICE_tozed_zlt-s12-pro=\"\""
+    ],
+    "target_inputs": {
+      "config.buildinfo": "aeebfbbfa14b68c3a147591f34fd4c9af8bbd9e2da802aecea26c4d1081571bb",
+      "feeds.buildinfo": "4b47151d04dfea98dcd5419f23804d686f2a4c2ed25983df9d736e50ebc97e77",
+      "sha256sums": "b75b2d5562e69740abadc5c4d105cdd565aad7e1e366bd87b9ee20cffaee5e47",
+      "version.buildinfo": "2a5c8e480cdc801305976cc40d52bbd8a81d341445c84030c6473accdb3b6949"
+    }
+  },
+  "chromium_example": {
+    "bpf67.txt": "c1a1837da2ca98f59984fe774f8fe29ac006f4e15739a6555ef5c413af5d60d9",
+    "chromium67.txt": "ed4a7257dc2599a3aa03de24dfb0c0a8cae03a376fad428cbf7d12f2f7e99d2b",
+    "reporter67.txt": "ad8f8f020a34a67929a5b209bac5548084bce636bce99a84debe3f55b3ba0452"
+  },
+  "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
+  "notices_sha256": "c72704fd74e64d41319bf955174a0a05973cdca1ef4f93ba3f4b655043528a9f",
+  "packages": {
+    "apk-mbedtls": {
+      "assessment": "Conditional GPLv2 route for the aggregate per upstream LICENSE and explicit OpenWrt recipe. Keep all original file grants, source, generated inputs and patches. Unmarked units depend on project scope. mbedTLS variant confirmed by DT_NEEDED.",
+      "changes": [],
+      "elf": [
+        "usr/bin/apk"
+      ],
+      "inputs": [
+        "LICENSE",
+        "src/adb.c",
+        "src/adb_comp.c",
+        "src/adb_walk_adb.c",
+        "src/apk.c",
+        "src/apk_adb.c",
+        "src/app_adbdump.c",
+        "src/app_adbgen.c",
+        "src/app_adbsign.c",
+        "src/app_add.c",
+        "src/app_audit.c",
+        "src/app_cache.c",
+        "src/app_convdb.c",
+        "src/app_convndx.c",
+        "src/app_del.c",
+        "src/app_dot.c",
+        "src/app_extract.c",
+        "src/app_fetch.c",
+        "src/app_fix.c",
+        "src/app_index.c",
+        "src/app_info.c",
+        "src/app_list.c",
+        "src/app_manifest.c",
+        "src/app_mkndx.c",
+        "src/app_mkpkg.c",
+        "src/app_policy.c",
+        "src/app_query.c",
+        "src/app_search.c",
+        "src/app_stats.c",
+        "src/app_update.c",
+        "src/app_upgrade.c",
+        "src/app_verify.c",
+        "src/app_version.c",
+        "src/applet.c",
+        "src/atom.c",
+        "src/balloc.c",
+        "src/blob.c",
+        "src/commit.c",
+        "src/common.c",
+        "src/context.c",
+        "src/crypto.c",
+        "src/crypto_mbedtls.c",
+        "src/ctype.c",
+        "src/database.c",
+        "src/extract_v2.c",
+        "src/extract_v3.c",
+        "src/fs_fsys.c",
+        "src/fs_uvol.c",
+        "src/hash.c",
+        "src/io.c",
+        "src/io_gunzip.c",
+        "src/io_url_libfetch.c",
+        "src/io_url_wget.c",
+        "src/io_zstd.c",
+        "src/package.c",
+        "src/pathbuilder.c",
+        "src/print.c",
+        "src/process.c",
+        "src/query.c",
+        "src/repoparser.c",
+        "src/serialize.c",
+        "src/serialize_json.c",
+        "src/serialize_query.c",
+        "src/serialize_yaml.c",
+        "src/solver.c",
+        "src/tar.c",
+        "src/template.c",
+        "src/trust.c",
+        "src/version.c"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libmbedcrypto.so.16",
+        "libz.so.1"
+      ],
+      "recipe": "package/system/apk/Makefile",
+      "relies_on_project_terms": [
+        "src/adb.c",
+        "src/adb_walk_adb.c",
+        "src/apk_adb.c",
+        "src/app_adbdump.c",
+        "src/app_adbgen.c",
+        "src/app_adbsign.c",
+        "src/app_convdb.c",
+        "src/app_convndx.c",
+        "src/crypto.c",
+        "src/repoparser.c",
+        "src/serialize.c",
+        "src/serialize_json.c",
+        "src/serialize_query.c",
+        "src/serialize_yaml.c",
+        "src/trust.c"
+      ],
+      "source_markers": [
+        "GPL-2.0-only"
+      ],
+      "sources": {
+        "downloads/apk-3.0.5.tar.zst": "bdb70571302d4baeafd4558522a49ce4c834c2acb51b954a19a3eea7f20b01b7",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved"
+    },
+    "base-files": {
+      "assessment": "Reconstruct generated account files and board networking overlays, preserve package and project modifications.",
+      "changes": [
+        "etc/banner",
+        "etc/group",
+        "etc/passwd",
+        "etc/shadow",
+        "etc/board.d/02_network",
+        "usr/libexec/login.sh"
+      ],
+      "elf": [],
+      "needed": [],
+      "recipe": "package/base-files/Makefile",
+      "source_markers": [
+        "GPL-2.0-or-later OR MIT"
+      ],
+      "sources": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "busybox": {
+      "assessment": "v1.37.0 identified. Target config.buildinfo has no applet selections. Reconcile generated .config and alternatives with binary. Preserve exceptions.",
+      "changes": [
+        "usr/bin/flock"
+      ],
+      "elf": [
+        "bin/busybox"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ],
+      "recipe": "package/utils/busybox/Makefile",
+      "source_markers": [
+        "GPL-2.0 OR MIT"
+      ],
+      "sources": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "downloads/busybox-1.37.0.tar.bz2": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "ca-bundle": {
+      "assessment": "Match generated certificate set to dated source, exclusions and MPL notices.",
+      "changes": [],
+      "elf": [],
+      "needed": [],
+      "recipe": "package/system/ca-certificates/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/ca-certificates_20261130.tar.xz": "d469c8dd18e7a86ea8eb2a6ec15b7febdcc7aaf97793dcb63b4ceecb3e9a6e20",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "cgi-io": {
+      "assessment": "Static cgi-lib incorporates util.c. No new util.c or util.h grant located for 31cb3c89. Obtain author clarification or documented stable-specific rights determination.",
+      "changes": [],
+      "elf": [
+        "usr/libexec/cgi-io"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libubox.so.20260213",
+        "libubus.so.20251202"
+      ],
+      "recipe": "net/cgi-io/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/cgi-io-2026.07.21~31cb3c89.tar.zst": "ecb2ce93b5f62d9fa35ca2b514faa5ef14e462d782bc1dd0de0e4b2ecabcec71",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "pending"
+    },
+    "collectd": {
+      "assessment": "Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.",
+      "changes": [],
+      "elf": [
+        "usr/sbin/collectd"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libz.so.1"
+      ],
+      "recipe": "feeds/packages/utils/collectd",
+      "source_markers": [],
+      "sources": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
+      },
+      "status": "pending"
+    },
+    "coreutils-timeout": {
+      "assessment": "GPLv3-or-later utility scope. Keep original and generated sources including gnulib, patches, build tools and installation information where required. Only the timeout executable is covered.",
+      "changes": [],
+      "elf": [
+        "usr/libexec/timeout-coreutils"
+      ],
+      "inputs": [
+        "COPYING",
+        "Makefile",
+        "src/timeout.c"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ],
+      "recipe": "utils/coreutils/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/coreutils-9.9.tar.xz": "19bcb6ca867183c57d77155eae946c5eced88183143b45ca51ad7d26c628ca75",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "approved"
+    },
+    "dnsmasq": {
+      "assessment": "Select GPLv2 for OpenWrt dnsmasq variant, keeping individual grants. Supply configuration, all feed patches and script inputs. Source set includes optional units.",
+      "changes": [],
+      "elf": [
+        "usr/sbin/dnsmasq"
+      ],
+      "inputs": [
+        "COPYING",
+        "Makefile",
+        "src/arp.c",
+        "src/auth.c",
+        "src/blockdata.c",
+        "src/bpf.c",
+        "src/cache.c",
+        "src/conntrack.c",
+        "src/crypto.c",
+        "src/dbus.c",
+        "src/dhcp-common.c",
+        "src/dhcp.c",
+        "src/dhcp6.c",
+        "src/dnsmasq.c",
+        "src/dnssec.c",
+        "src/domain-match.c",
+        "src/domain.c",
+        "src/dump.c",
+        "src/edns0.c",
+        "src/forward.c",
+        "src/helper.c",
+        "src/inotify.c",
+        "src/ipset.c",
+        "src/lease.c",
+        "src/log.c",
+        "src/loop.c",
+        "src/metrics.c",
+        "src/netlink.c",
+        "src/network.c",
+        "src/nftset.c",
+        "src/option.c",
+        "src/outpacket.c",
+        "src/pattern.c",
+        "src/poll.c",
+        "src/radv.c",
+        "src/rfc1035.c",
+        "src/rfc2131.c",
+        "src/rfc3315.c",
+        "src/rrfilter.c",
+        "src/slaac.c",
+        "src/tables.c",
+        "src/tftp.c",
+        "src/ubus.c",
+        "src/util.c"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libubox.so.20260213",
+        "libubus.so.20251202"
+      ],
+      "recipe": "package/network/services/dnsmasq/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/dnsmasq-2.93.tar.xz": "0c00d4e5c97c8306e5fb932b348b34269c9c29a0e7df0e8e82958b407092bc19",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved"
+    },
+    "firewall4": {
+      "assessment": "Establish upstream ISC coverage and attribution for unmarked fw4.uc and nft templates plus generated defaults.",
+      "changes": [],
+      "elf": [],
+      "needed": [],
+      "recipe": "package/network/config/firewall4/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/firewall4-2025.03.17~b6e51575.tar.zst": "fb563b493411922a8fbddf6a5a6766cffa47f87621e056b8dcf38309091835eb",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "flock": {
+      "assessment": "Alternative points to util-linux-flock. Map compiled libcommon helpers and notices in addition to MIT flock.c.",
+      "changes": [],
+      "elf": [
+        "usr/bin/util-linux-flock"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ],
+      "recipe": "package/utils/util-linux/Makefile",
+      "source_markers": [
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "BSD-4-Clause-UC",
+        "EUPL-1.2",
+        "GPL-1.0-or-later",
+        "GPL-2.0-only",
+        "GPL-2.0-or-later",
+        "ISC",
+        "LGPL-2.1-or-later",
+        "MIT"
+      ],
+      "sources": {
+        "downloads/util-linux-2.41.5.tar.xz": "f586e35d320ff537aab3ffeca37e9ecd482ccbe013590db4429a414d8aa6a728",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "fstools": {
+      "assessment": "Map blockd.c and enabled utility targets, preserve LGPL library conditions.",
+      "changes": [],
+      "elf": [
+        "lib/libfstools.so",
+        "sbin/factoryreset",
+        "sbin/mount_root"
+      ],
+      "needed": [
+        "libc.so",
+        "libfstools.so",
+        "libgcc_s.so.1",
+        "libubox.so.20260213"
+      ],
+      "recipe": "package/system/fstools/Makefile",
+      "source_markers": [
+        "GPL-2.0-or-later"
+      ],
+      "sources": {
+        "downloads/fstools-2026.05.23~16718b6e.tar.zst": "c266c906cc40b0422f1e74e0118f68bb123c04233dfbf4689847eba74abec4eb",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "hostapd-common": {
+      "assessment": "Only four byte-matched OpenWrt helpers. Preserve BSD attribution. No inference for separate wpad executable.",
+      "changes": [],
+      "elf": [],
+      "inputs": [
+        "files/dhcp-get-server.sh",
+        "files/wpad.init",
+        "files/wpad.json",
+        "files/wpad_acl.json"
+      ],
+      "needed": [],
+      "recipe": "package/network/services/hostapd/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/hostapd-2025.08.26~ca266cc2.tar.zst": "59ac677093f524ff98588abd9f33805a336a6e929d6814222f0d784c854f2343",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved"
+    },
+    "kernel": {
+      "assessment": "Linux 6.12.122 banner, signed target profile inputs and two fragments identified. No IKCFG_ST in decompressed kernel. Obtain generated configuration and matching build scripts.",
+      "changes": [],
+      "elf": [],
+      "needed": [],
+      "recipe": "package/kernel/linux/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "kmod-cfg80211": {
+      "assessment": "cfg80211 and compat match kernel vermagic. Verify backports config and applied mac80211 patches. ABI alone is insufficient.",
+      "changes": [],
+      "elf": [
+        "lib/modules/6.12.122/cfg80211.ko",
+        "lib/modules/6.12.122/compat.ko"
+      ],
+      "needed": [],
+      "recipe": "package/kernel/mac80211/Makefile",
+      "source_markers": [
+        "(GPL-2.0 OR BSD-2-Clause)",
+        "BSD-3-Clause-Clear",
+        "GPL-2.0",
+        "GPL-2.0 OR BSD-3-Clause",
+        "GPL-2.0 OR MIT",
+        "GPL-2.0 WITH Linux-syscall-note",
+        "GPL-2.0+",
+        "GPL-2.0-only",
+        "GPL-2.0-only or Apache-2.0",
+        "GPL-2.0-or-later",
+        "ISC"
+      ],
+      "sources": {
+        "downloads/backports-6.18.67.tar.zst": "6c73e62e94ac5c8fcf3c7494a3692744cc4dd3dfe8da2a22539639ef7f39c70e",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "kmod-mac80211": {
+      "assessment": "mac80211 matches MIPS32_R2 kernel vermagic. Confirm selected backports objects and generated config.",
+      "changes": [],
+      "elf": [
+        "lib/modules/6.12.122/mac80211.ko"
+      ],
+      "needed": [],
+      "recipe": "package/kernel/mac80211/Makefile",
+      "source_markers": [
+        "(GPL-2.0 OR BSD-2-Clause)",
+        "BSD-3-Clause-Clear",
+        "GPL-2.0",
+        "GPL-2.0 OR BSD-3-Clause",
+        "GPL-2.0 OR MIT",
+        "GPL-2.0 WITH Linux-syscall-note",
+        "GPL-2.0+",
+        "GPL-2.0-only",
+        "GPL-2.0-only or Apache-2.0",
+        "GPL-2.0-or-later",
+        "ISC"
+      ],
+      "sources": {
+        "downloads/backports-6.18.67.tar.zst": "6c73e62e94ac5c8fcf3c7494a3692744cc4dd3dfe8da2a22539639ef7f39c70e",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "libatomic1": {
+      "assessment": "libatomic.so.1.2.0 lacks .comment. Identify selected MIPS target units and runtime exception conditions separately from kernel.",
+      "changes": [],
+      "elf": [
+        "lib/libatomic.so.1.2.0"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ],
+      "recipe": "package/libs/toolchain/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/gcc-14.3.0.tar.xz": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "libc": {
+      "assessment": "musl 1.2.5 aggregate MIT and MIPS terms per COPYRIGHT. Keep third-party math, regex, crypt, sorting and other notices in addition to source. Inherited GCC metadata does not license musl.",
+      "changes": [],
+      "elf": [
+        "lib/libc.so"
+      ],
+      "inputs": [
+        "COPYRIGHT",
+        "src/complex/__cexp.c",
+        "src/complex/__cexpf.c",
+        "src/complex/catan.c",
+        "src/complex/catanf.c",
+        "src/complex/catanl.c",
+        "src/complex/ccosh.c",
+        "src/complex/ccoshf.c",
+        "src/complex/cexp.c",
+        "src/complex/cexpf.c",
+        "src/complex/csinh.c",
+        "src/complex/csinhf.c",
+        "src/complex/csqrt.c",
+        "src/complex/csqrtf.c",
+        "src/complex/ctanh.c",
+        "src/complex/ctanhf.c",
+        "src/crypt/crypt_blowfish.c",
+        "src/crypt/crypt_des.c",
+        "src/math/__cos.c",
+        "src/math/__cosdf.c",
+        "src/math/__cosl.c",
+        "src/math/__polevll.c",
+        "src/math/__rem_pio2.c",
+        "src/math/__rem_pio2_large.c",
+        "src/math/__rem_pio2f.c",
+        "src/math/__rem_pio2l.c",
+        "src/math/__sin.c",
+        "src/math/__sindf.c",
+        "src/math/__sinl.c",
+        "src/math/__tan.c",
+        "src/math/__tandf.c",
+        "src/math/__tanl.c",
+        "src/math/acos.c",
+        "src/math/acosf.c",
+        "src/math/acosl.c",
+        "src/math/asin.c",
+        "src/math/asinf.c",
+        "src/math/asinl.c",
+        "src/math/atan.c",
+        "src/math/atan2.c",
+        "src/math/atan2f.c",
+        "src/math/atan2l.c",
+        "src/math/atanf.c",
+        "src/math/atanl.c",
+        "src/math/cbrt.c",
+        "src/math/cbrtf.c",
+        "src/math/cbrtl.c",
+        "src/math/cos.c",
+        "src/math/cosf.c",
+        "src/math/erf.c",
+        "src/math/erff.c",
+        "src/math/erfl.c",
+        "src/math/exp.c",
+        "src/math/exp2.c",
+        "src/math/exp2f.c",
+        "src/math/exp2f_data.c",
+        "src/math/exp2f_data.h",
+        "src/math/exp2l.c",
+        "src/math/exp_data.c",
+        "src/math/exp_data.h",
+        "src/math/expf.c",
+        "src/math/expl.c",
+        "src/math/expm1.c",
+        "src/math/expm1f.c",
+        "src/math/expm1l.c",
+        "src/math/fmaf.c",
+        "src/math/fmal.c",
+        "src/math/j0.c",
+        "src/math/j0f.c",
+        "src/math/j1.c",
+        "src/math/j1f.c",
+        "src/math/jn.c",
+        "src/math/jnf.c",
+        "src/math/lgamma_r.c",
+        "src/math/lgammaf_r.c",
+        "src/math/lgammal.c",
+        "src/math/log.c",
+        "src/math/log10.c",
+        "src/math/log10f.c",
+        "src/math/log10l.c",
+        "src/math/log1p.c",
+        "src/math/log1pf.c",
+        "src/math/log1pl.c",
+        "src/math/log2.c",
+        "src/math/log2_data.c",
+        "src/math/log2_data.h",
+        "src/math/log2f.c",
+        "src/math/log2f_data.c",
+        "src/math/log2f_data.h",
+        "src/math/log2l.c",
+        "src/math/log_data.c",
+        "src/math/log_data.h",
+        "src/math/logf.c",
+        "src/math/logf_data.c",
+        "src/math/logf_data.h",
+        "src/math/logl.c",
+        "src/math/pow.c",
+        "src/math/pow_data.c",
+        "src/math/pow_data.h",
+        "src/math/powf.c",
+        "src/math/powf_data.c",
+        "src/math/powf_data.h",
+        "src/math/powl.c",
+        "src/math/scalb.c",
+        "src/math/scalbf.c",
+        "src/math/sin.c",
+        "src/math/sincos.c",
+        "src/math/sincosf.c",
+        "src/math/sinf.c",
+        "src/math/tan.c",
+        "src/math/tanf.c",
+        "src/math/tgammal.c",
+        "src/regex/regcomp.c",
+        "src/regex/regexec.c",
+        "src/regex/tre-mem.c",
+        "src/regex/tre.h",
+        "src/stdlib/qsort.c"
+      ],
+      "needed": [],
+      "recipe": "package/libs/toolchain/Makefile",
+      "source_markers": [
+        "MIT"
+      ],
+      "sources": {
+        "downloads/musl-1.2.5.tar.gz": "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "approved"
+    },
+    "libgcc1": {
+      "assessment": "Kernel banner confirms GCC 14.3.0 only for kernel. libgcc_s.so.1 lacks .comment. Verify runtime exception eligibility for applicable compilation processes.",
+      "changes": [],
+      "elf": [
+        "lib/libgcc_s.so.1"
+      ],
+      "needed": [
+        "libc.so"
+      ],
+      "recipe": "package/libs/toolchain/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/gcc-14.3.0.tar.xz": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "libnftnl11": {
+      "assessment": "Conditional GPLv2 route for the aggregate per upstream COPYING and explicit OpenWrt recipe. Keep all original file grants, source, generated inputs and patches. Unmarked units depend on project scope. Use v2 within the recipe or-later grant including expression sources.",
+      "changes": [],
+      "elf": [
+        "usr/lib/libnftnl.so.11.7.0"
+      ],
+      "inputs": [
+        "COPYING",
+        "src/batch.c",
+        "src/chain.c",
+        "src/common.c",
+        "src/expr.c",
+        "src/expr/bitwise.c",
+        "src/expr/byteorder.c",
+        "src/expr/cmp.c",
+        "src/expr/connlimit.c",
+        "src/expr/counter.c",
+        "src/expr/ct.c",
+        "src/expr/data_reg.c",
+        "src/expr/dup.c",
+        "src/expr/dynset.c",
+        "src/expr/exthdr.c",
+        "src/expr/fib.c",
+        "src/expr/flow_offload.c",
+        "src/expr/fwd.c",
+        "src/expr/hash.c",
+        "src/expr/immediate.c",
+        "src/expr/inner.c",
+        "src/expr/last.c",
+        "src/expr/limit.c",
+        "src/expr/log.c",
+        "src/expr/lookup.c",
+        "src/expr/masq.c",
+        "src/expr/match.c",
+        "src/expr/meta.c",
+        "src/expr/nat.c",
+        "src/expr/numgen.c",
+        "src/expr/objref.c",
+        "src/expr/osf.c",
+        "src/expr/payload.c",
+        "src/expr/queue.c",
+        "src/expr/quota.c",
+        "src/expr/range.c",
+        "src/expr/redir.c",
+        "src/expr/reject.c",
+        "src/expr/rt.c",
+        "src/expr/socket.c",
+        "src/expr/synproxy.c",
+        "src/expr/target.c",
+        "src/expr/tproxy.c",
+        "src/expr/tunnel.c",
+        "src/expr/xfrm.c",
+        "src/expr_ops.c",
+        "src/flowtable.c",
+        "src/gen.c",
+        "src/obj/counter.c",
+        "src/obj/ct_expect.c",
+        "src/obj/ct_helper.c",
+        "src/obj/ct_timeout.c",
+        "src/obj/limit.c",
+        "src/obj/quota.c",
+        "src/obj/secmark.c",
+        "src/obj/synproxy.c",
+        "src/obj/tunnel.c",
+        "src/object.c",
+        "src/rule.c",
+        "src/ruleset.c",
+        "src/set.c",
+        "src/set_elem.c",
+        "src/str_array.c",
+        "src/table.c",
+        "src/trace.c",
+        "src/udata.c",
+        "src/utils.c"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libmnl.so.0"
+      ],
+      "recipe": "package/libs/libnftnl/Makefile",
+      "relies_on_project_terms": [
+        "src/expr/osf.c",
+        "src/expr/synproxy.c",
+        "src/expr/flow_offload.c",
+        "src/obj/synproxy.c",
+        "src/expr_ops.c",
+        "src/flowtable.c"
+      ],
+      "source_markers": [
+        "GPL-2.0 WITH Linux-syscall-note",
+        "GPL-2.0-or-later"
+      ],
+      "sources": {
+        "downloads/libnftnl-1.3.1.tar.xz": "607da28dba66fbdeccf8ef1395dded9077e8d19f2995f9a4d45a9c2f0bcffba8",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved"
+    },
+    "libnl-tiny1": {
+      "assessment": "CMake includes unmarked unl.c. Confirm coverage before relying on library-wide LGPL declaration.",
+      "changes": [],
+      "elf": [
+        "usr/lib/libnl-tiny.so.1"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ],
+      "recipe": "package/libs/libnl-tiny/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/libnl-tiny-2025.12.02~40493a65.tar.zst": "b45c72c26961fa6eafc14f73693c2fe463912c4cb0488ccea232d61b425c60d5",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "libopenssl3": {
+      "assessment": "Apache-2.0 library scope. Keep license, bundled LPdir, KISA and proxy certificate notices, and identify all nine modifications. No separate legacy provider package. Preserve sources for linked Wget. No combined-work conclusion.",
+      "changes": [],
+      "elf": [
+        "usr/lib/libcrypto.so.3",
+        "usr/lib/libssl.so.3"
+      ],
+      "inputs": [
+        "LICENSE.txt",
+        "crypto/LPdir_nyi.c",
+        "crypto/LPdir_unix.c",
+        "crypto/LPdir_vms.c",
+        "crypto/LPdir_win.c",
+        "crypto/LPdir_win32.c",
+        "crypto/LPdir_wince.c",
+        "crypto/quic_vlint.c",
+        "crypto/seed/seed.c",
+        "crypto/seed/seed_local.h",
+        "crypto/x509/v3_pci.c",
+        "crypto/x509/v3_pcia.c",
+        "include/internal/o_dir.h",
+        "include/openssl/seed.h",
+        "patches/010-fix-aes-gcm-siv-cipher.patch",
+        "patches/100-Configure-afalg-support.patch",
+        "patches/110-openwrt_targets.patch",
+        "patches/120-strip-cflags-from-binary.patch",
+        "patches/130-dont-build-fuzz-docs.patch",
+        "patches/140-allow-prefer-chacha20.patch",
+        "patches/150-openssl.cnf-add-engines-conf.patch",
+        "patches/500-e_devcrypto-default-to-not-use-digests-in-engine.patch",
+        "patches/510-e_devcrypto-ignore-error-when-closing-session.patch",
+        "ssl/quic/cc_newreno.c",
+        "ssl/quic/quic_channel_local.h",
+        "ssl/quic/quic_record_shared.c"
+      ],
+      "needed": [
+        "libatomic.so.1",
+        "libc.so",
+        "libcrypto.so.3",
+        "libgcc_s.so.1"
+      ],
+      "recipe": "package/libs/openssl/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/openssl-3.5.10.tar.gz": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved"
+    },
+    "librrd1": {
+      "assessment": "Check embedded gd1.3 Lucida bitmap font terms, libpng-1.0.9, cgilib and bundled zlib objects.",
+      "changes": [],
+      "elf": [
+        "usr/lib/librrd.so.0.0.0"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libz.so.1"
+      ],
+      "recipe": "utils/rrdtool1/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/rrdtool-1.0.50.tar.gz": "42aa7c213dedbd95d33ca84d92f4187880f7e96062c6a3fb05bfb16f77ba2a91",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "pending"
+    },
+    "libudebug": {
+      "assessment": "Establish scope of package GPL label for unmarked lib.c and lib-pcap.c, no root grant found.",
+      "changes": [],
+      "elf": [
+        "usr/lib/libudebug.so"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libubox.so.20260213",
+        "libubus.so.20251202"
+      ],
+      "recipe": "package/libs/udebug/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/udebug-2026.01.16~875e1a7a.tar.zst": "3e311a05ddc9f2641d3bda4b83a3c70a80a03b4de5cae663d1b8be336fe8c878",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "libwebsockets-full": {
+      "assessment": "Retain complete MIT and exception schedule, including additional BSD and PNG notices. OpenSSL and libuv dependencies identified for full variant. Excludes test apps and examples. TLS provider clearance remains separate.",
+      "changes": [],
+      "elf": [
+        "usr/lib/libwebsockets-evlib_uloop.so",
+        "usr/lib/libwebsockets-evlib_uv.so",
+        "usr/lib/libwebsockets.so.20"
+      ],
+      "inputs": [
+        "LICENSE",
+        "Makefile",
+        "lib/misc/getifaddrs.c",
+        "lib/misc/ieeehalfprecision.c",
+        "lib/misc/romfs.c",
+        "lib/misc/sha-1.c",
+        "lib/misc/upng.c"
+      ],
+      "needed": [
+        "libc.so",
+        "libcap.so.2",
+        "libcrypto.so.3",
+        "libgcc_s.so.1",
+        "libssl.so.3",
+        "libubox.so.20260213",
+        "libuv.so.1",
+        "libwebsockets.so.20"
+      ],
+      "recipe": "libs/libwebsockets/Makefile",
+      "source_markers": [
+        "Apache-2.0",
+        "BSD-3-Clause"
+      ],
+      "sources": {
+        "downloads/libwebsockets-4.4.1.tar.gz": "472e6cfa77b6f80ff2cc176bc59f6cb2856df7e30e8f31afcbd1fc94ffd2f828",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "approved"
+    },
+    "luci-app-3ginfo-lite": {
+      "assessment": "Shell patch pair replayed. Trace 3gdetail.js minification and optional modemdefine change, and identify mccmnc.dat redistribution terms.",
+      "changes": [
+        "usr/share/3ginfo-lite/3ginfo.sh",
+        "www/luci-static/resources/view/modem/3gdetail.js"
+      ],
+      "elf": [],
+      "needed": [],
+      "recipe": "feeds/base/luci-app-3ginfo-lite",
+      "source_markers": [],
+      "sources": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
+      },
+      "status": "pending"
+    },
+    "luci-base": {
+      "assessment": "Trace compiled core.so and minified JS, LEMON and bundled third-party assets.",
+      "changes": [],
+      "elf": [
+        "usr/lib/ucode/luci/core.so"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ],
+      "recipe": "modules/luci-base/Makefile",
+      "source_markers": [],
+      "sources": {
+        "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
+      },
+      "status": "pending"
+    },
+    "luci-lib-uqr": {
+      "assessment": "Trace modified stripped Nayuki and Anthony Fu inputs and preserve both MIT notices.",
+      "changes": [],
+      "elf": [],
+      "needed": [],
+      "recipe": "libs/luci-lib-uqr/Makefile",
+      "source_markers": [],
+      "sources": {
+        "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
+      },
+      "status": "pending"
+    },
+    "luci-mod-dashboard": {
+      "assessment": "Confirm icon SVG provenance alongside Apache code license.",
+      "changes": [],
+      "elf": [],
+      "needed": [],
+      "recipe": "modules/luci-mod-dashboard/Makefile",
+      "source_markers": [],
+      "sources": {
+        "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
+      },
+      "status": "pending"
+    },
+    "luci-theme-argon": {
+      "assessment": "Hold Google Sans 1.020 (2017 restricted metadata) and TypoGraphica 3.00 (Sharkshock). Obtain exact webfont and redistribution grants or replace and rebuild. Review remaining icons and CSS.",
+      "changes": [
+        "usr/share/ucode/luci/template/themes/argon/head_meta.ut",
+        "usr/share/ucode/luci/template/themes/argon/header.ut",
+        "usr/share/ucode/luci/template/themes/argon/sysauth.ut",
+        "www/luci-static/argon/css/admin.css",
+        "www/luci-static/argon/css/base.css",
+        "www/luci-static/argon/img/argon.svg",
+        "www/luci-static/resources/argon/branding.js"
+      ],
+      "elf": [],
+      "needed": [],
+      "recipe": "feeds/base/luci-theme-argon",
+      "source_markers": [],
+      "sources": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
+      },
+      "status": "pending"
+    },
+    "mtd": {
+      "assessment": "RAMIPS object list includes RSA Data Security MD5 attribution and Gary Brown CRC. Resolve all selected object notices and compatibility.",
+      "changes": [],
+      "elf": [
+        "sbin/mtd"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libubox.so.20260213"
+      ],
+      "recipe": "package/system/mtd/Makefile",
+      "source_markers": [],
+      "sources": {
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "netifd": {
+      "assessment": "Confirm vrf.c and scripts under package license and linked providers.",
+      "changes": [],
+      "elf": [
+        "sbin/netifd"
+      ],
+      "needed": [
+        "libblobmsg_json.so.20260213",
+        "libc.so",
+        "libgcc_s.so.1",
+        "libjson-c.so.5",
+        "libnl-tiny.so.1",
+        "libubox.so.20260213",
+        "libubus.so.20251202",
+        "libuci.so.20250120",
+        "libucode.so.20230711",
+        "libudebug.so"
+      ],
+      "recipe": "package/network/config/netifd/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/netifd-2026.02.26~cbb83a18.tar.zst": "3fdfcd46ed319b38b79af708bd0d14c11471b8ed9e0bcfa120858a9db07423f8",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "nftables-json": {
+      "assessment": "Conditional GPLv2 route for the aggregate per upstream COPYING and explicit OpenWrt recipe. Keep all original file grants, source, generated inputs and patches. Unmarked units depend on project scope. Choose GPLv2 for mini-gmp to match original GPLv2-only code. Preserve generated parser sources and grammars.",
+      "changes": [],
+      "elf": [
+        "usr/lib/libnftables.so.1.1.0",
+        "usr/sbin/nft"
+      ],
+      "inputs": [
+        "COPYING",
+        "src/cache.c",
+        "src/cli.c",
+        "src/cmd.c",
+        "src/ct.c",
+        "src/datatype.c",
+        "src/dccpopt.c",
+        "src/erec.c",
+        "src/evaluate.c",
+        "src/expression.c",
+        "src/exthdr.c",
+        "src/fib.c",
+        "src/gmputil.c",
+        "src/hash.c",
+        "src/iface.c",
+        "src/intervals.c",
+        "src/ipopt.c",
+        "src/json.c",
+        "src/libnftables.c",
+        "src/main.c",
+        "src/mergesort.c",
+        "src/meta.c",
+        "src/mini-gmp.c",
+        "src/misspell.c",
+        "src/mnl.c",
+        "src/monitor.c",
+        "src/netlink.c",
+        "src/netlink_delinearize.c",
+        "src/netlink_linearize.c",
+        "src/nfnl_osf.c",
+        "src/nftutils.c",
+        "src/numgen.c",
+        "src/optimize.c",
+        "src/osf.c",
+        "src/owner.c",
+        "src/parser_bison.c",
+        "src/parser_json.c",
+        "src/payload.c",
+        "src/preprocess.c",
+        "src/print.c",
+        "src/proto.c",
+        "src/rt.c",
+        "src/rule.c",
+        "src/scanner.c",
+        "src/sctp_chunk.c",
+        "src/segtree.c",
+        "src/socket.c",
+        "src/statement.c",
+        "src/tcpopt.c",
+        "src/trace.c",
+        "src/tunnel.c",
+        "src/utils.c",
+        "src/xfrm.c",
+        "src/xt.c"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libjansson.so.4",
+        "libmnl.so.0",
+        "libnftables.so.1",
+        "libnftnl.so.11"
+      ],
+      "recipe": "package/network/utils/nftables/Makefile",
+      "relies_on_project_terms": [
+        "src/ipopt.c",
+        "src/trace.c",
+        "src/tcpopt.c",
+        "src/dccpopt.c",
+        "src/scanner.c"
+      ],
+      "source_markers": [
+        "GPL-2.0",
+        "GPL-2.0 WITH Linux-syscall-note",
+        "GPL-2.0-or-later"
+      ],
+      "sources": {
+        "downloads/nftables-1.1.6.tar.xz": "372931bda8556b310636a2f9020adc710f9bab66f47efe0ce90bff800ac2530c",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved"
+    },
+    "odhcp6c": {
+      "assessment": "Include BSD-2-Clause-Patent texts for config.c and ubus.c and assess compatibility with selected GPL units.",
+      "changes": [],
+      "elf": [
+        "usr/sbin/odhcp6c"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libubox.so.20260213",
+        "libubus.so.20251202"
+      ],
+      "recipe": "package/network/ipv6/odhcp6c/Makefile",
+      "source_markers": [
+        "BSD-2-Clause-Patent"
+      ],
+      "sources": {
+        "downloads/odhcp6c-2026.06.27~10a52220.tar.zst": "2194569b6899febaa70070e19b9849737952e2f96edf02d3bd504c6e76160ce4",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "odhcpd-ipv6only": {
+      "assessment": "Conditional GPLv2 route for the aggregate per upstream COPYING and explicit OpenWrt recipe. Keep all original file grants, source, generated inputs and patches. Unmarked units depend on project scope. IPv6 package scope only. Preserve separate dependency terms.",
+      "changes": [],
+      "elf": [
+        "usr/sbin/odhcpd"
+      ],
+      "inputs": [
+        "COPYING",
+        "src/config.c",
+        "src/dhcpv4.c",
+        "src/dhcpv6-ia.c",
+        "src/dhcpv6-pxe.c",
+        "src/dhcpv6.c",
+        "src/ndp.c",
+        "src/netlink.c",
+        "src/odhcpd.c",
+        "src/router.c",
+        "src/statefiles.c",
+        "src/ubus.c"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libjson-c.so.5",
+        "libnl-tiny.so.1",
+        "libubox.so.20260213",
+        "libubus.so.20251202",
+        "libuci.so.20250120"
+      ],
+      "recipe": "package/network/services/odhcpd/Makefile",
+      "relies_on_project_terms": [
+        "src/config.c",
+        "src/dhcpv6-pxe.c",
+        "src/ubus.c"
+      ],
+      "source_markers": [
+        "GPL2.0-only"
+      ],
+      "sources": {
+        "downloads/odhcpd-2026.12.14~f2d9ebda.tar.zst": "b4a6f6754ac36696f3488781c061db1832385186cc60e54a0ee07d817a2cae23",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved"
+    },
+    "procd": {
+      "assessment": "GPLv2 aggregate recipe and udevtrigger, retain LGPL units and ISC rcS. Unmarked setlbf helper relies on aggregate declaration. Keep four feed patches, scripts and generated inputs.",
+      "changes": [],
+      "elf": [
+        "lib/libsetlbf.so",
+        "sbin/askfirst",
+        "sbin/init",
+        "sbin/procd",
+        "sbin/udevtrigger",
+        "sbin/upgraded"
+      ],
+      "inputs": [
+        "hotplug-dispatch.c",
+        "initd/early.c",
+        "initd/init.c",
+        "initd/mkdev.c",
+        "initd/preinit.c",
+        "inittab.c",
+        "plug/coldplug.c",
+        "plug/hotplug.c",
+        "plug/udevtrigger.c",
+        "procd.c",
+        "rcS.c",
+        "service/instance.c",
+        "service/service.c",
+        "service/setlbf.c",
+        "service/trigger.c",
+        "service/validate.c",
+        "service/watch.c",
+        "signal.c",
+        "state.c",
+        "system.c",
+        "sysupgrade.c",
+        "ubus.c",
+        "upgraded/upgraded.c",
+        "utils/askfirst.c",
+        "utils/utils.c",
+        "uxc.c",
+        "watchdog.c"
+      ],
+      "needed": [
+        "libblobmsg_json.so.20260213",
+        "libc.so",
+        "libgcc_s.so.1",
+        "libjson-c.so.5",
+        "libjson_script.so.20260213",
+        "libubox.so.20260213",
+        "libubus.so.20251202",
+        "libudebug.so"
+      ],
+      "recipe": "package/system/procd/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/procd-2026.03.13~58eb263d.tar.zst": "8bd86938479609045e1ceebed904e4f5cb96fdb38220d41c3579b7e764fbb05b",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved"
+    },
+    "procd-seccomp": {
+      "assessment": "Preserve LGPL grants, package GPLv2 scope, example BSD terms and additional authors. Retain generated syscall inputs and link scripts. Attribution based on matching headers and example, no new author permission inferred.",
+      "changes": [],
+      "elf": [
+        "lib/libpreload-seccomp.so",
+        "lib/libpreload-trace.so",
+        "sbin/utrace"
+      ],
+      "inputs": [
+        "jail/preload.c",
+        "jail/seccomp-bpf.h",
+        "jail/seccomp-oci.c",
+        "jail/seccomp.c",
+        "make_syscall_h.sh",
+        "trace/preload.c",
+        "trace/trace.c"
+      ],
+      "needed": [
+        "libblobmsg_json.so.20260213",
+        "libc.so",
+        "libgcc_s.so.1",
+        "libjson-c.so.5",
+        "libubox.so.20260213"
+      ],
+      "recipe": "package/system/procd/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/procd-2026.03.13~58eb263d.tar.zst": "8bd86938479609045e1ceebed904e4f5cb96fdb38220d41c3579b7e764fbb05b",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved"
+    },
+    "procd-ujail": {
+      "assessment": "Preserve LGPL grants, package GPLv2 scope, example BSD terms and additional authors. Retain generated syscall inputs and link scripts. Attribution based on matching headers and example, no new author permission inferred.",
+      "changes": [],
+      "elf": [
+        "sbin/ujail"
+      ],
+      "inputs": [
+        "jail/capabilities.c",
+        "jail/cgroups-bpf.c",
+        "jail/cgroups.c",
+        "jail/elf.c",
+        "jail/fs.c",
+        "jail/jail.c",
+        "jail/netifd.c",
+        "jail/seccomp-bpf.h",
+        "jail/seccomp-oci.c",
+        "make_syscall_h.sh"
+      ],
+      "needed": [
+        "libblobmsg_json.so.20260213",
+        "libc.so",
+        "libgcc_s.so.1",
+        "libubox.so.20260213",
+        "libubus.so.20251202",
+        "libuci.so.20250120"
+      ],
+      "recipe": "package/system/procd/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/procd-2026.03.13~58eb263d.tar.zst": "8bd86938479609045e1ceebed904e4f5cb96fdb38220d41c3579b7e764fbb05b",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved"
+    },
+    "rrdtool1": {
+      "assessment": "Trace binary to librrd and embedded gd1.3 Lucida bitmap fonts, PNG and CGI dependencies.",
+      "changes": [],
+      "elf": [
+        "usr/bin/rrdtool",
+        "usr/bin/rrdupdate"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "librrd.so.0",
+        "libz.so.1"
+      ],
+      "recipe": "utils/rrdtool1/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/rrdtool-1.0.50.tar.gz": "42aa7c213dedbd95d33ca84d92f4187880f7e96062c6a3fb05bfb16f77ba2a91",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "pending"
+    },
+    "sms-tool": {
+      "assessment": "Confirm permission for lemoda-derived pdu_lib/ucs2_to_utf8.c and imported decoder under Apache recipe.",
+      "changes": [],
+      "elf": [
+        "usr/bin/sms_tool"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ],
+      "recipe": "utils/sms-tool/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/sms-tool-2025.08.23~491ffdb0.tar.zst": "c3dc663923851240ed1c755341626cda34e03f43c14608752e7bb5f879eec486",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "pending"
+    },
+    "ttyd": {
+      "assessment": "Init script matches project source. Verify nested web terminal assets, frontend source, websocket patch and library combination.",
+      "changes": [
+        "etc/init.d/ttyd"
+      ],
+      "elf": [
+        "usr/bin/ttyd"
+      ],
+      "needed": [
+        "libc.so",
+        "libcap.so.2",
+        "libcrypto.so.3",
+        "libgcc_s.so.1",
+        "libjson-c.so.5",
+        "libssl.so.3",
+        "libuv.so.1",
+        "libwebsockets.so.20",
+        "libz.so.1"
+      ],
+      "recipe": "feeds/packages/utils/ttyd",
+      "source_markers": [],
+      "sources": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
+      },
+      "status": "pending"
+    },
+    "ubi-utils": {
+      "assessment": "GPLv2 aggregate under recipe and COPYING. Unmarked ubihealthd relies on project scope. Preserve libiniparser MIT, CRC attribution, init scripts, seven patches and build inputs.",
+      "changes": [],
+      "elf": [
+        "usr/sbin/ubiattach",
+        "usr/sbin/ubiblock",
+        "usr/sbin/ubicrc32",
+        "usr/sbin/ubidetach",
+        "usr/sbin/ubiformat",
+        "usr/sbin/ubihealthd",
+        "usr/sbin/ubimkvol",
+        "usr/sbin/ubinfo",
+        "usr/sbin/ubinize",
+        "usr/sbin/ubirename",
+        "usr/sbin/ubirmvol",
+        "usr/sbin/ubirsvol",
+        "usr/sbin/ubiupdatevol"
+      ],
+      "inputs": [
+        "lib/libcrc32.c",
+        "lib/libiniparser.c",
+        "lib/libmtd.c",
+        "lib/libscan.c",
+        "lib/libubi.c",
+        "lib/libubigen.c",
+        "ubi-utils/ubiattach.c",
+        "ubi-utils/ubiblock.c",
+        "ubi-utils/ubicrc32.c",
+        "ubi-utils/ubidetach.c",
+        "ubi-utils/ubiformat.c",
+        "ubi-utils/ubihealthd.c",
+        "ubi-utils/ubimkvol.c",
+        "ubi-utils/ubinfo.c",
+        "ubi-utils/ubinize.c",
+        "ubi-utils/ubirename.c",
+        "ubi-utils/ubirmvol.c",
+        "ubi-utils/ubirsvol.c",
+        "ubi-utils/ubiupdatevol.c"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1"
+      ],
+      "recipe": "package/utils/mtd-utils/Makefile",
+      "source_markers": [
+        "GPL-2.0",
+        "GPL-2.0-only"
+      ],
+      "sources": {
+        "downloads/mtd-utils-2.3.0.tar.bz2": "2db102908b232406ccb20719c0f43b61196aef4534493419fbf98a273c598c10",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "approved"
+    },
+    "ubox": {
+      "assessment": "Establish validate/cli.c grant alongside LGPL kmodloader and validate library.",
+      "changes": [],
+      "elf": [
+        "lib/libvalidate.so",
+        "sbin/kmodloader",
+        "sbin/validate_data"
+      ],
+      "needed": [
+        "libc.so",
+        "libgcc_s.so.1",
+        "libubox.so.20260213",
+        "libuci.so.20250120",
+        "libvalidate.so"
+      ],
+      "recipe": "package/system/ubox/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/ubox-2025.10.30~6f78fa49.tar.zst": "41c28d9152cdf2998a4d867827655548f823de9de522a113a45ed1efef97d3ae",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "wget-ssl": {
+      "assessment": "GPLv3-or-later utility scope. Keep original and generated sources including gnulib, patches, build tools and installation information where required. Preserve section 7 permission and include matching OpenSSL source.",
+      "changes": [],
+      "elf": [
+        "usr/libexec/wget-ssl"
+      ],
+      "inputs": [
+        "COPYING",
+        "Makefile",
+        "src/main.c"
+      ],
+      "needed": [
+        "libc.so",
+        "libcrypto.so.3",
+        "libgcc_s.so.1",
+        "libpcre2-8.so.0",
+        "libssl.so.3",
+        "libz.so.1"
+      ],
+      "recipe": "net/wget/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/wget-1.25.0.tar.gz": "766e48423e79359ea31e41db9e5c289675947a7fcf2efdcedb726ac9d0da3784",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "approved"
+    },
+    "wpad-basic-mbedtls": {
+      "assessment": "Identify enabled hostapd/wpa units, TLS backend and applied wireless patches. Separate helper review does not cover wpad.",
+      "changes": [],
+      "elf": [
+        "usr/sbin/wpad"
+      ],
+      "needed": [
+        "libblobmsg_json.so.20260213",
+        "libc.so",
+        "libgcc_s.so.1",
+        "libmbedcrypto.so.16",
+        "libmbedtls.so.21",
+        "libmbedx509.so.7",
+        "libnl-tiny.so.1",
+        "libubox.so.20260213",
+        "libubus.so.20251202",
+        "libucode.so.20230711",
+        "libudebug.so"
+      ],
+      "recipe": "package/network/services/hostapd/Makefile",
+      "source_markers": [],
+      "sources": {
+        "downloads/hostapd-2025.08.26~ca266cc2.tar.zst": "59ac677093f524ff98588abd9f33805a336a6e929d6814222f0d784c854f2343",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    }
+  }
+}

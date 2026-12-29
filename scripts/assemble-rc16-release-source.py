@@ -174,6 +174,8 @@ def assemble(work, output, offline, candidate="RC16"):
             require(hashlib.sha256(partial).hexdigest() == "4fbf700d6034cc8c7b6501ea3e25c304071c37afca5b1828122dd6d544083034", "Changed package notices")
             add("phase62-notices.txt", partial)
             for filename, digest in (
+                ("STABLE_PHASE67.json", "15ea9e6cff748c7dca591389068da796a23a67e5dda81a0b063b38fbe186dc79"),
+                ("STABLE_PHASE67_NOTICES.txt", "c72704fd74e64d41319bf955174a0a05973cdca1ef4f93ba3f4b655043528a9f"),
                 ("STABLE_PHASE66.json", "086dd9e4d3efe1ac1aa9639fc50b7fc718f79aa11359e7a684aca20f777f0ced"),
                 ("STABLE_PHASE66_NOTICES.txt", "3a6409f5a20f51b970a7a2f235ea697353bcced077f7b684bfcf2d1d89f98fae"),
                 ("STABLE_PHASE65.json", "cae247918af1d9675f3d35ac2d718e38f368814b11abcda51c268fa161f452db"),

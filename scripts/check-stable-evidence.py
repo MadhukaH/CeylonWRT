@@ -4,6 +4,7 @@ import base64
 import csv
 import hashlib
 import json
+import lzma
 from pathlib import Path
 import subprocess
 import sys
@@ -148,6 +149,25 @@ def review(build, sdk, read):
             sha(docs/'STABLE_PHASE66_NOTICES.txt') == reviewed['notices_sha256'], 'Phase 66 scope')
     remaining = {n for n, item in ledger['packages'].items() if item['status'] == 'pending'}
     require(set(reviewed['packages']) == remaining, 'Incomplete Phase 66 coverage')
+    record_path = docs/'STABLE_PHASE67.json'
+    require(sha(record_path) == '15ea9e6cff748c7dca591389068da796a23a67e5dda81a0b063b38fbe186dc79', 'Phase 67 review')
+    current_review = json.loads(record_path.read_bytes())
+    require(current_review['firmware_sha256'] == cfg['firmware_sha256'] and
+            sha(docs/'STABLE_PHASE67_NOTICES.txt') == current_review['notices_sha256'], 'Phase 67 scope')
+    open_names = {n for n, item in reviewed['packages'].items() if item['status'] == 'pending'}
+    require(set(current_review['packages']) == open_names, 'Incomplete Phase 67 coverage')
+    checks = current_review['build']
+    for path, font in checks['fonts'].items():
+        require(reviewed['packages']['luci-theme-argon']['font_hashes'][path] == font['sha256'], path)
+    image_bytes = image.read_bytes()
+    require(hashlib.sha256(image_bytes).hexdigest() == cfg['firmware_sha256'], 'Candidate identity')
+    kernel = checks['kernel']
+    end = 64 + int.from_bytes(image_bytes[12:16], 'big')
+    require(image_bytes[end:end + 4] == b'hsqs', 'Kernel boundary')
+    decoder = lzma.LZMADecompressor(format=lzma.FORMAT_ALONE, memlimit=64000000)
+    unpacked = decoder.decompress(image_bytes[kernel['offset']:end], max_length=32000000)
+    require(hashlib.sha256(unpacked).hexdigest() == kernel['sha256'] and
+            kernel['banner'].encode() in unpacked, 'Kernel and toolchain evidence')
     for name, entry in phase['packages'].items():
         row = decisions[name]
         require(entry['declared'] == row['license'], name)
@@ -173,13 +193,20 @@ def review(build, sdk, read):
             if record['status'] == 'approved':
                 require(record['units'] and set(record['changes']) == set(record['replayed']), name)
             entry = dict(entry, status=record['status'], assessment=record['assessment'])
+        if name in open_names:
+            detail = current_review['packages'][name]
+            require(detail['sources'] == row['source'] and
+                    set(detail['elf']).issubset(entry['files']), name)
+            if detail['status'] == 'approved':
+                require(detail['inputs'] and not detail['changes'], name)
+            entry = dict(entry, status=detail['status'], assessment=detail['assessment'])
         require(entry['status'] == row['decision'] and
                 row['reviewed'] is (entry['status'] == 'approved'), name)
         if entry['status'] == 'approved':
             require(row['reviewed'] and row['scope'] == entry['assessment'] and entry['files'], name)
         for path, digest in entry['files'].items():
             require(hashlib.sha256(read(path)).hexdigest() == digest, path)
-    print('Verified Phase 63 through 66 inventory and scoped payloads')
+    print('Verified Phase 63 through 67 inventory and scoped payloads')
     print('Evidence only. This job does not establish first-login enforcement or release approval.')
 
 
