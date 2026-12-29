@@ -59,6 +59,33 @@ try:
     assert shell(state).strip()==b'ready'
     assert shell('sha256sum /etc/shadow')==digest and request()==b'Denied'
     print('MIPS CGI, UCI, BusyBox passwd, replay denial and container restart passed')
+    # Restore the extracted blank shadow by using a second disposable instance.
+    docker('rm','-f',tag)
+    docker('run','--platform=linux/mipsle','--network=none','--cap-drop=ALL',
+           '--security-opt=no-new-privileges','--pids-limit=64','--memory=256m',
+           '--name',tag,'-d',tag,'/bin/sleep','240')
+    pid = docker('inspect','-f','{{.State.Pid}}',tag).decode().strip()
+    with tempfile.TemporaryDirectory() as tmp:
+        cert = Path(tmp)/'uhttpd.crt'
+        key = Path(tmp)/'uhttpd.key'
+        sp.run(['openssl','req','-newkey','rsa:2048','-nodes','-x509','-days','1',
+                '-subj','/CN=localhost','-addext','subjectAltName=IP:127.0.0.1',
+                '-keyout',key,'-out',cert],check=True,stderr=sp.DEVNULL)
+        for f in (cert,key):
+            docker('cp',str(f),tag+':/etc/'+f.name)
+        shell('cat >/etc/rc.common; chmod 755 /etc/rc.common',Path('tests/enrollment-rc').read_bytes())
+        shell("printf \"config interface 'lan'\\n option ipaddr '127.0.0.1'\\n\" >/etc/config/network; mkdir -p /var/run/ubus")
+        docker('exec','-d',tag,'/sbin/ubusd')
+        shell('sleep 1; /etc/init.d/uhttpd start; sleep 1')
+        try:
+            sp.run(['sudo','nsenter','--target',pid,'--net','--','python3',
+                    'tests/enrollment-client.py',cert],check=True,timeout=60)
+            trace=shell('cat /tmp/transitions')
+            assert all(s in trace for s in (b'rpcd start',b'dropbear start',b'uhttpd restart'))
+            assert shell(state).strip()==b'ready'
+            print('HTTPS and service requests passed')
+        finally:
+            print(shell('cat /tmp/transitions; tail -5 /tmp/test.log; true').decode(errors='replace'))
 finally:
     sp.run(['docker','rm','-f',tag],check=False)
     sp.run(['docker','image','rm',tag],check=True)
