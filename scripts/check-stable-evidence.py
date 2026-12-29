@@ -121,6 +121,20 @@ def review(build, sdk, read):
         require(Path(filename).name == filename and
                 hashlib.sha256(read('www/luci-static/techdisk/'+filename)).hexdigest() == digest, filename)
     require(sha(docs/'STABLE_PARTIAL_NOTICES.txt') == "4fbf700d6034cc8c7b6501ea3e25c304071c37afca5b1828122dd6d544083034", 'Phase 62 notices')
+    report = docs/'STABLE_PHASE63.json'
+    require(sha(report) == '9e70b4639447e0d2792648670581a697145ca85a69243c32863b4f09c161df51', 'Phase 63 review')
+    phase = json.loads(report.read_bytes())
+    require(phase['firmware_sha256'] == cfg['firmware_sha256'] and
+            sha(docs/'STABLE_PHASE63_NOTICES.txt') == phase['notices_sha256'], 'Phase 63 scope')
+    decisions = {row['name']: row for row in json.loads((docs/'STABLE_SOURCE_REVIEW.json').read_bytes())}
+    for name, entry in phase['packages'].items():
+        row = decisions[name]
+        require(entry['status'] == row['decision'] and entry['declared'] == row['license'], name)
+        if entry['status'] == 'approved':
+            require(row['reviewed'] and row['scope'] == entry['assessment'] and entry['files'], name)
+        for path, digest in entry['files'].items():
+            require(hashlib.sha256(read(path)).hexdigest() == digest, path)
+    print('Verified Phase 63 inventory and scoped payloads')
     print('Evidence only. This job does not establish first-login enforcement or release approval.')
 
 

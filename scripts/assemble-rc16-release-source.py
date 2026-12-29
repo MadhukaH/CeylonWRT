@@ -173,6 +173,13 @@ def assemble(work, output, offline, candidate="RC16"):
             partial = (ROOT / "docs/STABLE_PARTIAL_NOTICES.txt").read_bytes()
             require(hashlib.sha256(partial).hexdigest() == "4fbf700d6034cc8c7b6501ea3e25c304071c37afca5b1828122dd6d544083034", "Changed package notices")
             add("phase62-notices.txt", partial)
+            for filename, digest in (
+                ("STABLE_PHASE63.json", "9e70b4639447e0d2792648670581a697145ca85a69243c32863b4f09c161df51"),
+                ("STABLE_PHASE63_NOTICES.txt", "b1aec4d9fbb55e354d6875d26ee6e99cc958dbc6f48fc1650b8051d30fcb6beb"),
+            ):
+                payload = (ROOT / "docs" / filename).read_bytes()
+                require(hashlib.sha256(payload).hexdigest() == digest, filename)
+                add(filename, payload)
         package_sums = set((work / "sha256sums").read_text().splitlines())
         if candidate == "STABLE":
             package_sums.update((work / "archive/sha256sums").read_text().splitlines())

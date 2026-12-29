@@ -576,7 +576,7 @@
     "version": "6.12.122.6.18.67-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-aead",
@@ -585,8 +585,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Autoload entry aead and boot link where present. No module binary in this payload. Kernel reviewed separately.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -594,7 +594,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-authenc",
@@ -603,8 +603,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/authenc.c, crypto/authencesn.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -612,7 +612,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-ccm",
@@ -621,8 +621,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Autoload entry ccm and boot link where present. No module binary in this payload. Kernel reviewed separately.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -630,7 +630,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-cmac",
@@ -639,8 +639,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/cmac.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -648,7 +648,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-crc32c",
@@ -657,8 +657,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/crc32c_generic.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -666,7 +666,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-ctr",
@@ -675,8 +675,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Autoload entry ctr and boot link where present. No module binary in this payload. Kernel reviewed separately.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -684,7 +684,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-des",
@@ -693,8 +693,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/des_generic.c, lib/crypto/des.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -702,7 +702,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-gcm",
@@ -711,8 +711,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Autoload entry gcm and boot link where present. No module binary in this payload. Kernel reviewed separately.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -720,7 +720,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-geniv",
@@ -729,8 +729,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/geniv.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -738,7 +738,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-gf128",
@@ -747,8 +747,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Autoload entry gf128mul and boot link where present. No module binary in this payload. Kernel reviewed separately.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -756,7 +756,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-ghash",
@@ -765,8 +765,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Autoload entry ghash-generic and boot link where present. No module binary in this payload. Kernel reviewed separately.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -774,7 +774,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-hash",
@@ -783,8 +783,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Autoload entry crypto_hash and boot link where present. No module binary in this payload. Kernel reviewed separately.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -792,7 +792,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-hmac",
@@ -801,8 +801,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/hmac.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -828,7 +828,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-manager",
@@ -837,8 +837,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Autoload entry cryptomgr and boot link where present. No module binary in this payload. Kernel reviewed separately.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -864,7 +864,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-null",
@@ -873,8 +873,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Autoload entry crypto_null and boot link where present. No module binary in this payload. Kernel reviewed separately.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -900,7 +900,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-seqiv",
@@ -909,8 +909,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/seqiv.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -918,7 +918,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-sha1",
@@ -927,8 +927,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/sha1_generic.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -936,7 +936,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-sha256",
@@ -945,8 +945,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/sha256_generic.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -954,7 +954,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-sha3",
@@ -963,8 +963,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/sha3_generic.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -972,7 +972,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-sha512",
@@ -981,8 +981,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/sha512_generic.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1006,7 +1006,7 @@
     "version": "6.12.122-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-leds-gpio",
@@ -1015,8 +1015,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/leds/leds-gpio.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1024,7 +1024,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-lib-crc32c",
@@ -1033,8 +1033,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): lib/libcrc32c.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1078,7 +1078,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "BSD-3-Clause-Clear",
     "name": "kmod-mt76-core",
@@ -1087,8 +1087,8 @@
       "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/LICENSE": "62e2779395b3af6786cfe10a143a99383297c22387ef8588b2d563e79bb00d4c",
       "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/firmware/LICENSE": "77c0eb6b7915fdb17b328c1eff3d2074bff2025e88603ac59e01ffc07ba0b541"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Retain Clear BSD file terms, project BSD notice and GPLv2 source route for mt76.ko. Keep kernel sources, target patches, config and unchanged Ralink blob conditions. Kbuild review including possible optional objects: mmio.c, util.c, trace.c, dma.c, mac80211.c, debugfs.c, eeprom.c, tx.c, agg-rx.c, mcu.c, wed.c, scan.c, channel.c, pci.c, testmode.c",
     "source": {
       "downloads/mt76-2026.03.19~39c960c3.tar.zst": "7a9f8ea21eee5324e6638ace627dd305b3650ae6ca86109317d9ee83702140eb",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1096,7 +1096,7 @@
     "version": "6.12.122.2026.03.19~39c960c3-r4"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "BSD-3-Clause-Clear",
     "name": "kmod-mt7603",
@@ -1105,8 +1105,8 @@
       "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/LICENSE": "62e2779395b3af6786cfe10a143a99383297c22387ef8588b2d563e79bb00d4c",
       "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/firmware/LICENSE": "77c0eb6b7915fdb17b328c1eff3d2074bff2025e88603ac59e01ffc07ba0b541"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Retain Clear BSD file terms, project BSD notice and GPLv2 source route for mt7603e.ko. Keep kernel sources, target patches, config and unchanged Ralink blob conditions. Kbuild review including possible optional objects: mt7603/pci.c, mt7603/soc.c, mt7603/main.c, mt7603/init.c, mt7603/mcu.c, mt7603/core.c, mt7603/dma.c, mt7603/mac.c, mt7603/eeprom.c, mt7603/beacon.c, mt7603/debugfs.c",
     "source": {
       "downloads/mt76-2026.03.19~39c960c3.tar.zst": "7a9f8ea21eee5324e6638ace627dd305b3650ae6ca86109317d9ee83702140eb",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1114,7 +1114,7 @@
     "version": "6.12.122.2026.03.19~39c960c3-r4"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "BSD-3-Clause-Clear",
     "name": "kmod-mt76x02-common",
@@ -1123,8 +1123,8 @@
       "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/LICENSE": "62e2779395b3af6786cfe10a143a99383297c22387ef8588b2d563e79bb00d4c",
       "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/firmware/LICENSE": "77c0eb6b7915fdb17b328c1eff3d2074bff2025e88603ac59e01ffc07ba0b541"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Retain Clear BSD file terms, project BSD notice and GPLv2 source route for mt76x02-lib.ko. Keep kernel sources, target patches, config and unchanged Ralink blob conditions. Kbuild review including possible optional objects: mt76x02_util.c, mt76x02_mac.c, mt76x02_mcu.c, mt76x02_eeprom.c, mt76x02_phy.c, mt76x02_mmio.c, mt76x02_txrx.c, mt76x02_trace.c, mt76x02_debugfs.c, mt76x02_dfs.c, mt76x02_beacon.c",
     "source": {
       "downloads/mt76-2026.03.19~39c960c3.tar.zst": "7a9f8ea21eee5324e6638ace627dd305b3650ae6ca86109317d9ee83702140eb",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1132,7 +1132,7 @@
     "version": "6.12.122.2026.03.19~39c960c3-r4"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "BSD-3-Clause-Clear",
     "name": "kmod-mt76x2",
@@ -1141,8 +1141,8 @@
       "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/LICENSE": "62e2779395b3af6786cfe10a143a99383297c22387ef8588b2d563e79bb00d4c",
       "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/firmware/LICENSE": "77c0eb6b7915fdb17b328c1eff3d2074bff2025e88603ac59e01ffc07ba0b541"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Retain Clear BSD file terms, project BSD notice and GPLv2 source route for mt76x2e.ko. Keep kernel sources, target patches, config and unchanged Ralink blob conditions. Kbuild review including possible optional objects: mt76x2/pci.c, mt76x2/pci_main.c, mt76x2/pci_init.c, mt76x2/pci_mcu.c, mt76x2/pci_phy.c",
     "source": {
       "downloads/mt76-2026.03.19~39c960c3.tar.zst": "7a9f8ea21eee5324e6638ace627dd305b3650ae6ca86109317d9ee83702140eb",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1150,7 +1150,7 @@
     "version": "6.12.122.2026.03.19~39c960c3-r4"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "BSD-3-Clause-Clear",
     "name": "kmod-mt76x2-common",
@@ -1159,8 +1159,8 @@
       "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/LICENSE": "62e2779395b3af6786cfe10a143a99383297c22387ef8588b2d563e79bb00d4c",
       "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/firmware/LICENSE": "77c0eb6b7915fdb17b328c1eff3d2074bff2025e88603ac59e01ffc07ba0b541"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Retain Clear BSD file terms, project BSD notice and GPLv2 source route for mt76x2-common.ko. Keep kernel sources, target patches, config and unchanged Ralink blob conditions. Kbuild review including possible optional objects: mt76x2/eeprom.c, mt76x2/mac.c, mt76x2/init.c, mt76x2/phy.c, mt76x2/mcu.c",
     "source": {
       "downloads/mt76-2026.03.19~39c960c3.tar.zst": "7a9f8ea21eee5324e6638ace627dd305b3650ae6ca86109317d9ee83702140eb",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1168,7 +1168,7 @@
     "version": "6.12.122.2026.03.19~39c960c3-r4"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nf-conntrack",
@@ -1177,8 +1177,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/netfilter/nf_conntrack_acct.c, net/netfilter/nf_conntrack_bpf.c, net/netfilter/nf_conntrack_core.c, net/netfilter/nf_conntrack_ecache.c, net/netfilter/nf_conntrack_expect.c, net/netfilter/nf_conntrack_extend.c, net/netfilter/nf_conntrack_helper.c, net/netfilter/nf_conntrack_labels.c, net/netfilter/nf_conntrack_ovs.c, net/netfilter/nf_conntrack_proto.c, net/netfilter/nf_conntrack_proto_dccp.c, net/netfilter/nf_conntrack_proto_generic.c, net/netfilter/nf_conntrack_proto_gre.c, net/netfilter/nf_conntrack_proto_icmp.c, net/netfilter/nf_conntrack_proto_sctp.c, net/netfilter/nf_conntrack_proto_tcp.c, net/netfilter/nf_conntrack_proto_udp.c, net/netfilter/nf_conntrack_seqadj.c, net/netfilter/nf_conntrack_standalone.c, net/netfilter/nf_conntrack_timeout.c, net/netfilter/nf_conntrack_timestamp.c, net/ipv4/netfilter/nf_defrag_ipv4.c, net/ipv6/netfilter/nf_conntrack_reasm.c, net/ipv6/netfilter/nf_defrag_ipv6_hooks.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1222,7 +1222,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nf-log",
@@ -1231,8 +1231,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/netfilter/nf_log_syslog.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1258,7 +1258,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nf-nat",
@@ -1267,8 +1267,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/netfilter/nf_nat_bpf.c, net/netfilter/nf_nat_core.c, net/netfilter/nf_nat_helper.c, net/netfilter/nf_nat_masquerade.c, net/netfilter/nf_nat_ovs.c, net/netfilter/nf_nat_proto.c, net/netfilter/nf_nat_redirect.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1276,7 +1276,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nf-reject",
@@ -1285,8 +1285,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/ipv4/netfilter/nf_reject_ipv4.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1294,7 +1294,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nf-reject6",
@@ -1303,8 +1303,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/ipv6/netfilter/nf_reject_ipv6.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1348,7 +1348,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nft-fib",
@@ -1357,8 +1357,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/netfilter/nft_fib.c, net/netfilter/nft_fib_inet.c, net/ipv4/netfilter/nft_fib_ipv4.c, net/ipv6/netfilter/nft_fib_ipv6.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1366,7 +1366,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nft-nat",
@@ -1375,8 +1375,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/netfilter/nft_chain_nat.c, net/netfilter/nft_masq.c, net/netfilter/nft_nat.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1384,7 +1384,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nft-offload",
@@ -1393,8 +1393,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/netfilter/nf_flow_table_inet.c, net/netfilter/nft_flow_offload.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1420,7 +1420,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb-common",
@@ -1429,8 +1429,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/common/common.c, drivers/usb/common/debug.c, drivers/usb/common/led.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1438,7 +1438,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb-core",
@@ -1447,8 +1447,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/core/buffer.c, drivers/usb/core/config.c, drivers/usb/core/devices.c, drivers/usb/core/devio.c, drivers/usb/core/driver.c, drivers/usb/core/endpoint.c, drivers/usb/core/file.c, drivers/usb/core/generic.c, drivers/usb/core/hcd-pci.c, drivers/usb/core/hcd.c, drivers/usb/core/hub.c, drivers/usb/core/message.c, drivers/usb/core/notify.c, drivers/usb/core/of.c, drivers/usb/core/phy.c, drivers/usb/core/port.c, drivers/usb/core/quirks.c, drivers/usb/core/sysfs.c, drivers/usb/core/urb.c, drivers/usb/core/usb-acpi.c, drivers/usb/core/usb.c, drivers/usb/misc/onboard_usb_dev_pdevs.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1456,7 +1456,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb-net",
@@ -1465,8 +1465,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/net/usb/usbnet.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1474,7 +1474,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb-net-cdc-ether",
@@ -1483,8 +1483,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/net/usb/cdc_ether.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1510,7 +1510,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb-net-huawei-cdc-ncm",
@@ -1519,8 +1519,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/net/usb/huawei_cdc_ncm.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1528,7 +1528,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb-net-qmi-wwan",
@@ -1537,8 +1537,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/net/usb/qmi_wwan.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1546,7 +1546,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb-serial",
@@ -1555,8 +1555,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/serial/bus.c, drivers/usb/serial/console.c, drivers/usb/serial/generic.c, drivers/usb/serial/usb-serial.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1564,7 +1564,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb-serial-option",
@@ -1573,8 +1573,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/serial/option.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1582,7 +1582,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb-serial-wwan",
@@ -1591,8 +1591,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/serial/usb_wwan.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1600,7 +1600,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb-wdm",
@@ -1609,8 +1609,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/class/cdc-wdm.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1618,7 +1618,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb-xhci-hcd",
@@ -1627,8 +1627,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/host/xhci-dbg.c, drivers/usb/host/xhci-ext-caps.c, drivers/usb/host/xhci-hub.c, drivers/usb/host/xhci-mem.c, drivers/usb/host/xhci-ring.c, drivers/usb/host/xhci-trace.c, drivers/usb/host/xhci.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1636,7 +1636,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb-xhci-mtk",
@@ -1645,8 +1645,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/host/xhci-mtk-sch.c, drivers/usb/host/xhci-mtk.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1654,7 +1654,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb3",
@@ -1663,8 +1663,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/host/xhci-pci.c, drivers/usb/host/xhci-plat.c",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1694,15 +1694,15 @@
     "version": "14.3.0-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "libblobmsg-json20260213",
     "notices": {
       "notices/downloads/libubox-2026.11.02~ff13b89e.tar.zst/libubox-2026.11.02~ff13b89e/debian/copyright": "f957700a3f105a45e6b34ae4268f63eb9f825d9c22656b95fb5d159419804626"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Preserve ISC grants and disclaimers for blobmsg_json.c, blobmsg_json.h. Limited to lib/libblobmsg_json.so.20260213. Linked providers reviewed separately.",
     "source": {
       "downloads/libubox-2026.11.02~ff13b89e.tar.zst": "85cd7eb507b6f48922aab16c1dd6b5ce62493dbb1c7369536b73a350c94e1a15",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -1831,15 +1831,15 @@
     "version": "0.18-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "libjson-script20260213",
     "notices": {
       "notices/downloads/libubox-2026.11.02~ff13b89e.tar.zst/libubox-2026.11.02~ff13b89e/debian/copyright": "f957700a3f105a45e6b34ae4268f63eb9f825d9c22656b95fb5d159419804626"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Preserve ISC grants and disclaimers for json_script.c, json_script.h. Limited to lib/libjson_script.so.20260213. Linked providers reviewed separately.",
     "source": {
       "downloads/libubox-2026.11.02~ff13b89e.tar.zst": "85cd7eb507b6f48922aab16c1dd6b5ce62493dbb1c7369536b73a350c94e1a15",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -1864,15 +1864,15 @@
     "version": "2.5.4-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "liblucihttp-ucode",
     "notices": {
       "notices/downloads/lucihttp-2023.03.15~9b5b683f.tar.zst/lucihttp-2023.03.15~9b5b683f/LICENSE": "3678587a0f4e394244644365b03d6d1dfdae7526be4d7e1901aceccd408afa20"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "CMake target uses ucode.c. Carry ISC file grants and MIT project text together. Recipe patch affects CMake, not the grant headers.",
     "source": {
       "downloads/lucihttp-2023.03.15~9b5b683f.tar.zst": "dc054c1ed2b90ae6a97080f999e8571770e9ed86aa0100bbc1bdab820c78f10b",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
@@ -1880,15 +1880,15 @@
     "version": "2023.03.15~9b5b683f-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "liblucihttp0",
     "notices": {
       "notices/downloads/lucihttp-2023.03.15~9b5b683f.tar.zst/lucihttp-2023.03.15~9b5b683f/LICENSE": "3678587a0f4e394244644365b03d6d1dfdae7526be4d7e1901aceccd408afa20"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "CMake target uses utils.c, multipart-parser.c and urlencoded-parser.c. Carry ISC file grants and MIT project text together. Recipe patch affects CMake, not the grant headers.",
     "source": {
       "downloads/lucihttp-2023.03.15~9b5b683f.tar.zst": "dc054c1ed2b90ae6a97080f999e8571770e9ed86aa0100bbc1bdab820c78f10b",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
@@ -2115,7 +2115,7 @@
     "version": "2025.12.02~66127cd7-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "libuclient20201210",
@@ -2123,8 +2123,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Preserve ISC grants and disclaimers for uclient.c, uclient-http.c, uclient-utils.c. Limited to usr/lib/libuclient.so. Linked providers reviewed separately.",
     "source": {
       "downloads/uclient-2026.06.07~daad21fa.tar.zst": "35c51545ee092b816249799d283838ffba904292636c495818d864c56b554fe0",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2166,7 +2166,7 @@
     "version": "2026.01.16~875e1a7a"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "libustream-mbedtls20201210",
@@ -2174,8 +2174,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Preserve ISC grants and disclaimers for ustream-mbedtls.c, ustream-ssl.c. Limited to lib/libustream-ssl.so. Linked providers reviewed separately.",
     "source": {
       "downloads/ustream-ssl-2026.03.01~99f1c0db.tar.zst": "631ce829a510895cdf0bcfa48970e963e6c910ccd09718b90d85e455ec35f290",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2771,7 +2771,7 @@
     "version": "2026.10.04~d99f703e-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "rpcd-mod-file",
@@ -2779,8 +2779,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Preserve ISC grants and disclaimers for file.c. Limited to usr/lib/rpcd/file.so. Linked providers reviewed separately.",
     "source": {
       "downloads/rpcd-2026.10.04~d99f703e.tar.zst": "01eed566d6d5f54460225ccfa93a572bca66ca8b1458b947060bf00d360f65b4",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2788,7 +2788,7 @@
     "version": "2026.10.04~d99f703e-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "rpcd-mod-iwinfo",
@@ -2796,8 +2796,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Preserve ISC grants and disclaimers for iwinfo.c. Limited to usr/lib/rpcd/iwinfo.so. Linked providers reviewed separately.",
     "source": {
       "downloads/rpcd-2026.10.04~d99f703e.tar.zst": "01eed566d6d5f54460225ccfa93a572bca66ca8b1458b947060bf00d360f65b4",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2837,7 +2837,7 @@
     "version": "20170710"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "rpcd-mod-ucode",
@@ -2845,8 +2845,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Preserve ISC grants and disclaimers for ucode.c. Limited to usr/lib/rpcd/ucode.so. Linked providers reviewed separately.",
     "source": {
       "downloads/rpcd-2026.10.04~d99f703e.tar.zst": "01eed566d6d5f54460225ccfa93a572bca66ca8b1458b947060bf00d360f65b4",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3125,7 +3125,7 @@
     "version": "2026.07.09~b885dd0f-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "ucode-mod-nl80211",
@@ -3134,8 +3134,8 @@
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright": "666383f694f7ddd0ce09251d74b2d84165867274cc4a4985aef23b2e75f5ee0c",
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c": "3e283e6ec0e98a3bd1a29f46181d1719d6018eef510781e8bd1b1a6866a16aeb"
     },
-    "reviewed": false,
-    "scope": "ISC metadata differs from Apache-2.0 file header. Verify module and included headers, NOTICE and modification requirements.",
+    "reviewed": true,
+    "scope": "Apply Apache-2.0 to lib/nl80211.c per module header and CMake target, retaining shared ISC terms and applicable Linux UAPI notices. No module C file edits in pinned patches. Include Apache text and attribution. ISC package metadata retained for identity only.",
     "source": {
       "downloads/ucode-2026.07.09~b885dd0f.tar.zst": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3143,7 +3143,7 @@
     "version": "2026.07.09~b885dd0f-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "ucode-mod-rtnl",
@@ -3152,8 +3152,8 @@
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright": "666383f694f7ddd0ce09251d74b2d84165867274cc4a4985aef23b2e75f5ee0c",
       "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c": "3e283e6ec0e98a3bd1a29f46181d1719d6018eef510781e8bd1b1a6866a16aeb"
     },
-    "reviewed": false,
-    "scope": "ISC metadata differs from Apache-2.0 file header. Verify module and included headers, NOTICE and modification requirements.",
+    "reviewed": true,
+    "scope": "Apply Apache-2.0 to lib/rtnl.c per module header and CMake target, retaining shared ISC terms and applicable Linux UAPI notices. No module C file edits in pinned patches. Include Apache text and attribution. ISC package metadata retained for identity only.",
     "source": {
       "downloads/ucode-2026.07.09~b885dd0f.tar.zst": "654ba9dc8714aa8caf75ef422962fb465c2b21c8fbe4518a47f9de391cce6e71",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"

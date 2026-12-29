@@ -1,0 +1,3026 @@
+{
+  "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
+  "notices_sha256": "b1aec4d9fbb55e354d6875d26ee6e99cc958dbc6f48fc1650b8051d30fcb6beb",
+  "packages": {
+    "apk-mbedtls": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/apk-3.0.5.tar.zst/apk-3.0.5/LICENSE"
+      ],
+      "sources": [
+        "downloads/apk-3.0.5.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "base-files": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 6 differences.",
+      "changes": 6,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 124,
+      "notices": [
+        "notices/header-index.json",
+        "target-build-recipes.tar"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "busybox": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 1 differences.",
+      "changes": 1,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 128,
+      "notices": [
+        "notices/downloads/busybox-1.37.0.tar.bz2/busybox-1.37.0/LICENSE",
+        "notices/downloads/busybox-1.37.0.tar.bz2/busybox-1.37.0/archival/libarchive/bz/LICENSE"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "downloads/busybox-1.37.0.tar.bz2",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "ca-bundle": {
+      "assessment": "Keep generated certificate data and MPL source provenance separate from the GPL recipe.",
+      "changes": 0,
+      "declared": "GPL-2.0-or-later MPL-2.0",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/ca-certificates_20261130.tar.xz/ca-certificates/debian/copyright"
+      ],
+      "sources": [
+        "downloads/ca-certificates_20261130.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "cgi-io": {
+      "assessment": "unmarked util files, ISC/MIT notices, GPL recipe Check per-file terms. Header index is not a grant. Retain ISC and MIT terms. Resolve new utility contributions independently of recipe metadata.",
+      "changes": 0,
+      "declared": "GPL-2.0-or-later",
+      "files": {},
+      "installed": 5,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/cgi-io-notices.txt",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "sources": [
+        "downloads/cgi-io-2026.07.21~31cb3c89.tar.zst",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "chat": {
+      "assessment": "Package declaration and chat.c notice differ. Retain both and check scope. chat.c carries MIT SPDX. Reconcile BSD-4-Clause package metadata with all linked objects and advertising obligations.",
+      "changes": 0,
+      "declared": "BSD-4-Clause",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/chat-source.c",
+        "notices/downloads/ppp-2.5.2.tar.zst/ppp-2.5.2/COPYING",
+        "notices/downloads/ppp-2.5.2.tar.zst/ppp-2.5.2/LICENSE.BSD",
+        "notices/downloads/ppp-2.5.2.tar.zst/ppp-2.5.2/LICENSE.GPL-2",
+        "notices/downloads/ppp-2.5.2.tar.zst/ppp-2.5.2/pppd/plugins/pppoatm/COPYING",
+        "notices/downloads/ppp-2.5.2.tar.zst/ppp-2.5.2/pppd/plugins/radius/COPYRIGHT"
+      ],
+      "sources": [
+        "downloads/ppp-2.5.2.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "collectd": {
+      "assessment": "Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.",
+      "changes": 0,
+      "declared": "MIT GPL-2.0-or-later",
+      "files": {},
+      "installed": 5,
+      "notices": [
+        "notices/sdk/collectd-5.12.3/COPYING"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "collectd-mod-cpu": {
+      "assessment": "Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.",
+      "changes": 0,
+      "declared": "MIT GPL-2.0-or-later",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/sdk/collectd-5.12.3/COPYING"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "collectd-mod-interface": {
+      "assessment": "Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.",
+      "changes": 0,
+      "declared": "MIT GPL-2.0-or-later",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/sdk/collectd-5.12.3/COPYING"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "collectd-mod-iwinfo": {
+      "assessment": "Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.",
+      "changes": 0,
+      "declared": "MIT GPL-2.0-or-later",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/sdk/collectd-5.12.3/COPYING"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "collectd-mod-load": {
+      "assessment": "Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.",
+      "changes": 0,
+      "declared": "MIT GPL-2.0-or-later",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/sdk/collectd-5.12.3/COPYING"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "collectd-mod-memory": {
+      "assessment": "Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.",
+      "changes": 0,
+      "declared": "MIT GPL-2.0-or-later",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/sdk/collectd-5.12.3/COPYING"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "collectd-mod-network": {
+      "assessment": "Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.",
+      "changes": 0,
+      "declared": "MIT GPL-2.0-or-later",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/sdk/collectd-5.12.3/COPYING"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "collectd-mod-rrdtool": {
+      "assessment": "Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.",
+      "changes": 0,
+      "declared": "MIT GPL-2.0-or-later",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/sdk/collectd-5.12.3/COPYING"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "collectd-mod-uptime": {
+      "assessment": "Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.",
+      "changes": 0,
+      "declared": "MIT GPL-2.0-or-later",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/sdk/collectd-5.12.3/COPYING"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "comgt": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0+",
+      "files": {},
+      "installed": 14,
+      "notices": [
+        "notices/header-index.json",
+        "target-build-recipes.tar"
+      ],
+      "sources": [
+        "downloads/comgt.0.32.tgz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "comgt-ncm": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 1 differences.",
+      "changes": 1,
+      "declared": "GPL-2.0+",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/header-index.json",
+        "target-build-recipes.tar"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "downloads/comgt.0.32.tgz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "coreutils-timeout": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-3.0-or-later",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/coreutils-9.9.tar.xz/coreutils-9.9/COPYING"
+      ],
+      "sources": [
+        "downloads/coreutils-9.9.tar.xz",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "dnsmasq": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 12,
+      "notices": [
+        "notices/downloads/dnsmasq-2.93.tar.xz/dnsmasq-2.93/COPYING",
+        "notices/downloads/dnsmasq-2.93.tar.xz/dnsmasq-2.93/COPYING-v3"
+      ],
+      "sources": [
+        "downloads/dnsmasq-2.93.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "dropbear": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences.",
+      "changes": 1,
+      "declared": "MIT",
+      "files": {},
+      "installed": 8,
+      "notices": [
+        "notices/downloads/dropbear-2026.95.tar.bz2/dropbear-2026.95/LICENSE",
+        "notices/downloads/dropbear-2026.95.tar.bz2/dropbear-2026.95/debian/copyright.in",
+        "notices/downloads/dropbear-2026.95.tar.bz2/dropbear-2026.95/libtomcrypt/LICENSE",
+        "notices/downloads/dropbear-2026.95.tar.bz2/dropbear-2026.95/libtommath/LICENSE"
+      ],
+      "sources": [
+        "downloads/dropbear-2026.95.tar.bz2",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "firewall4": {
+      "assessment": "Check per-file terms. Header index is not a grant. Header index has no hits. Inspect source and templates manually.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {},
+      "installed": 23,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/firewall4-2025.03.17~b6e51575.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "flock": {
+      "assessment": "Top-level util-linux COPYING covers multiple tools. Verify sys-utils/flock.c and linked libraries.",
+      "changes": 0,
+      "declared": "MIT",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/util-linux-2.41.5.tar.xz/util-linux-2.41.5/COPYING",
+        "notices/downloads/util-linux-2.41.5.tar.xz/util-linux-2.41.5/libblkid/COPYING",
+        "notices/downloads/util-linux-2.41.5.tar.xz/util-linux-2.41.5/libfdisk/COPYING",
+        "notices/downloads/util-linux-2.41.5.tar.xz/util-linux-2.41.5/liblastlog2/COPYING",
+        "notices/downloads/util-linux-2.41.5.tar.xz/util-linux-2.41.5/libmount/COPYING",
+        "notices/downloads/util-linux-2.41.5.tar.xz/util-linux-2.41.5/libsmartcols/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/util-linux-2.41.5.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "fstools": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 5,
+      "notices": [
+        "notices/header-index.json",
+        "target-build-recipes.tar"
+      ],
+      "sources": [
+        "downloads/fstools-2026.05.23~16718b6e.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "fwtool": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "target-build-recipes.tar"
+      ],
+      "sources": [
+        "downloads/fwtool-2025.10.03~04cd252e.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "getrandom": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/ubox-2025.10.30~6f78fa49.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "hostapd-common": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "BSD-3-Clause",
+      "files": {},
+      "installed": 4,
+      "notices": [
+        "notices/downloads/hostapd-2025.08.26~ca266cc2.tar.zst/hostapd-2025.08.26~ca266cc2/COPYING"
+      ],
+      "sources": [
+        "downloads/hostapd-2025.08.26~ca266cc2.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "iw": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/iw-6.17.tar.xz/iw-6.17/COPYING"
+      ],
+      "sources": [
+        "downloads/iw-6.17.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "jshn": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/libubox-2026.11.02~ff13b89e.tar.zst/libubox-2026.11.02~ff13b89e/debian/copyright"
+      ],
+      "sources": [
+        "downloads/libubox-2026.11.02~ff13b89e.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "jsonfilter": {
+      "assessment": "Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/jsonfilter-2026.03.16~b9034210.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "kernel": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-cfg80211": {
+      "assessment": "Confirm target objects and grants for cfg80211.ko, compat.ko. Check ROM differences.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/backports-6.18.67.tar.zst/backports-6.18.67/COPYING",
+        "notices/downloads/backports-6.18.67.tar.zst/backports-6.18.67/Documentation/process/license-rules.rst",
+        "notices/downloads/backports-6.18.67.tar.zst/backports-6.18.67/drivers/net/wireless/marvell/libertas/LICENSE"
+      ],
+      "sources": [
+        "downloads/backports-6.18.67.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-crypto-aead": {
+      "assessment": "Autoload entry aead and boot link where present. No module binary in this payload. Kernel reviewed separately.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-aead": "660b6411eb3997f071ff9fce29e5a1621718b34eea365818fe7130bd87ead387"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-authenc": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/authenc.c, crypto/authencesn.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-authenc": "a40a58c778ed8a251b46fc789b461b2898b3516aa4c8130504efa3a2fb143a98",
+        "lib/modules/6.12.122/authenc.ko": "33932a7369fd3a8c39288a7f69668843a2b28f1ceb06c103e7a4c6995fefa72f",
+        "lib/modules/6.12.122/authencesn.ko": "6d3ae6b251d1c971692bdf97100a7ba5eebbf78256a1d165d2f8327bfeb3068a"
+      },
+      "installed": 3,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-ccm": {
+      "assessment": "Autoload entry ccm and boot link where present. No module binary in this payload. Kernel reviewed separately.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-ccm": "affd71fd61a19976e0b48f48d68fbbc8e6b90605ee6761bea34e703daab6f6f4"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-cmac": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/cmac.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-cmac": "227c5eac0b3b69f4637521dd504a148be22db7ce0e7a9accd622b82d6aef93e0",
+        "lib/modules/6.12.122/cmac.ko": "3c4b3ac938ffa98b40425de6f40f9884b73677312c4b91fff2fe76241df0ee18"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-crc32c": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/crc32c_generic.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/04-crypto-crc32c": "9af5eb0dc3f2ecbe094f7f5baf5e81986f78c68d21560bd426372c08c851d0ec",
+        "lib/modules/6.12.122/crc32c_generic.ko": "817354daf132ccf7e7aabaae4ec56476a88262784c027a65f6d36303eef415d9"
+      },
+      "installed": 3,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-ctr": {
+      "assessment": "Autoload entry ctr and boot link where present. No module binary in this payload. Kernel reviewed separately.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-ctr": "e8db96be36216ca5569835babff6aba251b8ef5dda36bb884ad3dfaeea237bdd"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-des": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/des_generic.c, lib/crypto/des.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-des": "17b089cd384e3467cf810a6ce4dd865f5a8c7642b0fe8161d89b6aeb76bfce75",
+        "lib/modules/6.12.122/des_generic.ko": "94a9debe5b5fdb991ca03e7d29a3162fe718ca97c08cfd1e194f615429a2ca56",
+        "lib/modules/6.12.122/libdes.ko": "8bba2110bc672a0591ddb2df8904b0a40f408aa8f3155d861e80220813fbf172"
+      },
+      "installed": 3,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-gcm": {
+      "assessment": "Autoload entry gcm and boot link where present. No module binary in this payload. Kernel reviewed separately.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-gcm": "046a7fc2161cd39073a67d0ff34f3d05680f40ea571b0df289c8a816abfa0dec"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-geniv": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/geniv.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-geniv": "cbb3cf2208d4df4d58a5d74d29007b4990863cb44b2a1cebb2c87e175235f981",
+        "lib/modules/6.12.122/geniv.ko": "1073e12274d5c110f6b80a8eed5164abbcfe74e834704e4094415bdf3f300bca"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-gf128": {
+      "assessment": "Autoload entry gf128mul and boot link where present. No module binary in this payload. Kernel reviewed separately.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-gf128": "c38cd6beb01e2a355d2b8ca39fb6f228e003bddb032ce6e77a1ce59abdbf329f"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-ghash": {
+      "assessment": "Autoload entry ghash-generic and boot link where present. No module binary in this payload. Kernel reviewed separately.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-ghash": "d4eb6673be807e90c9728ecbec1aa83456deef64f744815841152cf61952dde9"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-hash": {
+      "assessment": "Autoload entry crypto_hash and boot link where present. No module binary in this payload. Kernel reviewed separately.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/02-crypto-hash": "c0be91e654eeec5a5d8b83d1ecca0ad165f892d2085bec59724928826b9a5d0e"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-hmac": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/hmac.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-hmac": "1f615ee69526bd6856077ae8fa93765ad8cf99bb773a32a5b9c3d570bb9d97bc",
+        "lib/modules/6.12.122/hmac.ko": "a127ae84c5030f6c183691c9b726aa00537e87e9ee6e57c5055ddfa635ff3474"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-hw-eip93": {
+      "assessment": "Confirm target objects and grants for crypto-hw-eip93.ko. Check ROM differences.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-crypto-manager": {
+      "assessment": "Autoload entry cryptomgr and boot link where present. No module binary in this payload. Kernel reviewed separately.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-manager": "75e0f0bd698f63a9388a13a84acf5987b384c40a41bfff602f6a1350bc869710"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-md5": {
+      "assessment": "Confirm target objects and grants for crypto/md5.c. Check ROM differences.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-crypto-null": {
+      "assessment": "Autoload entry crypto_null and boot link where present. No module binary in this payload. Kernel reviewed separately.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-null": "48da1b07807a3aaa9e3bd9b981369be1a203b695b05dd982f6c4c47a8b07ae76"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-rng": {
+      "assessment": "Confirm target objects and grants for crypto/drbg.c, crypto/jitterentropy-kcapi.c, crypto/jitterentropy.c. Check ROM differences.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 4,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-crypto-seqiv": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/seqiv.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-seqiv": "52744ddfc393f958bf04eb435c918e431f226457810562701e716b1c22bb6aa0",
+        "lib/modules/6.12.122/seqiv.ko": "1d71e28fe9a782547479d9262a014efb16d69f88efec95ca27a3cfdc1a6efd04"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-sha1": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/sha1_generic.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-sha1": "55539711b5ac302e1a71966353093e8bf2419f00f45d8981b551299627b99dc4",
+        "lib/modules/6.12.122/sha1_generic.ko": "93d49424f9de7e2cac1b15de9a815555fe04825bfc1bf47b3b6f198752ba71c0"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-sha256": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/sha256_generic.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-sha256": "3dfee6a3f0fb93842ec771a2b258fb58a3a96d240ca3daabcdcdf1f3ada2a883",
+        "lib/modules/6.12.122/sha256_generic.ko": "13a29632f132a822c75877a6751f501a5e94f8481c25df5650db1c3b28f0ac31"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-sha3": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/sha3_generic.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-sha3": "3756aa719c2a216e25247020c02b2fd7d147f0ab1cc75d7169ad7499ca98be8a",
+        "lib/modules/6.12.122/sha3_generic.ko": "5aeb6053cc2d014cad88ac6494f01799492785d320c67e9615e3019bf0b4ed38"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-crypto-sha512": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): crypto/sha512_generic.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/09-crypto-sha512": "50f356e8d7abf21f41b2bdfaf1789a0d6208155f105785a0485133bb4e39992b",
+        "lib/modules/6.12.122/sha512_generic.ko": "5ed54eccd14b3102d1475dfed26ae3e950aa43023fbc0639c83e0af43f612b5e"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-gpio-button-hotplug": {
+      "assessment": "Confirm target objects and grants for gpio-button-hotplug.ko. Check ROM differences.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 3,
+      "notices": [
+        "notices/header-index.json",
+        "target-build-recipes.tar"
+      ],
+      "sources": [
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-leds-gpio": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/leds/leds-gpio.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/60-leds-gpio": "2a277dc355515b3762e59099dcfa0e34657e4640d6dd046d60186b7c4a60238e",
+        "lib/modules/6.12.122/leds-gpio.ko": "8c792e8b0c0d5fd78452d47abcfaa8a6e3d5be70ac94221a6fbfbe45a8d1aada"
+      },
+      "installed": 3,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-lib-crc32c": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): lib/libcrc32c.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/lib-crc32c": "39d5556f81738f542f8070d7417bb2ad89719b1f34a47b9511c70dad5c275050",
+        "lib/modules/6.12.122/libcrc32c.ko": "eea2c3d0c99990ae04b6fbf00d24d7df230aa90745bad6301ce99598eb885af3"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-mac80211": {
+      "assessment": "Confirm target objects and grants for mac80211.ko. Check ROM differences.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/backports-6.18.67.tar.zst/backports-6.18.67/COPYING",
+        "notices/downloads/backports-6.18.67.tar.zst/backports-6.18.67/Documentation/process/license-rules.rst",
+        "notices/downloads/backports-6.18.67.tar.zst/backports-6.18.67/drivers/net/wireless/marvell/libertas/LICENSE"
+      ],
+      "sources": [
+        "downloads/backports-6.18.67.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-mii": {
+      "assessment": "Confirm target objects and grants for drivers/net/mii.c. Check ROM differences.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 3,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-mt76-core": {
+      "assessment": "Retain Clear BSD file terms, project BSD notice and GPLv2 source route for mt76.ko. Keep kernel sources, target patches, config and unchanged Ralink blob conditions. Kbuild review including possible optional objects: mmio.c, util.c, trace.c, dma.c, mac80211.c, debugfs.c, eeprom.c, tx.c, agg-rx.c, mcu.c, wed.c, scan.c, channel.c, pci.c, testmode.c",
+      "changes": 0,
+      "declared": "BSD-3-Clause-Clear",
+      "files": {
+        "lib/modules/6.12.122/mt76.ko": "1eee3c676e1d9b960ee905e7940e2eb07b2717d9e7fe619cc52192a0ea95b4c5"
+      },
+      "installed": 1,
+      "notices": [
+        "MediaTek-Ralink-firmware.txt",
+        "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/LICENSE",
+        "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/firmware/LICENSE"
+      ],
+      "sources": [
+        "downloads/mt76-2026.03.19~39c960c3.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-mt7603": {
+      "assessment": "Retain Clear BSD file terms, project BSD notice and GPLv2 source route for mt7603e.ko. Keep kernel sources, target patches, config and unchanged Ralink blob conditions. Kbuild review including possible optional objects: mt7603/pci.c, mt7603/soc.c, mt7603/main.c, mt7603/init.c, mt7603/mcu.c, mt7603/core.c, mt7603/dma.c, mt7603/mac.c, mt7603/eeprom.c, mt7603/beacon.c, mt7603/debugfs.c",
+      "changes": 0,
+      "declared": "BSD-3-Clause-Clear",
+      "files": {
+        "etc/modules.d/mt7603": "c0f7c14f1f8256aaec88ead20196146f1a73c6b544bf3b9ff5d8a1e3c6bc2adb",
+        "lib/firmware/mt7603_e1.bin": "e1d9cabeeb7d1539ea94665f3e7527968166552e9fc28171e0af7dbaa34ac3a5",
+        "lib/firmware/mt7603_e2.bin": "1710d02af192d2a274459c76d15d180d84c44bc7811e7e6f3c271245a8bbe5c9",
+        "lib/modules/6.12.122/mt7603e.ko": "7315e7bf2c10731c503f9501f6f9073b121b253bcbb42889b5d25b78a5a7168a"
+      },
+      "installed": 4,
+      "notices": [
+        "MediaTek-Ralink-firmware.txt",
+        "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/LICENSE",
+        "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/firmware/LICENSE"
+      ],
+      "sources": [
+        "downloads/mt76-2026.03.19~39c960c3.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-mt76x02-common": {
+      "assessment": "Retain Clear BSD file terms, project BSD notice and GPLv2 source route for mt76x02-lib.ko. Keep kernel sources, target patches, config and unchanged Ralink blob conditions. Kbuild review including possible optional objects: mt76x02_util.c, mt76x02_mac.c, mt76x02_mcu.c, mt76x02_eeprom.c, mt76x02_phy.c, mt76x02_mmio.c, mt76x02_txrx.c, mt76x02_trace.c, mt76x02_debugfs.c, mt76x02_dfs.c, mt76x02_beacon.c",
+      "changes": 0,
+      "declared": "BSD-3-Clause-Clear",
+      "files": {
+        "lib/modules/6.12.122/mt76x02-lib.ko": "db72d13b1224b8d3faa0edee9e79b46cc5f9c8c3bfc5838a8d1bb48e5d4673c9"
+      },
+      "installed": 1,
+      "notices": [
+        "MediaTek-Ralink-firmware.txt",
+        "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/LICENSE",
+        "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/firmware/LICENSE"
+      ],
+      "sources": [
+        "downloads/mt76-2026.03.19~39c960c3.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-mt76x2": {
+      "assessment": "Retain Clear BSD file terms, project BSD notice and GPLv2 source route for mt76x2e.ko. Keep kernel sources, target patches, config and unchanged Ralink blob conditions. Kbuild review including possible optional objects: mt76x2/pci.c, mt76x2/pci_main.c, mt76x2/pci_init.c, mt76x2/pci_mcu.c, mt76x2/pci_phy.c",
+      "changes": 0,
+      "declared": "BSD-3-Clause-Clear",
+      "files": {
+        "etc/modules.d/mt76x2": "b10061c29fef0c9ed6483558287d43d4c57466ef4badfee017469e275e10dc2a",
+        "lib/modules/6.12.122/mt76x2e.ko": "b22d0dba7574ea303bd3f1c695bff477f3201a6810ae7255e440c9066bd98c32"
+      },
+      "installed": 2,
+      "notices": [
+        "MediaTek-Ralink-firmware.txt",
+        "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/LICENSE",
+        "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/firmware/LICENSE"
+      ],
+      "sources": [
+        "downloads/mt76-2026.03.19~39c960c3.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-mt76x2-common": {
+      "assessment": "Retain Clear BSD file terms, project BSD notice and GPLv2 source route for mt76x2-common.ko. Keep kernel sources, target patches, config and unchanged Ralink blob conditions. Kbuild review including possible optional objects: mt76x2/eeprom.c, mt76x2/mac.c, mt76x2/init.c, mt76x2/phy.c, mt76x2/mcu.c",
+      "changes": 0,
+      "declared": "BSD-3-Clause-Clear",
+      "files": {
+        "lib/firmware/mt7662.bin": "c1ae4cb3901289a346555f7a06c7749ca3f5a27348db0365996581f1b496a8c7",
+        "lib/firmware/mt7662_rom_patch.bin": "6f0e871268f6e4d99196d90d89bcc09fe493d010366260a2cfcaa5dd66095f8c",
+        "lib/modules/6.12.122/mt76x2-common.ko": "03d039e8966f3f3be86ef35d9aac4dc94910ce8d04ab44422490860d6f8ac0c3"
+      },
+      "installed": 3,
+      "notices": [
+        "MediaTek-Ralink-firmware.txt",
+        "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/LICENSE",
+        "notices/downloads/mt76-2026.03.19~39c960c3.tar.zst/mt76-2026.03.19~39c960c3/firmware/LICENSE"
+      ],
+      "sources": [
+        "downloads/mt76-2026.03.19~39c960c3.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-nf-conntrack": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/netfilter/nf_conntrack_acct.c, net/netfilter/nf_conntrack_bpf.c, net/netfilter/nf_conntrack_core.c, net/netfilter/nf_conntrack_ecache.c, net/netfilter/nf_conntrack_expect.c, net/netfilter/nf_conntrack_extend.c, net/netfilter/nf_conntrack_helper.c, net/netfilter/nf_conntrack_labels.c, net/netfilter/nf_conntrack_ovs.c, net/netfilter/nf_conntrack_proto.c, net/netfilter/nf_conntrack_proto_dccp.c, net/netfilter/nf_conntrack_proto_generic.c, net/netfilter/nf_conntrack_proto_gre.c, net/netfilter/nf_conntrack_proto_icmp.c, net/netfilter/nf_conntrack_proto_sctp.c, net/netfilter/nf_conntrack_proto_tcp.c, net/netfilter/nf_conntrack_proto_udp.c, net/netfilter/nf_conntrack_seqadj.c, net/netfilter/nf_conntrack_standalone.c, net/netfilter/nf_conntrack_timeout.c, net/netfilter/nf_conntrack_timestamp.c, net/ipv4/netfilter/nf_defrag_ipv4.c, net/ipv6/netfilter/nf_conntrack_reasm.c, net/ipv6/netfilter/nf_defrag_ipv6_hooks.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/nf-conntrack": "a6afe44682ee071d6121d3f45a468d5ba0a6c3dd34e0135bfb86d8255d070af0",
+        "etc/sysctl.d/11-nf-conntrack.conf": "73427470d25dbc59f977459919ae92bdf34cf8b41695b16f4d6e0b72d5513a41",
+        "lib/modules/6.12.122/nf_conntrack.ko": "fe18f35d275183a19ff6a45e2a56dec7f9d4532c7e75557194034142ca2f17a7",
+        "lib/modules/6.12.122/nf_defrag_ipv4.ko": "defc9192d1a742173b305b0219f5efb884060be1e2ba1e9d25324f869801a737",
+        "lib/modules/6.12.122/nf_defrag_ipv6.ko": "0bb5732713db5af76e85e290c48e54a40d098e5d5a03068a596f66f384b69c7c"
+      },
+      "installed": 5,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-nf-flow": {
+      "assessment": "Confirm target objects and grants for net/netfilter/nf_flow_table_offload.c. Check ROM differences.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-nf-log": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/netfilter/nf_log_syslog.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/nf-log": "6f56c520da095748fca5f6f5b87daf9d2404ea3b5dea9623f1aa960e062379f0",
+        "lib/modules/6.12.122/nf_log_syslog.ko": "7c6ffb02974f46bb39fa227303bf2e39f24cabd70253883a5475a6efb1690728"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-nf-nat": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/netfilter/nf_nat_bpf.c, net/netfilter/nf_nat_core.c, net/netfilter/nf_nat_helper.c, net/netfilter/nf_nat_masquerade.c, net/netfilter/nf_nat_ovs.c, net/netfilter/nf_nat_proto.c, net/netfilter/nf_nat_redirect.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/nf-nat": "5846b2f7e2bc6cfa7a8e396bcceb40861fdeb9cafad4f5f196042b843f0aac9b",
+        "lib/modules/6.12.122/nf_nat.ko": "ea61923507db1abc42f941e605b06e7d0e0a9c724b46f6234e7171620a3431c5"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-nf-reject": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/ipv4/netfilter/nf_reject_ipv4.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/nf-reject": "e96bb86a8f692f118a0d9bf3933181a102abca935ac48de530893b3c3f273f28",
+        "lib/modules/6.12.122/nf_reject_ipv4.ko": "58b3b5da49164902ce1b579789e4ba3609bc0448bb972f7514130c58ea25b9f7"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-nf-reject6": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/ipv6/netfilter/nf_reject_ipv6.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/nf-reject6": "4f3be5720ab9d0cd6012bcc57164af6efb3150781cd49ab667c962cba76c8f83",
+        "lib/modules/6.12.122/nf_reject_ipv6.ko": "39910a5fbb3c77fa7080f1a83d063d8a8790794cb1035ee20e4e9ab0e30f6143"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-nfnetlink": {
+      "assessment": "Confirm target objects and grants for net/netfilter/nfnetlink.c. Check ROM differences.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-nft-core": {
+      "assessment": "Confirm target objects and grants for net/netfilter/nft_chain_filter.c. Check ROM differences.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 13,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-nft-fib": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/netfilter/nft_fib.c, net/netfilter/nft_fib_inet.c, net/ipv4/netfilter/nft_fib_ipv4.c, net/ipv6/netfilter/nft_fib_ipv6.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/nft-fib": "32502dd0b98866f48442ab5c0c7dc9fbc2a1916b9e31da6d0fe19c32de5b9198",
+        "lib/modules/6.12.122/nft_fib.ko": "293d81c0b8df255cf1a5655e75728bcebd8fa9e10931caa18d68d2f3de955968",
+        "lib/modules/6.12.122/nft_fib_inet.ko": "efb73d567a0a9a30289c78fd7ae95321f9ce50211dbc5d66ec9145026dfea18a",
+        "lib/modules/6.12.122/nft_fib_ipv4.ko": "06a96de22d5a368290d1b92bea78c70c1c95940ed7dbc5153af8d38e835106bc",
+        "lib/modules/6.12.122/nft_fib_ipv6.ko": "a5c468015e8d0102baee5a01dbb58ab704e6875381974c21e33f5ce15bb7fe53"
+      },
+      "installed": 5,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-nft-nat": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/netfilter/nft_chain_nat.c, net/netfilter/nft_masq.c, net/netfilter/nft_nat.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/nft-nat": "ba3fdaf9c10adf2212d7bda33db2c3bc64c01619e04cdd1473c1222b809e3f9b",
+        "lib/modules/6.12.122/nft_chain_nat.ko": "35fd1ef57b960d697005d83a03b57bc83e1ade3a9f2347eb2fb7c17a6461ab5a",
+        "lib/modules/6.12.122/nft_masq.ko": "b8d050e3a61e8014a9509bbbb2276b9c744256419f1f7f19addc2f54fe9d9121",
+        "lib/modules/6.12.122/nft_nat.ko": "1dee5bd2ce31b2482a55f38f06542f809e20c1b1cccbfdd0898ee41434019614"
+      },
+      "installed": 4,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-nft-offload": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): net/netfilter/nf_flow_table_inet.c, net/netfilter/nft_flow_offload.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/nft-offload": "4b616eafd5d33374e5129ea3f7d9088ceee93b14640e36dc528e3486d12b8a1d",
+        "lib/modules/6.12.122/nf_flow_table_inet.ko": "53852eda4c15cb0bbdb31ec04dbaf9a838a479207ed9edc2f43cb80fb37af6f0",
+        "lib/modules/6.12.122/nft_flow_offload.ko": "48e0b1e2189ac390bed29c319cb07584b24ab71ccc63e2afa3847b000fbc559c"
+      },
+      "installed": 3,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-nls-base": {
+      "assessment": "Confirm target objects and grants for fs/nls/nls_base.c. Check ROM differences.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-usb-common": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/common/common.c, drivers/usb/common/debug.c, drivers/usb/common/led.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/20-usb-common": "df4331a876a7f606a3cff542465679c6aa4d6465dc4343d3a6215efe34c81129",
+        "lib/modules/6.12.122/usb-common.ko": "bf38dae9d2a861f0d045a0a3244aab40abff2b22e88ac85235e6cf6febfd90a9"
+      },
+      "installed": 3,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-usb-core": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/core/buffer.c, drivers/usb/core/config.c, drivers/usb/core/devices.c, drivers/usb/core/devio.c, drivers/usb/core/driver.c, drivers/usb/core/endpoint.c, drivers/usb/core/file.c, drivers/usb/core/generic.c, drivers/usb/core/hcd-pci.c, drivers/usb/core/hcd.c, drivers/usb/core/hub.c, drivers/usb/core/message.c, drivers/usb/core/notify.c, drivers/usb/core/of.c, drivers/usb/core/phy.c, drivers/usb/core/port.c, drivers/usb/core/quirks.c, drivers/usb/core/sysfs.c, drivers/usb/core/urb.c, drivers/usb/core/usb-acpi.c, drivers/usb/core/usb.c, drivers/usb/misc/onboard_usb_dev_pdevs.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/20-usb-core": "f2c5254606508baa7c36cec4b82ad8ad49adeb1087b80bd35a0afc9114fed6b9",
+        "lib/modules/6.12.122/usbcore.ko": "98d027f834c72d51338bd2fefb15235d7d177a91d19b2578be6ab6b20e4ac1de"
+      },
+      "installed": 3,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-usb-net": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/net/usb/usbnet.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/usb-net": "6ef8add89cbae64e625a6a0dd32775974892238394a12c272c75e6ad589eb94f",
+        "lib/modules/6.12.122/usbnet.ko": "25d6489387fc762692629de9436a5068ce123828fcfa2f4a15bec9c8307da1da"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-usb-net-cdc-ether": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/net/usb/cdc_ether.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/usb-net-cdc-ether": "cc1a1a87cd52e92f9afea9eb2effbdfe6b5a51547f861293ac804a473032bb71",
+        "lib/modules/6.12.122/cdc_ether.ko": "7332e3dc100510c7215e048989f06758c2f558f5999158730d46d288e1f98427"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-usb-net-cdc-ncm": {
+      "assessment": "Confirm target objects and grants for drivers/net/usb/cdc_ncm.c. Check ROM differences.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "kmod-usb-net-huawei-cdc-ncm": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/net/usb/huawei_cdc_ncm.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/usb-net-huawei-cdc-ncm": "d83776f32d10ff6dcf5105c5d3d34e11668bc0a09ed11d3d778e5d501d032165",
+        "lib/modules/6.12.122/huawei_cdc_ncm.ko": "7253417344bb02ffae4b3a055d27e5b83e3eaf26856e975cdf8368326a1e9fd1"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-usb-net-qmi-wwan": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/net/usb/qmi_wwan.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/usb-net-qmi-wwan": "5364e29ab215781acd449ffae7a0092440bb7c0e19f1582097e184b5a8de297e",
+        "lib/modules/6.12.122/qmi_wwan.ko": "8bbf64e2714191077cea1e81536c864bae12afc9d91fe461c12f95619153f7f5"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-usb-serial": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/serial/bus.c, drivers/usb/serial/console.c, drivers/usb/serial/generic.c, drivers/usb/serial/usb-serial.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/usb-serial": "fb373bed39e0991adac8d3e737520b693595d25efb13ba110a4e58a6552f2737",
+        "lib/modules/6.12.122/usbserial.ko": "197379fdbaa250a738f055d857f4e1d5e1b9f7b1490825f6d6c341ec39e266d6"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-usb-serial-option": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/serial/option.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/usb-serial-option": "704cf1ef3a75321ff854361699b929bf2033da04afa1e2a57251aa0e3d34136d",
+        "lib/modules/6.12.122/option.ko": "71a38dacca864a0b89c32f8068259097909aa575acbfd510deec9a386f604d7d"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-usb-serial-wwan": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/serial/usb_wwan.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/usb-serial-wwan": "ae7d54a0d7dc3e8aff4ef7a8d16f3024cfba0b23fd1203bdd43591b6d64f07df",
+        "lib/modules/6.12.122/usb_wwan.ko": "48f3a3e611e29af9b9a1ce1154a1d6370b15ccc9f8fac742d4de297ae012a8e1"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-usb-wdm": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/class/cdc-wdm.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/usb-wdm": "2d69ef6d3ebbf72ca4cbd5aeb1389626a95767ef4fd138994fdad84b531bfab4",
+        "lib/modules/6.12.122/cdc-wdm.ko": "bb7dbeaa542c7be7059fa64d6f2d9c68b6e7bdaa1d1c71b97c60c8fa63fe56e8"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-usb-xhci-hcd": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/host/xhci-dbg.c, drivers/usb/host/xhci-ext-caps.c, drivers/usb/host/xhci-hub.c, drivers/usb/host/xhci-mem.c, drivers/usb/host/xhci-ring.c, drivers/usb/host/xhci-trace.c, drivers/usb/host/xhci.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/54-usb-xhci-hcd": "dd0f49c888d176801da0675429e717b4cc1384ac1d1761a38089f5f9b3502e88",
+        "lib/modules/6.12.122/xhci-hcd.ko": "2b58cc558252a7bfa1a655b71baf7767862c2dc632c4df0dc7bddde3526fd5f1"
+      },
+      "installed": 3,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-usb-xhci-mtk": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/host/xhci-mtk-sch.c, drivers/usb/host/xhci-mtk.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/54-usb-xhci-mtk": "7fcf7d6302bf28ba7b14d33bbec1eb6495a476485db9f0792c890945220db8f4",
+        "lib/modules/6.12.122/xhci-mtk-hcd.ko": "c7e09387336e7436ec17f8a25449f0cf441daca144f36581e6efa0126ec1365f"
+      },
+      "installed": 3,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "kmod-usb3": {
+      "assessment": "GPLv2 route conditional on complete kernel source, config, patches and build scripts. ROM module tags checked against GPLv2-compatible SPDX in candidate Linux units (including possible optional objects): drivers/usb/host/xhci-pci.c, drivers/usb/host/xhci-plat.c",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {
+        "etc/modules.d/54-usb3": "52478d48995f7be09b065dd7b3bd39c5a83a2e0dc53f134882938188ec17ba95",
+        "lib/modules/6.12.122/xhci-pci.ko": "78cd32c9da31277ac723f7ae228c4a5ac8da3cb45b5497f66f9e1aa31ec58aa9",
+        "lib/modules/6.12.122/xhci-plat-hcd.ko": "5073f06523efd4c6c5deab68e40f02c25cd3d427bebe1e694acf3c1fffa841c9"
+      },
+      "installed": 4,
+      "notices": [
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/COPYING",
+        "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/linux-6.12.122.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "approved"
+    },
+    "libatomic1": {
+      "assessment": "GCC COPYING3 and COPYING.RUNTIME Check GCC Runtime Library Exception eligibility and compilation evidence. Preserve COPYING3 and COPYING.RUNTIME.",
+      "changes": 0,
+      "declared": "GPL-3.0-with-GCC-exception",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/gcc-14.3.0.tar.xz/gcc-14.3.0/COPYING",
+        "notices/downloads/gcc-14.3.0.tar.xz/gcc-14.3.0/COPYING.RUNTIME",
+        "notices/downloads/gcc-14.3.0.tar.xz/gcc-14.3.0/COPYING3",
+        "notices/downloads/gcc-14.3.0.tar.xz/gcc-14.3.0/gcc/COPYING",
+        "notices/downloads/gcc-14.3.0.tar.xz/gcc-14.3.0/gcc/COPYING3",
+        "notices/downloads/gcc-14.3.0.tar.xz/gcc-14.3.0/gcc/m2/COPYING.RUNTIME",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/gcc-14.3.0.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "libblobmsg-json20260213": {
+      "assessment": "Preserve ISC grants and disclaimers for blobmsg_json.c, blobmsg_json.h. Limited to lib/libblobmsg_json.so.20260213. Linked providers reviewed separately.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {
+        "lib/libblobmsg_json.so.20260213": "3d8cf2f4f5fa3c3ed4ace27b507d1bcd46aae2808401caf6cbb0237bbafc7b65"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/downloads/libubox-2026.11.02~ff13b89e.tar.zst/libubox-2026.11.02~ff13b89e/debian/copyright"
+      ],
+      "sources": [
+        "downloads/libubox-2026.11.02~ff13b89e.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved"
+    },
+    "libc": {
+      "assessment": "musl components, review COPYRIGHT separately from inherited toolchain declaration musl COPYRIGHT specifies MIT with component exceptions. Do not rely on inherited GCC metadata.",
+      "changes": 0,
+      "declared": "GPL-3.0-with-GCC-exception",
+      "files": {},
+      "installed": 3,
+      "notices": [
+        "notices/downloads/musl-1.2.5.tar.gz/musl-1.2.5/COPYRIGHT"
+      ],
+      "sources": [
+        "downloads/musl-1.2.5.tar.gz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "libcap": {
+      "assessment": "Check selected GPL route against the upstream dual license and embedded notices.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 3,
+      "notices": [
+        "notices/downloads/libcap-2.69.tar.xz/libcap-2.69/License",
+        "notices/downloads/libcap-2.69.tar.xz/libcap-2.69/cap/License",
+        "notices/downloads/libcap-2.69.tar.xz/libcap-2.69/pam_cap/License",
+        "notices/downloads/libcap-2.69.tar.xz/libcap-2.69/psx/License"
+      ],
+      "sources": [
+        "downloads/libcap-2.69.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libgcc1": {
+      "assessment": "GCC COPYING3 and COPYING.RUNTIME Check GCC Runtime Library Exception eligibility and compilation evidence. Preserve COPYING3 and COPYING.RUNTIME.",
+      "changes": 0,
+      "declared": "GPL-3.0-with-GCC-exception",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/gcc-14.3.0.tar.xz/gcc-14.3.0/COPYING",
+        "notices/downloads/gcc-14.3.0.tar.xz/gcc-14.3.0/COPYING.RUNTIME",
+        "notices/downloads/gcc-14.3.0.tar.xz/gcc-14.3.0/COPYING3",
+        "notices/downloads/gcc-14.3.0.tar.xz/gcc-14.3.0/gcc/COPYING",
+        "notices/downloads/gcc-14.3.0.tar.xz/gcc-14.3.0/gcc/COPYING3",
+        "notices/downloads/gcc-14.3.0.tar.xz/gcc-14.3.0/gcc/m2/COPYING.RUNTIME",
+        "upstream-notice-index.json"
+      ],
+      "sources": [
+        "downloads/gcc-14.3.0.tar.xz",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "libiwinfo-data": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/libiwinfo-2026.12.16~fddb8642.tar.zst/libiwinfo-2026.12.16~fddb8642/COPYING"
+      ],
+      "sources": [
+        "downloads/libiwinfo-2026.12.16~fddb8642.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libiwinfo20230701": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/libiwinfo-2026.12.16~fddb8642.tar.zst/libiwinfo-2026.12.16~fddb8642/COPYING"
+      ],
+      "sources": [
+        "downloads/libiwinfo-2026.12.16~fddb8642.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libjson-script20260213": {
+      "assessment": "Preserve ISC grants and disclaimers for json_script.c, json_script.h. Limited to lib/libjson_script.so.20260213. Linked providers reviewed separately.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {
+        "lib/libjson_script.so.20260213": "5882918fd4abf034c7d34602b4ee9f192aa4ab9787000504db5d1a2983ad2d75"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/downloads/libubox-2026.11.02~ff13b89e.tar.zst/libubox-2026.11.02~ff13b89e/debian/copyright"
+      ],
+      "sources": [
+        "downloads/libubox-2026.11.02~ff13b89e.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved"
+    },
+    "libltdl7": {
+      "assessment": "Check library exception and linked components separately from libtool.",
+      "changes": 0,
+      "declared": "GPL-2.0+",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/libtool-2.5.4.tar.xz/libtool-2.5.4/COPYING",
+        "notices/downloads/libtool-2.5.4.tar.xz/libtool-2.5.4/libltdl/COPYING.LIB"
+      ],
+      "sources": [
+        "downloads/libtool-2.5.4.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "liblucihttp-ucode": {
+      "assessment": "CMake target uses ucode.c. Carry ISC file grants and MIT project text together. Recipe patch affects CMake, not the grant headers.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {
+        "usr/lib/ucode/lucihttp.so": "87d32f096829c1f40e52862808c0804db167938fbb5dee202c75cddcb99a956e"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/downloads/lucihttp-2023.03.15~9b5b683f.tar.zst/lucihttp-2023.03.15~9b5b683f/LICENSE"
+      ],
+      "sources": [
+        "downloads/lucihttp-2023.03.15~9b5b683f.tar.zst",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "approved"
+    },
+    "liblucihttp0": {
+      "assessment": "CMake target uses utils.c, multipart-parser.c and urlencoded-parser.c. Carry ISC file grants and MIT project text together. Recipe patch affects CMake, not the grant headers.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {
+        "usr/lib/liblucihttp.so.0.1": "f2a720a2bfef8e78a1f90b032e9d56674cc7fa40d5daf37a8b54f4734e99e6d3"
+      },
+      "installed": 2,
+      "notices": [
+        "notices/downloads/lucihttp-2023.03.15~9b5b683f.tar.zst/lucihttp-2023.03.15~9b5b683f/LICENSE"
+      ],
+      "sources": [
+        "downloads/lucihttp-2023.03.15~9b5b683f.tar.zst",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "approved"
+    },
+    "libmbedtls21": {
+      "assessment": "Identify the selected upstream licensing route and retain exceptions.",
+      "changes": 0,
+      "declared": "GPL-2.0-or-later",
+      "files": {},
+      "installed": 6,
+      "notices": [
+        "notices/downloads/mbedtls-3.6.8.tar.bz2/mbedtls-3.6.8/LICENSE",
+        "notices/downloads/mbedtls-3.6.8.tar.bz2/mbedtls-3.6.8/framework/LICENSE"
+      ],
+      "sources": [
+        "downloads/mbedtls-3.6.8.tar.bz2",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libmnl0": {
+      "assessment": "Verify replacement or relink route, library source and modifications.",
+      "changes": 0,
+      "declared": "LGPL-2.1+",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/libmnl-1.0.5.tar.bz2/libmnl-1.0.5/COPYING"
+      ],
+      "sources": [
+        "downloads/libmnl-1.0.5.tar.bz2",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libnftnl11": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0-or-later",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/libnftnl-1.3.1.tar.xz/libnftnl-1.3.1/COPYING"
+      ],
+      "sources": [
+        "downloads/libnftnl-1.3.1.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libnl-tiny1": {
+      "assessment": "Check per-file terms. Header index is not a grant. Verify replacement or relink route, library source and modifications.",
+      "changes": 0,
+      "declared": "LGPL-2.1",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/libnl-tiny-2025.12.02~40493a65.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libopenssl3": {
+      "assessment": "Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/openssl-3.5.10.tar.gz/openssl-3.5.10/LICENSE.txt",
+        "notices/downloads/openssl-3.5.10.tar.gz/openssl-3.5.10/external/perl/Text-Template-1.56/LICENSE",
+        "notices/downloads/openssl-3.5.10.tar.gz/openssl-3.5.10/util/perl/OpenSSL/copyright.pm"
+      ],
+      "sources": [
+        "downloads/openssl-3.5.10.tar.gz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libpcre2": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "BSD-3-Clause",
+      "files": {},
+      "installed": 6,
+      "notices": [
+        "notices/downloads/pcre2-10.47.tar.bz2/pcre2-10.47/COPYING",
+        "notices/downloads/pcre2-10.47.tar.bz2/pcre2-10.47/LICENCE.md",
+        "notices/downloads/pcre2-10.47.tar.bz2/pcre2-10.47/cmake/COPYING-CMAKE-SCRIPTS",
+        "notices/downloads/pcre2-10.47.tar.bz2/pcre2-10.47/deps/sljit/LICENSE"
+      ],
+      "sources": [
+        "downloads/pcre2-10.47.tar.bz2",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "librrd1": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0-or-later",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/rrdtool-1.0.50.tar.gz/rrdtool-1.0.50/COPYING",
+        "notices/downloads/rrdtool-1.0.50.tar.gz/rrdtool-1.0.50/COPYRIGHT"
+      ],
+      "sources": [
+        "downloads/rrdtool-1.0.50.tar.gz",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "libubox20260213": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/libubox-2026.11.02~ff13b89e.tar.zst/libubox-2026.11.02~ff13b89e/debian/copyright"
+      ],
+      "sources": [
+        "downloads/libubox-2026.11.02~ff13b89e.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libubus20251202": {
+      "assessment": "Verify replacement or relink route, library source and modifications.",
+      "changes": 0,
+      "declared": "LGPL-2.1",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/ubus-2026.06.28~24864e78.tar.zst/ubus-2026.06.28~24864e78/debian/copyright"
+      ],
+      "sources": [
+        "downloads/ubus-2026.06.28~24864e78.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libuci20250120": {
+      "assessment": "Check per-file terms. Header index is not a grant. Verify replacement or relink route, library source and modifications.",
+      "changes": 0,
+      "declared": "LGPL-2.1",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/uci-2025.12.02~66127cd7.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libuclient20201210": {
+      "assessment": "Preserve ISC grants and disclaimers for uclient.c, uclient-http.c, uclient-utils.c. Limited to usr/lib/libuclient.so. Linked providers reviewed separately.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {
+        "usr/lib/libuclient.so": "838d8a6e5944d00dbd3ad1ca485523b51484120cbf3f2c2fbcce71bc336cc9e3"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/uclient-2026.06.07~daad21fa.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved"
+    },
+    "libucode20230711": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/LICENSE",
+        "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright",
+        "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c"
+      ],
+      "sources": [
+        "downloads/ucode-2026.07.09~b885dd0f.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libudebug": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/udebug-2026.01.16~875e1a7a.tar.zst/udebug-2026.01.16~875e1a7a/debian/copyright"
+      ],
+      "sources": [
+        "downloads/udebug-2026.01.16~875e1a7a.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "libustream-mbedtls20201210": {
+      "assessment": "Preserve ISC grants and disclaimers for ustream-mbedtls.c, ustream-ssl.c. Limited to lib/libustream-ssl.so. Linked providers reviewed separately.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {
+        "lib/libustream-ssl.so": "ebd4e83c43d876205f2cdbc2c05b067002d0e08945cbf472566ae1176a999da7"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/ustream-ssl-2026.03.01~99f1c0db.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved"
+    },
+    "libuv1": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "MIT",
+      "files": {},
+      "installed": 3,
+      "notices": [
+        "notices/downloads/libuv-v1.48.0.tar.gz/libuv-v1.48.0/LICENSE",
+        "notices/downloads/libuv-v1.48.0.tar.gz/libuv-v1.48.0/LICENSE-docs",
+        "notices/downloads/libuv-v1.48.0.tar.gz/libuv-v1.48.0/LICENSE-extra"
+      ],
+      "sources": [
+        "downloads/libuv-v1.48.0.tar.gz",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "libwebsockets-full": {
+      "assessment": "MIT text contains third-party exceptions. Identify compiled third-party objects.",
+      "changes": 0,
+      "declared": "MIT",
+      "files": {},
+      "installed": 4,
+      "notices": [
+        "notices/downloads/libwebsockets-4.4.1.tar.gz/libwebsockets-4.4.1/LICENSE",
+        "notices/downloads/libwebsockets-4.4.1.tar.gz/libwebsockets-4.4.1/contrib/assets/LICENSE",
+        "notices/downloads/libwebsockets-4.4.1.tar.gz/libwebsockets-4.4.1/contrib/mcufont/LICENSE"
+      ],
+      "sources": [
+        "downloads/libwebsockets-4.4.1.tar.gz",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "logd": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 4,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/ubox-2025.10.30~6f78fa49.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-app-3ginfo-lite": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 2 differences.",
+      "changes": 2,
+      "declared": "GPL-3.0",
+      "files": {},
+      "installed": 90,
+      "notices": [
+        "notices/sdk/3ginfo-lite/luci-app-3ginfo-lite/LICENSE"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "luci-app-atcommands": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-3.0",
+      "files": {},
+      "installed": 9,
+      "notices": [
+        "notices/sdk/atcommands/LICENSE",
+        "notices/sdk/atcommands/luci-app-atcommands/LICENSE"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "luci-app-firewall": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 10,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-app-modemband": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences.",
+      "changes": 1,
+      "declared": "MIT",
+      "files": {},
+      "installed": 19,
+      "notices": [
+        "notices/sdk/modemband/luci-app-modemband/LICENSE"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "luci-app-package-manager": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 4,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-app-statistics": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 126,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-app-ttyd": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 4,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-base": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 76,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-lib-uqr": {
+      "assessment": "Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "MIT",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-mod-dashboard": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 24,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-mod-network": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 17,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-mod-status": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 33,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-mod-system": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 22,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-proto-ipv6": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 8,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-proto-ncm": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-proto-ppp": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 5,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "luci-theme-argon": {
+      "assessment": "Apache text found. Map MIT assets and modified templates separately. Account for 7 differences.",
+      "changes": 7,
+      "declared": "Apache-2.0 MIT",
+      "files": {},
+      "installed": 103,
+      "notices": [
+        "notices/sdk/argon/LICENSE"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "luci-theme-bootstrap": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 14,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "mtd": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0+",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "target-build-recipes.tar"
+      ],
+      "sources": [
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "netifd": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 20,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/netifd-2026.02.26~cbb83a18.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "nftables-json": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 4,
+      "notices": [
+        "notices/downloads/nftables-1.1.6.tar.xz/nftables-1.1.6/COPYING"
+      ],
+      "sources": [
+        "downloads/nftables-1.1.6.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "odhcp6c": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 5,
+      "notices": [
+        "notices/downloads/odhcp6c-2026.06.27~10a52220.tar.zst/odhcp6c-2026.06.27~10a52220/COPYING"
+      ],
+      "sources": [
+        "downloads/odhcp6c-2026.06.27~10a52220.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "odhcpd-ipv6only": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 4,
+      "notices": [
+        "notices/downloads/odhcpd-2026.12.14~f2d9ebda.tar.zst/odhcpd-2026.12.14~f2d9ebda/COPYING"
+      ],
+      "sources": [
+        "downloads/odhcpd-2026.12.14~f2d9ebda.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "openwrt-keyring": {
+      "assessment": "Check per-file terms. Header index is not a grant. Identify permission for distributing public key material separately from build scripts.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/openwrt-keyring-2025.12.10~f0670054.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "procd": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 11,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/procd-2026.03.13~58eb263d.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "procd-seccomp": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 4,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/procd-2026.03.13~58eb263d.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "procd-ujail": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/procd-2026.03.13~58eb263d.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "px5g-mbedtls": {
+      "assessment": "Check per-file terms. Header index is not a grant. Verify replacement or relink route, library source and modifications.",
+      "changes": 0,
+      "declared": "LGPL-2.1",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "rpcd": {
+      "assessment": "Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences.",
+      "changes": 1,
+      "declared": "ISC",
+      "files": {},
+      "installed": 5,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/rpcd-2026.10.04~d99f703e.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "rpcd-mod-file": {
+      "assessment": "Preserve ISC grants and disclaimers for file.c. Limited to usr/lib/rpcd/file.so. Linked providers reviewed separately.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {
+        "usr/lib/rpcd/file.so": "95a856615d5360c266870f2f529f202773d6b2b968ab5311c9fb8ca5eacec6f9"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/rpcd-2026.10.04~d99f703e.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved"
+    },
+    "rpcd-mod-iwinfo": {
+      "assessment": "Preserve ISC grants and disclaimers for iwinfo.c. Limited to usr/lib/rpcd/iwinfo.so. Linked providers reviewed separately.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {
+        "usr/lib/rpcd/iwinfo.so": "f74ddabceaf67e01086e8dcaf3a6ac1f3feed8820e6fe555323fe35b281a6270"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/rpcd-2026.10.04~d99f703e.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved"
+    },
+    "rpcd-mod-luci": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "rpcd-mod-rrdns": {
+      "assessment": "Check per-file terms. Header index is not a grant. Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "rpcd-mod-ucode": {
+      "assessment": "Preserve ISC grants and disclaimers for ucode.c. Limited to usr/lib/rpcd/ucode.so. Linked providers reviewed separately.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {
+        "usr/lib/rpcd/ucode.so": "303f24180d9d81338ef8cfd9ffa8a4690481303031c9722ff16220578d7c880e"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/rpcd-2026.10.04~d99f703e.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved"
+    },
+    "rrdtool1": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0-or-later",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/rrdtool-1.0.50.tar.gz/rrdtool-1.0.50/COPYING",
+        "notices/downloads/rrdtool-1.0.50.tar.gz/rrdtool-1.0.50/COPYRIGHT"
+      ],
+      "sources": [
+        "downloads/rrdtool-1.0.50.tar.gz",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "sms-tool": {
+      "assessment": "Preserve attribution and applicable NOTICE. Mark modifications and verify assets.",
+      "changes": 0,
+      "declared": "Apache-2.0",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/sms-tool-2025.08.23~491ffdb0.tar.zst/sms-tool-2025.08.23~491ffdb0/LICENSE-2.0.txt"
+      ],
+      "sources": [
+        "downloads/sms-tool-2025.08.23~491ffdb0.tar.zst",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "ttyd": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences.",
+      "changes": 1,
+      "declared": "MIT",
+      "files": {},
+      "installed": 3,
+      "notices": [
+        "notices/sdk/ttyd-1.7.7/LICENSE"
+      ],
+      "sources": [
+        "corresponding-source.tar.gz",
+        "sdk-source.tar.gz"
+      ],
+      "status": "pending"
+    },
+    "ubi-utils": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPLv2",
+      "files": {},
+      "installed": 16,
+      "notices": [
+        "notices/downloads/mtd-utils-2.3.0.tar.bz2/mtd-utils-2.3.0/COPYING",
+        "notices/downloads/mtd-utils-2.3.0.tar.bz2/mtd-utils-2.3.0/lib/LICENSE.libiniparser"
+      ],
+      "sources": [
+        "downloads/mtd-utils-2.3.0.tar.bz2",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "ubox": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 4,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/ubox-2025.10.30~6f78fa49.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "ubus": {
+      "assessment": "Verify replacement or relink route, library source and modifications.",
+      "changes": 0,
+      "declared": "LGPL-2.1",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/ubus-2026.06.28~24864e78.tar.zst/ubus-2026.06.28~24864e78/debian/copyright"
+      ],
+      "sources": [
+        "downloads/ubus-2026.06.28~24864e78.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "ubusd": {
+      "assessment": "Verify replacement or relink route, library source and modifications.",
+      "changes": 0,
+      "declared": "LGPL-2.1",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/ubus-2026.06.28~24864e78.tar.zst/ubus-2026.06.28~24864e78/debian/copyright"
+      ],
+      "sources": [
+        "downloads/ubus-2026.06.28~24864e78.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "uci": {
+      "assessment": "Check per-file terms. Header index is not a grant. Verify replacement or relink route, library source and modifications.",
+      "changes": 0,
+      "declared": "LGPL-2.1",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/uci-2025.12.02~66127cd7.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "uclient-fetch": {
+      "assessment": "Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/uclient-2026.06.07~daad21fa.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "ucode": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {},
+      "installed": 3,
+      "notices": [
+        "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/LICENSE",
+        "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright",
+        "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c"
+      ],
+      "sources": [
+        "downloads/ucode-2026.07.09~b885dd0f.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "ucode-mod-html": {
+      "assessment": "Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/variants/luci.tar"
+      ],
+      "status": "pending"
+    },
+    "ucode-mod-nl80211": {
+      "assessment": "Apply Apache-2.0 to lib/nl80211.c per module header and CMake target, retaining shared ISC terms and applicable Linux UAPI notices. No module C file edits in pinned patches. Include Apache text and attribution. ISC package metadata retained for identity only.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {
+        "usr/lib/ucode/nl80211.so": "a1b318213df7127f3685148efdc10aedf0015be629be2d6137b7c474e3100652"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/LICENSE",
+        "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright",
+        "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c"
+      ],
+      "sources": [
+        "downloads/ucode-2026.07.09~b885dd0f.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved"
+    },
+    "ucode-mod-rtnl": {
+      "assessment": "Apply Apache-2.0 to lib/rtnl.c per module header and CMake target, retaining shared ISC terms and applicable Linux UAPI notices. No module C file edits in pinned patches. Include Apache text and attribution. ISC package metadata retained for identity only.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {
+        "usr/lib/ucode/rtnl.so": "13d0578d3f6d7206024f6abfdc04621c34b47139b08e0f32ceeb6f1644c3e2e5"
+      },
+      "installed": 1,
+      "notices": [
+        "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/LICENSE",
+        "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/debian/copyright",
+        "notices/downloads/ucode-2026.07.09~b885dd0f.tar.zst/ucode-2026.07.09~b885dd0f/examples/exception-handler.c"
+      ],
+      "sources": [
+        "downloads/ucode-2026.07.09~b885dd0f.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "approved"
+    },
+    "uhttpd": {
+      "assessment": "Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences.",
+      "changes": 1,
+      "declared": "ISC",
+      "files": {},
+      "installed": 4,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/uhttpd-2026.11.05~93b05e0b.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "uhttpd-mod-ubus": {
+      "assessment": "Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/uhttpd-2026.11.05~93b05e0b.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "uqmi": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/header-index.json",
+        "target-build-recipes.tar"
+      ],
+      "sources": [
+        "downloads/uqmi-2025.07.30~7914da43.tar.zst",
+        "target-build-recipes.tar"
+      ],
+      "status": "pending"
+    },
+    "urandom-seed": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0-only",
+      "files": {},
+      "installed": 3,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "urngd": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0 BSD-3-Clause",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/downloads/urngd-2025.10.03~f17e33d9.tar.zst/urngd-2025.10.03~f17e33d9/3rdparty/jitterentropy-rngd/COPYING",
+        "notices/downloads/urngd-2025.10.03~f17e33d9.tar.zst/urngd-2025.10.03~f17e33d9/3rdparty/jitterentropy-rngd/COPYING.bsd",
+        "notices/downloads/urngd-2025.10.03~f17e33d9.tar.zst/urngd-2025.10.03~f17e33d9/3rdparty/jitterentropy-rngd/COPYING.gplv2"
+      ],
+      "sources": [
+        "downloads/urngd-2025.10.03~f17e33d9.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "usign": {
+      "assessment": "Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {},
+      "installed": 2,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "downloads/usign-2025.10.03~c4c72b1b.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "wget-ssl": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-3.0-or-later",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/wget-1.25.0.tar.gz/wget-1.25.0/COPYING"
+      ],
+      "sources": [
+        "downloads/wget-1.25.0.tar.gz",
+        "signed-release-evidence/variants/packages.tar"
+      ],
+      "status": "pending"
+    },
+    "wifi-scripts": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 31,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "wireless-regdb": {
+      "assessment": "Check signed database, signing keys and regulatory data terms separately.",
+      "changes": 0,
+      "declared": "ISC",
+      "files": {},
+      "installed": 1,
+      "notices": [
+        "notices/downloads/wireless-regdb-2026.09.03.tar.xz/wireless-regdb-2026.09.03/LICENSE",
+        "notices/downloads/wireless-regdb-2026.09.03.tar.xz/wireless-regdb-2026.09.03/debian-example/copyright"
+      ],
+      "sources": [
+        "downloads/wireless-regdb-2026.09.03.tar.xz",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "wpad-basic-mbedtls": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": 0,
+      "declared": "BSD-3-Clause",
+      "files": {},
+      "installed": 5,
+      "notices": [
+        "notices/downloads/hostapd-2025.08.26~ca266cc2.tar.zst/hostapd-2025.08.26~ca266cc2/COPYING"
+      ],
+      "sources": [
+        "downloads/hostapd-2025.08.26~ca266cc2.tar.zst",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    },
+    "wwan": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": 0,
+      "declared": "GPL-2.0",
+      "files": {},
+      "installed": 355,
+      "notices": [
+        "notices/header-index.json",
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "sources": [
+        "signed-release-evidence/framework/openwrt.tar"
+      ],
+      "status": "pending"
+    }
+  }
+}
