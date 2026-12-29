@@ -47,3 +47,14 @@ and CGI variables. HTTP, invalid nonce, short password and replay were denied.
 Valid enrollment changed the state to ready. The shadow digest survived
 container restart. This does not test browser TLS, procd daemon transitions,
 physical flash or a clean board boot. Keep the factory gate on hold.
+
+## HTTPS transition test
+
+[Run 52493415203](https://github.com/MadhukaH/CeylonWRT/actions/runs/52493415203)
+used a disposable trusted TLS certificate. LuCI and ubus paths were
+unavailable before enrollment. The client checked invalid nonce rejection,
+saved a random password and confirmed replay denial. The enrollment endpoint
+then disappeared, the regular HTTPS page linked to LuCI and ubus reported
+the rpcd session object. The test used the real CGI and uhttpd with an
+rc.common adapter replacing procd. It recorded the Dropbear request without
+starting SSH. Full login, netifd and clean hardware boot remain untested here.
