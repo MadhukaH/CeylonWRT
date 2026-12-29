@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Read-only validation of candidate evidence. Never approves or assembles a release."""
 import base64
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -52,6 +53,26 @@ def review(build, sdk, read):
     table = docs/'STABLE_SOURCE_REVIEW.json'
     require(sha(table) == cfg['review_sha256'], 'Source review pin')
     rights = indexed(json.loads(table.read_text()), versions)
+    with (docs/'STABLE_SOURCE_TRACE.csv').open(encoding='utf-8', newline='') as f:
+        trace = list(csv.DictReader(f))
+    require(len(trace) == len(versions) and
+            {r['Package']: r['Version'] for r in trace} == versions, 'Trace inventory')
+    for r in trace:
+        n = r['Package']
+        require(r['Declaration'] == rights[n]['license'] and
+                r['Recipe tree'] in rights[n]['source'] and r['Recipe'] and
+                r['Decision boundary'], 'Source trace mismatch: ' + n)
+    radios = {
+        'mt7603_e1.bin': 'e1d9cabeeb7d1539ea94665f3e7527968166552e9fc28171e0af7dbaa34ac3a5',
+        'mt7603_e2.bin': '1710d02af192d2a274459c76d15d180d84c44bc7811e7e6f3c271245a8bbe5c9',
+        'mt7662.bin': 'c1ae4cb3901289a346555f7a06c7749ca3f5a27348db0365996581f1b496a8c7',
+        'mt7662_rom_patch.bin': '6f0e871268f6e4d99196d90d89bcc09fe493d010366260a2cfcaa5dd66095f8c',
+    }
+    for filename, expected in radios.items():
+        require(hashlib.sha256(read('lib/firmware/'+filename)).hexdigest() == expected, filename)
+    require(sha(ROOT/'licenses/MediaTek-Ralink-firmware.txt') ==
+            '77c0eb6b7915fdb17b328c1eff3d2074bff2025e88603ac59e01ffc07ba0b541', 'Radio terms')
+    print('Verified 199 trace rows and four radio firmware hashes')
     db = []
     for block in read('lib/apk/db/installed').decode().split('\n\n'):
         row = dict(line.split(':', 1) for line in block.splitlines() if line[:2] in ('P:', 'V:', 'L:', 'C:'))
