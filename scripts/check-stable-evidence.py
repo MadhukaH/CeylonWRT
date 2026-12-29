@@ -81,6 +81,18 @@ def review(build, sdk, read):
     print('Factory root field unset:', not root.split(b':')[1])
     print('rpcd uses root shadow:', b'$p$root' in read('etc/config/rpcd'))
     require(b'/etc/shadow' in read('etc/init.d/ttyd'), 'Terminal password guard')
+    require(not root.split(b':')[1], 'Unexpected root credential')
+    for name in ('usr/lib/first-login.sh', 'usr/share/first-login/cgi-bin/enroll',
+                 'usr/share/first-login/index.html', 'usr/share/first-login/setup.js'):
+        require(read(name) == (ROOT/'files'/name).read_bytes(), name)
+    for name in ('dropbear', 'rpcd', 'uhttpd', 'console'):
+        path = 'usr/libexec/login.sh' if name == 'console' else 'etc/init.d/' + name
+        script = read(path)
+        require(b'. /usr/lib/first-login.sh' in script and b'$(root_state)' in script, name)
+        require(hashlib.sha256(script).hexdigest() in
+                [change['rom_sha256'] for row in comparison.values()
+                 for change in row['changes'] if change['file'] == path], path)
+    print('Verified factory setup assets and four ROM guards')
     print('Evidence only. This job does not establish first-login enforcement or release approval.')
 
 

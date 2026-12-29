@@ -1,6 +1,6 @@
 {
-  "firmwareSha256": "c3d4ac286e860077c92a65dc67ff80b020a225e96d9ec7267393434e79ef4cce",
-  "gitCommit": "6f4094904c4a98784951824f5e75b97e4bef0ded",
+  "firmwareSha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
+  "gitCommit": "c70b8fe9bd5ed3dc2fc62f981252c01a51c727a1",
   "packages": [
     {
       "apkSha256": "68af3c5fd83edbd850ac62377e5b9226509cb3a7466fb4c11f81c2b6e4f03665",
@@ -2099,8 +2099,8 @@
       "version": "3.2.2-r20261214"
     },
     {
-      "apkSha256": "6bbb34e3902689ffce395c688124d6c49759abe0599403142752038c2492b8b3",
-      "installedIdentity": "50136ad527375f25b6d35f549e03ac8b98f26a14",
+      "apkSha256": "065fb7c65b3b23e1cb1c76a8a8b88fb3a5152a738387a6c8bc31ce8ab911caeb",
+      "installedIdentity": "15784c2903f306ec487421250da4866d4192242a",
       "name": "luci-app-atcommands",
       "official": [],
       "recipe": "feeds/base/luci-app-atcommands",
@@ -2109,7 +2109,7 @@
       "sdk": [
         {
           "file": "luci-app-atcommands-1.0.9-r20241111.apk",
-          "identity": "50136ad527375f25b6d35f549e03ac8b98f26a14ceec95d3b09e8a086a733a66"
+          "identity": "15784c2903f306ec487421250da4866d4192242a8944c3c58ed54753b37585c0"
         }
       ],
       "version": "1.0.9-r20241111"

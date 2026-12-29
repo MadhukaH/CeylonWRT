@@ -30,3 +30,8 @@ jobs:
           gh run download "$run" -n ceylonwrt-v1.0.0-tozed_zlt-s12-pro -D "$RUNNER_TEMP/build"
           gh run download "$run" -n sdk-packages-for-build -D "$RUNNER_TEMP/sdk"
           python3 scripts/check-stable-evidence.py "$RUNNER_TEMP/build" "$RUNNER_TEMP/sdk" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Isolated enrollment and release guard tests
+        run: |
+          python3 tests/first-login.py
+          python3 tests/stable-review-test.py
+          node --test tests/release-clearance.test.cjs

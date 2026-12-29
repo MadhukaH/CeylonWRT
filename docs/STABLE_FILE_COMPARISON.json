@@ -39,6 +39,12 @@
         "package": "base-files",
         "rom_sha256": "fb94d98094e5e849cc1288e41c399ee900468e3691fc16af5853a9b699b46a53",
         "source_match_or_review": "exact build script pin"
+      },
+      {
+        "file": "usr/libexec/login.sh",
+        "package": "base-files",
+        "rom_sha256": "379227ee5b7d82d81a548695e15db35709de206ac2a61646fe4a803e3a0200d7",
+        "source_match_or_review": "Replayed scripts/stage-first-login.py on pinned upstream script"
       }
     ],
     "entries": 124,
@@ -234,7 +240,14 @@
     "version": "2.93-r6"
   },
   {
-    "changes": [],
+    "changes": [
+      {
+        "file": "etc/init.d/dropbear",
+        "package": "dropbear",
+        "rom_sha256": "f3517ad5468fc103c158e0d0bb5e6e9beaedcad07b790da0c288827359d26410",
+        "source_match_or_review": "Replayed scripts/stage-first-login.py on pinned upstream script"
+      }
+    ],
     "entries": 8,
     "links": 2,
     "missing": 0,
@@ -1548,7 +1561,14 @@
     "version": "13"
   },
   {
-    "changes": [],
+    "changes": [
+      {
+        "file": "etc/init.d/rpcd",
+        "package": "rpcd",
+        "rom_sha256": "b7b9af71829c71a2c8fde974623d583d30d7ef2ee66ffd5ed0394e7d879acca8",
+        "source_match_or_review": "Replayed scripts/stage-first-login.py on pinned upstream script"
+      }
+    ],
     "entries": 5,
     "links": 0,
     "missing": 0,
@@ -1798,7 +1818,14 @@
     "version": "2026.07.09~b885dd0f-r5"
   },
   {
-    "changes": [],
+    "changes": [
+      {
+        "file": "etc/init.d/uhttpd",
+        "package": "uhttpd",
+        "rom_sha256": "ee2c965432eddc5f08a3e30fabd3890fff83565b44646ab15fed592a083b09a9",
+        "source_match_or_review": "Replayed scripts/stage-first-login.py on pinned upstream script"
+      }
+    ],
     "entries": 4,
     "links": 0,
     "missing": 0,

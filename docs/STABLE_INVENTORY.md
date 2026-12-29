@@ -1,9 +1,9 @@
 # Stable candidate inventory and decision
 
-**HOLD. No authorization to distribute binaries.** Build 52276564291 used
-6f4094904c4a98784951824f5e75b97e4bef0ded, OpenWrt 25.12.7
+**HOLD. No authorization to distribute binaries.** Build 52360782599 used
+c70b8fe9bd5ed3dc2fc62f981252c01a51c727a1, OpenWrt 25.12.7
 r33553-be3d18fc70, tozed_zlt-s12-pro. The sysupgrade SHA-256 is
-c3d4ac286e860077c92a65dc67ff80b020a225e96d9ec7267393434e79ef4cce.
+1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10.
 
 ## Evidence
 
@@ -17,11 +17,11 @@ The separate SDK and project archives from this run are also required.
 The local baseline is private pending review. Do not attach it to a public release.
 
 STABLE_BINARY_PROVENANCE.json records full APK hashes and metadata hashes.
-STABLE_FILE_COMPARISON.json covers 1,658 payload entries. Of those, 1,454
-regular files and 186 links matched directly. Nine transformations replayed,
+STABLE_FILE_COMPARISON.json covers 1,658 payload entries. Of those, 1,450
+regular files and 186 links matched directly. Thirteen transformations replayed,
 two outputs matched build pins, three matched project assets and three generated
 account files matched the preceding image. The BusyBox flock link points to
-util-linux-flock. The SDK archive's 459 regular files matched RC29, and 189
+util-linux-flock. The SDK archive's 459 regular files matched RC29, and 202
 project files matched the build commit. This is not a reproducible build claim.
 
 ## Rights review
@@ -50,3 +50,19 @@ archives and patch distribution requirements against the exact artifacts.
 The stable source assembly, independent manifest review and final approval
 remain pending. No draft, public release or package registry upload is authorized
 by this inventory. See STABLE_FIRST_LOGIN.md and STABLE_PROCEDURE.md.
+
+## Updated candidate review
+
+The SDK source archive changed digest but its 459 regular file contents
+match the earlier stable candidate. The luci-app-atcommands APK changed
+digest and metadata identity. Its installed regular file contents matched.
+The four service and console guards replayed from the previous ROM against
+the upstream SHA-256 pins. Setup assets are additional project files.
+The isolated CGI tests use mock account storage and service controls.
+They do not prove a first boot on clean hardware.
+
+A settings-preserving upgrade retained 22 configuration and credential
+file hashes. Field testing used a YouTube-only mobile plan. YouTube HTTPS
+worked while general HTTPS, ICMP and time sync remained unverified or
+failed. The plan is a possible cause. No unrestricted SIM comparison was
+available. The 24-hour soak was waived, not measured as a pass.
