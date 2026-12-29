@@ -122,15 +122,15 @@
     "version": "5.12.3-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT GPL-2.0-or-later",
     "name": "collectd-mod-cpu",
     "notices": {
       "notices/sdk/collectd-5.12.3/COPYING": "ed0409b2b1c30566dab5fcdaf46ee70e140c99788e22f0267645a9357b476ae4"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Apply GPL-2.0-only to plugin per explicit header. Keep SDK recipe, plugin JSON and daemon MIT terms, supply sources, patches and build scripts. Do not extend the package or-later label to this unit.",
     "source": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
       "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
@@ -138,15 +138,15 @@
     "version": "5.12.3-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT GPL-2.0-or-later",
     "name": "collectd-mod-interface",
     "notices": {
       "notices/sdk/collectd-5.12.3/COPYING": "ed0409b2b1c30566dab5fcdaf46ee70e140c99788e22f0267645a9357b476ae4"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Apply GPL-2.0-only to plugin per explicit header. Keep SDK recipe, plugin JSON and daemon MIT terms, supply sources, patches and build scripts. Do not extend the package or-later label to this unit.",
     "source": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
       "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
@@ -170,15 +170,15 @@
     "version": "5.12.3-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT GPL-2.0-or-later",
     "name": "collectd-mod-load",
     "notices": {
       "notices/sdk/collectd-5.12.3/COPYING": "ed0409b2b1c30566dab5fcdaf46ee70e140c99788e22f0267645a9357b476ae4"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Apply GPL-2.0-only to plugin per explicit header. Keep SDK recipe, plugin JSON and daemon MIT terms, supply sources, patches and build scripts. Do not extend the package or-later label to this unit.",
     "source": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
       "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
@@ -186,15 +186,15 @@
     "version": "5.12.3-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT GPL-2.0-or-later",
     "name": "collectd-mod-memory",
     "notices": {
       "notices/sdk/collectd-5.12.3/COPYING": "ed0409b2b1c30566dab5fcdaf46ee70e140c99788e22f0267645a9357b476ae4"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Apply GPL-2.0-only to plugin per explicit header. Keep SDK recipe, plugin JSON and daemon MIT terms, supply sources, patches and build scripts. Do not extend the package or-later label to this unit.",
     "source": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
       "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
@@ -202,15 +202,15 @@
     "version": "5.12.3-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT GPL-2.0-or-later",
     "name": "collectd-mod-network",
     "notices": {
       "notices/sdk/collectd-5.12.3/COPYING": "ed0409b2b1c30566dab5fcdaf46ee70e140c99788e22f0267645a9357b476ae4"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Apply LGPL-2.1-only to plugin per explicit header. Keep SDK recipe, plugin JSON and daemon MIT terms, supply sources, patches and build scripts. Do not extend the package or-later label to this unit.",
     "source": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
       "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
@@ -218,15 +218,15 @@
     "version": "5.12.3-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT GPL-2.0-or-later",
     "name": "collectd-mod-rrdtool",
     "notices": {
       "notices/sdk/collectd-5.12.3/COPYING": "ed0409b2b1c30566dab5fcdaf46ee70e140c99788e22f0267645a9357b476ae4"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Apply GPL-2.0-only to plugin per explicit header. Keep SDK recipe, plugin JSON and daemon MIT terms, supply sources, patches and build scripts. Do not extend the package or-later label to this unit.",
     "source": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
       "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
@@ -234,15 +234,15 @@
     "version": "5.12.3-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT GPL-2.0-or-later",
     "name": "collectd-mod-uptime",
     "notices": {
       "notices/sdk/collectd-5.12.3/COPYING": "ed0409b2b1c30566dab5fcdaf46ee70e140c99788e22f0267645a9357b476ae4"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Apply GPL-2.0-only to plugin per explicit header. Keep SDK recipe, plugin JSON and daemon MIT terms, supply sources, patches and build scripts. Do not extend the package or-later label to this unit.",
     "source": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
       "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
@@ -425,7 +425,7 @@
     "version": "2026.05.23~16718b6e-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0",
     "name": "fwtool",
@@ -433,8 +433,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "GPLv2 route per utility header. Preserve source tree, target recipe and scripts.",
     "source": {
       "downloads/fwtool-2025.10.03~04cd252e.tar.zst": "d0c72a6326aa5a5ee8360b0727075643aec63febc4849ab8f13aed315115d7ab",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -442,7 +442,7 @@
     "version": "2025.10.03~04cd252e-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0",
     "name": "getrandom",
@@ -450,8 +450,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "GPLv2 route per utility header. Preserve source tree, target recipe and scripts.",
     "source": {
       "downloads/ubox-2025.10.30~6f78fa49.tar.zst": "41c28d9152cdf2998a4d867827655548f823de9de522a113a45ed1efef97d3ae",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -523,7 +523,7 @@
     "version": "2026.11.02~ff13b89e-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "jsonfilter",
@@ -531,8 +531,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Retain ISC headers and LEMON disclaimers. CMake generates parser.c from parser.y. Libraries separate.",
     "source": {
       "downloads/jsonfilter-2026.03.16~b9034210.tar.zst": "e8616b3eee53c6dd3420a7d800337e13a61e1333dfbd8551b50ab15bafd94a0e",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -846,7 +846,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-md5",
@@ -855,8 +855,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route per legacy file grant and Linux COPYING. Retain kernel sources, target patches, configuration and build scripts.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1060,7 +1060,7 @@
     "version": "6.12.122.6.18.67-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-mii",
@@ -1069,8 +1069,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route per legacy file grant and Linux COPYING. Retain kernel sources, target patches, configuration and build scripts.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1312,7 +1312,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nfnetlink",
@@ -1321,8 +1321,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route per legacy file grant and Linux COPYING. Retain kernel sources, target patches, configuration and build scripts.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1492,7 +1492,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-usb-net-cdc-ncm",
@@ -1501,8 +1501,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 route per legacy file grant and Linux COPYING. Retain kernel sources, target patches, configuration and build scripts.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1913,15 +1913,15 @@
     "version": "3.6.8-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "LGPL-2.1+",
     "name": "libmnl0",
     "notices": {
       "notices/downloads/libmnl-1.0.5.tar.bz2/libmnl-1.0.5/COPYING": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "LGPL-2.1 route for mapped units. Preserve full notices, source, build scripts, ability to replace linked libraries and user relinking rights.",
     "source": {
       "downloads/libmnl-1.0.5.tar.bz2": "274b9b919ef3152bfb3da3a13c950dd60d6e2bcd54230ffeca298d03b40d0525",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2082,15 +2082,15 @@
     "version": "2026.11.02~ff13b89e-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "LGPL-2.1",
     "name": "libubus20251202",
     "notices": {
       "notices/downloads/ubus-2026.06.28~24864e78.tar.zst/ubus-2026.06.28~24864e78/debian/copyright": "fecb73935b87c1da3f18affa7d0f1001d7a7ddc4dc27e8d8725cd7b09dff6b70"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "LGPL-2.1 route for mapped units. Preserve full notices, source, build scripts, ability to replace linked libraries and user relinking rights.",
     "source": {
       "downloads/ubus-2026.06.28~24864e78.tar.zst": "33072c12e6d9a1fd59e3774f029575df61393b5a465486726609ff59314b8a84",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2098,7 +2098,7 @@
     "version": "2026.06.28~24864e78-r2"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "LGPL-2.1",
     "name": "libuci20250120",
@@ -2106,8 +2106,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "LGPL-2.1 route for mapped units. Preserve full notices, source, build scripts, ability to replace linked libraries and user relinking rights.",
     "source": {
       "downloads/uci-2025.12.02~66127cd7.tar.zst": "ff23a9825aeac8da14a7142e985d598043c0287a463279f24863c580622bf18d",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2301,7 +2301,7 @@
     "version": "1.0.9-r20241111"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-app-firewall",
@@ -2309,8 +2309,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Apache-2.0 per LuCI package Makefile. All installed paths mapped to root or htdocs. Retain attribution, original editable inputs and minification notices.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
@@ -2333,7 +2333,7 @@
     "version": "1.0.31-r20260215"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-app-package-manager",
@@ -2341,15 +2341,15 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Apache-2.0 per LuCI package Makefile. All installed paths mapped to root or htdocs. Retain attribution, original editable inputs and minification notices.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
     "version": "26.360.27089~eb5f9cd"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-app-statistics",
@@ -2357,15 +2357,15 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Apache-2.0 per LuCI package Makefile. All installed paths mapped to root or htdocs. Retain attribution, original editable inputs and minification notices.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
     "version": "26.360.27089~eb5f9cd"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-app-ttyd",
@@ -2373,8 +2373,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Apache-2.0 per LuCI package Makefile. All installed paths mapped to root or htdocs. Retain attribution, original editable inputs and minification notices.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
@@ -2461,7 +2461,7 @@
     "version": "26.360.27089~eb5f9cd"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-mod-network",
@@ -2469,8 +2469,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Apache-2.0 per LuCI package Makefile. All installed paths mapped to root or htdocs. Retain attribution, original editable inputs and minification notices.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
@@ -2493,7 +2493,7 @@
     "version": "26.360.27089~eb5f9cd"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-mod-system",
@@ -2501,15 +2501,15 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Apache-2.0 per LuCI package Makefile. All installed paths mapped to root or htdocs. Retain attribution, original editable inputs and minification notices.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
     "version": "26.360.27089~eb5f9cd"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-proto-ipv6",
@@ -2517,15 +2517,15 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Apache-2.0 per LuCI package Makefile. All installed paths mapped to root or htdocs. Retain attribution, original editable inputs and minification notices.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
     "version": "26.360.27089~eb5f9cd"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-proto-ncm",
@@ -2533,15 +2533,15 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Apache-2.0 per LuCI package Makefile. All installed paths mapped to root or htdocs. Retain attribution, original editable inputs and minification notices.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
     "version": "26.360.27089~eb5f9cd"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "luci-proto-ppp",
@@ -2549,8 +2549,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Apache-2.0 per LuCI package Makefile. All installed paths mapped to root or htdocs. Retain attribution, original editable inputs and minification notices.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
@@ -2805,7 +2805,7 @@
     "version": "2026.10.04~d99f703e-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "rpcd-mod-luci",
@@ -2813,15 +2813,15 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Keep ISC grant for src/luci.c and the package terms (Apache-2.0). Single plugin binary.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
     "version": "20240305-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "Apache-2.0",
     "name": "rpcd-mod-rrdns",
@@ -2829,8 +2829,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Keep ISC grant for src/rrdns.c and the package terms (Apache-2.0). Single plugin binary.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
@@ -2953,15 +2953,15 @@
     "version": "2025.10.30~6f78fa49-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "LGPL-2.1",
     "name": "ubus",
     "notices": {
       "notices/downloads/ubus-2026.06.28~24864e78.tar.zst/ubus-2026.06.28~24864e78/debian/copyright": "fecb73935b87c1da3f18affa7d0f1001d7a7ddc4dc27e8d8725cd7b09dff6b70"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "LGPL-2.1 route for mapped units. Preserve full notices, source, build scripts, ability to replace linked libraries and user relinking rights.",
     "source": {
       "downloads/ubus-2026.06.28~24864e78.tar.zst": "33072c12e6d9a1fd59e3774f029575df61393b5a465486726609ff59314b8a84",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2969,15 +2969,15 @@
     "version": "2026.06.28~24864e78-r2"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "LGPL-2.1",
     "name": "ubusd",
     "notices": {
       "notices/downloads/ubus-2026.06.28~24864e78.tar.zst/ubus-2026.06.28~24864e78/debian/copyright": "fecb73935b87c1da3f18affa7d0f1001d7a7ddc4dc27e8d8725cd7b09dff6b70"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "LGPL-2.1 route for mapped units. Preserve full notices, source, build scripts, ability to replace linked libraries and user relinking rights.",
     "source": {
       "downloads/ubus-2026.06.28~24864e78.tar.zst": "33072c12e6d9a1fd59e3774f029575df61393b5a465486726609ff59314b8a84",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3002,7 +3002,7 @@
     "version": "2025.12.02~66127cd7-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "uclient-fetch",
@@ -3010,8 +3010,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Preserve ISC and Regents progress code notice with binary documentation. HTTP library reviewed separately.",
     "source": {
       "downloads/uclient-2026.06.07~daad21fa.tar.zst": "35c51545ee092b816249799d283838ffba904292636c495818d864c56b554fe0",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3073,7 +3073,7 @@
     "version": "2026.07.09~b885dd0f-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "ucode-mod-html",
@@ -3081,8 +3081,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Keep ISC grant for src/html.c and the package terms (ISC). Single plugin binary.",
     "source": {
       "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
     },
@@ -3349,7 +3349,7 @@
     "version": "1.0-r2"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "wireless-regdb",
@@ -3357,8 +3357,8 @@
       "notices/downloads/wireless-regdb-2026.09.03.tar.xz/wireless-regdb-2026.09.03/LICENSE": "678b0df753c86198fc496d1f1033429bbd57f101472132ee7eaaf9f5e0a7fae1",
       "notices/downloads/wireless-regdb-2026.09.03.tar.xz/wireless-regdb-2026.09.03/debian-example/copyright": "544a8a8aa8286c2f77df08cdcbaeea864ca58b49f4f5e06bcb0ca2d603e6030e"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Carry the upstream ISC database notice. Applies only to regulatory.db, no signature or signing-key rights inferred. Include OpenWrt 500-world-regd-5GHz.patch. No regulatory compliance finding.",
     "source": {
       "downloads/wireless-regdb-2026.09.03.tar.xz": "b22e0901227b820cd1c280abe681a15b773a5103a5e10dc442e94ebb34cbf58d",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"

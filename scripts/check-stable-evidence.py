@@ -127,14 +127,26 @@ def review(build, sdk, read):
     require(phase['firmware_sha256'] == cfg['firmware_sha256'] and
             sha(docs/'STABLE_PHASE63_NOTICES.txt') == phase['notices_sha256'], 'Phase 63 scope')
     decisions = {row['name']: row for row in json.loads((docs/'STABLE_SOURCE_REVIEW.json').read_bytes())}
+    current = docs/'STABLE_PHASE64.json'
+    require(sha(current) == '70be73d7c1a27ae6d9b0cd8d4d0df9479be726b1da1c94630138c060afe5e887', 'Phase 64 review')
+    update = json.loads(current.read_bytes())
+    require(update['firmware_sha256'] == cfg['firmware_sha256'] and
+            sha(docs/'STABLE_PHASE64_NOTICES.txt') == update['notices_sha256'], 'Phase 64 scope')
+    prior_pending = {n for n, item in phase['packages'].items() if item['status'] == 'pending'}
+    require(set(update['packages']) == prior_pending, 'Incomplete Phase 64 coverage')
     for name, entry in phase['packages'].items():
         row = decisions[name]
-        require(entry['status'] == row['decision'] and entry['declared'] == row['license'], name)
+        require(entry['declared'] == row['license'], name)
+        if name in prior_pending:
+            entry = update['packages'][name]
+            require(entry['declaration'] == row['license'], name)
+        require(entry['status'] == row['decision'] and
+                row['reviewed'] is (entry['status'] == 'approved'), name)
         if entry['status'] == 'approved':
             require(row['reviewed'] and row['scope'] == entry['assessment'] and entry['files'], name)
         for path, digest in entry['files'].items():
             require(hashlib.sha256(read(path)).hexdigest() == digest, path)
-    print('Verified Phase 63 inventory and scoped payloads')
+    print('Verified Phase 63 and 64 inventory and scoped payloads')
     print('Evidence only. This job does not establish first-login enforcement or release approval.')
 
 
