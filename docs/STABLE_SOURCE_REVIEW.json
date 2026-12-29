@@ -250,7 +250,7 @@
     "version": "5.12.3-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0+",
     "name": "comgt",
@@ -258,8 +258,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "GPLv2-or-later per comgt.c and header. Preserve upstream, four patches and matching recipe scripts.",
     "source": {
       "downloads/comgt.0.32.tgz": "0cedb2a5aa608510da66a99aab74df3db363df495032e57e791a2ff55f1d7913",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -267,7 +267,7 @@
     "version": "0.32-r37"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0+",
     "name": "comgt-ncm",
@@ -275,8 +275,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "GPLv2-or-later recipe scripts. Retain both source files and registration patch with change notices. No comgt executable in this payload.",
     "source": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
       "downloads/comgt.0.32.tgz": "0cedb2a5aa608510da66a99aab74df3db363df495032e57e791a2ff55f1d7913",
@@ -350,7 +350,7 @@
     "version": "2.93-r6"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT",
     "name": "dropbear",
@@ -360,8 +360,8 @@
       "notices/downloads/dropbear-2026.95.tar.bz2/dropbear-2026.95/libtomcrypt/LICENSE": "8f196cb13afd271f5e267fd29543fc454596382ad580e7592709492843996ac8",
       "notices/downloads/dropbear-2026.95.tar.bz2/dropbear-2026.95/libtommath/LICENSE": "2fa64b163659f41965c9815882a8296d3d03ff546b76153e11445f9bdecf955a"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Keep full multi-author Dropbear license and both bundled library notices. Preserve OpenWrt patches and replayed first-login modification.",
     "source": {
       "downloads/dropbear-2026.95.tar.bz2": "931b8ed5e8f5493951af656bf0e52164e7cc49a073f8942fabb580472680ad36",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -810,7 +810,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-crypto-hw-eip93",
@@ -819,8 +819,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv2 per ramips patch SPDX and compiled driver tag. Include target patch tree and exact kernel build inputs.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1204,7 +1204,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nf-flow",
@@ -1213,8 +1213,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Linux tree GPL-2.0-only terms for integrated module. Unmarked unit net/netfilter/nf_flow_table_offload.c relies on kernel COPYING, not an individual grant. Preserve complete Linux source and build inputs. No standalone grant inferred.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1330,7 +1330,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nft-core",
@@ -1339,8 +1339,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Linux tree GPL-2.0-only terms for integrated module. Unmarked unit net/netfilter/nft_chain_filter.c relies on kernel COPYING, not an individual grant. Preserve complete Linux source and build inputs. No standalone grant inferred.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1402,7 +1402,7 @@
     "version": "6.12.122-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0-only",
     "name": "kmod-nls-base",
@@ -1411,8 +1411,8 @@
       "notices/downloads/linux-6.12.122.tar.xz/linux-6.12.122/tools/usb/usbip/COPYING": "cd5c66af63b509ccd75ec85fee41b6e5cbb77cd6bf9392a54900acc0f02be4a6",
       "upstream-notice-index.json": "ea7837102d644e72f8f59d4a73d82260e99327400de2b63db7a961f98d7503a2"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Linux tree GPL-2.0-only terms for integrated module. Unmarked unit fs/nls/nls_base.c relies on kernel COPYING, not an individual grant. Preserve complete Linux source and build inputs. No standalone grant inferred.",
     "source": {
       "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -1847,7 +1847,7 @@
     "version": "2026.11.02~ff13b89e-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0+",
     "name": "libltdl7",
@@ -1855,8 +1855,8 @@
       "notices/downloads/libtool-2.5.4.tar.xz/libtool-2.5.4/COPYING": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
       "notices/downloads/libtool-2.5.4.tar.xz/libtool-2.5.4/libltdl/COPYING.LIB": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Keep LGPL unit terms in addition to GPL recipe. Supply complete tree and rebuild and relink instructions. Retain per-file Libtool exceptions without relying on them.",
     "source": {
       "downloads/libtool-2.5.4.tar.xz": "f81f5860666b0bc7d84baddefa60d1cb9fa6fceb2398cc3baca6afaa60266675",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -1998,7 +1998,7 @@
     "version": "3.5.10-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "BSD-3-Clause",
     "name": "libpcre2",
@@ -2008,8 +2008,8 @@
       "notices/downloads/pcre2-10.47.tar.bz2/pcre2-10.47/cmake/COPYING-CMAKE-SCRIPTS": "c666ec2313dba24523ccad88f4c04ea4b24fad6545263a35b1d4ab2b08efe50a",
       "notices/downloads/pcre2-10.47.tar.bz2/pcre2-10.47/deps/sljit/LICENSE": "5f216505c0f6ea3273caec89e766eef93cdeb7bbb0c429f9360116d7c938feeb"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Carry actual LICENCE.md referenced by COPYING, including basic library, JIT and third-party conditions, plus separate SLJIT notice.",
     "source": {
       "downloads/pcre2-10.47.tar.bz2": "47fe8c99461250d42f89e6e8fdaeba9da057855d06eb7fc08d9ca03fd08d7bc7",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2219,7 +2219,7 @@
     "version": "4.4.1-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0",
     "name": "logd",
@@ -2227,8 +2227,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Keep LGPL unit terms in addition to GPL recipe. Supply complete tree and rebuild and relink instructions. Recipe init and ACL identical.",
     "source": {
       "downloads/ubox-2025.10.30~6f78fa49.tar.zst": "41c28d9152cdf2998a4d867827655548f823de9de522a113a45ed1efef97d3ae",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -2284,7 +2284,7 @@
     "version": "3.2.2-r20261214"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-3.0",
     "name": "luci-app-atcommands",
@@ -2292,8 +2292,8 @@
       "notices/sdk/atcommands/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
       "notices/sdk/atcommands/luci-app-atcommands/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "GPLv3 application tree. Preserve source JS, package Makefile, JSON patch and installation instructions. Combined device installation information remains a release condition.",
     "source": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
       "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
@@ -2317,15 +2317,15 @@
     "version": "26.360.27089~eb5f9cd"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "MIT",
     "name": "luci-app-modemband",
     "notices": {
       "notices/sdk/modemband/luci-app-modemband/LICENSE": "0df0bb8c9f3ff6d5a7f7c414294d02e2e64c1fdeb10646b34bc2e297173e3e24"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "MIT SDK tree including scripts and original JS for generated siblings. Menu patch replayed. Preserve author notice and project modifications.",
     "source": {
       "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
       "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
@@ -2754,7 +2754,7 @@
     "version": "13"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "rpcd",
@@ -2762,8 +2762,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Preserve ISC notices for CMake service units and recipe assets, plus project guard sources and change records. Conditional on separate plugin and combined-work review.",
     "source": {
       "downloads/rpcd-2026.10.04~d99f703e.tar.zst": "01eed566d6d5f54460225ccfa93a572bca66ca8b1458b947060bf00d360f65b4",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3215,7 +3215,7 @@
     "version": "2026.07.09~b885dd0f-r5"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "uhttpd",
@@ -3223,8 +3223,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Preserve ISC notices for CMake service units and recipe assets, plus project guard sources and change records. Conditional on separate plugin and combined-work review.",
     "source": {
       "downloads/uhttpd-2026.11.05~93b05e0b.tar.zst": "8305c6d4c63aa3c8f6471c55256a378dd9ee3b2898e0b3c096540ba4ec23f2db",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3249,7 +3249,7 @@
     "version": "2026.11.05~93b05e0b-r3"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0",
     "name": "uqmi",
@@ -3257,8 +3257,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Keep LGPL unit terms in addition to GPL recipe. Supply complete tree and rebuild and relink instructions. QMI helper identical. Optional uqmid daemon excluded.",
     "source": {
       "downloads/uqmi-2025.07.30~7914da43.tar.zst": "5972a5f90bd60d34b5c7a8cec14ae98f13dbb6ea5b35d845ce5da7a8a3b0e59c",
       "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
@@ -3282,7 +3282,7 @@
     "version": "3"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "GPL-2.0 BSD-3-Clause",
     "name": "urngd",
@@ -3291,8 +3291,8 @@
       "notices/downloads/urngd-2025.10.03~f17e33d9.tar.zst/urngd-2025.10.03~f17e33d9/3rdparty/jitterentropy-rngd/COPYING.bsd": "13aa749a5b0a454917a944ed8fffc530b784f5ead522b1aacaf4ec8aa55a6239",
       "notices/downloads/urngd-2025.10.03~f17e33d9.tar.zst/urngd-2025.10.03~f17e33d9/3rdparty/jitterentropy-rngd/COPYING.gplv2": "e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4"
     },
-    "reviewed": false,
-    "scope": "",
+    "reviewed": true,
+    "scope": "Carry BSD notices, GPLv2 option for jitterentropy and complete recipe and source under declared terms.",
     "source": {
       "downloads/urngd-2025.10.03~f17e33d9.tar.zst": "7ca9e2e796b28df27b9b1ecd35987fe6e0ae2425e4ec92dff420386572dbbdc9",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
@@ -3300,7 +3300,7 @@
     "version": "2025.10.03~f17e33d9-r1"
   },
   {
-    "decision": "pending",
+    "decision": "approved",
     "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
     "license": "ISC",
     "name": "usign",
@@ -3308,8 +3308,8 @@
       "notices/header-index.json": "d6e27fc2ed5a750c7bb0e4d8a9ba84e7a3c788c088660984695c9c93a65e60f6",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
     },
-    "reviewed": false,
-    "scope": "Check per-file terms. Header index is not a grant.",
+    "reviewed": true,
+    "scope": "Carry ISC notices and public-domain statements for CMake inputs. Linked provider obligations separate.",
     "source": {
       "downloads/usign-2025.10.03~c4c72b1b.tar.zst": "889e58b295505bdde749ec260414fd24411ce2437e5049a7d5cf4e410e8cbe9d",
       "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"

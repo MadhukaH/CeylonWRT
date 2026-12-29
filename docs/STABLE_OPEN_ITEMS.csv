@@ -1,62 +1,45 @@
 Package,Declaration,Group,Remaining work
-apk-mbedtls,GPL-2.0-only,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+apk-mbedtls,GPL-2.0-only,Source obligations,Confirm unmarked adb and serialization code and exact mbedTLS backend with five recipe patches.
 base-files,GPL-2.0,Source obligations,"Trace ROM modifications and preserve change notices for etc/banner, etc/group, etc/passwd. Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 6 differences."
-busybox,GPL-2.0,Source obligations,"Resolve usr/bin/flock ownership with util-linux, map compiled applet configuration and 30 patches. Preserve bundled exceptions."
+busybox,GPL-2.0,Source obligations,"OpenWrt flock alternative priority 200 accounts for differing path. Need exact BusyBox applet config, generated inputs and exception notices."
 ca-bundle,GPL-2.0-or-later MPL-2.0,Scope determination,"Match generated certificate set to dated source, exclusions and MPL notices."
-cgi-io,GPL-2.0-or-later,External determination,Resolve unmarked util.c and util.h for 31cb3c89 via author clarification or documented build-specific determination. Issue 31846 and PR 31853 still open.
+cgi-io,GPL-2.0-or-later,External determination,CMake statically includes util.c with multipart_parser.c in cgi-lib. Obtain grant clarification or documented stable-specific determination for util.c and util.h at 31cb3c89. No new grant in issue 31846 or PR 31853.
 collectd,MIT GPL-2.0-or-later,Scope determination,Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.
-comgt,GPL-2.0+,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-comgt-ncm,GPL-2.0+,Source obligations,"Trace ROM modifications and preserve change notices for lib/netifd/proto/ncm.sh. Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 1 differences."
 coreutils-timeout,GPL-3.0-or-later,Source obligations,Check gnulib objects and GPLv3 build and installation information obligations.
 dnsmasq,GPL-2.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-dropbear,MIT,Source obligations,"Trace ROM modifications and preserve change notices for etc/init.d/dropbear. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences."
 firewall4,ISC,Scope determination,Check per-file terms. Header index is not a grant. Header index has no hits. Inspect source and templates manually.
-flock,MIT,Scope determination,Confirm static helper objects and MIT notices for util-linux-flock. Only libc and libgcc appear as direct dependencies.
-fstools,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+flock,MIT,Scope determination,Alternative points to util-linux-flock. Map compiled libcommon helpers and notices in addition to MIT flock.c.
+fstools,GPL-2.0,Source obligations,"Map blockd.c and enabled utility targets, preserve LGPL library conditions."
 hostapd-common,BSD-3-Clause,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
-kernel,GPL-2.0-only,Source obligations,"Map built-in modules, target kernel config, patches and embedded firmware to exact kernel build and scripts."
-kmod-cfg80211,GPL-2.0-only,Source obligations,Map compat.ko and cfg80211.ko to backports and selected wireless patch series.
-kmod-crypto-hw-eip93,GPL-2.0-only,Source obligations,Locate target-added eip93 source and match aggregate objects in patched tree.
-kmod-mac80211,GPL-2.0-only,Source obligations,Map mac80211.ko to selected backport configuration and applied patch series.
-kmod-nf-flow,GPL-2.0-only,Source obligations,Confirm unmarked nf_flow_table_offload.c via Linux tree grant and applied patches.
-kmod-nft-core,GPL-2.0-only,Source obligations,Confirm nft_chain_filter.c coverage and configuration-selected units against patched Kbuild.
-kmod-nls-base,GPL-2.0-only,Source obligations,Trace legacy fs/nls/nls_base.c grant and modifications beyond module tag.
-libatomic1,GPL-3.0-with-GCC-exception,Scope determination,GCC COPYING3 and COPYING.RUNTIME Check GCC Runtime Library Exception eligibility and compilation evidence. Preserve COPYING3 and COPYING.RUNTIME.
+kernel,GPL-2.0-only,Source obligations,"Match final generated config to mt7621/config-6.12, generic patches and selected built-ins. Target fragment alone insufficient."
+kmod-cfg80211,GPL-2.0-only,Source obligations,Backports 6.18.67 contains net/wireless/Makefile. Confirm compat and cfg80211 object selection and applied patches.
+kmod-mac80211,GPL-2.0-only,Source obligations,Backports 6.18.67 contains net/mac80211/Makefile. Confirm selected objects and wireless patches.
+libatomic1,GPL-3.0-with-GCC-exception,Scope determination,Verify selected MIPS atomic implementation and runtime exception compilation conditions against GCC 14.3.0.
 libc,GPL-3.0-with-GCC-exception,Scope determination,"Preserve musl COPYRIGHT plus complete embedded BSD, MIT and permissive notices for MIPS math, regex, crypt and network sources. GCC label alone insufficient."
-libgcc1,GPL-3.0-with-GCC-exception,Scope determination,GCC COPYING3 and COPYING.RUNTIME Check GCC Runtime Library Exception eligibility and compilation evidence. Preserve COPYING3 and COPYING.RUNTIME.
-libltdl7,GPL-2.0+,Scope determination,Check libltdl-specific LGPL terms and exception rather than top-level libtool GPL alone.
+libgcc1,GPL-3.0-with-GCC-exception,Scope determination,GCC 14.3.0 runtime exception and GPLv3 present. Document eligible target compilation and object provenance.
 libnftnl11,GPL-2.0-or-later,Source obligations,"Check aggregate license scope of unmarked expr/osf.c, expr/synproxy.c and flow_offload.c."
 libnl-tiny1,LGPL-2.1,Source obligations,CMake includes unmarked unl.c. Confirm coverage before relying on library-wide LGPL declaration.
 libopenssl3,Apache-2.0,Source obligations,"Check compiled providers, imported sources, configuration, nine patches and consumers including ttyd and wget-ssl. Keep Apache change records."
-libpcre2,BSD-3-Clause,Source obligations,COPYING refers to LICENCE. Verify delivery of the full referenced terms and the embedded SLJIT license for this configuration.
 librrd1,GPL-2.0-or-later,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-libudebug,GPL-2.0,Source obligations,CMake uses lib.c and lib-pcap.c. Confirm unmarked units under package GPL declaration.
+libudebug,GPL-2.0,Source obligations,"Establish scope of package GPL label for unmarked lib.c and lib-pcap.c, no root grant found."
 libwebsockets-full,MIT,Scope determination,"Verify built event backends and imported code. Review direct OpenSSL, libuv, libcap and libubox linkage."
-logd,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-luci-app-3ginfo-lite,GPL-3.0,Source obligations,"Trace ROM modifications and preserve change notices for usr/share/3ginfo-lite/3ginfo.sh, www/luci-static/resources/view/modem/3gdetail.js. Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 2 differences."
-luci-app-atcommands,GPL-3.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-luci-app-modemband,MIT,Source obligations,"Trace ROM modifications and preserve change notices for usr/share/luci/menu.d/luci-app-modemband.json. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences."
+luci-app-3ginfo-lite,GPL-3.0,Source obligations,"Shell patch pair replayed. Trace 3gdetail.js minification and optional modemdefine change, and identify mccmnc.dat redistribution terms."
 luci-base,Apache-2.0,Source obligations,"Trace compiled core.so and minified JS, LEMON and bundled third-party assets."
 luci-lib-uqr,MIT,Source obligations,Trace modified stripped Nayuki and Anthony Fu inputs and preserve both MIT notices.
 luci-mod-dashboard,Apache-2.0,Source obligations,Confirm icon SVG provenance alongside Apache code license.
-luci-theme-argon,Apache-2.0 MIT,Scope determination,"Compare modified templates with SDK inputs and identify non-project fonts, icons and JS licenses separately from branding."
+luci-theme-argon,Apache-2.0 MIT,Scope determination,"Both SDK font payloads match ROM. Obtain redistribution evidence for GoogleSans-Regular.woff2 and TypoGraphica.woff2, review icon sources and reproduce template and CSS changes."
 mtd,GPL-2.0+,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-netifd,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
+netifd,GPL-2.0,Source obligations,Confirm vrf.c and scripts under package license and linked providers.
 nftables-json,GPL-2.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-odhcp6c,GPL-2.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-odhcpd-ipv6only,GPL-2.0,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-procd,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-procd-seccomp,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-procd-ujail,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-rpcd,ISC,Source obligations,"Trace ROM modifications and preserve change notices for etc/init.d/rpcd. Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences."
+odhcp6c,GPL-2.0,Source obligations,Include BSD-2-Clause-Patent texts for config.c and ubus.c and assess compatibility with selected GPL units.
+odhcpd-ipv6only,GPL-2.0,Source obligations,Check config.c and dhcpv6-pxe.c coverage and GPL2.0-only header interpretation against target build.
+procd,GPL-2.0,Source obligations,"Verify service/setlbf.c, target init options and OCI seccomp source selection."
+procd-seccomp,GPL-2.0,Source obligations,Both jail/seccomp.c and jail/seccomp-oci.c refer to Chromium OS BSD-style text. Resolve applicable LICENSE absent at archive root.
+procd-ujail,GPL-2.0,Source obligations,"Check selected seccomp support against Chromium OS notices, jail sources and generated syscall mappings."
 rrdtool1,GPL-2.0-or-later,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
 sms-tool,Apache-2.0,Source obligations,Confirm permission for lemoda-derived pdu_lib/ucs2_to_utf8.c and imported decoder under Apache recipe.
-ttyd,MIT,Source obligations,"Trace modified ttyd init wrapper, embedded web client sources and OpenSSL plus libwebsockets terms."
+ttyd,MIT,Source obligations,"Init script matches project source. Verify nested web terminal assets, frontend source, websocket patch and library combination."
 ubi-utils,GPLv2,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-ubox,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-uhttpd,ISC,Source obligations,"Trace ROM modifications and preserve change notices for etc/init.d/uhttpd. Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components. Account for 1 differences."
-uqmi,GPL-2.0,Source obligations,"Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-urngd,GPL-2.0 BSD-3-Clause,Source obligations,"Match objects to source, patches, configuration and installation scripts. Carry applicable license."
-usign,ISC,Source obligations,"Check per-file terms. Header index is not a grant. Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."
+ubox,GPL-2.0,Source obligations,Establish validate/cli.c grant alongside LGPL kmodloader and validate library.
 wget-ssl,GPL-3.0-or-later,Source obligations,Confirm GPLv3 installation information and linked OpenSSL and PCRE2 notices.
 wpad-basic-mbedtls,BSD-3-Clause,Source obligations,"Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components."

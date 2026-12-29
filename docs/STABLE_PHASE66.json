@@ -1,0 +1,959 @@
+{
+  "archives": {
+    "downloads/apk-3.0.5.tar.zst": 415,
+    "downloads/backports-6.18.67.tar.zst": 2881,
+    "downloads/busybox-1.37.0.tar.bz2": 2880,
+    "downloads/ca-certificates_20261130.tar.xz": 51,
+    "downloads/cgi-io-2026.07.21~31cb3c89.tar.zst": 28,
+    "downloads/comgt.0.32.tgz": 17,
+    "downloads/coreutils-9.9.tar.xz": 3730,
+    "downloads/dnsmasq-2.93.tar.xz": 148,
+    "downloads/dropbear-2026.95.tar.bz2": 967,
+    "downloads/firewall4-2025.03.17~b6e51575.tar.zst": 91,
+    "downloads/fstools-2026.05.23~16718b6e.tar.zst": 60,
+    "downloads/gcc-14.3.0.tar.xz": 135682,
+    "downloads/hostapd-2025.08.26~ca266cc2.tar.zst": 1490,
+    "downloads/libnftnl-1.3.1.tar.xz": 207,
+    "downloads/libnl-tiny-2025.12.02~40493a65.tar.zst": 46,
+    "downloads/libtool-2.5.4.tar.xz": 202,
+    "downloads/libwebsockets-4.4.1.tar.gz": 1917,
+    "downloads/linux-6.12.122.tar.xz": 86680,
+    "downloads/mtd-utils-2.3.0.tar.bz2": 287,
+    "downloads/musl-1.2.5.tar.gz": 2697,
+    "downloads/netifd-2026.02.26~cbb83a18.tar.zst": 59,
+    "downloads/nftables-1.1.6.tar.xz": 2128,
+    "downloads/odhcp6c-2026.06.27~10a52220.tar.zst": 20,
+    "downloads/odhcpd-2026.12.14~f2d9ebda.tar.zst": 27,
+    "downloads/openssl-3.5.10.tar.gz": 5785,
+    "downloads/pcre2-10.47.tar.bz2": 468,
+    "downloads/procd-2026.03.13~58eb263d.tar.zst": 70,
+    "downloads/rpcd-2026.10.04~d99f703e.tar.zst": 18,
+    "downloads/rrdtool-1.0.50.tar.gz": 425,
+    "downloads/sms-tool-2025.08.23~491ffdb0.tar.zst": 9,
+    "downloads/ubox-2025.10.30~6f78fa49.tar.zst": 14,
+    "downloads/udebug-2026.01.16~875e1a7a.tar.zst": 25,
+    "downloads/uhttpd-2026.11.05~93b05e0b.tar.zst": 27,
+    "downloads/uqmi-2025.07.30~7914da43.tar.zst": 107,
+    "downloads/urngd-2025.10.03~f17e33d9.tar.zst": 24,
+    "downloads/usign-2025.10.03~c4c72b1b.tar.zst": 16,
+    "downloads/util-linux-2.41.5.tar.xz": 3675,
+    "downloads/wget-1.25.0.tar.gz": 1449
+  },
+  "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
+  "notices_sha256": "3a6409f5a20f51b970a7a2f235ea697353bcced077f7b684bfcf2d1d89f98fae",
+  "packages": {
+    "apk-mbedtls": {
+      "assessment": "Confirm unmarked adb and serialization code and exact mbedTLS backend with five recipe patches.",
+      "changes": [],
+      "recipe": "package/system/apk/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/apk-3.0.5.tar.zst": "bdb70571302d4baeafd4558522a49ce4c834c2acb51b954a19a3eea7f20b01b7",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "base-files": {
+      "assessment": "Trace ROM modifications and preserve change notices for etc/banner, etc/group, etc/passwd. Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license. Account for 6 differences.",
+      "changes": [
+        "etc/banner",
+        "etc/group",
+        "etc/passwd",
+        "etc/shadow",
+        "etc/board.d/02_network",
+        "usr/libexec/login.sh"
+      ],
+      "recipe": "package/base-files/Makefile",
+      "replayed": {},
+      "source": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "busybox": {
+      "assessment": "OpenWrt flock alternative priority 200 accounts for differing path. Need exact BusyBox applet config, generated inputs and exception notices.",
+      "changes": [
+        "usr/bin/flock"
+      ],
+      "recipe": "package/utils/busybox/Makefile",
+      "replayed": {},
+      "source": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "downloads/busybox-1.37.0.tar.bz2": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "ca-bundle": {
+      "assessment": "Match generated certificate set to dated source, exclusions and MPL notices.",
+      "changes": [],
+      "recipe": "package/system/ca-certificates/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/ca-certificates_20261130.tar.xz": "d469c8dd18e7a86ea8eb2a6ec15b7febdcc7aaf97793dcb63b4ceecb3e9a6e20",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "cgi-io": {
+      "assessment": "CMake statically includes util.c with multipart_parser.c in cgi-lib. Obtain grant clarification or documented stable-specific determination for util.c and util.h at 31cb3c89. No new grant in issue 31846 or PR 31853.",
+      "changes": [],
+      "linked_input_hashes": {
+        "CMakeLists.txt": "7c4acd9d7dca45bb0daa1698a26a4c80db0e93ddb9265ccdc6f7d8dd62ac1cfc",
+        "main.c": "71843b08873eb7f8dc05fa76888ea91e8e66e8d160babba57a0b7008e83bc190",
+        "multipart_parser.c": "9720f77f4ae6655388a045d2c1b563afcf31c42dfc24310d9ff783d6f3016d61",
+        "util.c": "20fe0522e6066728c5ab4fca92a726e7934fa7c0edeff94c0a046d1ba710363a",
+        "util.h": "d3323fab4c4239afe61bfe23eef283b755bd932f61e8d23dd727c067c11d601b"
+      },
+      "recipe": "net/cgi-io/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/cgi-io-2026.07.21~31cb3c89.tar.zst": "ecb2ce93b5f62d9fa35ca2b514faa5ef14e462d782bc1dd0de0e4b2ecabcec71",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "pending"
+    },
+    "collectd": {
+      "assessment": "Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources.",
+      "changes": [],
+      "recipe": "feeds/packages/utils/collectd",
+      "replayed": {},
+      "source": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
+      },
+      "status": "pending"
+    },
+    "comgt": {
+      "assessment": "GPLv2-or-later per comgt.c and header. Preserve upstream, four patches and matching recipe scripts.",
+      "changes": [],
+      "recipe": "package/network/utils/comgt/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/comgt.0.32.tgz": "0cedb2a5aa608510da66a99aab74df3db363df495032e57e791a2ff55f1d7913",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "approved",
+      "units": [
+        "./comgt.0.32/comgt.c",
+        "./comgt.0.32/comgt.h",
+        "files/3g.chat",
+        "files/evdo.chat",
+        "files/getcardinfo.gcom",
+        "files/getcarrier.gcom",
+        "files/getcnum.gcom",
+        "files/getimsi.gcom",
+        "files/getstrength.gcom",
+        "files/runcommand.gcom",
+        "files/setmode.gcom",
+        "files/setpin.gcom",
+        "files/3g.usb",
+        "files/3g.sh"
+      ]
+    },
+    "comgt-ncm": {
+      "assessment": "GPLv2-or-later recipe scripts. Retain both source files and registration patch with change notices. No comgt executable in this payload.",
+      "changes": [
+        "lib/netifd/proto/ncm.sh"
+      ],
+      "recipe": "package/network/utils/comgt/Makefile",
+      "replayed": {
+        "lib/netifd/proto/ncm.sh": "8ca894997b9224d646605dde2ffa5704e863f5138f26cb411293f38814296188"
+      },
+      "source": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "downloads/comgt.0.32.tgz": "0cedb2a5aa608510da66a99aab74df3db363df495032e57e791a2ff55f1d7913",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "approved",
+      "units": [
+        "files/ncm.json",
+        "files/ncm.sh",
+        "patches/comgt-ncm/001-filter-registration.patch"
+      ]
+    },
+    "coreutils-timeout": {
+      "assessment": "Check gnulib objects and GPLv3 build and installation information obligations.",
+      "changes": [],
+      "recipe": "utils/coreutils/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/coreutils-9.9.tar.xz": "19bcb6ca867183c57d77155eae946c5eced88183143b45ca51ad7d26c628ca75",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "pending"
+    },
+    "dnsmasq": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "recipe": "package/network/services/dnsmasq/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/dnsmasq-2.93.tar.xz": "0c00d4e5c97c8306e5fb932b348b34269c9c29a0e7df0e8e82958b407092bc19",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "dropbear": {
+      "assessment": "Keep full multi-author Dropbear license and both bundled library notices. Preserve OpenWrt patches and replayed first-login modification.",
+      "changes": [
+        "etc/init.d/dropbear"
+      ],
+      "guard_input_sha256": "2bed21dcd3c6324c1ebfb75cf3c76952c0d258f33feacc675aec200e64a63ab1",
+      "recipe": "package/network/services/dropbear/Makefile",
+      "replayed": {
+        "etc/init.d/dropbear": "f3517ad5468fc103c158e0d0bb5e6e9beaedcad07b790da0c288827359d26410"
+      },
+      "source": {
+        "downloads/dropbear-2026.95.tar.bz2": "931b8ed5e8f5493951af656bf0e52164e7cc49a073f8942fabb580472680ad36",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "approved",
+      "units": [
+        "LICENSE",
+        "libtomcrypt/LICENSE",
+        "libtommath/LICENSE",
+        "scripts/stage-first-login.py"
+      ]
+    },
+    "firewall4": {
+      "assessment": "Check per-file terms. Header index is not a grant. Header index has no hits. Inspect source and templates manually.",
+      "changes": [],
+      "recipe": "package/network/config/firewall4/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/firewall4-2025.03.17~b6e51575.tar.zst": "fb563b493411922a8fbddf6a5a6766cffa47f87621e056b8dcf38309091835eb",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "flock": {
+      "assessment": "Alternative points to util-linux-flock. Map compiled libcommon helpers and notices in addition to MIT flock.c.",
+      "changes": [],
+      "recipe": "package/utils/util-linux/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/util-linux-2.41.5.tar.xz": "f586e35d320ff537aab3ffeca37e9ecd482ccbe013590db4429a414d8aa6a728",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "fstools": {
+      "assessment": "Map blockd.c and enabled utility targets, preserve LGPL library conditions.",
+      "changes": [],
+      "recipe": "package/system/fstools/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/fstools-2026.05.23~16718b6e.tar.zst": "c266c906cc40b0422f1e74e0118f68bb123c04233dfbf4689847eba74abec4eb",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "hostapd-common": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": [],
+      "recipe": "package/network/services/hostapd/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/hostapd-2025.08.26~ca266cc2.tar.zst": "59ac677093f524ff98588abd9f33805a336a6e929d6814222f0d784c854f2343",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "kernel": {
+      "assessment": "Match final generated config to mt7621/config-6.12, generic patches and selected built-ins. Target fragment alone insufficient.",
+      "changes": [],
+      "recipe": "package/kernel/linux/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "kmod-cfg80211": {
+      "assessment": "Backports 6.18.67 contains net/wireless/Makefile. Confirm compat and cfg80211 object selection and applied patches.",
+      "changes": [],
+      "recipe": "package/kernel/mac80211/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/backports-6.18.67.tar.zst": "6c73e62e94ac5c8fcf3c7494a3692744cc4dd3dfe8da2a22539639ef7f39c70e",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "kmod-crypto-hw-eip93": {
+      "assessment": "GPLv2 per ramips patch SPDX and compiled driver tag. Include target patch tree and exact kernel build inputs.",
+      "changes": [],
+      "patch_sha256": "0fbf84224660af00710993c3c7e0a9f1f93041e36119a40afa41785bddb215e8",
+      "recipe": "package/kernel/linux/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "approved",
+      "units": [
+        "target/linux/ramips/patches-6.12/860-ramips-add-eip93-driver.patch"
+      ]
+    },
+    "kmod-mac80211": {
+      "assessment": "Backports 6.18.67 contains net/mac80211/Makefile. Confirm selected objects and wireless patches.",
+      "changes": [],
+      "recipe": "package/kernel/mac80211/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/backports-6.18.67.tar.zst": "6c73e62e94ac5c8fcf3c7494a3692744cc4dd3dfe8da2a22539639ef7f39c70e",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "kmod-nf-flow": {
+      "assessment": "Linux tree GPL-2.0-only terms for integrated module. Unmarked unit net/netfilter/nf_flow_table_offload.c relies on kernel COPYING, not an individual grant. Preserve complete Linux source and build inputs. No standalone grant inferred.",
+      "changes": [],
+      "recipe": "package/kernel/linux/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "approved",
+      "units": [
+        "net/netfilter/nf_flow_table_bpf.c",
+        "net/netfilter/nf_flow_table_core.c",
+        "net/netfilter/nf_flow_table_ip.c",
+        "net/netfilter/nf_flow_table_offload.c",
+        "net/netfilter/nf_flow_table_procfs.c",
+        "net/netfilter/nf_flow_table_xdp.c"
+      ]
+    },
+    "kmod-nft-core": {
+      "assessment": "Linux tree GPL-2.0-only terms for integrated module. Unmarked unit net/netfilter/nft_chain_filter.c relies on kernel COPYING, not an individual grant. Preserve complete Linux source and build inputs. No standalone grant inferred.",
+      "changes": [],
+      "recipe": "package/kernel/linux/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "approved",
+      "units": [
+        "net/netfilter/nf_tables_api.c",
+        "net/netfilter/nf_tables_core.c",
+        "net/netfilter/nf_tables_offload.c",
+        "net/netfilter/nf_tables_trace.c",
+        "net/netfilter/nft_bitwise.c",
+        "net/netfilter/nft_byteorder.c",
+        "net/netfilter/nft_chain_filter.c",
+        "net/netfilter/nft_chain_route.c",
+        "net/netfilter/nft_cmp.c",
+        "net/netfilter/nft_counter.c",
+        "net/netfilter/nft_ct_fast.c",
+        "net/netfilter/nft_dynset.c",
+        "net/netfilter/nft_exthdr.c",
+        "net/netfilter/nft_immediate.c",
+        "net/netfilter/nft_inner.c",
+        "net/netfilter/nft_last.c",
+        "net/netfilter/nft_lookup.c",
+        "net/netfilter/nft_meta.c",
+        "net/netfilter/nft_objref.c",
+        "net/netfilter/nft_payload.c",
+        "net/netfilter/nft_range.c",
+        "net/netfilter/nft_rt.c",
+        "net/netfilter/nft_set_bitmap.c",
+        "net/netfilter/nft_set_hash.c",
+        "net/netfilter/nft_set_pipapo.c",
+        "net/netfilter/nft_set_pipapo_avx2.c",
+        "net/netfilter/nft_set_rbtree.c",
+        "net/netfilter/nft_ct.c",
+        "net/netfilter/nft_hash.c",
+        "net/netfilter/nft_limit.c",
+        "net/netfilter/nft_log.c",
+        "net/netfilter/nft_numgen.c",
+        "net/netfilter/nft_quota.c",
+        "net/netfilter/nft_redir.c",
+        "net/netfilter/nft_reject.c",
+        "net/netfilter/nft_reject_inet.c",
+        "net/ipv4/netfilter/nft_reject_ipv4.c",
+        "net/ipv6/netfilter/nft_reject_ipv6.c"
+      ]
+    },
+    "kmod-nls-base": {
+      "assessment": "Linux tree GPL-2.0-only terms for integrated module. Unmarked unit fs/nls/nls_base.c relies on kernel COPYING, not an individual grant. Preserve complete Linux source and build inputs. No standalone grant inferred.",
+      "changes": [],
+      "recipe": "package/kernel/linux/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "approved",
+      "units": [
+        "fs/nls/nls_base.c"
+      ]
+    },
+    "libatomic1": {
+      "assessment": "Verify selected MIPS atomic implementation and runtime exception compilation conditions against GCC 14.3.0.",
+      "changes": [],
+      "recipe": "package/libs/toolchain/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/gcc-14.3.0.tar.xz": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "libc": {
+      "assessment": "Preserve musl COPYRIGHT plus complete embedded BSD, MIT and permissive notices for MIPS math, regex, crypt and network sources. GCC label alone insufficient.",
+      "changes": [],
+      "recipe": "package/libs/toolchain/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/musl-1.2.5.tar.gz": "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "libgcc1": {
+      "assessment": "GCC 14.3.0 runtime exception and GPLv3 present. Document eligible target compilation and object provenance.",
+      "changes": [],
+      "recipe": "package/libs/toolchain/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/gcc-14.3.0.tar.xz": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "libltdl7": {
+      "assessment": "Keep LGPL unit terms in addition to GPL recipe. Supply complete tree and rebuild and relink instructions. Retain per-file Libtool exceptions without relying on them.",
+      "changes": [],
+      "recipe": "package/libs/libtool/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/libtool-2.5.4.tar.xz": "f81f5860666b0bc7d84baddefa60d1cb9fa6fceb2398cc3baca6afaa60266675",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved",
+      "units": [
+        "libltdl/loaders/dld_link.c",
+        "libltdl/loaders/dlopen.c",
+        "libltdl/loaders/dyld.c",
+        "libltdl/loaders/load_add_on.c",
+        "libltdl/loaders/loadlibrary.c",
+        "libltdl/loaders/preopen.c",
+        "libltdl/loaders/shl_load.c",
+        "libltdl/lt__alloc.c",
+        "libltdl/lt__argz.c",
+        "libltdl/lt__dirent.c",
+        "libltdl/lt__strl.c",
+        "libltdl/lt_dlloader.c",
+        "libltdl/lt_error.c",
+        "libltdl/ltdl.c",
+        "libltdl/slist.c"
+      ]
+    },
+    "libnftnl11": {
+      "assessment": "Check aggregate license scope of unmarked expr/osf.c, expr/synproxy.c and flow_offload.c.",
+      "changes": [],
+      "recipe": "package/libs/libnftnl/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/libnftnl-1.3.1.tar.xz": "607da28dba66fbdeccf8ef1395dded9077e8d19f2995f9a4d45a9c2f0bcffba8",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "libnl-tiny1": {
+      "assessment": "CMake includes unmarked unl.c. Confirm coverage before relying on library-wide LGPL declaration.",
+      "changes": [],
+      "recipe": "package/libs/libnl-tiny/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/libnl-tiny-2025.12.02~40493a65.tar.zst": "b45c72c26961fa6eafc14f73693c2fe463912c4cb0488ccea232d61b425c60d5",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "libopenssl3": {
+      "assessment": "Check compiled providers, imported sources, configuration, nine patches and consumers including ttyd and wget-ssl. Keep Apache change records.",
+      "changes": [],
+      "recipe": "package/libs/openssl/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/openssl-3.5.10.tar.gz": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "libpcre2": {
+      "assessment": "Carry actual LICENCE.md referenced by COPYING, including basic library, JIT and third-party conditions, plus separate SLJIT notice.",
+      "changes": [],
+      "recipe": "package/libs/pcre2/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/pcre2-10.47.tar.bz2": "47fe8c99461250d42f89e6e8fdaeba9da057855d06eb7fc08d9ca03fd08d7bc7",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved",
+      "units": [
+        "LICENCE.md",
+        "deps/sljit/LICENSE"
+      ]
+    },
+    "librrd1": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "recipe": "utils/rrdtool1/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/rrdtool-1.0.50.tar.gz": "42aa7c213dedbd95d33ca84d92f4187880f7e96062c6a3fb05bfb16f77ba2a91",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "pending"
+    },
+    "libudebug": {
+      "assessment": "Establish scope of package GPL label for unmarked lib.c and lib-pcap.c, no root grant found.",
+      "changes": [],
+      "recipe": "package/libs/udebug/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/udebug-2026.01.16~875e1a7a.tar.zst": "3e311a05ddc9f2641d3bda4b83a3c70a80a03b4de5cae663d1b8be336fe8c878",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "libwebsockets-full": {
+      "assessment": "Verify built event backends and imported code. Review direct OpenSSL, libuv, libcap and libubox linkage.",
+      "changes": [],
+      "recipe": "libs/libwebsockets/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/libwebsockets-4.4.1.tar.gz": "472e6cfa77b6f80ff2cc176bc59f6cb2856df7e30e8f31afcbd1fc94ffd2f828",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "pending"
+    },
+    "logd": {
+      "assessment": "Keep LGPL unit terms in addition to GPL recipe. Supply complete tree and rebuild and relink instructions. Recipe init and ACL identical.",
+      "changes": [],
+      "recipe": "package/system/ubox/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/ubox-2025.10.30~6f78fa49.tar.zst": "41c28d9152cdf2998a4d867827655548f823de9de522a113a45ed1efef97d3ae",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved",
+      "units": [
+        "log/logd.c",
+        "log/logread.c",
+        "log/syslog.c"
+      ]
+    },
+    "luci-app-3ginfo-lite": {
+      "assessment": "Shell patch pair replayed. Trace 3gdetail.js minification and optional modemdefine change, and identify mccmnc.dat redistribution terms.",
+      "changes": [
+        "usr/share/3ginfo-lite/3ginfo.sh",
+        "www/luci-static/resources/view/modem/3gdetail.js"
+      ],
+      "recipe": "feeds/base/luci-app-3ginfo-lite",
+      "replayed": {
+        "usr/share/3ginfo-lite/3ginfo.sh": "85879143d86468acdf6733acfb9659e1e89158f2206310a2d385567a2ea82ade"
+      },
+      "source": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
+      },
+      "status": "pending"
+    },
+    "luci-app-atcommands": {
+      "assessment": "GPLv3 application tree. Preserve source JS, package Makefile, JSON patch and installation instructions. Combined device installation information remains a release condition.",
+      "changes": [],
+      "recipe": "feeds/base/luci-app-atcommands",
+      "replayed": {},
+      "source": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
+      },
+      "status": "approved",
+      "units": [
+        "atcommands/luci-app-atcommands/htdocs/luci-static/resources/view/modem/atcommands.js",
+        "atcommands/luci-app-atcommands/htdocs/luci-static/resources/view/modem/atconfig.js",
+        "atcommands/luci-app-atcommands/root/etc/config/atcommands",
+        "atcommands/luci-app-atcommands/root/etc/modem/atcommands.user",
+        "atcommands/luci-app-atcommands/root/etc/uci-defaults/setupatcmds.sh",
+        "atcommands/luci-app-atcommands/root/usr/share/luci/menu.d/luci-app-atcommands.json",
+        "atcommands/luci-app-atcommands/root/usr/share/rpcd/acl.d/luci-app-atcommands.json"
+      ]
+    },
+    "luci-app-modemband": {
+      "assessment": "MIT SDK tree including scripts and original JS for generated siblings. Menu patch replayed. Preserve author notice and project modifications.",
+      "changes": [
+        "usr/share/luci/menu.d/luci-app-modemband.json"
+      ],
+      "recipe": "feeds/base/luci-app-modemband",
+      "replayed": {
+        "usr/share/luci/menu.d/luci-app-modemband.json": "fbdd3056dddff039205723e95082439b65ffe51c6dc6840dad048386a01bb160"
+      },
+      "source": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
+      },
+      "status": "approved",
+      "units": [
+        "modemband/luci-app-modemband/htdocs/luci-static/resources/view/modem/b5gnsa.js",
+        "modemband/luci-app-modemband/htdocs/luci-static/resources/view/modem/b5gsa.js",
+        "modemband/luci-app-modemband/htdocs/luci-static/resources/view/modem/blte.js",
+        "modemband/luci-app-modemband/htdocs/luci-static/resources/view/modem/blteconfig.js",
+        "modemband/luci-app-modemband/htdocs/luci-static/resources/view/modem/blteedit.js",
+        "modemband/luci-app-modemband/htdocs/luci-static/resources/view/modem/modemband_support.js",
+        "modemband/luci-app-modemband/root/etc/config/modemband",
+        "modemband/luci-app-modemband/root/etc/uci-defaults/set_up_bandz.sh",
+        "modemband/luci-app-modemband/root/etc/uci-defaults/setupmb.sh",
+        "modemband/luci-app-modemband/root/usr/bin/loaded.sh",
+        "modemband/luci-app-modemband/root/usr/share/luci/menu.d/luci-app-modemband.json",
+        "modemband/luci-app-modemband/root/usr/share/modemband/probeport.gcom",
+        "modemband/luci-app-modemband/root/usr/share/rpcd/acl.d/luci-app-modemband.json"
+      ]
+    },
+    "luci-base": {
+      "assessment": "Trace compiled core.so and minified JS, LEMON and bundled third-party assets.",
+      "changes": [],
+      "recipe": "modules/luci-base/Makefile",
+      "replayed": {},
+      "source": {
+        "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
+      },
+      "status": "pending"
+    },
+    "luci-lib-uqr": {
+      "assessment": "Trace modified stripped Nayuki and Anthony Fu inputs and preserve both MIT notices.",
+      "changes": [],
+      "recipe": "libs/luci-lib-uqr/Makefile",
+      "replayed": {},
+      "source": {
+        "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
+      },
+      "status": "pending"
+    },
+    "luci-mod-dashboard": {
+      "assessment": "Confirm icon SVG provenance alongside Apache code license.",
+      "changes": [],
+      "recipe": "modules/luci-mod-dashboard/Makefile",
+      "replayed": {},
+      "source": {
+        "signed-release-evidence/variants/luci.tar": "92e0a3d3d1633bcbf3e0ddecb81ceee17afcec3205e5403eee5633957fc9ebdd"
+      },
+      "status": "pending"
+    },
+    "luci-theme-argon": {
+      "assessment": "Both SDK font payloads match ROM. Obtain redistribution evidence for GoogleSans-Regular.woff2 and TypoGraphica.woff2, review icon sources and reproduce template and CSS changes.",
+      "changes": [
+        "usr/share/ucode/luci/template/themes/argon/head_meta.ut",
+        "usr/share/ucode/luci/template/themes/argon/header.ut",
+        "usr/share/ucode/luci/template/themes/argon/sysauth.ut",
+        "www/luci-static/argon/css/admin.css",
+        "www/luci-static/argon/css/base.css",
+        "www/luci-static/argon/img/argon.svg",
+        "www/luci-static/resources/argon/branding.js"
+      ],
+      "font_hashes": {
+        "www/luci-static/argon/fonts/GoogleSans-Regular.woff2": "9f6445c6bd91325575450f32dd35f9af8e380269bf4d0fbf79a645ab3e24bfbd",
+        "www/luci-static/argon/fonts/TypoGraphica.woff2": "b6d740a1f662d38df0300a8cfc337bca60a00bfe2c95f28ed81ceccae98d17f6"
+      },
+      "recipe": "feeds/base/luci-theme-argon",
+      "replayed": {},
+      "source": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
+      },
+      "status": "pending"
+    },
+    "mtd": {
+      "assessment": "Check per-file terms. Header index is not a grant. Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "recipe": "package/system/mtd/Makefile",
+      "replayed": {},
+      "source": {
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "netifd": {
+      "assessment": "Confirm vrf.c and scripts under package license and linked providers.",
+      "changes": [],
+      "recipe": "package/network/config/netifd/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/netifd-2026.02.26~cbb83a18.tar.zst": "3fdfcd46ed319b38b79af708bd0d14c11471b8ed9e0bcfa120858a9db07423f8",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "nftables-json": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "recipe": "package/network/utils/nftables/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/nftables-1.1.6.tar.xz": "372931bda8556b310636a2f9020adc710f9bab66f47efe0ce90bff800ac2530c",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "odhcp6c": {
+      "assessment": "Include BSD-2-Clause-Patent texts for config.c and ubus.c and assess compatibility with selected GPL units.",
+      "changes": [],
+      "recipe": "package/network/ipv6/odhcp6c/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/odhcp6c-2026.06.27~10a52220.tar.zst": "2194569b6899febaa70070e19b9849737952e2f96edf02d3bd504c6e76160ce4",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "odhcpd-ipv6only": {
+      "assessment": "Check config.c and dhcpv6-pxe.c coverage and GPL2.0-only header interpretation against target build.",
+      "changes": [],
+      "recipe": "package/network/services/odhcpd/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/odhcpd-2026.12.14~f2d9ebda.tar.zst": "b4a6f6754ac36696f3488781c061db1832385186cc60e54a0ee07d817a2cae23",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "procd": {
+      "assessment": "Verify service/setlbf.c, target init options and OCI seccomp source selection.",
+      "changes": [],
+      "recipe": "package/system/procd/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/procd-2026.03.13~58eb263d.tar.zst": "8bd86938479609045e1ceebed904e4f5cb96fdb38220d41c3579b7e764fbb05b",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "procd-seccomp": {
+      "assessment": "Both jail/seccomp.c and jail/seccomp-oci.c refer to Chromium OS BSD-style text. Resolve applicable LICENSE absent at archive root.",
+      "changes": [],
+      "recipe": "package/system/procd/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/procd-2026.03.13~58eb263d.tar.zst": "8bd86938479609045e1ceebed904e4f5cb96fdb38220d41c3579b7e764fbb05b",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "procd-ujail": {
+      "assessment": "Check selected seccomp support against Chromium OS notices, jail sources and generated syscall mappings.",
+      "changes": [],
+      "recipe": "package/system/procd/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/procd-2026.03.13~58eb263d.tar.zst": "8bd86938479609045e1ceebed904e4f5cb96fdb38220d41c3579b7e764fbb05b",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "rpcd": {
+      "assessment": "Preserve ISC notices for CMake service units and recipe assets, plus project guard sources and change records. Conditional on separate plugin and combined-work review.",
+      "changes": [
+        "etc/init.d/rpcd"
+      ],
+      "guard_input_sha256": "2a71c360ab2c42cb8e0dd99dd779b72c171a708d943da529f2d1d2a411d093e3",
+      "recipe": "package/system/rpcd/Makefile",
+      "replayed": {
+        "etc/init.d/rpcd": "b7b9af71829c71a2c8fde974623d583d30d7ef2ee66ffd5ed0394e7d879acca8"
+      },
+      "source": {
+        "downloads/rpcd-2026.10.04~d99f703e.tar.zst": "01eed566d6d5f54460225ccfa93a572bca66ca8b1458b947060bf00d360f65b4",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved",
+      "units": [
+        "main.c",
+        "exec.c",
+        "session.c",
+        "uci.c",
+        "rc.c",
+        "plugin.c",
+        "scripts/stage-first-login.py"
+      ]
+    },
+    "rrdtool1": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "recipe": "utils/rrdtool1/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/rrdtool-1.0.50.tar.gz": "42aa7c213dedbd95d33ca84d92f4187880f7e96062c6a3fb05bfb16f77ba2a91",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "pending"
+    },
+    "sms-tool": {
+      "assessment": "Confirm permission for lemoda-derived pdu_lib/ucs2_to_utf8.c and imported decoder under Apache recipe.",
+      "changes": [],
+      "recipe": "utils/sms-tool/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/sms-tool-2025.08.23~491ffdb0.tar.zst": "c3dc663923851240ed1c755341626cda34e03f43c14608752e7bb5f879eec486",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "pending"
+    },
+    "ttyd": {
+      "assessment": "Init script matches project source. Verify nested web terminal assets, frontend source, websocket patch and library combination.",
+      "changes": [
+        "etc/init.d/ttyd"
+      ],
+      "recipe": "feeds/packages/utils/ttyd",
+      "replayed": {
+        "etc/init.d/ttyd": "d4f61cc56d861399430292cb8301aaabcffd61ba9591d4570c5740760cb2ce60"
+      },
+      "source": {
+        "corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
+        "sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159"
+      },
+      "status": "pending"
+    },
+    "ubi-utils": {
+      "assessment": "Match objects to source, patches, configuration and installation scripts. Carry applicable license.",
+      "changes": [],
+      "recipe": "package/utils/mtd-utils/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/mtd-utils-2.3.0.tar.bz2": "2db102908b232406ccb20719c0f43b61196aef4534493419fbf98a273c598c10",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "pending"
+    },
+    "ubox": {
+      "assessment": "Establish validate/cli.c grant alongside LGPL kmodloader and validate library.",
+      "changes": [],
+      "recipe": "package/system/ubox/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/ubox-2025.10.30~6f78fa49.tar.zst": "41c28d9152cdf2998a4d867827655548f823de9de522a113a45ed1efef97d3ae",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    },
+    "uhttpd": {
+      "assessment": "Preserve ISC notices for CMake service units and recipe assets, plus project guard sources and change records. Conditional on separate plugin and combined-work review.",
+      "changes": [
+        "etc/init.d/uhttpd"
+      ],
+      "guard_input_sha256": "c1848f3e6316aa52fb077335bd5780976f6d4cba3e677c21cf1e0a710bd6b79c",
+      "recipe": "package/network/services/uhttpd/Makefile",
+      "replayed": {
+        "etc/init.d/uhttpd": "ee2c965432eddc5f08a3e30fabd3890fff83565b44646ab15fed592a083b09a9"
+      },
+      "source": {
+        "downloads/uhttpd-2026.11.05~93b05e0b.tar.zst": "8305c6d4c63aa3c8f6471c55256a378dd9ee3b2898e0b3c096540ba4ec23f2db",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved",
+      "units": [
+        "main.c",
+        "listen.c",
+        "client.c",
+        "utils.c",
+        "file.c",
+        "auth.c",
+        "cgi.c",
+        "relay.c",
+        "proc.c",
+        "plugin.c",
+        "handler.c",
+        "tls.c",
+        "scripts/stage-first-login.py"
+      ]
+    },
+    "uqmi": {
+      "assessment": "Keep LGPL unit terms in addition to GPL recipe. Supply complete tree and rebuild and relink instructions. QMI helper identical. Optional uqmid daemon excluded.",
+      "changes": [],
+      "recipe": "package/network/utils/uqmi/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/uqmi-2025.07.30~7914da43.tar.zst": "5972a5f90bd60d34b5c7a8cec14ae98f13dbb6ea5b35d845ce5da7a8a3b0e59c",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "status": "approved",
+      "units": [
+        "common/mbim.c",
+        "common/qmi-message.c",
+        "common/utils.c",
+        "uqmi/commands-dms.c",
+        "uqmi/commands-nas.c",
+        "uqmi/commands-uim.c",
+        "uqmi/commands-wda.c",
+        "uqmi/commands-wds.c",
+        "uqmi/commands-wms.c",
+        "uqmi/commands.c",
+        "uqmi/dev.c",
+        "uqmi/uqmi.c"
+      ]
+    },
+    "urngd": {
+      "assessment": "Carry BSD notices, GPLv2 option for jitterentropy and complete recipe and source under declared terms.",
+      "changes": [],
+      "recipe": "package/system/urngd/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/urngd-2025.10.03~f17e33d9.tar.zst": "7ca9e2e796b28df27b9b1ecd35987fe6e0ae2425e4ec92dff420386572dbbdc9",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved",
+      "units": [
+        "urngd.c",
+        "3rdparty/jitterentropy-rngd/jitterentropy-base.c"
+      ]
+    },
+    "usign": {
+      "assessment": "Carry ISC notices and public-domain statements for CMake inputs. Linked provider obligations separate.",
+      "changes": [],
+      "recipe": "package/system/usign/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/usign-2025.10.03~c4c72b1b.tar.zst": "889e58b295505bdde749ec260414fd24411ce2437e5049a7d5cf4e410e8cbe9d",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "approved",
+      "units": [
+        "base64.c",
+        "ed25519.c",
+        "edsign.c",
+        "f25519.c",
+        "fprime.c",
+        "main.c",
+        "sha512.c"
+      ]
+    },
+    "wget-ssl": {
+      "assessment": "Confirm GPLv3 installation information and linked OpenSSL and PCRE2 notices.",
+      "changes": [],
+      "recipe": "net/wget/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/wget-1.25.0.tar.gz": "766e48423e79359ea31e41db9e5c289675947a7fcf2efdcedb726ac9d0da3784",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "status": "pending"
+    },
+    "wpad-basic-mbedtls": {
+      "assessment": "Keep complete copyright, terms and disclaimer with distribution. Confirm third-party components.",
+      "changes": [],
+      "recipe": "package/network/services/hostapd/Makefile",
+      "replayed": {},
+      "source": {
+        "downloads/hostapd-2025.08.26~ca266cc2.tar.zst": "59ac677093f524ff98588abd9f33805a336a6e929d6814222f0d784c854f2343",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "status": "pending"
+    }
+  },
+  "private_index_sha256": "03fb67b33a06c13ef3ff81fd17263334686c562d8ea0004d14a2b8b6774501c9"
+}

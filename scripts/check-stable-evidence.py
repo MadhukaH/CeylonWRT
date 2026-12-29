@@ -141,6 +141,13 @@ def review(build, sdk, read):
             sha(docs/'STABLE_PHASE65_NOTICES.txt') == ledger['notices_sha256'], 'Phase 65 scope')
     outstanding = {n for n, item in update['packages'].items() if item['status'] == 'pending'}
     require(set(ledger['packages']) == outstanding, 'Incomplete Phase 65 coverage')
+    reconstruction = docs/'STABLE_PHASE66.json'
+    require(sha(reconstruction) == '086dd9e4d3efe1ac1aa9639fc50b7fc718f79aa11359e7a684aca20f777f0ced', 'Phase 66 review')
+    reviewed = json.loads(reconstruction.read_bytes())
+    require(reviewed['firmware_sha256'] == cfg['firmware_sha256'] and
+            sha(docs/'STABLE_PHASE66_NOTICES.txt') == reviewed['notices_sha256'], 'Phase 66 scope')
+    remaining = {n for n, item in ledger['packages'].items() if item['status'] == 'pending'}
+    require(set(reviewed['packages']) == remaining, 'Incomplete Phase 66 coverage')
     for name, entry in phase['packages'].items():
         row = decisions[name]
         require(entry['declared'] == row['license'], name)
@@ -157,13 +164,22 @@ def review(build, sdk, read):
                     providers = assessment['providers'][lib]
                     require(len(providers) == 1 and providers[0] in decisions, lib)
             entry = dict(entry, status=assessment['status'], assessment=assessment['assessment'])
+        if name in remaining:
+            record = reviewed['packages'][name]
+            require(record['source'] == row['source'], name)
+            for field in ('replayed', 'font_hashes'):
+                for path, digest in record.get(field, {}).items():
+                    require(entry['files'].get(path) == digest, path)
+            if record['status'] == 'approved':
+                require(record['units'] and set(record['changes']) == set(record['replayed']), name)
+            entry = dict(entry, status=record['status'], assessment=record['assessment'])
         require(entry['status'] == row['decision'] and
                 row['reviewed'] is (entry['status'] == 'approved'), name)
         if entry['status'] == 'approved':
             require(row['reviewed'] and row['scope'] == entry['assessment'] and entry['files'], name)
         for path, digest in entry['files'].items():
             require(hashlib.sha256(read(path)).hexdigest() == digest, path)
-    print('Verified Phase 63 through 65 inventory and scoped payloads')
+    print('Verified Phase 63 through 66 inventory and scoped payloads')
     print('Evidence only. This job does not establish first-login enforcement or release approval.')
 
 
