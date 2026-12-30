@@ -1,0 +1,835 @@
+{
+  "status": "HOLD",
+  "run": 52697499384,
+  "build": {
+    "project": "CeylonWRT",
+    "edition": "Home LTE Edition",
+    "version": "1.0.0",
+    "openwrt_release": "25.12.7",
+    "openwrt_revision": "r33553-be3d18fc70",
+    "kernel": "6.12.122",
+    "device_profile": "tozed_zlt-s12-pro",
+    "board_name": "tozed,zlt-s12-pro",
+    "architecture": "mipsel_24kc",
+    "sysupgrade_file": "CeylonWRT-v1.0.0-S12-PRO-sysupgrade.bin",
+    "sysupgrade_sha256": "a1b8d2bb83da196c17642c8e50d9e23cbb6ece507bcc54d319a0583aa3dc2479",
+    "image_bytes": 11338288,
+    "image_kib": 11073,
+    "partition_kib": 16064,
+    "projected_overlay_kib": 4928,
+    "git_commit": "e040cced7c25da650fd57179190488c63c501e1c",
+    "built_at_utc": "2026-12-30T07:08:48Z"
+  },
+  "sha256": {
+    "CeylonWRT-v1.0.0-S12-PRO-sysupgrade.bin": "a1b8d2bb83da196c17642c8e50d9e23cbb6ece507bcc54d319a0583aa3dc2479",
+    "build-info.json": "c3faf4b9d988e9186bb3204865c3c2d90de494c16f0851a14ff0aedd1ad31f95",
+    "release-notes.md": "762e1045715eb7a8c4420915fdfa35c790b8e713b7dc37f835be1f00ce661339",
+    "corresponding-source.tar.gz": "29c1fca9fd5c2b63eddec0bc966177a3af22663b3ff566b35e4279a821136bef",
+    "sdk-source.tar.gz": "871940af19387140ae8a0d56a60ee67db8a5c1de336b90f500d5366b245249cb",
+    "package-manifest.txt": "f87deb54cec61c32e92458d8327bda689a3cfbc8729a62b328eab87082212cf4",
+    "squashfs-listing.txt": "af1025ecd33a44b4885bbdd194f13349c352206ab06982e47b09b93be1a50ffc"
+  },
+  "font_assets": {
+    "CeylonText.woff2": "ed3659efbb80bc8355dd4c60cdf3e801a04b8bc94dd812ceb97907b73fd98626",
+    "CeylonDisplay.woff2": "aec391a9aa1c82489af1a0bf26c898ab9989135bbd40ffe7eeb3bbdb35831904",
+    "GoogleSans-OFL.txt": "54c290753de0b8a368e9438005a69b878596e24d902dbbc0ff300291d6db2389",
+    "Montserrat-OFL.txt": "861d64229728cd65a98d119612c12769582574d1a092f0b63c8b0fd474e7065f"
+  },
+  "changes": [
+    "lib/apk/db/installed",
+    "lib/apk/db/scripts.tar.gz",
+    "lib/apk/packages/luci-theme-argon.list",
+    "usr/share/ucode/luci/template/header.ut",
+    "usr/share/ucode/luci/template/themes/bootstrap/header.ut",
+    "usr/share/ucode/luci/version.uc",
+    "www/luci-static/argon/css/admin.css",
+    "www/luci-static/argon/css/base.css",
+    "www/luci-static/argon/fonts/CeylonDisplay.woff2",
+    "www/luci-static/argon/fonts/CeylonText.woff2",
+    "www/luci-static/argon/fonts/GoogleSans-OFL.txt",
+    "www/luci-static/argon/fonts/GoogleSans-Regular.woff2",
+    "www/luci-static/argon/fonts/Montserrat-OFL.txt",
+    "www/luci-static/argon/fonts/TypoGraphica.woff2"
+  ],
+  "metadata_changes": [
+    "luci",
+    "luci-app-atcommands",
+    "luci-app-firewall",
+    "luci-app-package-manager",
+    "luci-app-statistics",
+    "luci-app-ttyd",
+    "luci-base",
+    "luci-lib-uqr",
+    "luci-light",
+    "luci-mod-admin-full",
+    "luci-mod-dashboard",
+    "luci-mod-network",
+    "luci-mod-status",
+    "luci-mod-system",
+    "luci-proto-ipv6",
+    "luci-proto-ncm",
+    "luci-proto-ppp",
+    "luci-theme-argon",
+    "luci-theme-bootstrap",
+    "rpcd-mod-luci",
+    "rpcd-mod-rrdns"
+  ],
+  "pending": {
+    "base-files": {
+      "installed": {
+        "C": "Q1jC1oHXqCI5Hk9fVmzSWUXm/+p9M=",
+        "P": "base-files",
+        "V": "1722~be3d18fc70",
+        "L": "GPL-2.0",
+        "o": "feeds/base/base-files"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 124,
+      "changes_in_prior_paths": [],
+      "source": {
+        "corresponding-source.tar.gz": "29c1fca9fd5c2b63eddec0bc966177a3af22663b3ff566b35e4279a821136bef",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "review": "Reconstruct generated account files and board networking overlays, preserve package and project modifications."
+    },
+    "busybox": {
+      "installed": {
+        "C": "Q1g20Vc85Ak/PEXBxCEHvTHOx7vFc=",
+        "P": "busybox",
+        "V": "1.37.0-r8",
+        "L": "GPL-2.0",
+        "o": "feeds/base/utils/busybox"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 128,
+      "changes_in_prior_paths": [],
+      "source": {
+        "corresponding-source.tar.gz": "29c1fca9fd5c2b63eddec0bc966177a3af22663b3ff566b35e4279a821136bef",
+        "downloads/busybox-1.37.0.tar.bz2": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "review": "v1.37.0 identified. Target config.buildinfo has no applet selections. Reconcile generated .config and alternatives with binary. Preserve exceptions."
+    },
+    "ca-bundle": {
+      "installed": {
+        "C": "Q14BZus46f95RWegR5gR2J233vV2I=",
+        "P": "ca-bundle",
+        "V": "20261130-r1",
+        "L": "GPL-2.0-or-later MPL-2.0",
+        "o": "feeds/base/system/ca-certificates"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 2,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/ca-certificates_20261130.tar.xz": "d469c8dd18e7a86ea8eb2a6ec15b7febdcc7aaf97793dcb63b4ceecb3e9a6e20",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "review": "118 unique DER certificates match the dated server-auth trust set after exclusions. Review MPL notices and packaging scope."
+    },
+    "cgi-io": {
+      "installed": {
+        "C": "Q1GRskwnNIH4YgK2/gDnEBx3J758I=",
+        "P": "cgi-io",
+        "V": "2026.07.21~31cb3c89-r1",
+        "L": "GPL-2.0-or-later",
+        "o": "feeds/packages/net/cgi-io"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 5,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/cgi-io-2026.07.21~31cb3c89.tar.zst": "ecb2ce93b5f62d9fa35ca2b514faa5ef14e462d782bc1dd0de0e4b2ecabcec71",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "review": "Static cgi-lib incorporates util.c. No new util.c or util.h grant located for 31cb3c89. Obtain author clarification or documented stable-specific rights determination."
+    },
+    "collectd": {
+      "installed": {
+        "C": "Q1ttwMRt6UVsGFMol5q9zgxXMX1E4=",
+        "P": "collectd",
+        "V": "5.12.3-r1",
+        "L": "MIT GPL-2.0-or-later",
+        "o": "feeds/packages/utils/collectd"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 5,
+      "changes_in_prior_paths": [],
+      "source": {
+        "corresponding-source.tar.gz": "29c1fca9fd5c2b63eddec0bc966177a3af22663b3ff566b35e4279a821136bef",
+        "sdk-source.tar.gz": "871940af19387140ae8a0d56a60ee67db8a5c1de336b90f500d5366b245249cb"
+      },
+      "review": "Separate plugin and daemon terms. Verify linked GPL and MIT components and corresponding build sources."
+    },
+    "firewall4": {
+      "installed": {
+        "C": "Q1Wxp4575m4KL2NAf02xEwzKg+ImM=",
+        "P": "firewall4",
+        "V": "2025.03.17~b6e51575-r2",
+        "L": "ISC",
+        "o": "feeds/base/network/config/firewall4"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 23,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/firewall4-2025.03.17~b6e51575.tar.zst": "fb563b493411922a8fbddf6a5a6766cffa47f87621e056b8dcf38309091835eb",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "review": "Establish upstream ISC coverage and attribution for unmarked fw4.uc and nft templates plus generated defaults."
+    },
+    "flock": {
+      "installed": {
+        "C": "Q1dCpVmi/bn4f3fvS0gKUpl2Rc0DA=",
+        "P": "flock",
+        "V": "2.41.5-r1",
+        "L": "MIT",
+        "o": "feeds/base/utils/util-linux"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 1,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/util-linux-2.41.5.tar.xz": "f586e35d320ff537aab3ffeca37e9ecd482ccbe013590db4429a414d8aa6a728",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "review": "Alternative points to util-linux-flock. Map compiled libcommon helpers and notices in addition to MIT flock.c."
+    },
+    "fstools": {
+      "installed": {
+        "C": "Q1v7WGT0hjfDNGAmHMToWDleyex/A=",
+        "P": "fstools",
+        "V": "2026.05.23~16718b6e-r1",
+        "L": "GPL-2.0",
+        "o": "feeds/base/system/fstools"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 5,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/fstools-2026.05.23~16718b6e.tar.zst": "c266c906cc40b0422f1e74e0118f68bb123c04233dfbf4689847eba74abec4eb",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "review": "Map blockd.c and enabled utility targets, preserve LGPL library conditions."
+    },
+    "kernel": {
+      "installed": {
+        "C": "Q1U/ZPEL8lRs2niAmDILr7JH/u/d8=",
+        "P": "kernel",
+        "V": "6.12.122~056a353a2942e6b1168b526f60e3c1e1-r1",
+        "L": "GPL-2.0-only",
+        "o": "feeds/base/kernel/linux"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 2,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/linux-6.12.122.tar.xz": "9996dbb27157f37ead16b49d64fef540a5a49e87165aeb129dd088d1dfc18f3a",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "review": "Linux 6.12.122 banner, signed target profile inputs and two fragments identified. No IKCFG_ST in decompressed kernel. Obtain generated configuration and matching build scripts."
+    },
+    "kmod-cfg80211": {
+      "installed": {
+        "C": "Q1CKFDOf5kxEFgvYVo5mZ05oMOY1E=",
+        "P": "kmod-cfg80211",
+        "V": "6.12.122.6.18.67-r1",
+        "L": "GPL-2.0-only",
+        "o": "feeds/base/kernel/mac80211"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 2,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/backports-6.18.67.tar.zst": "6c73e62e94ac5c8fcf3c7494a3692744cc4dd3dfe8da2a22539639ef7f39c70e",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "review": "cfg80211 and compat match kernel vermagic. Verify backports config and applied mac80211 patches. ABI alone is insufficient."
+    },
+    "kmod-mac80211": {
+      "installed": {
+        "C": "Q1RKlAuIYAlLcVjVxp6KkQkzWZw5k=",
+        "P": "kmod-mac80211",
+        "V": "6.12.122.6.18.67-r1",
+        "L": "GPL-2.0-only",
+        "o": "feeds/base/kernel/mac80211"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 1,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/backports-6.18.67.tar.zst": "6c73e62e94ac5c8fcf3c7494a3692744cc4dd3dfe8da2a22539639ef7f39c70e",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "review": "mac80211 matches MIPS32_R2 kernel vermagic. Confirm selected backports objects and generated config."
+    },
+    "libatomic1": {
+      "installed": {
+        "C": "Q1wEwWSmjH2+8c6QAEvvIrd1Nd0+U=",
+        "P": "libatomic1",
+        "V": "14.3.0-r5",
+        "L": "GPL-3.0-with-GCC-exception",
+        "o": "feeds/base/libs/toolchain"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 2,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/gcc-14.3.0.tar.xz": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "review": "libatomic.so.1.2.0 lacks .comment. Identify selected MIPS target units and runtime exception conditions separately from kernel."
+    },
+    "libgcc1": {
+      "installed": {
+        "C": "Q1hsVfuPdrqdowIC4jehb0NfemA34=",
+        "P": "libgcc1",
+        "V": "14.3.0-r5",
+        "L": "GPL-3.0-with-GCC-exception",
+        "o": "feeds/base/libs/toolchain"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 1,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/gcc-14.3.0.tar.xz": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "review": "Kernel banner confirms GCC 14.3.0 only for kernel. libgcc_s.so.1 lacks .comment. Verify runtime exception eligibility for applicable compilation processes."
+    },
+    "libnl-tiny1": {
+      "installed": {
+        "C": "Q1XTsTBJo6OOiyqgO5Vjk3jkmVazM=",
+        "P": "libnl-tiny1",
+        "V": "2025.12.02~40493a65-r1",
+        "L": "LGPL-2.1",
+        "o": "feeds/base/libs/libnl-tiny"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 1,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/libnl-tiny-2025.12.02~40493a65.tar.zst": "b45c72c26961fa6eafc14f73693c2fe463912c4cb0488ccea232d61b425c60d5",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "review": "CMake includes unmarked unl.c. Confirm coverage before relying on library-wide LGPL declaration."
+    },
+    "librrd1": {
+      "installed": {
+        "C": "Q1MGbGPLVVBmr2HVwIzCaazPxxO8o=",
+        "P": "librrd1",
+        "V": "1.0.50-r7",
+        "L": "GPL-2.0-or-later",
+        "o": "feeds/packages/utils/rrdtool1"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 2,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/rrdtool-1.0.50.tar.gz": "42aa7c213dedbd95d33ca84d92f4187880f7e96062c6a3fb05bfb16f77ba2a91",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "review": "Check embedded gd1.3 Lucida bitmap font terms, libpng-1.0.9, cgilib and bundled zlib objects."
+    },
+    "libudebug": {
+      "installed": {
+        "C": "Q1cZRJ0KPkPiZNlCSt1ZTIcFsP+V0=",
+        "P": "libudebug",
+        "V": "2026.01.16~875e1a7a",
+        "L": "GPL-2.0",
+        "o": "feeds/base/libs/udebug"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 1,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/udebug-2026.01.16~875e1a7a.tar.zst": "3e311a05ddc9f2641d3bda4b83a3c70a80a03b4de5cae663d1b8be336fe8c878",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "review": "Establish scope of package GPL label for unmarked lib.c and lib-pcap.c, no root grant found."
+    },
+    "luci-app-3ginfo-lite": {
+      "installed": {
+        "C": "Q1O37Tx+VoGZlAR/z3mZtJlK8K/2Y=",
+        "P": "luci-app-3ginfo-lite",
+        "V": "1.0.76-r20250609",
+        "L": "GPL-3.0",
+        "o": "feeds/base/luci-app-3ginfo-lite"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 90,
+      "changes_in_prior_paths": [],
+      "source": {
+        "corresponding-source.tar.gz": "29c1fca9fd5c2b63eddec0bc966177a3af22663b3ff566b35e4279a821136bef",
+        "sdk-source.tar.gz": "871940af19387140ae8a0d56a60ee67db8a5c1de336b90f500d5366b245249cb"
+      },
+      "review": "Shell patch pair replayed. Trace 3gdetail.js minification and optional modemdefine change, and identify mccmnc.dat redistribution terms."
+    },
+    "luci-base": {
+      "installed": {
+        "C": "Q1NNwMIU8BvTzI1Ngz51eHkGG2E7Y=",
+        "P": "luci-base",
+        "V": "26.362.59581~231d1eb",
+        "L": "Apache-2.0",
+        "o": "feeds/luci/modules/luci-base"
+      },
+      "same_metadata": false,
+      "declaration_matches": true,
+      "prior_paths": 76,
+      "changes_in_prior_paths": [
+        "usr/share/ucode/luci/template/header.ut",
+        "usr/share/ucode/luci/version.uc"
+      ],
+      "source": {
+        "downloads/luci68.tar.gz": "fa7950a34574ebf991f2fb34a9f17264464acc0daa2ef680d2cd6352fe1b76d9"
+      },
+      "review": "Trace compiled core.so and minified JS, LEMON and bundled third-party assets."
+    },
+    "luci-lib-uqr": {
+      "installed": {
+        "C": "Q1LcIhMGagRoOQntYiDiaMWGgt8FI=",
+        "P": "luci-lib-uqr",
+        "V": "26.362.59581~231d1eb",
+        "L": "MIT",
+        "o": "feeds/luci/libs/luci-lib-uqr"
+      },
+      "same_metadata": false,
+      "declaration_matches": true,
+      "prior_paths": 1,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/luci68.tar.gz": "fa7950a34574ebf991f2fb34a9f17264464acc0daa2ef680d2cd6352fe1b76d9"
+      },
+      "review": "Trace modified stripped Nayuki and Anthony Fu inputs and preserve both MIT notices."
+    },
+    "luci-mod-dashboard": {
+      "installed": {
+        "C": "Q1WQZIrtsSPiyVZjx3jgTu9lX05dw=",
+        "P": "luci-mod-dashboard",
+        "V": "26.362.59581~231d1eb",
+        "L": "Apache-2.0",
+        "o": "feeds/luci/modules/luci-mod-dashboard"
+      },
+      "same_metadata": false,
+      "declaration_matches": true,
+      "prior_paths": 24,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/luci68.tar.gz": "fa7950a34574ebf991f2fb34a9f17264464acc0daa2ef680d2cd6352fe1b76d9"
+      },
+      "review": "Confirm icon SVG provenance alongside Apache code license."
+    },
+    "luci-theme-argon": {
+      "installed": {
+        "C": "Q14IvEY27ofZUl1rpu8A8HZNFIl24=",
+        "P": "luci-theme-argon",
+        "V": "3.2.2-r20261214",
+        "L": "Apache-2.0 MIT",
+        "o": "feeds/base/luci-theme-argon"
+      },
+      "same_metadata": false,
+      "declaration_matches": true,
+      "prior_paths": 103,
+      "changes_in_prior_paths": [
+        "www/luci-static/argon/css/admin.css",
+        "www/luci-static/argon/css/base.css",
+        "www/luci-static/argon/fonts/GoogleSans-Regular.woff2",
+        "www/luci-static/argon/fonts/TypoGraphica.woff2"
+      ],
+      "source": {
+        "corresponding-source.tar.gz": "29c1fca9fd5c2b63eddec0bc966177a3af22663b3ff566b35e4279a821136bef",
+        "sdk-source.tar.gz": "871940af19387140ae8a0d56a60ee67db8a5c1de336b90f500d5366b245249cb"
+      },
+      "review": "OFL replacement verified. Review remaining CSS, icon attribution and bundled assets."
+    },
+    "mtd": {
+      "installed": {
+        "C": "Q1vD0WeFwuZpbVfDnMUdZazBR4H0Y=",
+        "P": "mtd",
+        "V": "27",
+        "L": "GPL-2.0+",
+        "o": "feeds/base/system/mtd"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 1,
+      "changes_in_prior_paths": [],
+      "source": {
+        "target-build-recipes.tar": "02765eac228ed4532ad9485da02c623dee9a274395d116d250b5971a593b9365"
+      },
+      "review": "RAMIPS object list includes RSA Data Security MD5 attribution and Gary Brown CRC. Resolve all selected object notices and compatibility."
+    },
+    "netifd": {
+      "installed": {
+        "C": "Q1DQBCbd/OdCO8NQj2V85dfAjmeW0=",
+        "P": "netifd",
+        "V": "2026.02.26~cbb83a18-r2",
+        "L": "GPL-2.0",
+        "o": "feeds/base/network/config/netifd"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 20,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/netifd-2026.02.26~cbb83a18.tar.zst": "3fdfcd46ed319b38b79af708bd0d14c11471b8ed9e0bcfa120858a9db07423f8",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "review": "Confirm vrf.c and scripts under package license and linked providers."
+    },
+    "odhcp6c": {
+      "installed": {
+        "C": "Q1Cd1FZC/FS91oSE2dpkSxmX64vms=",
+        "P": "odhcp6c",
+        "V": "2026.06.27~10a52220-r3",
+        "L": "GPL-2.0",
+        "o": "feeds/base/network/ipv6/odhcp6c"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 5,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/odhcp6c-2026.06.27~10a52220.tar.zst": "2194569b6899febaa70070e19b9849737952e2f96edf02d3bd504c6e76160ce4",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "review": "Include BSD-2-Clause-Patent texts for config.c and ubus.c and assess compatibility with selected GPL units."
+    },
+    "rrdtool1": {
+      "installed": {
+        "C": "Q1Dth2W7Gf5AEH7AlgXxy3R+9rSX8=",
+        "P": "rrdtool1",
+        "V": "1.0.50-r7",
+        "L": "GPL-2.0-or-later",
+        "o": "feeds/packages/utils/rrdtool1"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 2,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/rrdtool-1.0.50.tar.gz": "42aa7c213dedbd95d33ca84d92f4187880f7e96062c6a3fb05bfb16f77ba2a91",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "review": "Trace binary to librrd and embedded gd1.3 Lucida bitmap fonts, PNG and CGI dependencies."
+    },
+    "sms-tool": {
+      "installed": {
+        "C": "Q1Ppfc3Npdd6pIO7jWBV3yYsxrd5Y=",
+        "P": "sms-tool",
+        "V": "2025.08.23~491ffdb0-r1",
+        "L": "Apache-2.0",
+        "o": "feeds/packages/utils/sms-tool"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 1,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/sms-tool-2025.08.23~491ffdb0.tar.zst": "c3dc663923851240ed1c755341626cda34e03f43c14608752e7bb5f879eec486",
+        "signed-release-evidence/variants/packages.tar": "a757d9a02f6bac50409b9278fa7aacef09d0ecad295af393069084fcbe2b99c6"
+      },
+      "review": "Confirm permission for lemoda-derived pdu_lib/ucs2_to_utf8.c and imported decoder under Apache recipe."
+    },
+    "ttyd": {
+      "installed": {
+        "C": "Q1V3TByG7t9JaxqCmKqJSucu2eByU=",
+        "P": "ttyd",
+        "V": "1.7.7-r2",
+        "L": "MIT",
+        "o": "feeds/packages/utils/ttyd"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 3,
+      "changes_in_prior_paths": [],
+      "source": {
+        "corresponding-source.tar.gz": "29c1fca9fd5c2b63eddec0bc966177a3af22663b3ff566b35e4279a821136bef",
+        "sdk-source.tar.gz": "871940af19387140ae8a0d56a60ee67db8a5c1de336b90f500d5366b245249cb"
+      },
+      "review": "Init script matches project source. Verify nested web terminal assets, frontend source, websocket patch and library combination."
+    },
+    "ubox": {
+      "installed": {
+        "C": "Q1mg42J2zTSPO3KRx3xShrF7+LuZk=",
+        "P": "ubox",
+        "V": "2025.10.30~6f78fa49-r1",
+        "L": "GPL-2.0",
+        "o": "feeds/base/system/ubox"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 4,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/ubox-2025.10.30~6f78fa49.tar.zst": "41c28d9152cdf2998a4d867827655548f823de9de522a113a45ed1efef97d3ae",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "review": "Establish validate/cli.c grant alongside LGPL kmodloader and validate library."
+    },
+    "wpad-basic-mbedtls": {
+      "installed": {
+        "C": "Q1Z9F/JJwEBR1yucbtt6kdNrsvSpc=",
+        "P": "wpad-basic-mbedtls",
+        "V": "2025.08.26~ca266cc2-r11",
+        "L": "BSD-3-Clause",
+        "o": "feeds/base/network/services/hostapd"
+      },
+      "same_metadata": true,
+      "declaration_matches": true,
+      "prior_paths": 5,
+      "changes_in_prior_paths": [],
+      "source": {
+        "downloads/hostapd-2025.08.26~ca266cc2.tar.zst": "59ac677093f524ff98588abd9f33805a336a6e929d6814222f0d784c854f2343",
+        "signed-release-evidence/framework/openwrt.tar": "5389cec64b5640d82519895309b27a1d1da395a1008b7456ea438db0040471fe"
+      },
+      "review": "Identify enabled hostapd/wpa units, TLS backend and applied wireless patches. Separate helper review does not cover wpad."
+    }
+  },
+  "cgi_io_executable": "fc0e33eabe7154e27402370c8d7d9642d4df11be53b57196f5fe3142021e282b",
+  "ca_bundle": {
+    "installed": 118,
+    "unique": 118,
+    "blacklist": 1,
+    "trusted": 118,
+    "extra": 0,
+    "missing": [],
+    "sha256": "acbad743c331359fb1a5093606bc44088b4127b2b0d827cdd2f61fb5db4d3889"
+  },
+  "luci_source": {
+    "revision": "231d1eb63b1550cec50a4fcf8ae7684447804d93",
+    "sha256": "fa7950a34574ebf991f2fb34a9f17264464acc0daa2ef680d2cd6352fe1b76d9",
+    "version_changes": [
+      "luci",
+      "luci-app-firewall",
+      "luci-app-package-manager",
+      "luci-app-statistics",
+      "luci-app-ttyd",
+      "luci-base",
+      "luci-lib-uqr",
+      "luci-light",
+      "luci-mod-admin-full",
+      "luci-mod-dashboard",
+      "luci-mod-network",
+      "luci-mod-status",
+      "luci-mod-system",
+      "luci-proto-ipv6",
+      "luci-proto-ncm",
+      "luci-proto-ppp",
+      "luci-theme-bootstrap"
+    ]
+  },
+  "metadata_delta": {
+    "luci": {
+      "C": [
+        "Q127vPZ6qtyA2LjIaWLEleZFBRMsE=",
+        "Q1EI+0gBGPq9Oc5qUIzy6inT6WlvI="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-app-atcommands": {
+      "C": [
+        "Q1FXhMKQPzBuxIdCElDaSGbUGSJCo=",
+        "Q1LbmqVBEIplRMrZgLfqQT/JHO8Zw="
+      ]
+    },
+    "luci-app-firewall": {
+      "C": [
+        "Q1DZ+wr8cv8WzHuhzDWfcopZdU6vs=",
+        "Q1bkGwKtYC/Bdvt0sZfS/yH2SjdzE="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-app-package-manager": {
+      "C": [
+        "Q1IOubTEgEsXayciTX8ykrvFW/NcI=",
+        "Q1cMZXnXlCpzi803RO7/u6go7LGlo="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-app-statistics": {
+      "C": [
+        "Q1iWYmLxSAUFiPcmT0HuyM6Jott90=",
+        "Q1A9QMbJn43zmJ6npbWnaoFtrIRLI="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-app-ttyd": {
+      "C": [
+        "Q1qRG96M3HcX9uBror8nM9fuxVIt8=",
+        "Q1UbBFz/FQAU3n/q9ZzN33Pb2JYmw="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-base": {
+      "C": [
+        "Q10btx32SbSq84rGpu9PqlkeqNrIM=",
+        "Q1NNwMIU8BvTzI1Ngz51eHkGG2E7Y="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-lib-uqr": {
+      "C": [
+        "Q1oolI5YJD1e/1WhVe5uhdKJHcMZs=",
+        "Q1LcIhMGagRoOQntYiDiaMWGgt8FI="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-light": {
+      "C": [
+        "Q1fMSwXlkpCC8hEWEpS2vEhnPuSRU=",
+        "Q1EFjnXq1BLz1zSlHjQOGNeD40J6c="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-mod-admin-full": {
+      "C": [
+        "Q1XflEShqgcbCdJJzEnBMIPCqgPt0=",
+        "Q1RI16Ujx5C5IU3vXUxLzVfe/mFHk="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-mod-dashboard": {
+      "C": [
+        "Q1uGy6trnk91XIRAl7u9POze65rxI=",
+        "Q1WQZIrtsSPiyVZjx3jgTu9lX05dw="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-mod-network": {
+      "C": [
+        "Q1TKCnCzMmkArYlzvC+8TH2c/tF2U=",
+        "Q1W88DF+mqCzlaPyaj8uN2Th9rdKY="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-mod-status": {
+      "C": [
+        "Q1mdxAUIfsdu4T0+Dav6L4qGM4H7Q=",
+        "Q1QEPFoTXXQ1AvmphlTVTLikZ2K34="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-mod-system": {
+      "C": [
+        "Q1vxu7LuMTogqZycqVT6Dih9/l7Y4=",
+        "Q1L4eA7a5EnaCn6MrytNe9rFZUA04="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-proto-ipv6": {
+      "C": [
+        "Q1yzfMDCKdVlRJD70HXwo5hTqfAak=",
+        "Q1x/Eqkfq3Hm8IZywpVPTvUgY5b8s="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-proto-ncm": {
+      "C": [
+        "Q1Lg2OXwLMn1BpIRlwQrFC8pCHM7s=",
+        "Q1pkTSU13aXPMni9HtG4GdvmdWyyc="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-proto-ppp": {
+      "C": [
+        "Q1Sy4c+FYIRm3stqotDtHAkRfBLFE=",
+        "Q1dxWl8bTC767txdI8d0rSLDCoGKs="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "luci-theme-argon": {
+      "C": [
+        "Q1hSTVu3rqvudS58266Iehqa3bGFM=",
+        "Q14IvEY27ofZUl1rpu8A8HZNFIl24="
+      ]
+    },
+    "luci-theme-bootstrap": {
+      "C": [
+        "Q1OiYbVqxQnKdtFATGo8M6JoiwqZw=",
+        "Q1V17A1t0SQzqBUzeZAnvnHPQQQMQ="
+      ],
+      "V": [
+        "26.360.27089~eb5f9cd",
+        "26.362.59581~231d1eb"
+      ]
+    },
+    "rpcd-mod-luci": {
+      "C": [
+        "Q1pqIzfZZahTpriX8p34fLUT659zc=",
+        "Q1ctO9vtm/iQ+NZWx7OB4S0zgzYKU="
+      ]
+    },
+    "rpcd-mod-rrdns": {
+      "C": [
+        "Q1ZoilITZ9fWOx4bBnf5LlWMIgs8Q=",
+        "Q15VbUrDr2BH0B5l73QuvCKqJKXuU="
+      ]
+    }
+  }
+}
