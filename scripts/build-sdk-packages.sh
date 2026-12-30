@@ -33,7 +33,7 @@ assert_in_repo "$SDK_SOURCE_DIR"
 rm -rf "$SDK_SOURCE_DIR"
 mkdir -p "$SDK_SOURCE_DIR"
 
-# Keep the exact upstream source snapshots alongside the SDK output. The
+# Stage pinned snapshots and replace restricted webfonts before archiving. The
 # project archive carries the patches applied during the build.
 fetch_sdk_source() {
     local name="$1" url="$2" commit="$3" dir="${SRC_DIR}/$1"
@@ -49,6 +49,7 @@ fetch_sdk_source() {
 fetch_sdk_source 3ginfo-lite "$THREEGINFO_SRC_REPO" "$THREEGINFO_SRC_COMMIT"
 fetch_sdk_source modemband "$LUCI_MODEMBAND_SRC_REPO" "$LUCI_MODEMBAND_SRC_COMMIT"
 fetch_sdk_source argon "$ARGON_SRC_REPO" "$ARGON_COMMIT"
+python3 "${REPO_ROOT}/scripts/stage-argon-fonts.py" "$SDK_SOURCE_DIR/argon"
 rm -rf "${SDK_DIR}/package/luci-app-3ginfo-lite" "${SDK_DIR}/package/luci-app-modemband" \
     "${SDK_DIR}/package/luci-theme-argon" "${SDK_DIR}/package/luci-app-argon-config"
 cp -a "${SDK_SOURCE_DIR}/3ginfo-lite/luci-app-3ginfo-lite" "${SDK_DIR}/package/"
