@@ -405,7 +405,7 @@ def capture_sdk_objects_and_gcc(sdk_dir: Path, p72_art: Path) -> dict:
     fw_raw = fw_bin.read_bytes()
     sq_off = fw_raw.index(b"hsqs")
     rom_libgcc = sp.check_output(["unsquashfs", "-offset", str(sq_off), "-cat", str(fw_bin), "lib/libgcc_s.so.1"])
-    rom_libatomic = sp.check_output(["unsquashfs", "-offset", str(sq_off), "-cat", str(fw_bin), "usr/lib/libatomic.so.1.2.0"])
+    rom_libatomic = sp.check_output(["unsquashfs", "-offset", str(sq_off), "-cat", str(fw_bin), "lib/libatomic.so.1.2.0"])
     gcc_report = {
         "classification": "upstream_official_sdk_toolchain_evidence",
         "gcc_version_line": [l for l in gcc_v.splitlines() if l.startswith("gcc version ")][0] if "gcc version " in gcc_v else "",
@@ -459,6 +459,8 @@ def capture_sdk_objects_and_gcc(sdk_dir: Path, p72_art: Path) -> dict:
         cwd=sdk_dir, text=True, capture_output=True,
     )
     (fdir / "build-exit-code.txt").write_text(str(fl_build.returncode) + "\n", encoding="utf-8")
+    if fl_build.returncode != 0:
+        (fdir / "build-stderr.txt").write_text((fl_build.stderr or "")[-8000:], encoding="utf-8")
     ul_dirs = list(sdk_dir.glob("build_dir/target-*/util-linux-*"))
     flock_objs = []
     flock_link_lines = []
@@ -487,6 +489,8 @@ def capture_sdk_objects_and_gcc(sdk_dir: Path, p72_art: Path) -> dict:
         cwd=sdk_dir, text=True, capture_output=True,
     )
     (cdir / "build-exit-code.txt").write_text(str(col_build.returncode) + "\n", encoding="utf-8")
+    if col_build.returncode != 0:
+        (cdir / "build-stderr.txt").write_text((col_build.stderr or "")[-8000:], encoding="utf-8")
     col_dirs = list(sdk_dir.glob("build_dir/target-*/collectd-*"))
     col_objs = []
     if col_dirs:
