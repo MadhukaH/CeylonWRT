@@ -47,9 +47,11 @@ fetch_sdk_source() {
 }
 
 fetch_sdk_source 3ginfo-lite "$THREEGINFO_SRC_REPO" "$THREEGINFO_SRC_COMMIT"
+python3 "${REPO_ROOT}/scripts/stage-3ginfo-mccmnc.py" "$SDK_SOURCE_DIR/3ginfo-lite"
 fetch_sdk_source modemband "$LUCI_MODEMBAND_SRC_REPO" "$LUCI_MODEMBAND_SRC_COMMIT"
 fetch_sdk_source argon "$ARGON_SRC_REPO" "$ARGON_COMMIT"
 python3 "${REPO_ROOT}/scripts/stage-argon-fonts.py" "$SDK_SOURCE_DIR/argon"
+python3 "${REPO_ROOT}/scripts/stage-argon-icons.py" "$SDK_SOURCE_DIR/argon"
 rm -rf "${SDK_DIR}/package/luci-app-3ginfo-lite" "${SDK_DIR}/package/luci-app-modemband" \
     "${SDK_DIR}/package/luci-theme-argon" "${SDK_DIR}/package/luci-app-argon-config"
 cp -a "${SDK_SOURCE_DIR}/3ginfo-lite/luci-app-3ginfo-lite" "${SDK_DIR}/package/"
@@ -131,6 +133,40 @@ mkdir -p "$recipe/patches"
 cp "$REPO_ROOT/patches/ttyd/001-http1-websocket.patch" "$recipe/patches/"
 cp -a "$recipe" "$SDK_SOURCE_DIR/ttyd-recipe"
 
+# Pin rrdtool1 recipe and remove all 8 Bigelow & Holmes Lucida bitmap arrays
+# plus 5 legacy unmarked gdfont arrays, replacing them with Public Domain
+# X.Org font-misc-misc 1.1.3 bitmaps before compilation and source archiving.
+rrd_recipe="${SDK_DIR}/feeds/packages/utils/rrdtool1"
+git -C "$repo" fetch --depth 1 --filter=blob:none origin "$RRDTOOL_RECIPE_COMMIT"
+[ "$(git -C "$repo" rev-parse FETCH_HEAD)" = "$RRDTOOL_RECIPE_COMMIT" ] || die "Wrong rrdtool1 recipe"
+rm -rf "$rrd_recipe"
+git -C "$repo" archive "$RRDTOOL_RECIPE_COMMIT" utils/rrdtool1 | tar -x -C "${SDK_DIR}/feeds/packages"
+grep -Fxq "PKG_HASH:=$RRDTOOL_SOURCE_SHA256" "$rrd_recipe/Makefile" || die "Wrong rrdtool1 source"
+grep -Fxq 'PKG_RELEASE:=7' "$rrd_recipe/Makefile" || die "Unexpected rrdtool1 release"
+sed -i 's/^PKG_RELEASE:=7$/PKG_RELEASE:=8/' "$rrd_recipe/Makefile"
+cp "${REPO_ROOT}/patches/rrdtool1/900-remove-lucida-fonts.patch" "$rrd_recipe/patches/"
+cp "${REPO_ROOT}/patches/rrdtool1/misc-fixed-pd-fonts.json" "$rrd_recipe/"
+cp "${REPO_ROOT}/licenses/Xorg-misc-misc-PD.txt" "$rrd_recipe/"
+cp "${REPO_ROOT}/scripts/stage-rrdtool-fonts.py" "$rrd_recipe/"
+python3 - "$rrd_recipe/Makefile" <<'PY'
+from pathlib import Path
+import sys
+mf = Path(sys.argv[1])
+text = mf.read_text(encoding="utf-8")
+marker = "$(eval $(call BuildPackage,librrd1))"
+if text.count(marker) != 1 or "stage-rrdtool-fonts.py" in text:
+    raise SystemExit("Unexpected rrdtool1 Makefile structure")
+hook = (
+    "define Build/Prepare\n"
+    "\t$(call Build/Prepare/Default)\n"
+    "\tpython3 \"$(CURDIR)/stage-rrdtool-fonts.py\" \"$(PKG_BUILD_DIR)\" "
+    "\"$(CURDIR)/misc-fixed-pd-fonts.json\" \"$(CURDIR)/Xorg-misc-misc-PD.txt\"\n"
+    "endef\n\n"
+)
+mf.write_text(text.replace(marker, hook + marker), encoding="utf-8", newline="\n")
+PY
+cp -a "$rrd_recipe" "$SDK_SOURCE_DIR/rrdtool1-recipe"
+
 # 4. Configure SDK cleanly: build ONLY required packages (explicitly omit collectd-mod-mqtt)
 log_info "Configuring OpenWrt ${OPENWRT_RELEASE} SDK ..."
 (
@@ -146,6 +182,8 @@ CONFIG_PACKAGE_luci-app-modemband=m
 CONFIG_PACKAGE_luci-theme-argon=m
 CONFIG_PACKAGE_luci-app-argon-config=m
 CONFIG_PACKAGE_ttyd=m
+CONFIG_PACKAGE_librrd1=m
+CONFIG_PACKAGE_rrdtool1=m
 CONFIG_PACKAGE_collectd=m
 CONFIG_PACKAGE_collectd-mod-cpu=m
 CONFIG_PACKAGE_collectd-mod-memory=m
@@ -169,6 +207,8 @@ EOF
     make package/luci-theme-argon/compile -j"$(nproc)" V=s
     make package/luci-app-argon-config/compile -j"$(nproc)" V=s
     make package/feeds/packages/ttyd/compile -j"$(nproc)" V=s
+    log_info "Building Lucida-free librrd1 and rrdtool1 via SDK ..."
+    make package/feeds/packages/rrdtool1/compile -j"$(nproc)" V=s
     log_info "Building collectd and selected plugins via SDK ..."
     make package/feeds/packages/collectd/compile -j"$(nproc)" V=s
 )
@@ -177,11 +217,13 @@ EOF
 find "${SDK_DIR}/bin/packages/${ARCH_PACKAGES}" -type f \
     \( -name 'techdisk-lte-band-manager-*.apk' -o -name 'luci-app-atcommands-*.apk' \
        -o -name 'luci-app-3ginfo-lite-*.apk' -o -name 'luci-app-modemband-*.apk' \
-       -o -name 'luci-theme-argon-*.apk' -o -name 'luci-app-argon-config-*.apk' -o -name 'ttyd-1.7.7-r2.apk' -o -name 'collectd-*.apk' \) \
+       -o -name 'luci-theme-argon-*.apk' -o -name 'luci-app-argon-config-*.apk' \
+       -o -name 'ttyd-1.7.7-r2.apk' -o -name 'librrd1-1.0.50-r8.apk' \
+       -o -name 'rrdtool1-1.0.50-r8.apk' -o -name 'collectd-*.apk' \) \
     -exec cp -v {} "${OUT_APK_DIR}/" \;
 
 APK_COUNT="$(find "$OUT_APK_DIR" -maxdepth 1 -name '*.apk' | wc -l)"
-[ "$APK_COUNT" -ge 10 ] || die "Expected at least 10 SDK-built APK packages, found ${APK_COUNT}."
+[ "$APK_COUNT" -eq 18 ] || die "Expected exactly 18 SDK-built APK packages, found ${APK_COUNT}."
 
 for f in "${OUT_APK_DIR}"/*.apk; do
     magic="$(head -c 4 "$f" | tr -d '\0')"
@@ -189,8 +231,24 @@ for f in "${OUT_APK_DIR}"/*.apk; do
 done
 
 [ -s "$OUT_APK_DIR/ttyd-1.7.7-r2.apk" ] || die "Missing patched ttyd APK"
+[ -s "$OUT_APK_DIR/librrd1-1.0.50-r8.apk" ] || die "Missing patched librrd1 APK"
+[ -s "$OUT_APK_DIR/rrdtool1-1.0.50-r8.apk" ] || die "Missing patched rrdtool1 APK"
 verify_sha256 "$SDK_DIR/dl/ttyd-1.7.7.tar.gz" "$TTYD_SOURCE_SHA256"
 cp "$SDK_DIR/dl/ttyd-1.7.7.tar.gz" "$SDK_SOURCE_DIR/"
+rrd_tar="${SDK_DIR}/dl/rrdtool-${RRDTOOL_VERSION}.tar.gz"
+[ -f "$rrd_tar" ] || die "rrdtool source archive missing from SDK download cache."
+verify_sha256 "$rrd_tar" "$RRDTOOL_SOURCE_SHA256"
+rrd_clean_tmp="${SRC_DIR}/rrdtool-clean"
+rm -rf "$rrd_clean_tmp"
+mkdir -p "$rrd_clean_tmp"
+tar -xzf "$rrd_tar" -C "$rrd_clean_tmp"
+python3 "${REPO_ROOT}/scripts/stage-rrdtool-fonts.py" \
+    "${rrd_clean_tmp}/rrdtool-${RRDTOOL_VERSION}" \
+    "${REPO_ROOT}/patches/rrdtool1/misc-fixed-pd-fonts.json" \
+    "${REPO_ROOT}/licenses/Xorg-misc-misc-PD.txt"
+tar -czf "${SDK_SOURCE_DIR}/rrdtool-${RRDTOOL_VERSION}-nolucida.tar.gz" \
+    -C "$rrd_clean_tmp" "rrdtool-${RRDTOOL_VERSION}"
+rm -rf "$rrd_clean_tmp"
 collectd_tar="${SDK_DIR}/dl/collectd-${COLLECTD_VERSION}.tar.bz2"
 [ -f "$collectd_tar" ] || die "Collectd source archive missing from SDK download cache."
 verify_sha256 "$collectd_tar" "$COLLECTD_SOURCE_SHA256"

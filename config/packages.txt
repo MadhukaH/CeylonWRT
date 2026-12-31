@@ -47,13 +47,17 @@ wget-ssl
 curl
 
 # --- Lightweight System Monitoring (RAM-Only /tmp/rrd) ---
-# luci-app-statistics & rrdtool1 come from official 25.12.7 feeds.
+# luci-app-statistics comes from official 25.12.7 feeds.
+# librrd1 & rrdtool1 are built via matching OpenWrt 25.12.7 SDK in CI with
+# verified Public Domain X.Org font-misc-misc bitmaps (Bigelow & Holmes Lucida
+# bitmap arrays removed at source level).
 # collectd & collectd-mod-* are built via matching OpenWrt 25.12.7 SDK in CI
 # to retain the reviewed plugin set without collectd-mod-mqtt.
 # Note: collectd-mod-iwinfo and collectd-mod-network are included solely to
 # satisfy luci-app-statistics APK dependencies without --force, and remain
 # disabled in /etc/config/luci_statistics for minimal CPU/RAM usage.
 luci-app-statistics
+librrd1
 rrdtool1
 collectd
 collectd-mod-cpu

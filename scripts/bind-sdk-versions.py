@@ -14,7 +14,8 @@ def bind(makefile, sdk, request):
             raise ValueError(f"Unexpected SDK filename: {path.name}")
         name = names[0]
         pins[name] = path.stem[len(name) + 1:]
-    if len(pins) != 16 or pins.get("collectd") != "5.12.3-r1":
+    if (len(pins) != 18 or pins.get("collectd") != "5.12.3-r1"
+            or pins.get("librrd1") != "1.0.50-r8" or pins.get("rrdtool1") != "1.0.50-r8"):
         raise ValueError("Unexpected SDK selection")
     # The 25.12.7 FormatPackages loop retains pkg_ver across unversioned entries.
     # Apply the version after ABI formatting instead, leaving the stock loop intact.

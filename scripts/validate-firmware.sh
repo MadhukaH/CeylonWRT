@@ -129,6 +129,18 @@ PY
     unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" etc/init.d/ttyd > "${SQFS_TMP}/ttyd.init"
     cmp "${REPO_ROOT}/files/etc/init.d/ttyd" "${SQFS_TMP}/ttyd.init" || die "Unexpected ttyd service policy"
 
+    # Verify Phase 72 rights remediations survived packaging (Lucida-free librrd1, Lucide icons, Public Domain mccmnc.dat)
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/lib/librrd.so.0.0.0 > "${SQFS_TMP}/librrd.so"
+    ! grep -aFq 'gdLucida' "${SQFS_TMP}/librrd.so" || die "FAIL: Residual gdLucida symbol found in librrd.so.0.0.0!"
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/3ginfo-lite/mccmnc.dat > "${SQFS_TMP}/mccmnc.dat"
+    verify_sha256 "${SQFS_TMP}/mccmnc.dat" 58a2b933c801c9c3b76373c0288f516bab78693a97b144de2fe6e1d00e001be9
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" usr/share/3ginfo-lite/MCCMNC-LICENSE.txt > "${SQFS_TMP}/mccmnc.lic"
+    verify_sha256 "${SQFS_TMP}/mccmnc.lic" 4d6d71a16af9c8100f88c653443ac795494a9a00690394dffb2773dfb4bf3622
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" www/luci-static/argon/icon/Lucide-LICENSE.txt > "${SQFS_TMP}/lucide.lic"
+    verify_sha256 "${SQFS_TMP}/lucide.lic" b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57
+    unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" www/luci-static/argon/icon/status.svg > "${SQFS_TMP}/status.svg"
+    verify_sha256 "${SQFS_TMP}/status.svg" e466d71e95ed96f207d3397bb8dd8ea7607d83743b9f7cc76bdef492366f6495
+
     unsquashfs -cat "${SQFS_TMP}/rootfs.sqfs" etc/init.d/dropbear > "${SQFS_TMP}/login-check"
     verify_sha256 "${SQFS_TMP}/login-check" f3517ad5468fc103c158e0d0bb5e6e9beaedcad07b790da0c288827359d26410
     grep -Eq "^-.{2}x.* squashfs-root/etc/init.d/dropbear$" "${SQFS_TMP}/sqfs-list.txt" || die "Missing executable etc/init.d/dropbear"

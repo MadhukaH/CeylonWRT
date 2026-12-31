@@ -120,7 +120,7 @@ def capture():
 
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         packages = list(pool.map(save, db.values()))
-    check(sum(p["origin"] == "sdk" for p in packages) == 16, "SDK count")
+    check(sum(p["origin"] == "sdk" for p in packages) == 18, "SDK count")
     (ROOT / "packages.json").write_text(json.dumps(packages, indent=2))
     sp.run(["node", "scripts/check-build-apks.cjs", str(ROOT)], check=True)
     for name in ("build-info.json", "package-manifest.txt", "corresponding-source.tar.gz", "sdk-source.tar.gz", "SHA256SUMS"):

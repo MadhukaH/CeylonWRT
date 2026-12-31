@@ -86,7 +86,7 @@ jobs:
         with:
           name: sdk-packages-for-build
           path: build/sdk-packages/
-          retention-days: 7
+          retention-days: 90
           if-no-files-found: error
 
   build-image:
@@ -155,7 +155,7 @@ jobs:
         with:
           name: ceylonwrt-v${{ inputs.firmware_version }}-${{ inputs.device }}
           path: dist/
-          retention-days: 30
+          retention-days: 90
           if-no-files-found: error
 
       - name: Generate build summary
