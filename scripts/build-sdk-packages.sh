@@ -271,8 +271,8 @@ EOF
     make package/feeds/packages/collectd/compile -j"$(nproc)" V=s
 )
 
-# 5. Collect built native APKv3 packages and verify ADBd header + SHA256SUMS
-find "${SDK_DIR}/bin/packages/${ARCH_PACKAGES}" -type f \
+# 5. Collect built native APKv3 packages (both arch-shared bin/packages and target nonshared bin/targets)
+find "${SDK_DIR}/bin/packages/${ARCH_PACKAGES}" "${SDK_DIR}/bin/targets/${TARGET_NAME}/${SUBTARGET_NAME}/packages" -type f \
     \( -name 'techdisk-lte-band-manager-*.apk' -o -name 'luci-app-atcommands-*.apk' \
        -o -name 'luci-app-3ginfo-lite-*.apk' -o -name 'luci-app-modemband-*.apk' \
        -o -name 'luci-theme-argon-*.apk' -o -name 'luci-app-argon-config-*.apk' \
