@@ -127,7 +127,28 @@ jobs:
           bash scripts/fetch-openwrt.sh imagebuilder "${REQ_DEVICE}" "${REQ_RELEASE}"
           bash scripts/prepare-packages.sh "${REQ_DEVICE}" "${REQ_RELEASE}" build/sdk-packages
           TECHDISK_BUILD_VERSION="${REQ_VERSION}" bash scripts/apply-patches.sh "${REQ_DEVICE}" "${REQ_RELEASE}"
+          python3 scripts/capture-build-evidence.py snapshot
           bash scripts/build-firmware.sh "${REQ_DEVICE}" "${REQ_RELEASE}" "${REQ_VERSION}"
+
+      - name: Verify firmware terminal over loopback TLS under MIPS emulation
+        run: |
+          sudo apt-get install -y --no-install-recommends qemu-user
+          python3 tests/ttyd-transport.py
+
+      - name: Match signed feeds and installed APKs and capture source inputs
+        run: |
+          (cd build/sdk-packages && sha256sum -c SHA256SUMS)
+          (cd dist && sha256sum -c SHA256SUMS)
+          python3 scripts/capture-build-evidence.py capture
+          (cd build/evidence && sha256sum -c EVIDENCE.sha256)
+
+      - name: Retain review evidence separately from firmware
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: build-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/evidence/
+          retention-days: 90
+          if-no-files-found: error
 
       - name: Upload firmware release artifact bundle
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -136,11 +157,6 @@ jobs:
           path: dist/
           retention-days: 30
           if-no-files-found: error
-
-      - name: Verify firmware terminal over loopback TLS under MIPS emulation
-        run: |
-          sudo apt-get install -y --no-install-recommends qemu-user
-          python3 tests/ttyd-transport.py
 
       - name: Generate build summary
         run: |
