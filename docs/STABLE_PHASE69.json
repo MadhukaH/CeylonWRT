@@ -1,0 +1,692 @@
+{
+  "status": "HOLD",
+  "build": {
+    "project": "CeylonWRT",
+    "edition": "Home LTE Edition",
+    "version": "1.0.0",
+    "openwrt_release": "25.12.7",
+    "openwrt_revision": "r33553-be3d18fc70",
+    "kernel": "6.12.122",
+    "device_profile": "tozed_zlt-s12-pro",
+    "board_name": "tozed,zlt-s12-pro",
+    "architecture": "mipsel_24kc",
+    "sysupgrade_file": "CeylonWRT-v1.0.0-S12-PRO-sysupgrade.bin",
+    "sysupgrade_sha256": "a1b8d2bb83da196c17642c8e50d9e23cbb6ece507bcc54d319a0583aa3dc2479",
+    "image_bytes": 11338288,
+    "image_kib": 11073,
+    "partition_kib": 16064,
+    "projected_overlay_kib": 4928,
+    "git_commit": "e040cced7c25da650fd57179190488c63c501e1c",
+    "built_at_utc": "2026-12-30T07:08:48Z"
+  },
+  "source_tree": "d783d5daa0aa7ae9c255d9868db963e74319dccf",
+  "apk_metadata_matches": 180,
+  "missing_exact_apks": [
+    "luci",
+    "luci-app-firewall",
+    "luci-app-package-manager",
+    "luci-app-statistics",
+    "luci-app-ttyd",
+    "luci-base",
+    "luci-lib-uqr",
+    "luci-light",
+    "luci-mod-admin-full",
+    "luci-mod-dashboard",
+    "luci-mod-network",
+    "luci-mod-status",
+    "luci-mod-system",
+    "luci-proto-ipv6",
+    "luci-proto-ncm",
+    "luci-proto-ppp",
+    "luci-theme-bootstrap",
+    "rpcd-mod-luci",
+    "rpcd-mod-rrdns"
+  ],
+  "packages": {
+    "base-files": {
+      "version": "1722~be3d18fc70",
+      "declaration": "GPL-2.0",
+      "apk_sha256": "9b1d96f60e27b11711ef932f51a575e1a99b3f2e63403be79692adeb305e2a80",
+      "regular_file_count": 118,
+      "regular_file_index_sha256": "0882642d60f1dd7f2cb36501a66a847a1b863f587b0372501ebc9b7392136a52",
+      "elf": {},
+      "review": "HOLD",
+      "action": "Reconstruct generated account files and board networking overlays, preserve package and project modifications."
+    },
+    "busybox": {
+      "version": "1.37.0-r8",
+      "declaration": "GPL-2.0",
+      "apk_sha256": "32037322dc8f3358c17f010d51a8e9501a12836fc8511251fb40c381a998cb53",
+      "regular_file_count": 9,
+      "regular_file_index_sha256": "9430c50df298812eabdb3ef74669c8ec3b4afdddf628cf5593721a9d4e561269",
+      "elf": {
+        "bin/busybox": {
+          "sha256": "9d4e711df34d971b6e30f8e28d0aca30ec658c8ab66e414afc67523e8b7d5993",
+          "needed": [
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "v1.37.0 identified. Target config.buildinfo has no applet selections. Reconcile generated .config and alternatives with binary. Preserve exceptions."
+    },
+    "ca-bundle": {
+      "version": "20261130-r1",
+      "declaration": "GPL-2.0-or-later MPL-2.0",
+      "apk_sha256": "064d437f33e932122be4052be4496bfdd900b9d2bd2994a78a28ac26e0a4ddfc",
+      "regular_file_count": 1,
+      "regular_file_index_sha256": "13a5d729c53716d1941ddccf3a0b5c2c5ba88087f407d95f37c7f1614a15f083",
+      "elf": {},
+      "review": "CONDITIONAL_SOURCE_SCOPE",
+      "action": "Retain Debian GPL-2+ generator, Mozilla MPL-2.0 data, notices, dated sources and blacklist. Provide source availability statement. 118 DER entries matched."
+    },
+    "cgi-io": {
+      "version": "2026.07.21~31cb3c89-r1",
+      "declaration": "GPL-2.0-or-later",
+      "apk_sha256": "36914087d50bca7c8f1ace4ef14f3c42a5c23940d8b7233757fb5f95bf168e5b",
+      "regular_file_count": 1,
+      "regular_file_index_sha256": "255d281fa1b077c0427c80c3cd3390ca6f6cdf9ebf1156cbd5583b397c7f6c89",
+      "elf": {
+        "usr/libexec/cgi-io": {
+          "sha256": "fc0e33eabe7154e27402370c8d7d9642d4df11be53b57196f5fe3142021e282b",
+          "needed": [
+            "libubox.so.20260213",
+            "libubus.so.20251202",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "Static cgi-lib incorporates util.c. No new util.c or util.h grant located for 31cb3c89. Obtain author clarification or documented stable-specific rights determination."
+    },
+    "collectd": {
+      "version": "5.12.3-r1",
+      "declaration": "MIT GPL-2.0-or-later",
+      "apk_sha256": "a1ff19f53422809e58614657c1702c5b37d577dc626f7120292133a0bc659528",
+      "regular_file_count": 5,
+      "regular_file_index_sha256": "95f655a0752ad7d7e9266ed38f3055237a161fa8806ee7eec07a0aabe6cadd53",
+      "elf": {
+        "usr/sbin/collectd": {
+          "sha256": "c4fbe678515cf94f15a0d706c22fb4bd6ff9a214734a64187896d0076b1f04f2",
+          "needed": [
+            "libz.so.1",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "Daemon MIT notices found. Seven selected upstream plugins include GPL text. SDK iwinfo patch specifies GPLv2 only. Confirm helper objects, linked libraries and combined terms.",
+      "daemon_mit_candidates": [
+        "src/daemon/cmd.c",
+        "src/daemon/cmd_windows.c",
+        "src/daemon/collectd.c",
+        "src/daemon/configfile.c",
+        "src/daemon/filter_chain.c",
+        "src/daemon/globals.c",
+        "src/daemon/plugin.c",
+        "src/daemon/plugin_mock.c",
+        "src/daemon/types_list.c",
+        "src/daemon/utils_cache.c",
+        "src/daemon/utils_cache_mock.c",
+        "src/daemon/utils_complain.c",
+        "src/daemon/utils_llist.c",
+        "src/daemon/utils_random.c",
+        "src/daemon/utils_subst.c",
+        "src/daemon/utils_subst_test.c",
+        "src/daemon/utils_threshold.c",
+        "src/daemon/utils_time.c",
+        "src/daemon/utils_time_test.c"
+      ]
+    },
+    "firewall4": {
+      "version": "2025.03.17~b6e51575-r2",
+      "declaration": "ISC",
+      "apk_sha256": "0c363c2d053ad15dfcab24a72c51032483cf6846d15b0d7338c740f172640cf9",
+      "regular_file_count": 22,
+      "regular_file_index_sha256": "9865e3ca3f2f168e4edc768073f01ba27dcee6cbbf9d18472ebbab227b719364",
+      "elf": {},
+      "review": "HOLD",
+      "action": "Establish upstream ISC coverage and attribution for unmarked fw4.uc and nft templates plus generated defaults."
+    },
+    "flock": {
+      "version": "2.41.5-r1",
+      "declaration": "MIT",
+      "apk_sha256": "d91a71c027d90574e352458b605eff32192369e7d8179d45aa2625daca09af3d",
+      "regular_file_count": 1,
+      "regular_file_index_sha256": "201536848f3bfe11ff25db1227d7649f4df2d3494ccf39216d46e366fb24a062",
+      "elf": {
+        "usr/bin/util-linux-flock": {
+          "sha256": "bea9d1e744b2433f026522f70412e498690dc8c458b5c002200f0337a6cdd16a",
+          "needed": [
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "Alternative points to util-linux-flock. Map compiled libcommon helpers and notices in addition to MIT flock.c."
+    },
+    "fstools": {
+      "version": "2026.05.23~16718b6e-r1",
+      "declaration": "GPL-2.0",
+      "apk_sha256": "3e4366488bfc49751ff0ee1cdf72a1f897741bf39a0ff12e2b2fda44c298734c",
+      "regular_file_count": 3,
+      "regular_file_index_sha256": "dc95f3c012785b48c3560dcd42b27901c8d8b5981a3b1a2401b7ffda1da1291f",
+      "elf": {
+        "lib/libfstools.so": {
+          "sha256": "7383e7909bb8d9d4a0bf8b8e86fdddcbea4108cb978a9b21341fecd84d55803d",
+          "needed": [
+            "libubox.so.20260213",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        },
+        "sbin/factoryreset": {
+          "sha256": "853d19b00ecd0fdbe7ebd3752090426622474bc4a32e3f12209e11fb67b8f26f",
+          "needed": [
+            "libfstools.so",
+            "libubox.so.20260213",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        },
+        "sbin/mount_root": {
+          "sha256": "d443c1cd110d6e5aa34ecf36e0be99a2ed93476a7c10546da761ac63ed2246a0",
+          "needed": [
+            "libfstools.so",
+            "libubox.so.20260213",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "CONDITIONAL_SOURCE_SCOPE",
+      "action": "Separate blockd target excluded. Preserve GPL and LGPL terms, headers, modification history, shared-library replacement and corresponding build inputs.",
+      "units": {
+        "libfstools/common.c": "GPL-2.0-or-later",
+        "libfstools/snapshot.c": "LGPL-2.1-only",
+        "libfstools/extroot.c": "LGPL-2.1-only",
+        "libfstools/fit.c": "GPL-2.0-or-later",
+        "libfstools/overlay.c": "LGPL-2.1-only",
+        "libfstools/volume.c": "LGPL-2.1-only",
+        "libfstools/mtd.c": "LGPL-2.1-only",
+        "libfstools/mount.c": "LGPL-2.1-only",
+        "libfstools/ubi.c": "LGPL-2.1-only",
+        "libfstools/rootdisk.c": "LGPL-2.1-only",
+        "libfstools/partname.c": "GPL-2.0-or-later",
+        "libfstools/find.c": "LGPL-2.1-only",
+        "factoryreset.c": "LGPL-2.1-only",
+        "mount_root.c": "LGPL-2.1-only"
+      }
+    },
+    "kernel": {
+      "version": "6.12.122~056a353a2942e6b1168b526f60e3c1e1-r1",
+      "declaration": "GPL-2.0-only",
+      "apk_sha256": "54ba100507aef6901a8e06a4185ef775edaacbf28b9dac4d30e1aa8d256fec4c",
+      "regular_file_count": 2,
+      "regular_file_index_sha256": "e68b9d4929aaa6798c950d03af3f8cea05755c851adbf682b35df7462424f0fc",
+      "elf": {},
+      "review": "HOLD",
+      "action": "Linux 6.12.122 banner, signed target profile inputs and two fragments identified. No IKCFG_ST in decompressed kernel. Obtain generated configuration and matching build scripts."
+    },
+    "kmod-cfg80211": {
+      "version": "6.12.122.6.18.67-r1",
+      "declaration": "GPL-2.0-only",
+      "apk_sha256": "3f067a607507037770a6711db9159d03c22b5beab70a7d4a3548de1335717336",
+      "regular_file_count": 2,
+      "regular_file_index_sha256": "7cbf7f020174c12eabd3df0528450dd867031910d792735221d6b87a9389204f",
+      "elf": {
+        "lib/modules/6.12.122/cfg80211.ko": {
+          "sha256": "7d4ed19e37d8e5cc81e8bcc22004bac589c0524103dc8fe707a6e100e86015d2",
+          "needed": []
+        },
+        "lib/modules/6.12.122/compat.ko": {
+          "sha256": "277c273bee8fab1672537fcd3b13c27afb4914cafe50a4be944d1cfb60f82bb6",
+          "needed": []
+        }
+      },
+      "review": "HOLD",
+      "action": "cfg80211 and compat match kernel vermagic. Verify backports config and applied mac80211 patches. ABI alone is insufficient."
+    },
+    "kmod-mac80211": {
+      "version": "6.12.122.6.18.67-r1",
+      "declaration": "GPL-2.0-only",
+      "apk_sha256": "8fa2ca2f5faf61b144d5b0728cde3eb898f80bcb2dbde5f6e73f544e93817e74",
+      "regular_file_count": 1,
+      "regular_file_index_sha256": "6dcc179a48ea569f9fc064a9ff20b60be73c0645908b9aa5f07ef1ea698e16b7",
+      "elf": {
+        "lib/modules/6.12.122/mac80211.ko": {
+          "sha256": "ef7304c3ad48d643e983f64034123278131e44a52506234c02d95d0f038f9b7c",
+          "needed": []
+        }
+      },
+      "review": "HOLD",
+      "action": "mac80211 matches MIPS32_R2 kernel vermagic. Confirm selected backports objects and generated config."
+    },
+    "libatomic1": {
+      "version": "14.3.0-r5",
+      "declaration": "GPL-3.0-with-GCC-exception",
+      "apk_sha256": "49dcb7509a2ea09a11ab879399654e8498785bbd8bf6ff64238d4c6e9fd7d784",
+      "regular_file_count": 1,
+      "regular_file_index_sha256": "e5255b3a1b6dcad524fb8c5ba8ce0b5b341ccd91a10b06af5fb83857243d4851",
+      "elf": {
+        "lib/libatomic.so.1.2.0": {
+          "sha256": "c8fa9b016a7af9187ba968bf3030d3ade73dcaec7da5e6274233691ae3adaf14",
+          "needed": [
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "libatomic.so.1.2.0 lacks .comment. Identify selected MIPS target units and runtime exception conditions separately from kernel."
+    },
+    "libgcc1": {
+      "version": "14.3.0-r5",
+      "declaration": "GPL-3.0-with-GCC-exception",
+      "apk_sha256": "bbe3589517e841305540128ccb8e39cbc3969f08abae55c0ba2e6117a777bf34",
+      "regular_file_count": 1,
+      "regular_file_index_sha256": "212d03ecf860c22f0342e7ea7f3e02022254b6e1cf3638c304769e71c6596b64",
+      "elf": {
+        "lib/libgcc_s.so.1": {
+          "sha256": "e51025cb072fc9f5670bd4328b903111bb5635e6126e1dc040a860cf5c67059e",
+          "needed": [
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "Kernel banner confirms GCC 14.3.0 only for kernel. libgcc_s.so.1 lacks .comment. Verify runtime exception eligibility for applicable compilation processes."
+    },
+    "libnl-tiny1": {
+      "version": "2025.12.02~40493a65-r1",
+      "declaration": "LGPL-2.1",
+      "apk_sha256": "dcb3199e708777c0a8ffc10ae3bc78b46adf70e509f7fb9652f0aecebfa5e6e0",
+      "regular_file_count": 1,
+      "regular_file_index_sha256": "17524ec08d40ea4e4d281ac3cb44197b0f38a0a6510b3f38226041bf5a2cecb9",
+      "elf": {
+        "usr/lib/libnl-tiny.so.1": {
+          "sha256": "6cdd497b178a87793809de56f62222c9a583c17800c92c17d63f0bd8a4ba2100",
+          "needed": [
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "CMake includes unmarked unl.c. Confirm coverage before relying on library-wide LGPL declaration."
+    },
+    "librrd1": {
+      "version": "1.0.50-r7",
+      "declaration": "GPL-2.0-or-later",
+      "apk_sha256": "933f5f0e5fc46be55531e88d2039665e6b01e3e9f49b8622e52548dd60aaa7f7",
+      "regular_file_count": 1,
+      "regular_file_index_sha256": "6051d40fb062a55ef6046fa45a5d8b4cb2f21101e14c42474edc684e65f201ed",
+      "elf": {
+        "usr/lib/librrd.so.0.0.0": {
+          "sha256": "2c21f9571aa80962f09203c1496bc98a7fb443c5e72272097d1b7c755d1de8ca",
+          "needed": [
+            "libz.so.1",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "All eight Lucida and five misc-fixed arrays present. Establish original bitmap permissions, gd, PNG and CGI terms.",
+      "bitmap_matches": {
+        "gd1.3/gdfontg.c": {
+          "offset": 206912,
+          "bytes": 34560,
+          "sha256": "7171af54eb067df27d2c5c594a52aaa01ac632949277c7ec96b38bb893c80713"
+        },
+        "gd1.3/gdfontl.c": {
+          "offset": 241504,
+          "bytes": 32768,
+          "sha256": "e7c1c6641098e81eccb45de5ead607443b5fbc4d961e14048ba066d5daf96f78"
+        },
+        "gd1.3/gdfontmb.c": {
+          "offset": 274304,
+          "bytes": 23296,
+          "sha256": "1cab52ccf221782cda99f35465d293426bdfb052ed36303e533129777ed9fd05"
+        },
+        "gd1.3/gdfonts.c": {
+          "offset": 297632,
+          "bytes": 19968,
+          "sha256": "afbedfe84eb04c265e05cad6c1c2add4bcc003421ed43f3c365fd9974093a847"
+        },
+        "gd1.3/gdfontt.c": {
+          "offset": 317632,
+          "bytes": 10240,
+          "sha256": "3acaa356df74b7a77d5607f9ff7cc4c9f8c85c7f2cbf0759d20fcd40084571f0"
+        },
+        "gd1.3/gdlucidab10.c": {
+          "offset": 327904,
+          "bytes": 16896,
+          "sha256": "1fd29727665226136b20ea2996ff247aea7eceb5169302f786931eaf6842527f"
+        },
+        "gd1.3/gdlucidab12.c": {
+          "offset": 344832,
+          "bytes": 23296,
+          "sha256": "d508620a459319b970c5ad9d5c06c529d7cc1292d1510d42588fa4255f189c68"
+        },
+        "gd1.3/gdlucidab14.c": {
+          "offset": 368160,
+          "bytes": 34560,
+          "sha256": "0623c68fa963454c6a25c68ea5d872c01e58e8f2652e6c51c6453245d2d1f186"
+        },
+        "gd1.3/gdlucidan10.c": {
+          "offset": 402752,
+          "bytes": 16896,
+          "sha256": "9a3c534bbbaacf955316e4e9fddf286f379ff014f6273b0358b3d2c2a2b502a3"
+        },
+        "gd1.3/gdlucidan12.c": {
+          "offset": 419680,
+          "bytes": 23296,
+          "sha256": "d2125384cd0fb320a8601fe80d91c9c694b85f6391af11b6a5f96c8fa5fa46cb"
+        },
+        "gd1.3/gdlucidan14.c": {
+          "offset": 443008,
+          "bytes": 34560,
+          "sha256": "2303fbb08b97476a6e16f6dfe66f91a31b5dc47172f5d5985770699623ab5224"
+        },
+        "gd1.3/gdlucidan10l2.c": {
+          "offset": 477600,
+          "bytes": 19968,
+          "sha256": "22e64699b75ed534fa5e805b2732a0b7b7b7c273c4c835423ac967244ac11e07"
+        },
+        "gd1.3/gdlucidab12l2.c": {
+          "offset": 497600,
+          "bytes": 30720,
+          "sha256": "0cb88752c014b1e56c0231fe3c2922a18bbb719870324671bc3dda98e2b40e38"
+        }
+      }
+    },
+    "libudebug": {
+      "version": "2026.01.16~875e1a7a",
+      "declaration": "GPL-2.0",
+      "apk_sha256": "e4025c9fde18c39b01379a39c20f9901226bb68113cb16e8eedb015bc4628f77",
+      "regular_file_count": 1,
+      "regular_file_index_sha256": "fd7f92bd6942b0cfdbc02aabcbda2e6e679db299f0c765da26bec6b3b12af6c4",
+      "elf": {
+        "usr/lib/libudebug.so": {
+          "sha256": "ffbc246befcf4467e19452b495fb074adfd563e1868880cac268f07610431383",
+          "needed": [
+            "libubox.so.20260213",
+            "libubus.so.20251202",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "CONDITIONAL_SOURCE_SCOPE",
+      "action": "Upstream Files: * ISC includes lib.c and lib-pcap.c. Preserve Felix Fietkau notice plus GPL recipe and build source. Do not relabel the APK."
+    },
+    "luci-app-3ginfo-lite": {
+      "version": "1.0.76-r20250609",
+      "declaration": "GPL-3.0",
+      "apk_sha256": "89774e551f8fdc190de7022bc0d54906e55124a926c31c59d88c93f03676c0f5",
+      "regular_file_count": 90,
+      "regular_file_index_sha256": "4cb13672d9b46d5f2af3a6fc2d649bcf6594395aed2c231f8712e0beb64f0fe0",
+      "elf": {},
+      "review": "HOLD",
+      "action": "Shell patch pair replayed. Trace 3gdetail.js minification and optional modemdefine change, and identify mccmnc.dat redistribution terms."
+    },
+    "luci-base": {
+      "version": "26.362.59581~231d1eb",
+      "declaration": "Apache-2.0",
+      "apk_sha256": null,
+      "regular_file_count": 76,
+      "regular_file_index_sha256": "e9d241b3b226219a7969e39f2d5dc87ee65a1d461b5ca15b38a43d732f970127",
+      "elf": {
+        "usr/lib/ucode/luci/core.so": {
+          "sha256": "fb1240c7b29752be4bb1a246c28bd6e934978a1e1ceb941dd6356c2bb14c3698",
+          "needed": [
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "Trace compiled core.so and minified JS, LEMON and bundled third-party assets."
+    },
+    "luci-lib-uqr": {
+      "version": "26.362.59581~231d1eb",
+      "declaration": "MIT",
+      "apk_sha256": null,
+      "regular_file_count": 1,
+      "regular_file_index_sha256": "dc8d99df2a76819b2cde7b9ed390020af651aaad9bf03b9a7f699f7414495daf",
+      "elf": {},
+      "review": "HOLD",
+      "action": "Trace modified stripped Nayuki and Anthony Fu inputs and preserve both MIT notices."
+    },
+    "luci-mod-dashboard": {
+      "version": "26.362.59581~231d1eb",
+      "declaration": "Apache-2.0",
+      "apk_sha256": null,
+      "regular_file_count": 24,
+      "regular_file_index_sha256": "3a8555978de916971005fd1ad6b0196e608fba9cbc90f2ac63b6ebe8410cb605",
+      "elf": {},
+      "review": "HOLD",
+      "action": "Confirm icon SVG provenance alongside Apache code license."
+    },
+    "luci-theme-argon": {
+      "version": "3.2.2-r20261214",
+      "declaration": "Apache-2.0 MIT",
+      "apk_sha256": "9d6812337a253199eabe612ee44316856dd204e5e5d746fcb5910457ff887e3d",
+      "regular_file_count": 105,
+      "regular_file_index_sha256": "36de75ce2900fea2cdb3c8d2564c6d9ed7dd4e94a4f3ca6ece8f9a88bcd51c67",
+      "elf": {},
+      "review": "HOLD",
+      "action": "OFL replacement verified. Review remaining CSS, icon attribution and bundled assets."
+    },
+    "mtd": {
+      "version": "27",
+      "declaration": "GPL-2.0+",
+      "apk_sha256": "27b7d10c394f29fe006450df15a6e3dbbc0c838ba41b14bcb8f660e852371ac8",
+      "regular_file_count": 1,
+      "regular_file_index_sha256": "72400325dd082abd6f76cd0c940aa1085c37e83f4cef133abf34b7a8b741612d",
+      "elf": {
+        "sbin/mtd": {
+          "sha256": "69836b28290f6b1d35e97c911018a73c29503c18ef642c19fbcd29fe636cbe3a",
+          "needed": [
+            "libubox.so.20260213",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "RAMIPS object list includes RSA Data Security MD5 attribution and Gary Brown CRC. Resolve all selected object notices and compatibility."
+    },
+    "netifd": {
+      "version": "2026.02.26~cbb83a18-r2",
+      "declaration": "GPL-2.0",
+      "apk_sha256": "4a0f385462881749feea8cf49b9188d09fd218321851566ba35f8ecef842c7d2",
+      "regular_file_count": 19,
+      "regular_file_index_sha256": "2cc26faed222de443c92e74787cffa2c032af1b42dc5c9d67313f06cbe368adb",
+      "elf": {
+        "sbin/netifd": {
+          "sha256": "855ec83a005a42115cdedde0015562a5ebe1ccb7ef20be6ef584d3328498a05b",
+          "needed": [
+            "libubox.so.20260213",
+            "libubus.so.20251202",
+            "libuci.so.20250120",
+            "libjson-c.so.5",
+            "libblobmsg_json.so.20260213",
+            "libudebug.so",
+            "libucode.so.20230711",
+            "libnl-tiny.so.1",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "Confirm vrf.c and scripts under package license and linked providers."
+    },
+    "odhcp6c": {
+      "version": "2026.06.27~10a52220-r3",
+      "declaration": "GPL-2.0",
+      "apk_sha256": "64c3b1abb899af1895bf3e139f1e345f29478255d47046f6c8aa762a260087fd",
+      "regular_file_count": 5,
+      "regular_file_index_sha256": "7f3ae2d350158f814b04fbceda3ce4a4096ac88c832769bcd651d26e6c1ad244",
+      "elf": {
+        "usr/sbin/odhcp6c": {
+          "sha256": "fe27e0544e4612cf58f5341375303c2978c7064e5cfe931abfdc6224845cf19c",
+          "needed": [
+            "libubox.so.20260213",
+            "libubus.so.20251202",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "CONDITIONAL_SOURCE_SCOPE",
+      "action": "Retain SoftAtHome BSD-2-Clause-Patent terms with GPLv2, CMake UBUS option, OpenWrt scripts and patches."
+    },
+    "rrdtool1": {
+      "version": "1.0.50-r7",
+      "declaration": "GPL-2.0-or-later",
+      "apk_sha256": "0de9b9d133c03e88cca3d33ee00034d8901d7b3ef7a552406c1637e075a14bf1",
+      "regular_file_count": 2,
+      "regular_file_index_sha256": "18d3a9cdae2ce272701c9b13efcd542b8a0202438b59e1f5ea72ae912312f911",
+      "elf": {
+        "usr/bin/rrdtool": {
+          "sha256": "52226cbf51ed5fb1edb3af0cab1f7fbda35d090af91825d1424365ffd7b26a7b",
+          "needed": [
+            "librrd.so.0",
+            "libz.so.1",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        },
+        "usr/bin/rrdupdate": {
+          "sha256": "047f5e9981fa132ba8e69f65b76c24edfa33889d28c238b3b87a4f7e2d0610ac",
+          "needed": [
+            "librrd.so.0",
+            "libz.so.1",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "Review dynamic librrd dependency and remaining linked objects. Bitmap matches are in librrd."
+    },
+    "sms-tool": {
+      "version": "2025.08.23~491ffdb0-r1",
+      "declaration": "Apache-2.0",
+      "apk_sha256": "08cbb8723cfd14eaedc0b5623b4b0769a91554c94f7cb5dec3c51449df2f07fc",
+      "regular_file_count": 1,
+      "regular_file_index_sha256": "28f9f6f493977929251a9860b52f0ac6370df067003ce1ecb344588a0fea2d47",
+      "elf": {
+        "usr/bin/sms_tool": {
+          "sha256": "6366500f05f34dfe616259e48806cf0a316385d2c0892fa4afc813277ec292ff",
+          "needed": [
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "Confirm permission for lemoda-derived pdu_lib/ucs2_to_utf8.c and imported decoder under Apache recipe."
+    },
+    "ttyd": {
+      "version": "1.7.7-r2",
+      "declaration": "MIT",
+      "apk_sha256": "4523edc51dc70a6384d8e637cc87694a3f66f442e8809ae1ca40324df0f63be5",
+      "regular_file_count": 3,
+      "regular_file_index_sha256": "917685f1c81ca597671ec60089c573dd7c4e323c04bdb98c185ba8e9c9e81844",
+      "elf": {
+        "usr/bin/ttyd": {
+          "sha256": "28885a984c4efc90a9080e2448d56485c8e9bd1a089261571e8da086c044fd40",
+          "needed": [
+            "libz.so.1",
+            "libwebsockets.so.20",
+            "libjson-c.so.5",
+            "libuv.so.1",
+            "libssl.so.3",
+            "libcrypto.so.3",
+            "libcap.so.2",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "Init script matches project source. Verify nested web terminal assets, frontend source, websocket patch and library combination."
+    },
+    "ubox": {
+      "version": "2025.10.30~6f78fa49-r1",
+      "declaration": "GPL-2.0",
+      "apk_sha256": "b127614d78664047ebfe8d9deb8254653bc45d78ebfefd4beb8460a7f411db6f",
+      "regular_file_count": 4,
+      "regular_file_index_sha256": "999cc7d17a285fb4c414413d38bb049fc1dc61121a2d8efcc4ef11180cb7e8cc",
+      "elf": {
+        "lib/libvalidate.so": {
+          "sha256": "c4011e7a873a04455733c282834b762164bba5f392fd447a27f9f1f887c05391",
+          "needed": [
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        },
+        "sbin/kmodloader": {
+          "sha256": "13e5119671acccf93703c8643f18eacfd5429ab866cadfe5a78f42660184e00d",
+          "needed": [
+            "libubox.so.20260213",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        },
+        "sbin/validate_data": {
+          "sha256": "9c701c24473f2025d77f3144854d7a318dd84244184f139e91c26f93b9657ecb",
+          "needed": [
+            "libubox.so.20260213",
+            "libuci.so.20250120",
+            "libvalidate.so",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "Establish validate/cli.c grant alongside LGPL kmodloader and validate library."
+    },
+    "wpad-basic-mbedtls": {
+      "version": "2025.08.26~ca266cc2-r11",
+      "declaration": "BSD-3-Clause",
+      "apk_sha256": "fdae82083ec57b7b320141ad24a7fdd12224070550b02301ef4f95e4d666963c",
+      "regular_file_count": 3,
+      "regular_file_index_sha256": "c330162963561707748cde2d76779898e7b1c368ef77a6ce9c8722b57bef174e",
+      "elf": {
+        "usr/sbin/wpad": {
+          "sha256": "bfe78c627b6767655ffae6284bc3f77267048957175922ad4c7c8f1205debc16",
+          "needed": [
+            "libmbedcrypto.so.16",
+            "libmbedx509.so.7",
+            "libmbedtls.so.21",
+            "libubox.so.20260213",
+            "libubus.so.20251202",
+            "libblobmsg_json.so.20260213",
+            "libucode.so.20230711",
+            "libnl-tiny.so.1",
+            "libudebug.so",
+            "libgcc_s.so.1",
+            "libc.so"
+          ]
+        }
+      },
+      "review": "HOLD",
+      "action": "Identify enabled hostapd/wpa units, TLS backend and applied wireless patches. Separate helper review does not cover wpad."
+    }
+  },
+  "counts": {
+    "HOLD": 25,
+    "CONDITIONAL_SOURCE_SCOPE": 4
+  },
+  "notice_sha256": "3647861c87ed2f3a6c614635d7b89352679fcc2713755e9610b95ad8e50e4f81"
+}
