@@ -1,0 +1,361 @@
+{
+  "build": {
+    "project": "CeylonWRT",
+    "edition": "Home LTE Edition",
+    "version": "1.0.0",
+    "openwrt_release": "25.12.7",
+    "openwrt_revision": "r33553-be3d18fc70",
+    "kernel": "6.12.122",
+    "device_profile": "tozed_zlt-s12-pro",
+    "board_name": "tozed,zlt-s12-pro",
+    "architecture": "mipsel_24kc",
+    "sysupgrade_file": "CeylonWRT-v1.0.0-S12-PRO-sysupgrade.bin",
+    "sysupgrade_sha256": "a1b8d2bb83da196c17642c8e50d9e23cbb6ece507bcc54d319a0583aa3dc2479",
+    "image_bytes": 11338288,
+    "image_kib": 11073,
+    "partition_kib": 16064,
+    "projected_overlay_kib": 4928,
+    "git_commit": "e040cced7c25da650fd57179190488c63c501e1c",
+    "built_at_utc": "2026-12-30T07:08:48Z"
+  },
+  "status": "HOLD",
+  "packages": {
+    "base-files": {
+      "previous_action": "Reconstruct generated account files and board networking overlays, preserve package and project modifications.",
+      "status": "CONDITIONAL_SOURCE_SCOPE",
+      "finding": "Six earlier deltas reconstructed byte-for-byte from project banner, console guard, MT7621 network edit and APK rusers inputs. Preserve upstream and project transformations."
+    },
+    "busybox": {
+      "previous_action": "v1.37.0 identified. Target config.buildinfo has no applet selections. Reconcile generated .config and alternatives with binary. Preserve exceptions.",
+      "status": "OPEN",
+      "link_count": 119,
+      "finding": "ROM links counted. They cannot identify internal feature toggles. Require expanded applet configuration or a verified reconstruction from the exact OpenWrt inputs."
+    },
+    "cgi-io": {
+      "previous_action": "Static cgi-lib incorporates util.c. No new util.c or util.h grant located for 31cb3c89. Obtain author clarification or documented stable-specific rights determination.",
+      "status": "OPEN",
+      "finding": "Unchanged util.c static linkage. Issue 31846 and PR 31853 supply no stable-specific decision for util.c and util.h. Retain GPL package declaration plus ISC and MIT terms."
+    },
+    "collectd": {
+      "previous_action": "Daemon MIT notices found. Seven selected upstream plugins include GPL text. SDK iwinfo patch specifies GPLv2 only. Confirm helper objects, linked libraries and combined terms.",
+      "status": "OPEN",
+      "finding": "Daemon MIT and seven upstream GPL plugins plus GPLv2-only iwinfo are distinct. Retain SDK plugin patch and confirm statically included helpers and plugin/library compatibility."
+    },
+    "firewall4": {
+      "previous_action": "Establish upstream ISC coverage and attribution for unmarked fw4.uc and nft templates plus generated defaults.",
+      "status": "OPEN",
+      "finding": "Retain fw4.uc and templates. Resolve ISC coverage of unmarked templates and generated configuration before approval."
+    },
+    "flock": {
+      "previous_action": "Alternative points to util-linux-flock. Map compiled libcommon helpers and notices in addition to MIT flock.c.",
+      "status": "OPEN",
+      "finding": "sys-utils/flock.c has an MIT header for H. Peter Anvin. Verify selected libcommon objects separately."
+    },
+    "kernel": {
+      "previous_action": "Linux 6.12.122 banner, signed target profile inputs and two fragments identified. No IKCFG_ST in decompressed kernel. Obtain generated configuration and matching build scripts.",
+      "status": "OPEN",
+      "config_sha256": "b3c760784eb4bf5ef6487174d176b3b0b13cababbc031900458adea710a3e27d",
+      "ikconfig_apk_sha256": "6cd3aa28f6ca661c03184eb92188171ecdf49cb23145ab8090e0df1f902811a0",
+      "abi": "6.12.122~056a353a2942e6b1168b526f60e3c1e1-r1",
+      "finding": "Recovered final module configuration for matching target, version and ABI directory. Preserve it with recipes. The pre-Kconfig .config.set used for vermagic is a distinct input. Verify generation before claiming complete correspondence."
+    },
+    "kmod-cfg80211": {
+      "previous_action": "cfg80211 and compat match kernel vermagic. Verify backports config and applied mac80211 patches. ABI alone is insufficient.",
+      "status": "OPEN",
+      "patch_candidates": 207,
+      "patch_index_sha256": "429d086f8e907ffc236853ec31843ed481fc08fe54103f8297afe5821a11b55b",
+      "finding": "Build/Configure writes CPTCFG values then runs allnoconfig. The recovered Linux config does not include the generated backports .config or prove which patches were applied."
+    },
+    "kmod-mac80211": {
+      "previous_action": "mac80211 matches MIPS32_R2 kernel vermagic. Confirm selected backports objects and generated config.",
+      "status": "OPEN",
+      "patch_candidates": 207,
+      "patch_index_sha256": "429d086f8e907ffc236853ec31843ed481fc08fe54103f8297afe5821a11b55b",
+      "finding": "Build/Configure writes CPTCFG values then runs allnoconfig. The recovered Linux config does not include the generated backports .config or prove which patches were applied."
+    },
+    "libatomic1": {
+      "previous_action": "libatomic.so.1.2.0 lacks .comment. Identify selected MIPS target units and runtime exception conditions separately from kernel.",
+      "status": "OPEN",
+      "finding": "Version matches GCC 14.3.0. Preserve COPYING.RUNTIME and source archive. Kernel compiler string does not establish user-space compilation process or object selection."
+    },
+    "libgcc1": {
+      "previous_action": "Kernel banner confirms GCC 14.3.0 only for kernel. libgcc_s.so.1 lacks .comment. Verify runtime exception eligibility for applicable compilation processes.",
+      "status": "OPEN",
+      "finding": "Version matches GCC 14.3.0. Preserve COPYING.RUNTIME and source archive. Kernel compiler string does not establish user-space compilation process or object selection."
+    },
+    "libnl-tiny1": {
+      "previous_action": "CMake includes unmarked unl.c. Confirm coverage before relying on library-wide LGPL declaration.",
+      "status": "OPEN",
+      "finding": "CMake selects unl.c. Neither unl.c nor include/unl.h supplies explicit file terms. Obtain aggregate scope evidence."
+    },
+    "librrd1": {
+      "previous_action": "All eight Lucida and five misc-fixed arrays present. Establish original bitmap permissions, gd, PNG and CGI terms.",
+      "status": "OPEN",
+      "finding": "Five misc-fixed and eight Lucida arrays remain in librrd. Both CLI programs depend on it. Require proven bitmap redistribution rights and nested PNG, CGI, gd terms."
+    },
+    "luci-app-3ginfo-lite": {
+      "previous_action": "Shell patch pair replayed. Trace 3gdetail.js minification and optional modemdefine change, and identify mccmnc.dat redistribution terms.",
+      "status": "OPEN",
+      "finding": "SDK includes root/usr/share/3ginfo-lite/mccmnc.dat. A raw country/operator list does not establish database provenance. Verify supplier permission and JS transformation."
+    },
+    "luci-base": {
+      "previous_action": "Trace compiled core.so and minified JS, LEMON and bundled third-party assets.",
+      "status": "OPEN",
+      "finding": "Preserve Luci framework sources, generated headers and scripts. Verify LEMON inputs, core.so and third-party JS separately."
+    },
+    "luci-lib-uqr": {
+      "previous_action": "Trace modified stripped Nayuki and Anthony Fu inputs and preserve both MIT notices.",
+      "status": "CONDITIONAL_SOURCE_SCOPE",
+      "finding": "LuCI b2e7441a introduction and 1d5c9faf lint change. Installed body matches after whitespace normalization. Preserve both MIT credits and modification notice outside the stripped script. No claim of exact unminified version.",
+      "attribution_reference": "https://registry.npmjs.org/uqr/-/uqr-0.1.3.tgz",
+      "reference_sha256": "5636ef70bfb9f2685d885a4c0fbfe53fec9d6e8346361bd3f149146f1a9ec1af"
+    },
+    "luci-mod-dashboard": {
+      "previous_action": "Confirm icon SVG provenance alongside Apache code license.",
+      "status": "CONDITIONAL_SOURCE_SCOPE",
+      "icons": {
+        "modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/icons/cpu.svg": {
+          "commit": "ee2fe5b961b58abe195344e775a7bfed7a5a5ee8",
+          "status": "added",
+          "blob": "ca5bbad35e806473dc67bf91f1c6171221e34176",
+          "sha256": "6fb00330fe259ccc3b6ba5d0c91ab93799e64af4f7c3a9abbb43969d9bf6ca16",
+          "signoff": true
+        },
+        "modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/icons/load.svg": {
+          "commit": "ee2fe5b961b58abe195344e775a7bfed7a5a5ee8",
+          "status": "added",
+          "blob": "86c6b073589d7269d05709c0d45695f92a568de1",
+          "sha256": "9768063021f920da48c316771508da3981e56bf2f1a569545e39742ea050c52f",
+          "signoff": true
+        },
+        "modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/icons/memory.svg": {
+          "commit": "ee2fe5b961b58abe195344e775a7bfed7a5a5ee8",
+          "status": "added",
+          "blob": "b0c83ad9540f900ba8cfbf4f4ccf2bedae40c612",
+          "sha256": "d47b40b8fa7540a0054e624b0621770499e3cdc8b58811d82b664a9b9793019e",
+          "signoff": true
+        },
+        "modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/icons/devices.svg": {
+          "commit": "960a57c8471340d7d52cb35d515431277dd055ac",
+          "status": "modified",
+          "blob": "4cae77e51b1113daa1c9b2a652190c0fb03187fc",
+          "sha256": "fd85897be8979a0128373deb38ccb32cd1f47bddc89fc7be982bec133e1ad9a5",
+          "signoff": true
+        },
+        "modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/icons/internet.svg": {
+          "commit": "960a57c8471340d7d52cb35d515431277dd055ac",
+          "status": "modified",
+          "blob": "d0d4e205599753c10cc741dc7bc6123f11a510ad",
+          "sha256": "6e97cce712c7d60773d2372eb4f17d47f6487c2919113f663d17ebcdf420d14c",
+          "signoff": true
+        },
+        "modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/icons/not-internet.svg": {
+          "commit": "960a57c8471340d7d52cb35d515431277dd055ac",
+          "status": "modified",
+          "blob": "5d5c2631924f778ebde23d5737700b0e27122a6e",
+          "sha256": "11ff91bc5272c483c840fc20fc0c2333d82406e58eecc9f1408a9d64427c4c23",
+          "signoff": true
+        },
+        "modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/icons/router.svg": {
+          "commit": "960a57c8471340d7d52cb35d515431277dd055ac",
+          "status": "modified",
+          "blob": "2f133f90ae9a61d30135945b8d95499c2fa79427",
+          "sha256": "ad6ea6698b402f6a5015917d5ea2bad28adcedb99ca5138a74b87c5fd0f9be55",
+          "signoff": true
+        },
+        "modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/icons/wireless.svg": {
+          "commit": "960a57c8471340d7d52cb35d515431277dd055ac",
+          "status": "modified",
+          "blob": "e8c51027258935b733ee49ab698672af4db799b0",
+          "sha256": "be7d6bbab5868a36e2ff83c54b027040495cd6f9a146b592357625e0576cde9c",
+          "signoff": true
+        }
+      },
+      "finding": "All eight installed SVGs match LuCI upstream blobs and signed-off change records. Preserve Apache notices and contributor history. Sign-off is not a separate license grant."
+    },
+    "luci-theme-argon": {
+      "previous_action": "OFL replacement verified. Review remaining CSS, icon attribution and bundled assets.",
+      "status": "OPEN",
+      "finding": "Icon README attributes 28 vector exports to argon.woff2. Confirm that original icon font grant and separate supplemental SVG/CSS rights. OFL text replacements do not cover icons."
+    },
+    "mtd": {
+      "previous_action": "RAMIPS object list includes RSA Data Security MD5 attribution and Gary Brown CRC. Resolve all selected object notices and compatibility.",
+      "status": "OPEN",
+      "finding": "RAMIPS recipe includes common crc32 and MD5 objects and board-specific handlers. Retain original Gary Brown and RSA Data Security, Inc. MD5 Message-Digest Algorithm notices. Resolve attribution compatibility."
+    },
+    "netifd": {
+      "previous_action": "Confirm vrf.c and scripts under package license and linked providers.",
+      "status": "OPEN",
+      "finding": "vrf.c has no explicit file grant. Keep package-level GPL statement and seek scope confirmation."
+    },
+    "rrdtool1": {
+      "previous_action": "Review dynamic librrd dependency and remaining linked objects. Bitmap matches are in librrd.",
+      "status": "OPEN",
+      "finding": "Five misc-fixed and eight Lucida arrays remain in librrd. Both CLI programs depend on it. Require proven bitmap redistribution rights and nested PNG, CGI, gd terms."
+    },
+    "sms-tool": {
+      "previous_action": "Confirm permission for lemoda-derived pdu_lib/ucs2_to_utf8.c and imported decoder under Apache recipe.",
+      "status": "OPEN",
+      "finding": "Source references lemoda UCS2 conversion. The redirected unicode-c repository gives no clear grant in README or unicode.c. Obtain permission for this revision and decoder."
+    },
+    "ttyd": {
+      "previous_action": "Init script matches project source. Verify nested web terminal assets, frontend source, websocket patch and library combination.",
+      "status": "OPEN",
+      "html_sha256": "90ba5c90c3f877702fba795f4348a0767467953134d6c460f38f2ffce76642ca",
+      "offset": 283144,
+      "runtime_candidates": {
+        "@xterm/addon-canvas@npm:0.6.0": {
+          "url": "https://registry.npmjs.org/@xterm/addon-canvas/-/addon-canvas-0.6.0.tgz",
+          "sha256": "260ab0be2b5918864b3a18380596e7d04962f605f17b7199425a0ac6e1375a66",
+          "license": "MIT",
+          "notices": {
+            "package/LICENSE": "689ceb10716bd7a87a804c14951d7c2b818cbd60aab83d540902470ce3b13444"
+          }
+        },
+        "@xterm/addon-fit@npm:0.9.0": {
+          "url": "https://registry.npmjs.org/@xterm/addon-fit/-/addon-fit-0.9.0.tgz",
+          "sha256": "d249dcd75bcdf5396a3ff955ad879b7ca4e616298cb7a68cdb88742b3f5d4f3f",
+          "license": "MIT",
+          "notices": {
+            "package/LICENSE": "e256f01188af527e4d06d21d06fbf785ae9c50d4b328bf03cbe0ba7f0aa4228f"
+          }
+        },
+        "@xterm/addon-image@npm:0.7.0": {
+          "url": "https://registry.npmjs.org/@xterm/addon-image/-/addon-image-0.7.0.tgz",
+          "sha256": "00c59c846db2b5dfa4b9e515eed93d5f8c80add357765e30d74cc992cbc1a83f",
+          "license": "MIT",
+          "notices": {
+            "package/LICENSE": "00994f891153ba5d613e2b838a9ad2f47d4484070cb594b46efc547ebea5ca05"
+          }
+        },
+        "@xterm/addon-unicode11@npm:0.7.0": {
+          "url": "https://registry.npmjs.org/@xterm/addon-unicode11/-/addon-unicode11-0.7.0.tgz",
+          "sha256": "13a7b00c036773f538dc9548d066095c3472ca845e2212bda65843ca479b5ca4",
+          "license": "MIT",
+          "notices": {
+            "package/LICENSE": "e256f01188af527e4d06d21d06fbf785ae9c50d4b328bf03cbe0ba7f0aa4228f"
+          }
+        },
+        "@xterm/addon-web-links@npm:0.10.0": {
+          "url": "https://registry.npmjs.org/@xterm/addon-web-links/-/addon-web-links-0.10.0.tgz",
+          "sha256": "afdd5d31a9aa33c5d6b08b278e2bced582f1e4470c57ae5f49291c9a9f4f0ef9",
+          "license": "MIT",
+          "notices": {
+            "package/LICENSE": "689ceb10716bd7a87a804c14951d7c2b818cbd60aab83d540902470ce3b13444"
+          }
+        },
+        "@xterm/addon-webgl@npm:0.17.0": {
+          "url": "https://registry.npmjs.org/@xterm/addon-webgl/-/addon-webgl-0.17.0.tgz",
+          "sha256": "b11333868ba62d9c5af1e5323479b4047d55e591dd28e752792da3cd2e8bcb92",
+          "license": "MIT",
+          "notices": {
+            "package/LICENSE": "21b975c39532001d431dc3b2c29fbff691d83f370833a66b54698bda290fde0e"
+          }
+        },
+        "@xterm/xterm@npm:5.4.0": {
+          "url": "https://registry.npmjs.org/@xterm/xterm/-/xterm-5.4.0.tgz",
+          "sha256": "3642c99beb222ce946397f93d4e6c0f238cd2854b72b3645d68b6c99927b4649",
+          "license": "MIT",
+          "notices": {
+            "package/LICENSE": "b569f629d00f2626a8100df2a1798210535621e42164dfd426a6fe5aac7b0ccd"
+          }
+        },
+        "decko@npm:1.2.0": {
+          "url": "https://registry.npmjs.org/decko/-/decko-1.2.0.tgz",
+          "sha256": "6860e1f3b5c6f5a07d5f073f481c25a3ea7c76522c0ca9fa17c2e4133c66885a",
+          "license": null,
+          "notices": {
+            "package/LICENSE": "d20ef4c192faa3c560bc50bdd780f686804e355957d4146ddf8cbb58eb2e3dba"
+          }
+        },
+        "file-saver@npm:2.0.5": {
+          "url": "https://registry.npmjs.org/file-saver/-/file-saver-2.0.5.tgz",
+          "sha256": "fe24d9050bb56fad3ba75747f11cc600aa340cfa1c6f07454b6e7b0ba9627cf7",
+          "license": "MIT",
+          "notices": {
+            "package/LICENSE.md": "2d1d7a93b46e4274355ac2904428707c4ee47ee8c6029fa394ebf405648d3f63"
+          }
+        },
+        "preact@npm:10.19.6": {
+          "url": "https://registry.npmjs.org/preact/-/preact-10.19.6.tgz",
+          "sha256": "9fe683032a849893464e6b4e25938acd94ce3362567d05c796f81536ec70c20d",
+          "license": "MIT",
+          "notices": {
+            "package/compat/LICENSE": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4",
+            "package/debug/LICENSE": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4",
+            "package/devtools/LICENSE": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4",
+            "package/hooks/LICENSE": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4",
+            "package/jsx-runtime/LICENSE": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4",
+            "package/LICENSE": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4"
+          }
+        },
+        "trzsz@npm:1.1.5": {
+          "url": "https://registry.npmjs.org/trzsz/-/trzsz-1.1.5.tgz",
+          "sha256": "a968958895e0919d4f15428f461aecb279c6979bd69b79f525c0b7ef79f17b43",
+          "license": "MIT",
+          "notices": {
+            "package/LICENSE": "9fcfcc727eea90aa6a1568c598a8950c761ed811903684443a762e8aaf9e8492"
+          }
+        },
+        "whatwg-fetch@npm:3.6.20": {
+          "url": "https://registry.npmjs.org/whatwg-fetch/-/whatwg-fetch-3.6.20.tgz",
+          "sha256": "a5c77df8df7e140794763c4558954d50f04b5ff7fa80b0a0eec6b95f15b021af",
+          "license": "MIT",
+          "notices": {
+            "package/LICENSE": "c887d1c97797646dbb216925ab44a93c6b3e7f03bbe6ef6e0f92b8b8ade63014"
+          }
+        },
+        "zmodem.js@npm:0.1.10": {
+          "url": "https://registry.npmjs.org/zmodem.js/-/zmodem.js-0.1.10.tgz",
+          "sha256": "012270a849aa685c93f01c68b9afe73b3d884cb550b76cd8d38fd6a37febc51a",
+          "license": "Apache-2.0",
+          "notices": {
+            "package/LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+          }
+        },
+        "crc-32@npm:1.2.0": {
+          "url": "https://registry.npmjs.org/crc-32/-/crc-32-1.2.0.tgz",
+          "sha256": "8605eb8945f69f8535fdf5da981858cbb4f65089e4ba4dac505d0d4e0197cd62",
+          "license": "Apache-2.0",
+          "notices": {
+            "package/LICENSE": "16800fe75918dc12c766d87facdbdbac589a2484a6384f7896d2f731ad2f7a82"
+          }
+        },
+        "exit-on-epipe@npm:1.0.1": {
+          "url": "https://registry.npmjs.org/exit-on-epipe/-/exit-on-epipe-1.0.1.tgz",
+          "sha256": "03acb9c098be489267fd44e0d649c0bb5ddca8fa96b60f04c92abe247907cb69",
+          "license": "Apache-2.0",
+          "notices": {
+            "package/LICENSE": "88bbd88981c68328cd1b955bb3e761fafed29abe14dc41a5c958bd5d99bf2523"
+          }
+        },
+        "printj@npm:1.1.2": {
+          "url": "https://registry.npmjs.org/printj/-/printj-1.1.2.tgz",
+          "sha256": "0616b32b441a3389288d9d2cd558f5b8acf6ce604a4166fc4d32b840b6cdb030",
+          "license": "Apache-2.0",
+          "notices": {
+            "package/LICENSE": "9a8360add020fa3f028770dbc178d4028a20c4d9ea82cd39ffca447382209ef5",
+            "package/dist/LICENSE": "9a8360add020fa3f028770dbc178d4028a20c4d9ea82cd39ffca447382209ef5"
+          }
+        }
+      },
+      "patches": {
+        "ttyd-recipe/patches/001-http1-websocket.patch": "c2fe82848029b653e164376f1f67b54f264fd9c61f65b8774bbd3885fa448c8a",
+        "ttyd-recipe/patches/100-log-to-syslog.patch": "736949ba86037b5801d58fe82ddc72c309f115babe9f7a9b16c252d966009a6e",
+        "ttyd-1.7.7/html/.yarn/patches/zmodem.js-npm-0.1.10-e5537fa2ed.patch": "5411e786ace86f7cc14db4723f129da1c21d04852f3c32a93f7021bdc64e37aa"
+      },
+      "finding": "Embedded compressed page verified. Retain SDK and Yarn patches and runtime notices including Decko MIT. Confirm bundled code scope and websocket library terms. npm inputs are candidates, not a reproduction of html.h."
+    },
+    "ubox": {
+      "previous_action": "Establish validate/cli.c grant alongside LGPL kmodloader and validate library.",
+      "status": "OPEN",
+      "finding": "Installed sbin/validate_data is built separately from libvalidate using validate/cli.c. The library grant alone is insufficient evidence for the CLI."
+    },
+    "wpad-basic-mbedtls": {
+      "previous_action": "Identify enabled hostapd/wpa units, TLS backend and applied wireless patches. Separate helper review does not cover wpad.",
+      "status": "OPEN",
+      "finding": "ELF requires mbedcrypto, mbedx509 and mbedtls. Preserve hostapd-basic.config and TLS selection. Generated merged supplicant and hostapd configs still required."
+    }
+  },
+  "notices_sha256": "8173b61e77fa5100e8f12271b16b71acc55bef2972edfedf3baea36353805095"
+}
