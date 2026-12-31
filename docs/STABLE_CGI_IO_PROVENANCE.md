@@ -30,7 +30,7 @@ To establish genuine clean-room separation without copying or translating any di
 | File | Origin & License | SHA-256 Verified by `scripts/stage-cgi-io.py` |
 | :--- | :--- | :--- |
 | `main.c` | Upstream `31cb3c89`, explicit **ISC** (`Jo-Philipp Wich`) | `71843b08873eb7f8dc05fa76888ea91e8e66e8d160babba57a0b7008e83bc190` |
-| `multipart_parser.c` | Upstream `31cb3c89`, explicit **MIT** (`Igor Afonov`) | `9720f77f4ae6655388a9045d2c1b563afcf31c42dfc24310d9ff783d6f3016d61` |
+| `multipart_parser.c` | Upstream `31cb3c89`, explicit **MIT** (`Igor Afonov`) | `9720f77f4ae6655388a045d2c1b563afcf31c42dfc24310d9ff783d6f3016d61` |
 | `multipart_parser.h` | Upstream `31cb3c89`, explicit **MIT** (`Igor Afonov`) | `31a8a7411b69e5147e1c52dc178d5c088a9cbc5a8ea9d9d80520401267fe5d4b` |
 | `util.h`, `util.c`, `CMakeLists.txt` | CeylonWRT independent replacement, explicit **ISC** | Verified in `tests/phase74a-remediation.py` |
 | Upstream `util.c`, `util.h`, `CMakeLists.txt`, `tests/` | **Removed completely** from SDK build dir and `sdk-source.tar.gz` (`cgi-io-2026.07.21~31cb3c89-clean.tar.gz`) | Confirmed absent |
