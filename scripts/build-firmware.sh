@@ -36,6 +36,8 @@ assert_in_repo "$DIST_DIR"
 rm -rf "$DIST_DIR"
 mkdir -p "$DIST_DIR"
 
+python3 "${SCRIPT_DIR}/bind-sdk-versions.py" "${IB_DIR}/Makefile" "${WORK_DIR}/sdk-packages" "$PACKAGES_LIST"
+
 # Invoke official OpenWrt ImageBuilder
 (
     cd "$IB_DIR"
