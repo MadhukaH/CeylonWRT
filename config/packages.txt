@@ -76,5 +76,9 @@ luci-app-modemband
 luci-app-3ginfo-lite
 
 # --- SDK-Built Native APK Packages (Original & Patched Pinned Sources) ---
+# cgi-io (SDK r2: independently authored CeylonWRT ISC util.c/util.h/CMakeLists.txt)
+# mtd (SDK 28: legacy 1990 RSA MD5 replaced with Public Domain/ISC libubox/md5.h)
+cgi-io
+mtd
 techdisk-lte-band-manager
 luci-app-atcommands

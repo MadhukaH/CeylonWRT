@@ -33,6 +33,8 @@ def indexed(rows, versions):
 
 def review(build, sdk, read):
     cfg = json.loads((ROOT/'config/stable-inputs.json').read_text())
+    if cfg.get('evidence_schema') == 'v2-two-snapshot':
+        return review_v2(cfg, build, sdk, read)
     for path, expected in cfg['pins'].items():
         if path.startswith('build/'):
             require(sha(build/path[6:]) == expected, path)
@@ -207,6 +209,68 @@ def review(build, sdk, read):
         for path, digest in entry['files'].items():
             require(hashlib.sha256(read(path)).hexdigest() == digest, path)
     print('Verified Phase 63 through 67 inventory and scoped payloads')
+    print('Evidence only. This job does not establish first-login enforcement or release approval.')
+
+
+def review_v2(cfg, build, sdk, read):
+    for path, expected in cfg['pins'].items():
+        if path.startswith('build/'):
+            require(sha(build/path[6:]) == expected, path)
+    info = json.loads((build/'build-info.json').read_text())
+    image, = build.glob('*.bin')
+    require(info['version'] == '1.0.0' and info['openwrt_release'] == '25.12.7'
+            and info['device_profile'] == 'tozed_zlt-s12-pro'
+            and info['git_commit'] == cfg['commit'] and info['sysupgrade_file'] == image.name
+            and sha(image) == info['sysupgrade_sha256'] == cfg['firmware_sha256'], 'Wrong candidate')
+    require(sha(sdk/'sdk-source.tar.gz') == cfg['pins']['build/sdk-source.tar.gz'], 'SDK archive')
+    lines = (build/'package-manifest.txt').read_text().splitlines()
+    versions = dict(line.split(' - ', 1) for line in lines)
+    require(len(lines) == len(versions) == cfg['package_count'] == 199, 'Manifest')
+    expected_sdk_count = cfg.get('sdk_package_count', 20)
+    sdk_apks = {p.name: p for p in sdk.glob('*.apk')}
+    require(len(sdk_apks) == expected_sdk_count, f'Expected {expected_sdk_count} SDK APKs')
+    for required_sdk in ('cgi-io-2026.07.21~31cb3c89-r2.apk', 'mtd-28.apk',
+                         'librrd1-1.0.50-r8.apk', 'rrdtool1-1.0.50-r8.apk', 'ttyd-1.7.7-r2.apk'):
+        require(required_sdk in sdk_apks, 'Missing remediated SDK APK: ' + required_sdk)
+    radios = {
+        'mt7603_e1.bin': 'e1d9cabeeb7d1539ea94665f3e7527968166552e9fc28171e0af7dbaa34ac3a5',
+        'mt7603_e2.bin': '1710d02af192d2a274459c76d15d180d84c44bc7811e7e6f3c271245a8bbe5c9',
+        'mt7662.bin': 'c1ae4cb3901289a346555f7a06c7749ca3f5a27348db0365996581f1b496a8c7',
+        'mt7662_rom_patch.bin': '6f0e871268f6e4d99196d90d89bcc09fe493d010366260a2cfcaa5dd66095f8c',
+    }
+    for filename, expected in radios.items():
+        require(hashlib.sha256(read('lib/firmware/'+filename)).hexdigest() == expected, filename)
+    require(sha(ROOT/'licenses/MediaTek-Ralink-firmware.txt') ==
+            '77c0eb6b7915fdb17b328c1eff3d2074bff2025e88603ac59e01ffc07ba0b541', 'Radio terms')
+    db = []
+    for block in read('lib/apk/db/installed').decode().split('\n\n'):
+        row = dict(line.split(':', 1) for line in block.splitlines() if line[:2] in ('P:', 'V:', 'L:', 'C:'))
+        if 'P' in row:
+            db.append(row)
+    require(len(db) == 199 and {r['P']: r['V'] for r in db} == versions, 'ROM database')
+    shadow = read('etc/shadow').splitlines()
+    root_line, = [line for line in shadow if line.startswith(b'root:')]
+    require(not root_line.split(b':')[1], 'Unexpected root credential')
+    require(b'$p$root' in read('etc/config/rpcd'), 'rpcd shadow auth')
+    require(b'/etc/shadow' in read('etc/init.d/ttyd'), 'Terminal password guard')
+    for name in ('usr/lib/first-login.sh', 'usr/share/first-login/cgi-bin/enroll',
+                 'usr/share/first-login/index.html', 'usr/share/first-login/setup.js'):
+        require(read(name) == (ROOT/'files'/name).read_bytes(), name)
+    for name in ('dropbear', 'rpcd', 'uhttpd', 'console'):
+        path = 'usr/libexec/login.sh' if name == 'console' else 'etc/init.d/' + name
+        script = read(path)
+        require(b'. /usr/lib/first-login.sh' in script and b'$(root_state)' in script, name)
+    # Phase 72 & 74A positive + negative ROM rights assertions
+    librrd = read('usr/lib/librrd.so.0.0.0')
+    require(b'gdLucida' not in librrd and b'Bigelow' not in librrd, 'Residual Lucida in librrd')
+    mtd_bin = read('sbin/mtd')
+    require(b'RSA Data Security' not in mtd_bin and b'md5_begin' in mtd_bin, 'mtd MD5 remediation')
+    require(len(read('usr/libexec/cgi-io')) > 0, 'cgi-io binary')
+    require(hashlib.sha256(read('usr/share/3ginfo-lite/mccmnc.dat')).hexdigest() ==
+            '48e7a908ca6a1698e4643ccbed15229ee27d5ab23668b3a344c3f3722bc55cdc', 'mccmnc.dat')
+    require(len(read('www/luci-static/argon/fonts/CeylonText.woff2')) > 0 and
+            len(read('www/luci-static/argon/fonts/CeylonDisplay.woff2')) > 0, 'Ceylon OFL fonts')
+    print(f'Verified v2 candidate: 199 packages, {expected_sdk_count} SDK APKs, 4 radios, security guards & Phase 72/74A remediations')
     print('Evidence only. This job does not establish first-login enforcement or release approval.')
 
 

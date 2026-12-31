@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Fetch the reviewed baseline and original STABLE artifacts
+      - name: Fetch reviewed STABLE build, SDK and signed evidence artifacts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -22,25 +22,35 @@ jobs:
           mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/output"
           run=$(jq -er '.build_run_id | tostring | select(test("^[1-9][0-9]*$"))' config/stable-inputs.json)
           sha=$(jq -er '.commit | select(test("^[a-f0-9]{40}$"))' config/stable-inputs.json)
+          schema=$(jq -r '.evidence_schema // "v1-legacy-baseline"' config/stable-inputs.json)
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg sha "$sha" '.conclusion == "success" and .event == "workflow_dispatch" and .head_sha == $sha and .path == ".github/workflows/build-firmware.yml"'
           jq -e 'length == 199 and all(.[]; .reviewed == true and .decision == "approved")' docs/STABLE_SOURCE_REVIEW.json >/dev/null || {
             echo '::error::Package rights review is pending. Use Inspect stable candidate evidence for read-only checks.'
             exit 1
           }
-          baseline=$(jq -er '.baseline_asset_id | tostring | select(test("^[1-9][0-9]*$"))' config/stable-inputs.json)
-          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$baseline" > "$RUNNER_TEMP/source/baseline.tar.gz"
           gh run download "$run" -n ceylonwrt-v1.0.0-tozed_zlt-s12-pro -D "$RUNNER_TEMP/source/build"
           gh run download "$run" -n sdk-packages-for-build -D "$RUNNER_TEMP/source/sdk"
           (cd "$RUNNER_TEMP/source/build" && sha256sum -c SHA256SUMS)
           (cd "$RUNNER_TEMP/source/sdk" && sha256sum -c SHA256SUMS)
           cmp "$RUNNER_TEMP/source/build/sdk-source.tar.gz" "$RUNNER_TEMP/source/sdk/sdk-source.tar.gz"
-      - name: Authenticate feed metadata
+          if [[ "$schema" == "v2-two-snapshot" ]]; then
+            evid_art=$(jq -er '.evidence_artifact_name' config/stable-inputs.json)
+            gh run download "$run" -n "$evid_art" -D "$RUNNER_TEMP/source/evidence"
+            (cd "$RUNNER_TEMP/source/evidence" && sha256sum -c EVIDENCE.sha256)
+          else
+            baseline=$(jq -er '.baseline_asset_id | tostring | select(test("^[1-9][0-9]*$"))' config/stable-inputs.json)
+            gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$baseline" > "$RUNNER_TEMP/source/baseline.tar.gz"
+          fi
+      - name: Authenticate signed upstream target and feed metadata
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/source"
+          schema=$(jq -r '.evidence_schema // "v1-legacy-baseline"' "$GITHUB_WORKSPACE/config/stable-inputs.json")
           python3 "$GITHUB_WORKSPACE/scripts/stable-review.py" .
           gpg --batch --dearmor -o release.gpg "$GITHUB_WORKSPACE/packages/keys/openwrt-25.12-release.asc"
-          for dir in target feed archive; do
+          dirs=(target feed)
+          if [[ "$schema" != "v2-two-snapshot" ]]; then dirs=(target feed archive); fi
+          for dir in "${dirs[@]}"; do
             (
               cd "$dir"
               gpgv --keyring ../release.gpg --status-fd 1 sha256sums.asc sha256sums > signature.txt
@@ -63,4 +73,4 @@ jobs:
           name: stable-release-source
           path: ${{ runner.temp }}/output/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90

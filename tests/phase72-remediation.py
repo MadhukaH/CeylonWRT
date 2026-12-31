@@ -88,13 +88,14 @@ class Phase72RemediationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mcc_mod["stage"](Path(tmp))
 
-    def test_sdk_version_binding_18_packages(self):
+    def test_sdk_version_binding_20_packages(self):
         pkg_file = ROOT / "config/packages.txt"
         request = " ".join(
             line.strip() for line in pkg_file.read_text(encoding="utf-8").splitlines()
             if line.strip() and not line.strip().startswith("#")
         )
         sdk_apks = [
+            "cgi-io-2026.07.21~31cb3c89-r2.apk",
             "collectd-5.12.3-r1.apk",
             "collectd-mod-cpu-5.12.3-r1.apk",
             "collectd-mod-interface-5.12.3-r1.apk",
@@ -110,14 +111,15 @@ class Phase72RemediationTests(unittest.TestCase):
             "luci-app-atcommands-1.0.9-r20241111.apk",
             "luci-app-modemband-1.0.31-r20260215.apk",
             "luci-theme-argon-3.2.2-r20261214.apk",
+            "mtd-28.apk",
             "rrdtool1-1.0.50-r8.apk",
             "techdisk-lte-band-manager-1.0.0-r2.apk",
             "ttyd-1.7.7-r2.apk",
         ]
-        self.assertEqual(len(sdk_apks), 18)
+        self.assertEqual(len(sdk_apks), 20)
         stock_mk = "foo := $(pkg_name)$(call GetABISuffix,$(pkg_name))$(pkg_ver)\n"
 
-        # Positive test: all 18 SDK packages bind cleanly
+        # Positive test: all 20 SDK packages bind cleanly
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             sdk = t / "sdk"
@@ -131,6 +133,8 @@ class Phase72RemediationTests(unittest.TestCase):
             self.assertIn("CEYLON_PIN_librrd1:==1.0.50-r8\n", out)
             self.assertIn("CEYLON_PIN_rrdtool1:==1.0.50-r8\n", out)
             self.assertIn("CEYLON_PIN_collectd:==5.12.3-r1\n", out)
+            self.assertIn("CEYLON_PIN_cgi-io:==2026.07.21~31cb3c89-r2\n", out)
+            self.assertIn("CEYLON_PIN_mtd:==28\n", out)
 
             # Negative test 1: wrong rrdtool1 feed version (r7) must be rejected
             (sdk / "rrdtool1-1.0.50-r8.apk").unlink()
@@ -139,8 +143,26 @@ class Phase72RemediationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bind_mod["bind"](mk, sdk, request)
 
-            # Negative test 2: missing SDK package (17 instead of 18) must be rejected
+            # Negative test 2: upstream cgi-io (r1) substitution must be rejected
             (sdk / "rrdtool1-1.0.50-r7.apk").unlink()
+            (sdk / "rrdtool1-1.0.50-r8.apk").write_bytes(b"ADBd")
+            (sdk / "cgi-io-2026.07.21~31cb3c89-r2.apk").unlink()
+            (sdk / "cgi-io-2026.07.21~31cb3c89-r1.apk").write_bytes(b"ADBd")
+            mk.write_text(stock_mk, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                bind_mod["bind"](mk, sdk, request)
+
+            # Negative test 3: upstream mtd (27) substitution must be rejected
+            (sdk / "cgi-io-2026.07.21~31cb3c89-r1.apk").unlink()
+            (sdk / "cgi-io-2026.07.21~31cb3c89-r2.apk").write_bytes(b"ADBd")
+            (sdk / "mtd-28.apk").unlink()
+            (sdk / "mtd-27.apk").write_bytes(b"ADBd")
+            mk.write_text(stock_mk, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                bind_mod["bind"](mk, sdk, request)
+
+            # Negative test 4: missing SDK package (19 instead of 20) must be rejected
+            (sdk / "mtd-27.apk").unlink()
             mk.write_text(stock_mk, encoding="utf-8")
             with self.assertRaises(ValueError):
                 bind_mod["bind"](mk, sdk, request)

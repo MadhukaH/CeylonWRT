@@ -141,6 +141,10 @@ jobs:
           shopt -s nullglob
           apks=(sdk-assets/*.apk)
           ((${#apks[@]} > 0)) || { echo 'No SDK APKs found'; exit 1; }
+          if [[ "$CANDIDATE" == stable ]]; then
+            expected_sdk="$(jq -r '.sdk_package_count // 20' config/stable-inputs.json)"
+            ((${#apks[@]} == expected_sdk)) || { echo "Expected ${expected_sdk} SDK APKs, found ${#apks[@]}"; exit 1; }
+          fi
           for apk in "${apks[@]}"; do
             [[ "$(head -c 4 "$apk" | tr -d '\0')" == ADBd ]] || { echo 'Invalid APK'; exit 1; }
             cp "$apk" package-bundle/
@@ -164,10 +168,18 @@ jobs:
             cmp source-check/sources/sdk-source.tar.gz release-assets/sdk-source.tar.gz
             cmp source-check/sources/corresponding-source.tar.gz release-assets/corresponding-source.tar.gz
             cmp source-check/sources/signed-release-evidence/cgi-io-notices.txt licenses/cgi-io-notices.txt
+            if [[ "$(jq -r '.evidence_schema // ""' config/stable-inputs.json)" == "v2-two-snapshot" ]]; then
+              cmp source-check/sources/signed-release-evidence/libubox-md5-notices.txt licenses/libubox-md5-notices.txt
+              cmp source-check/sources/signed-release-evidence/Lucide-ISC-MIT.txt licenses/Lucide-ISC-MIT.txt
+              cmp source-check/sources/signed-release-evidence/Xorg-misc-misc-PD.txt licenses/Xorg-misc-misc-PD.txt
+              cmp source-check/sources/signed-release-evidence/MBPI-PublicDomain.txt licenses/MBPI-PublicDomain.txt
+            fi
           fi
-          test -s source-check/sources/upstream-notice-index.json
-          test -s source-check/sources/signed-release-evidence/variant-catalog.json
-          test -s source-check/sources/signed-release-evidence/signed-source-comparison.json
+          if [[ "$CANDIDATE" != stable || "$(jq -r '.evidence_schema // ""' config/stable-inputs.json)" != "v2-two-snapshot" ]]; then
+            test -s source-check/sources/upstream-notice-index.json
+            test -s source-check/sources/signed-release-evidence/variant-catalog.json
+            test -s source-check/sources/signed-release-evidence/signed-source-comparison.json
+          fi
           (cd source-check/sources && sha256sum -c SOURCE-SHA256SUMS)
           cp source-artifact/corresponding-upstream-source.tar.gz release-assets/corresponding-upstream-source.tar.gz
           cp source-check/sources/MediaTek-Ralink-firmware.txt release-assets/

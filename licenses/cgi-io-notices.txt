@@ -1,7 +1,8 @@
-cgi-io upstream file notices
-Source commit 31cb3c89f02d918d7f17bf62a80c852fc38a1ca1
+cgi-io component license notices (CeylonWRT SDK-remediated package 2026.07.21~31cb3c89-r2)
+Retained upstream ISC/MIT source commit: 31cb3c89f02d918d7f17bf62a80c852fc38a1ca1
+Replaced components: util.c, util.h, CMakeLists.txt (independently authored by CeylonWRT under ISC)
 
-main.c
+1. main.c (upstream, unmodified)
 /*
  * cgi-io - LuCI non-RPC helper
  *
@@ -20,7 +21,26 @@ main.c
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-multipart_parser.c and multipart_parser.h
+2. util.h, util.c, and CMakeLists.txt (CeylonWRT independent replacement)
+/*
+ * SPDX-License-Identifier: ISC
+ *
+ * Copyright (C) 2026 CeylonWRT Contributors
+ *
+ * Permission to use, copy, modify, and/or distribute this software for any
+ * purpose with or without fee is hereby granted, provided that the above
+ * copyright notice and this permission notice appear in all copies.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+ * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ */
+
+3. multipart_parser.c and multipart_parser.h (upstream, unmodified)
 /* Based on node-formidable by Felix Geisendörfer
  * Igor Afonov - afonov@gmail.com - 2012
  * MIT License - http://www.opensource.org/licenses/mit-license.php

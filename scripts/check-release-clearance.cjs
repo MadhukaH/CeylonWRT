@@ -24,6 +24,15 @@ function validateClearance(record, commit, rootDir) {
   if (record.reviewed_commit !== commit) throw Error('Clearance does not match build commit');
   if (!/^[a-f0-9]{64}$/.test(record.source_bundle_sha256 || ''))
     throw Error('Reviewed source bundle SHA-256 is required');
+  if (record.release_tag === 'v1.0.0') {
+    if (record.stability_24h_test === 'PASS')
+      throw Error('24-hour stability test was waived and must never be recorded as PASS');
+    if (!record.factory_first_login || record.factory_first_login.status !== 'verified' ||
+        !/^[a-f0-9]{64}$/.test(record.factory_first_login.firmware_sha256 || '') ||
+        !/^[a-f0-9]{64}$/.test(record.factory_first_login.evidence_sha256 || '')) {
+      throw Error('Physical factory first-login verification is required for v1.0.0');
+    }
+  }
   const evidence = record.review_evidence;
   if (typeof evidence !== 'string' || !/^docs\/[A-Za-z0-9_./-]+\.md$/.test(evidence) ||
       evidence.split('/').some(part => part === '..' || part === '.')) {

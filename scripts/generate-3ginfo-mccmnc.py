@@ -21,6 +21,29 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 TARBALL_SHA256 = "9b9987ba6d1cafb7fece86ee5b500a74fe093436878c201ee1f8a8909ff9ec01"
 
+# First-party factual Sri Lanka (MCC 413) PLMN display overlay verified against
+# ITU-T Recommendation E.212 and TRCSL operator assignments (Phase 74A):
+#   41301: Mobitel (Pvt) Ltd (SLT-Mobitel mobile, active)
+#   41302: Dialog Axiata PLC (mobile 4G/LTE, active; refreshed from "Dialog GSM")
+#   41303: Hutchison Telecommunications Lanka (merged legacy Celltel/Tigo/Etisalat PLMN, active)
+#   41304: Lanka Bell Ltd (official ITU-T E.212 assignment; historical/legacy fixed wireless)
+#   41305: Bharti Airtel Lanka (acquired by Dialog Axiata in 2024; active PLMN)
+#   41308: Hutchison Telecommunications Lanka (primary active Hutch PLMN)
+#   41309: Hutchison Telecommunications Lanka (secondary ITU-T E.212 Hutch PLMN)
+#   41311: Dialog Broadband Networks (Pvt) Ltd (active Home LTE Broadband)
+#   41312: Sri Lanka Telecom PLC (SLT-Mobitel active Home 4G LTE Broadband)
+SRI_LANKA_PLMN_OVERLAY = {
+    "41301": ("Sri Lanka", "Mobitel"),
+    "41302": ("Sri Lanka", "Dialog"),
+    "41303": ("Sri Lanka", "Hutch"),
+    "41304": ("Sri Lanka", "Lanka Bell"),
+    "41305": ("Sri Lanka", "Airtel"),
+    "41308": ("Sri Lanka", "Hutch"),
+    "41309": ("Sri Lanka", "Hutch"),
+    "41311": ("Sri Lanka", "Dialog 4G"),
+    "41312": ("Sri Lanka", "SLT 4G"),
+}
+
 # Standard factual ISO 3166-1 alpha-2 country names for the country codes present in MBPI
 ISO_COUNTRIES = {
     "ad": "Andorra", "ae": "United Arab Emirates", "af": "Afghanistan", "ag": "Antigua and Barbuda",
@@ -116,6 +139,10 @@ def generate(tarball: Path) -> None:
                         key = f"{mcc}{mnc}"
                         if key not in entries or is_primary:
                             entries[key] = (country_name, pname)
+
+    # Apply first-party ITU-T E.212 / TRCSL Sri Lanka display overlay (preserving all international entries)
+    for key, pair in SRI_LANKA_PLMN_OVERLAY.items():
+        entries[key] = pair
 
     # Sort deterministically by (country, mcc+mnc)
     lines = [

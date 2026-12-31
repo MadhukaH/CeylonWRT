@@ -93,6 +93,8 @@ def assemble(work, output, offline, candidate="RC16"):
     if candidate == "STABLE":
         runpy.run_path(str(ROOT / "scripts/stable-review.py"))["verify"](work / "build")
         review = json.loads((ROOT / "config/stable-inputs.json").read_text())
+        if review.get("evidence_schema") == "v2-two-snapshot":
+            return assemble_stable_v2(work, output, review)
         run = review["build_run_id"]
         require(str(run).isdigit() and int(run) > 0, "Stable build run")
         require(set(review["pins"]) == set(PINS), "Incomplete stable input pins")
@@ -235,6 +237,53 @@ def assemble(work, output, offline, candidate="RC16"):
         for path in sorted(hashes):
             if path.startswith("feed-recipes/") or "/" not in path:
                 print("Source entry", path, hashes[path])
+        add("SOURCE-SHA256SUMS", "".join(f"{hashes[n]}  ./{n}\n" for n in sorted(hashes)).encode())
+    print("Evidence manifest", hashes["SOURCE-SHA256SUMS"])
+
+
+def assemble_stable_v2(work, output, review):
+    """Assemble v2-two-snapshot STABLE source bundle without legacy RC14 baseline coupling."""
+    build = work / "build"
+    evid = work / "evidence"
+    sdk = work / "sdk"
+    require(evid.is_dir() and sdk.is_dir(), "Missing evidence or sdk directory")
+    expected_sdk = review.get("sdk_package_count", 20)
+    sdk_apks = sorted(sdk.glob("*.apk"))
+    require(len(sdk_apks) == expected_sdk, f"Expected {expected_sdk} SDK APKs")
+    banned = ("rrdtool-1.0.50.tar.gz", "googlesans-regular.woff2", "typographica.woff2",
+              "argon.woff", "argon.ttf", "argon.eot")
+    hashes = {}
+    with output.open("wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0, compresslevel=2) as gz, tarfile.open(fileobj=gz, mode="w|") as out:
+        def add(name, data):
+            low = name.lower()
+            require(not low.endswith(".bin") and not any(low.endswith(b) for b in banned), "Banned asset: " + name)
+            require(name not in hashes and ".." not in name.split("/") and not name.startswith("/"), name)
+            item = tarfile.TarInfo("sources/" + name)
+            item.size = len(data)
+            out.addfile(item, io.BytesIO(data))
+            hashes[name] = hashlib.sha256(data).hexdigest()
+
+        for fn in ("build-info.json", "corresponding-source.tar.gz", "sdk-source.tar.gz", "package-manifest.txt"):
+            add(fn, (build / fn).read_bytes())
+        add("source-review.json", (ROOT / "docs/STABLE_SOURCE_REVIEW.json").read_bytes())
+        add("MediaTek-Ralink-firmware.txt", (ROOT / "licenses/MediaTek-Ralink-firmware.txt").read_bytes())
+        for lic in ("cgi-io-notices.txt", "libubox-md5-notices.txt", "Lucide-ISC-MIT.txt",
+                    "Xorg-misc-misc-PD.txt", "MBPI-PublicDomain.txt"):
+            add("signed-release-evidence/" + lic, (ROOT / "licenses" / lic).read_bytes())
+        for fn in ("EVIDENCE.sha256", "packages.json", "signed-index.json", "release.asc"):
+            add("signed-release-evidence/" + fn, (evid / fn).read_bytes())
+        for part in ("target", "feed"):
+            for p in sorted((evid / part).rglob("*")):
+                if p.is_file():
+                    add(f"signed-release-evidence/{part}/{p.relative_to(evid / part).as_posix()}", p.read_bytes())
+        for p in sorted((evid / "sources").glob("*.tar.gz")):
+            add("upstream-git-trees/" + p.name, p.read_bytes())
+        dl_dir = work / "downloads"
+        if dl_dir.is_dir():
+            for p in sorted(dl_dir.iterdir()):
+                if p.is_file() and p.name.lower() != "rrdtool-1.0.50.tar.gz":
+                    add("downloads/" + p.name, p.read_bytes())
+        add("README.txt", b"CeylonWRT v1.0.0 OpenWrt 25.12.7 v2 two-snapshot corresponding source bundle.\n")
         add("SOURCE-SHA256SUMS", "".join(f"{hashes[n]}  ./{n}\n" for n in sorted(hashes)).encode())
     print("Evidence manifest", hashes["SOURCE-SHA256SUMS"])
 

@@ -7,15 +7,19 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 OLD_MCCMNC_SHA256 = "92a694a72d2751f9731c5b358860dadaa08d2ea4fc20c69d1f9ae5dcd215e151"
-NEW_MCCMNC_SHA256 = "58a2b933c801c9c3b76373c0288f516bab78693a97b144de2fe6e1d00e001be9"
+NEW_MCCMNC_SHA256 = "48e7a908ca6a1698e4643ccbed15229ee27d5ab23668b3a344c3f3722bc55cdc"
 LICENSE_SHA256 = "4d6d71a16af9c8100f88c653443ac795494a9a00690394dffb2773dfb4bf3622"
 
 REQUIRED_SL_ENTRIES = {
     "41301;Sri Lanka;Mobitel",
-    "41302;Sri Lanka;Dialog GSM",
-    "41303;Sri Lanka;Tigo",
+    "41302;Sri Lanka;Dialog",
+    "41303;Sri Lanka;Hutch",
+    "41304;Sri Lanka;Lanka Bell",
     "41305;Sri Lanka;Airtel",
     "41308;Sri Lanka;Hutch",
+    "41309;Sri Lanka;Hutch",
+    "41311;Sri Lanka;Dialog 4G",
+    "41312;Sri Lanka;SLT 4G",
 }
 
 

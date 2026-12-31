@@ -43,6 +43,18 @@ RRDTOOL_RECIPE_COMMIT="f20efbcc5bb8f27b4e88028932ac852bc621a02a"
 RRDTOOL_VERSION="1.0.50"
 RRDTOOL_SOURCE_SHA256="42aa7c213dedbd95d33ca84d92f4187880f7e96062c6a3fb05bfb16f77ba2a91"
 
+# OpenWrt 25.12.7 pinned packages feed net/cgi-io (rebuilt via SDK with
+# independently authored CeylonWRT ISC util.c/util.h/CMakeLists.txt; retains
+# verified upstream ISC main.c and MIT multipart_parser.c/.h)
+CGI_IO_RECIPE_COMMIT="f20efbcc5bb8f27b4e88028932ac852bc621a02a"
+CGI_IO_VERSION="2026.07.21~31cb3c89"
+CGI_IO_SOURCE_SHA256="ecb2ce93b5f62d9fa35ca2b514faa5ef14e462d782bc1dd0de0e4b2ecabcec71"
+
+# OpenWrt 25.12.7 pinned base package/system/mtd (rebuilt via SDK replacing
+# legacy 1990 RSA MD5 with Public Domain/ISC <libubox/md5.h>)
+OPENWRT_BASE_REPO="https://github.com/openwrt/openwrt.git"
+MTD_OPENWRT_COMMIT="446ac3d79a80a3c0097c1e357f45537c3b095c2d"
+
 # ------------------------------------------------------------
 # 3. Verified Open-Source Replacement Asset Inputs (Phase 72)
 # ------------------------------------------------------------

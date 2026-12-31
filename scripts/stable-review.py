@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import sys
 import tarfile
 
@@ -57,6 +58,45 @@ def verify(build, root=ROOT):
 
 def stage(work, root=ROOT):
     cfg = json.loads((root / "config/stable-inputs.json").read_text())
+    if cfg.get("evidence_schema") == "v2-two-snapshot":
+        evid = work / "evidence"
+        check(evid.is_dir(), "Missing build-evidence directory")
+        manifest_path = evid / "EVIDENCE.sha256"
+        check(manifest_path.is_file() and digest(manifest_path) == cfg["pins"]["evidence/EVIDENCE.sha256"],
+              "Evidence manifest mismatch")
+        seen = set()
+        for line in manifest_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            m = re.fullmatch(r"([a-f0-9]{64})  (.+)", line)
+            check(m is not None, "Invalid evidence checksum line")
+            expected, rel = m.group(1), m.group(2)
+            check(rel not in seen and not rel.startswith("/") and ".." not in rel.split("/"), "Unsafe evidence path")
+            seen.add(rel)
+            target_file = evid / rel
+            check(target_file.is_file() and not target_file.is_symlink() and digest(target_file) == expected,
+                  "Tampered evidence file: " + rel)
+        required = {
+            "target/sha256sums", "target/sha256sums.asc", "target/feeds.buildinfo",
+            "target/config.buildinfo", "target/version.buildinfo",
+            "feed/sha256sums", "feed/sha256sums.asc", "feed/feeds.conf",
+            "packages.json", "signed-index.json",
+        }
+        check(required.issubset(seen), "Incomplete two-snapshot signed evidence")
+        for key in ("target/sha256sums", "target/sha256sums.asc", "target/feeds.buildinfo",
+                    "feed/sha256sums", "feed/sha256sums.asc", "feed/feeds.conf"):
+            pin_key = "evidence/" + key
+            if pin_key in cfg["pins"]:
+                check(digest(evid / key) == cfg["pins"][pin_key], pin_key)
+        for folder in ("target", "feed"):
+            dst = work / folder
+            if dst.exists():
+                shutil.rmtree(dst)
+            shutil.copytree(evid / folder, dst)
+        for fn in ("sha256sums", "sha256sums.asc", "feeds.conf"):
+            shutil.copyfile(evid / "feed" / fn, work / fn)
+        return
+
     baseline = work / "baseline.tar.gz"
     check(digest(baseline) == cfg["pins"]["baseline.tar.gz"], "Baseline mismatch")
     names = {"sources/downloads/ca-certificates_20261130.tar.xz": "ca-certificates_20261130.tar.xz"}

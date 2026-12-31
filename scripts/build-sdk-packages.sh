@@ -104,7 +104,7 @@ log_info "Updating OpenWrt SDK feeds ..."
 (
     cd "$SDK_DIR"
     ./scripts/feeds update base packages luci
-    ./scripts/feeds install ttyd rrdtool1 libltdl7 libiwinfo collectd
+    ./scripts/feeds install libubox libubus cgi-io ttyd rrdtool1 libltdl7 libiwinfo collectd
 )
 
 log_info "Pinning collectd recipe (${OPENWRT_PACKAGES_COMMIT}) ..."
@@ -167,6 +167,58 @@ mf.write_text(text.replace(marker, hook + marker), encoding="utf-8", newline="\n
 PY
 cp -a "$rrd_recipe" "$SDK_SOURCE_DIR/rrdtool1-recipe"
 
+# Pin cgi-io recipe and replace disputed util.c, util.h, and CMakeLists.txt
+# with independently authored CeylonWRT ISC sources while preserving verified
+# upstream ISC main.c and MIT multipart_parser.c/.h.
+cgi_recipe="${SDK_DIR}/feeds/packages/net/cgi-io"
+git -C "$repo" fetch --depth 1 --filter=blob:none origin "$CGI_IO_RECIPE_COMMIT"
+[ "$(git -C "$repo" rev-parse FETCH_HEAD)" = "$CGI_IO_RECIPE_COMMIT" ] || die "Wrong cgi-io recipe"
+rm -rf "$cgi_recipe"
+git -C "$repo" archive "$CGI_IO_RECIPE_COMMIT" net/cgi-io | tar -x -C "${SDK_DIR}/feeds/packages"
+grep -Fxq "PKG_MIRROR_HASH:=$CGI_IO_SOURCE_SHA256" "$cgi_recipe/Makefile" || die "Wrong cgi-io source"
+grep -Fxq 'PKG_RELEASE:=1' "$cgi_recipe/Makefile" || die "Unexpected cgi-io release"
+sed -i 's/^PKG_RELEASE:=1$/PKG_RELEASE:=2/' "$cgi_recipe/Makefile"
+sed -i 's/^PKG_LICENSE:=GPL-2.0-or-later$/PKG_LICENSE:=ISC MIT/' "$cgi_recipe/Makefile"
+mkdir -p "$cgi_recipe/ceylonwrt-isc"
+cp "${REPO_ROOT}/patches/cgi-io/util.h" "${REPO_ROOT}/patches/cgi-io/util.c" \
+    "${REPO_ROOT}/patches/cgi-io/CMakeLists.txt" "$cgi_recipe/ceylonwrt-isc/"
+cp "${REPO_ROOT}/licenses/cgi-io-notices.txt" "$cgi_recipe/"
+cp "${REPO_ROOT}/scripts/stage-cgi-io.py" "$cgi_recipe/"
+python3 - "$cgi_recipe/Makefile" <<'PY'
+from pathlib import Path
+import sys
+mf = Path(sys.argv[1])
+text = mf.read_text(encoding="utf-8")
+marker = "$(eval $(call BuildPackage,cgi-io))"
+if text.count(marker) != 1 or "stage-cgi-io.py" in text:
+    raise SystemExit("Unexpected cgi-io Makefile structure")
+hook = (
+    "define Build/Prepare\n"
+    "\t$(call Build/Prepare/Default)\n"
+    "\tpython3 \"$(CURDIR)/stage-cgi-io.py\" \"$(PKG_BUILD_DIR)\" "
+    "\"$(CURDIR)/ceylonwrt-isc\" \"$(CURDIR)/cgi-io-notices.txt\"\n"
+    "endef\n\n"
+)
+mf.write_text(text.replace(marker, hook + marker), encoding="utf-8", newline="\n")
+PY
+cp -a "$cgi_recipe" "$SDK_SOURCE_DIR/cgi-io-recipe"
+
+# Stage pinned OpenWrt package/system/mtd and replace legacy 1990 RSA MD5
+# with Public Domain / ISC <libubox/md5.h> (PKG_RELEASE 27 -> 28).
+log_info "Staging remediated mtd package (${MTD_OPENWRT_COMMIT}) ..."
+mtd_repo="${SRC_DIR}/openwrt-mtd"
+git init -q "$mtd_repo"
+git -C "$mtd_repo" remote add origin "$OPENWRT_BASE_REPO"
+git -C "$mtd_repo" fetch --depth 1 --filter=blob:none origin "$MTD_OPENWRT_COMMIT"
+git -C "$mtd_repo" sparse-checkout set package/system/mtd
+git -C "$mtd_repo" checkout -q FETCH_HEAD
+[ "$(git -C "$mtd_repo" rev-parse HEAD)" = "$MTD_OPENWRT_COMMIT" ] || die "Wrong mtd commit"
+rm -rf "${SDK_DIR}/package/mtd"
+cp -a "${mtd_repo}/package/system/mtd" "${SDK_DIR}/package/mtd"
+python3 "${REPO_ROOT}/scripts/stage-mtd-libubox-md5.py" \
+    "${SDK_DIR}/package/mtd" "${REPO_ROOT}/licenses/libubox-md5-notices.txt"
+cp -a "${SDK_DIR}/package/mtd" "$SDK_SOURCE_DIR/mtd-package"
+
 # 4. Configure SDK cleanly: build ONLY required packages (explicitly omit collectd-mod-mqtt)
 log_info "Configuring OpenWrt ${OPENWRT_RELEASE} SDK ..."
 (
@@ -182,6 +234,8 @@ CONFIG_PACKAGE_luci-app-modemband=m
 CONFIG_PACKAGE_luci-theme-argon=m
 CONFIG_PACKAGE_luci-app-argon-config=m
 CONFIG_PACKAGE_ttyd=m
+CONFIG_PACKAGE_cgi-io=m
+CONFIG_PACKAGE_mtd=m
 CONFIG_PACKAGE_librrd1=m
 CONFIG_PACKAGE_rrdtool1=m
 CONFIG_PACKAGE_collectd=m
@@ -207,6 +261,10 @@ EOF
     make package/luci-theme-argon/compile -j"$(nproc)" V=s
     make package/luci-app-argon-config/compile -j"$(nproc)" V=s
     make package/feeds/packages/ttyd/compile -j"$(nproc)" V=s
+    log_info "Building clean-room ISC cgi-io via SDK ..."
+    make package/feeds/packages/cgi-io/compile -j"$(nproc)" V=s
+    log_info "Building libubox-MD5 mtd via SDK ..."
+    make package/mtd/compile -j"$(nproc)" V=s
     log_info "Building Lucida-free librrd1 and rrdtool1 via SDK ..."
     make package/feeds/packages/rrdtool1/compile -j"$(nproc)" V=s
     log_info "Building collectd and selected plugins via SDK ..."
@@ -218,12 +276,13 @@ find "${SDK_DIR}/bin/packages/${ARCH_PACKAGES}" -type f \
     \( -name 'techdisk-lte-band-manager-*.apk' -o -name 'luci-app-atcommands-*.apk' \
        -o -name 'luci-app-3ginfo-lite-*.apk' -o -name 'luci-app-modemband-*.apk' \
        -o -name 'luci-theme-argon-*.apk' -o -name 'luci-app-argon-config-*.apk' \
-       -o -name 'ttyd-1.7.7-r2.apk' -o -name 'librrd1-1.0.50-r8.apk' \
+       -o -name 'ttyd-1.7.7-r2.apk' -o -name 'cgi-io-2026.07.21~31cb3c89-r2.apk' \
+       -o -name 'mtd-28.apk' -o -name 'librrd1-1.0.50-r8.apk' \
        -o -name 'rrdtool1-1.0.50-r8.apk' -o -name 'collectd-*.apk' \) \
     -exec cp -v {} "${OUT_APK_DIR}/" \;
 
 APK_COUNT="$(find "$OUT_APK_DIR" -maxdepth 1 -name '*.apk' | wc -l)"
-[ "$APK_COUNT" -eq 18 ] || die "Expected exactly 18 SDK-built APK packages, found ${APK_COUNT}."
+[ "$APK_COUNT" -eq 20 ] || die "Expected exactly 20 SDK-built APK packages, found ${APK_COUNT}."
 
 for f in "${OUT_APK_DIR}"/*.apk; do
     magic="$(head -c 4 "$f" | tr -d '\0')"
@@ -231,10 +290,26 @@ for f in "${OUT_APK_DIR}"/*.apk; do
 done
 
 [ -s "$OUT_APK_DIR/ttyd-1.7.7-r2.apk" ] || die "Missing patched ttyd APK"
+[ -s "$OUT_APK_DIR/cgi-io-2026.07.21~31cb3c89-r2.apk" ] || die "Missing remediated cgi-io APK"
+[ -s "$OUT_APK_DIR/mtd-28.apk" ] || die "Missing remediated mtd APK"
 [ -s "$OUT_APK_DIR/librrd1-1.0.50-r8.apk" ] || die "Missing patched librrd1 APK"
 [ -s "$OUT_APK_DIR/rrdtool1-1.0.50-r8.apk" ] || die "Missing patched rrdtool1 APK"
 verify_sha256 "$SDK_DIR/dl/ttyd-1.7.7.tar.gz" "$TTYD_SOURCE_SHA256"
 cp "$SDK_DIR/dl/ttyd-1.7.7.tar.gz" "$SDK_SOURCE_DIR/"
+cgi_tar="${SDK_DIR}/dl/cgi-io-${CGI_IO_VERSION}.tar.zst"
+[ -f "$cgi_tar" ] || die "cgi-io source archive missing from SDK download cache."
+verify_sha256 "$cgi_tar" "$CGI_IO_SOURCE_SHA256"
+cgi_clean_tmp="${SRC_DIR}/cgi-io-clean"
+rm -rf "$cgi_clean_tmp"
+mkdir -p "$cgi_clean_tmp"
+tar --zstd -xf "$cgi_tar" -C "$cgi_clean_tmp"
+python3 "${REPO_ROOT}/scripts/stage-cgi-io.py" \
+    "${cgi_clean_tmp}/cgi-io-${CGI_IO_VERSION}" \
+    "${REPO_ROOT}/patches/cgi-io" \
+    "${REPO_ROOT}/licenses/cgi-io-notices.txt"
+tar -czf "${SDK_SOURCE_DIR}/cgi-io-${CGI_IO_VERSION}-clean.tar.gz" \
+    -C "$cgi_clean_tmp" "cgi-io-${CGI_IO_VERSION}"
+rm -rf "$cgi_clean_tmp"
 rrd_tar="${SDK_DIR}/dl/rrdtool-${RRDTOOL_VERSION}.tar.gz"
 [ -f "$rrd_tar" ] || die "rrdtool source archive missing from SDK download cache."
 verify_sha256 "$rrd_tar" "$RRDTOOL_SOURCE_SHA256"
