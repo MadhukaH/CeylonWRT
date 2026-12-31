@@ -75,3 +75,25 @@ still supplies no separate util.c or util.h grant. The recipe history,
 do not establish a new stable-specific determination. Preserve ISC,
 MIT and package notices. Resolve the ledger actions before repinning or
 requesting final release approval.
+
+## Test build result
+
+The first [test run](https://github.com/MadhukaH/CeylonWRT/actions/runs/52905885553)
+failed the SDK count gate. The resolver selected feed collectd 5.13.4-r1
+and eight plugins over the reviewed SDK set. The fix binds all sixteen
+package versions at the ImageBuilder formatting step. The original evidence
+check remains in force.
+
+[Run 52909778004](https://github.com/MadhukaH/CeylonWRT/actions/runs/52909778004)
+at a542d491e85ed43bff30971075c50081d4ec9b81 passed. Its
+[readback ledger](STABLE_PHASE70_BUILD.json) is separate from the earlier
+license review. All 199 identities matched after artifact download, including
+183 signed-list entries and 16 SDK APKs. All 220 evidence entries passed.
+The GitHub evidence ZIP SHA-256 was
+0948e2fe4cd78f9224955c71cf9f76e288a6678e1e32ea8452e777223fd4607d.
+The four source archives reproduced their upstream Git tree IDs.
+Within the 25 reviewed packages, five previously tracked luci-base paths
+changed. The [LuCI change set](https://github.com/openwrt/luci/compare/231d1eb63b1550cec50a4fcf8ae7684447804d93...1d5ca2b3b30b378cb4147f9c0cb4d827e5bf7473)
+includes dispatcher, form and UI changes. Review this exact image before
+any hardware or distribution decision. The stable gate still rejects
+the unpinned commit.

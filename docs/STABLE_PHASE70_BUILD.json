@@ -1,0 +1,420 @@
+{
+  "run": "52909778004",
+  "candidate": {
+    "project": "CeylonWRT",
+    "edition": "Home LTE Edition",
+    "version": "1.0.0",
+    "openwrt_release": "25.12.7",
+    "openwrt_revision": "r33553-be3d18fc70",
+    "kernel": "6.12.122",
+    "device_profile": "tozed_zlt-s12-pro",
+    "board_name": "tozed,zlt-s12-pro",
+    "architecture": "mipsel_24kc",
+    "sysupgrade_file": "CeylonWRT-v1.0.0-S12-PRO-sysupgrade.bin",
+    "sysupgrade_sha256": "5b3afc1638ef8d77d1645e46d710112e673f7c083c4ac432f59974eb5a23699f",
+    "image_bytes": 11338288,
+    "image_kib": 11073,
+    "partition_kib": 16064,
+    "projected_overlay_kib": 4928,
+    "git_commit": "a542d491e85ed43bff30971075c50081d4ec9b81",
+    "built_at_utc": "2026-12-31T05:58:36Z"
+  },
+  "release": "HOLD",
+  "index_entries": 220,
+  "matched_packages": 199,
+  "sdk_packages": 16,
+  "source_commits": {
+    "base": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+    "packages": "f20efbcc5bb8f27b4e88028932ac852bc621a02a",
+    "luci": "1d5ca2b3b30b378cb4147f9c0cb4d827e5bf7473",
+    "routing": "373928afa46e63cbe273d037397b7ba52a47fb23",
+    "telephony": "c58ec5a6703966dcccb53d0919698c8aba3a9ef5",
+    "video": "7a151c415af6b67f6715af2fdd2ef00179eaf1fb"
+  },
+  "target": "be3d18fc70",
+  "index_digest": "030a50bc6a27b175cc40c042e2fee36d8d17a89181ec220e50df9abebfd05aaa",
+  "metadata_changes": {
+    "luci": {
+      "C": [
+        "Q1EI+0gBGPq9Oc5qUIzy6inT6WlvI=",
+        "Q1pF+qpBzkODoB0IkuVfNVkzt1buU="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-app-atcommands": {
+      "C": [
+        "Q1LbmqVBEIplRMrZgLfqQT/JHO8Zw=",
+        "Q1IXxdNZeS3/egcsWCjrfnySgVVr0="
+      ]
+    },
+    "luci-app-firewall": {
+      "C": [
+        "Q1bkGwKtYC/Bdvt0sZfS/yH2SjdzE=",
+        "Q10IwEl9ugM5XEg5lstSKxaB4BS9c="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-app-package-manager": {
+      "C": [
+        "Q1cMZXnXlCpzi803RO7/u6go7LGlo=",
+        "Q1KNEENAkpsJbV+41NHpfolEEWIu8="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-app-statistics": {
+      "C": [
+        "Q1A9QMbJn43zmJ6npbWnaoFtrIRLI=",
+        "Q1de+bxa3RcpW2Urv8UIk+w+rR1o8="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-app-ttyd": {
+      "C": [
+        "Q1UbBFz/FQAU3n/q9ZzN33Pb2JYmw=",
+        "Q13H/bFxsdySTe++vjqnwMeU7LZJI="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-base": {
+      "C": [
+        "Q1NNwMIU8BvTzI1Ngz51eHkGG2E7Y=",
+        "Q1ZC94opYg5EJe4xuHzzUSa7lKAtA="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-lib-uqr": {
+      "C": [
+        "Q1LcIhMGagRoOQntYiDiaMWGgt8FI=",
+        "Q1pYjit7S4aLOgoqRpqiyzScjy/Lw="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-light": {
+      "C": [
+        "Q1EFjnXq1BLz1zSlHjQOGNeD40J6c=",
+        "Q1UzMlNUkG3SGPM9ppid5BRrkzRIw="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-mod-admin-full": {
+      "C": [
+        "Q1RI16Ujx5C5IU3vXUxLzVfe/mFHk=",
+        "Q1+Nk8GqqFQ9r1jQGo/0vipfCpSFQ="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-mod-dashboard": {
+      "C": [
+        "Q1WQZIrtsSPiyVZjx3jgTu9lX05dw=",
+        "Q1L47dCMSlxxZOffZ5Z8X6QqoyGYI="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-mod-network": {
+      "C": [
+        "Q1W88DF+mqCzlaPyaj8uN2Th9rdKY=",
+        "Q1Qovvd6jOxtrO3MPk2ArduwInSF0="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-mod-status": {
+      "C": [
+        "Q1QEPFoTXXQ1AvmphlTVTLikZ2K34=",
+        "Q1X3BjUHIR0YqE7XYvEg4CILN2K58="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-mod-system": {
+      "C": [
+        "Q1L4eA7a5EnaCn6MrytNe9rFZUA04=",
+        "Q1UEiH7yOJidPIt5j9FiJoyncOU8I="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-proto-ipv6": {
+      "C": [
+        "Q1x/Eqkfq3Hm8IZywpVPTvUgY5b8s=",
+        "Q1+1ELW7eQK/M/CB0byrmAXEevyOQ="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-proto-ncm": {
+      "C": [
+        "Q1pkTSU13aXPMni9HtG4GdvmdWyyc=",
+        "Q1n9aQcTza3NMKhz1RSpcBBhimz/M="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-proto-ppp": {
+      "C": [
+        "Q1dxWl8bTC767txdI8d0rSLDCoGKs=",
+        "Q1qG94NGZGgyTafM/w6g/ZsVMDe6E="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "luci-theme-argon": {
+      "C": [
+        "Q14IvEY27ofZUl1rpu8A8HZNFIl24=",
+        "Q1NLos7337FP5h/5E6FMJIMoTWFqU="
+      ]
+    },
+    "luci-theme-bootstrap": {
+      "C": [
+        "Q1V17A1t0SQzqBUzeZAnvnHPQQQMQ=",
+        "Q1RSGyFocpfsAZXLYqa8VuqQYgLwc="
+      ],
+      "V": [
+        "26.362.59581~231d1eb",
+        "26.363.61380~1d5ca2b"
+      ]
+    },
+    "rpcd-mod-luci": {
+      "C": [
+        "Q1ctO9vtm/iQ+NZWx7OB4S0zgzYKU=",
+        "Q1Mub1/p3rdG70/4ctq1l7LAE1l+E="
+      ]
+    },
+    "rpcd-mod-rrdns": {
+      "C": [
+        "Q15VbUrDr2BH0B5l73QuvCKqJKXuU=",
+        "Q1ACH1RJShUcHsrTpaBHM1dqSc8YY="
+      ]
+    }
+  },
+  "comparisons": {
+    "base-files": {
+      "installed_version": "1722~be3d18fc70",
+      "declaration": "GPL-2.0",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "9b1d96f60e27b11711ef932f51a575e1a99b3f2e63403be79692adeb305e2a80"
+    },
+    "busybox": {
+      "installed_version": "1.37.0-r8",
+      "declaration": "GPL-2.0",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "32037322dc8f3358c17f010d51a8e9501a12836fc8511251fb40c381a998cb53"
+    },
+    "cgi-io": {
+      "installed_version": "2026.07.21~31cb3c89-r1",
+      "declaration": "GPL-2.0-or-later",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "36914087d50bca7c8f1ace4ef14f3c42a5c23940d8b7233757fb5f95bf168e5b"
+    },
+    "collectd": {
+      "installed_version": "5.12.3-r1",
+      "declaration": "MIT GPL-2.0-or-later",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "a1ff19f53422809e58614657c1702c5b37d577dc626f7120292133a0bc659528"
+    },
+    "firewall4": {
+      "installed_version": "2025.03.17~b6e51575-r2",
+      "declaration": "ISC",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "0c363c2d053ad15dfcab24a72c51032483cf6846d15b0d7338c740f172640cf9"
+    },
+    "flock": {
+      "installed_version": "2.41.5-r1",
+      "declaration": "MIT",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "d91a71c027d90574e352458b605eff32192369e7d8179d45aa2625daca09af3d"
+    },
+    "kernel": {
+      "installed_version": "6.12.122~056a353a2942e6b1168b526f60e3c1e1-r1",
+      "declaration": "GPL-2.0-only",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "54ba100507aef6901a8e06a4185ef775edaacbf28b9dac4d30e1aa8d256fec4c"
+    },
+    "kmod-cfg80211": {
+      "installed_version": "6.12.122.6.18.67-r1",
+      "declaration": "GPL-2.0-only",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "3f067a607507037770a6711db9159d03c22b5beab70a7d4a3548de1335717336"
+    },
+    "kmod-mac80211": {
+      "installed_version": "6.12.122.6.18.67-r1",
+      "declaration": "GPL-2.0-only",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "8fa2ca2f5faf61b144d5b0728cde3eb898f80bcb2dbde5f6e73f544e93817e74"
+    },
+    "libatomic1": {
+      "installed_version": "14.3.0-r5",
+      "declaration": "GPL-3.0-with-GCC-exception",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "49dcb7509a2ea09a11ab879399654e8498785bbd8bf6ff64238d4c6e9fd7d784"
+    },
+    "libgcc1": {
+      "installed_version": "14.3.0-r5",
+      "declaration": "GPL-3.0-with-GCC-exception",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "bbe3589517e841305540128ccb8e39cbc3969f08abae55c0ba2e6117a777bf34"
+    },
+    "libnl-tiny1": {
+      "installed_version": "2025.12.02~40493a65-r1",
+      "declaration": "LGPL-2.1",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "dcb3199e708777c0a8ffc10ae3bc78b46adf70e509f7fb9652f0aecebfa5e6e0"
+    },
+    "librrd1": {
+      "installed_version": "1.0.50-r7",
+      "declaration": "GPL-2.0-or-later",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "933f5f0e5fc46be55531e88d2039665e6b01e3e9f49b8622e52548dd60aaa7f7"
+    },
+    "luci-app-3ginfo-lite": {
+      "installed_version": "1.0.76-r20250609",
+      "declaration": "GPL-3.0",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "89774e551f8fdc190de7022bc0d54906e55124a926c31c59d88c93f03676c0f5"
+    },
+    "luci-base": {
+      "installed_version": "26.363.61380~1d5ca2b",
+      "declaration": "Apache-2.0",
+      "changed_or_missing_prior_paths": [
+        "usr/share/ucode/luci/dispatcher.uc",
+        "usr/share/ucode/luci/version.uc",
+        "usr/share/ucode/luci/template/header.ut",
+        "www/luci-static/resources/form.js",
+        "www/luci-static/resources/luci.js"
+      ],
+      "apk_sha256": "02402fce0ed8de5855d12c59e1d6c5bc8a641753855342cd93145d6ea243e6be"
+    },
+    "luci-lib-uqr": {
+      "installed_version": "26.363.61380~1d5ca2b",
+      "declaration": "MIT",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "6f57faedb4bbab2958d803a4b39dcf8866ed370aa883320e9ff55bcd2a234b2c"
+    },
+    "luci-mod-dashboard": {
+      "installed_version": "26.363.61380~1d5ca2b",
+      "declaration": "Apache-2.0",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "94ec296ede7335acda03841cdfb8482c8ec9593df7db94cf5ef29f0aeb8c1d25"
+    },
+    "luci-theme-argon": {
+      "installed_version": "3.2.2-r20261214",
+      "declaration": "Apache-2.0 MIT",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "f7215fae395eb54ec4ec643628ac8510b0da2c46eede498c453d008f0c293c7a"
+    },
+    "mtd": {
+      "installed_version": "27",
+      "declaration": "GPL-2.0+",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "27b7d10c394f29fe006450df15a6e3dbbc0c838ba41b14bcb8f660e852371ac8"
+    },
+    "netifd": {
+      "installed_version": "2026.02.26~cbb83a18-r2",
+      "declaration": "GPL-2.0",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "4a0f385462881749feea8cf49b9188d09fd218321851566ba35f8ecef842c7d2"
+    },
+    "rrdtool1": {
+      "installed_version": "1.0.50-r7",
+      "declaration": "GPL-2.0-or-later",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "0de9b9d133c03e88cca3d33ee00034d8901d7b3ef7a552406c1637e075a14bf1"
+    },
+    "sms-tool": {
+      "installed_version": "2025.08.23~491ffdb0-r1",
+      "declaration": "Apache-2.0",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "08cbb8723cfd14eaedc0b5623b4b0769a91554c94f7cb5dec3c51449df2f07fc"
+    },
+    "ttyd": {
+      "installed_version": "1.7.7-r2",
+      "declaration": "MIT",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "4523edc51dc70a6384d8e637cc87694a3f66f442e8809ae1ca40324df0f63be5"
+    },
+    "ubox": {
+      "installed_version": "2025.10.30~6f78fa49-r1",
+      "declaration": "GPL-2.0",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "b127614d78664047ebfe8d9deb8254653bc45d78ebfefd4beb8460a7f411db6f"
+    },
+    "wpad-basic-mbedtls": {
+      "installed_version": "2025.08.26~ca266cc2-r11",
+      "declaration": "BSD-3-Clause",
+      "changed_or_missing_prior_paths": [],
+      "apk_sha256": "fdae82083ec57b7b320141ad24a7fdd12224070550b02301ef4f95e4d666963c"
+    }
+  },
+  "verification": {
+    "target": {
+      "commit": "be3d18fc70e57c6bda02945756935599bf4bb56b",
+      "expected": "f0703e4b5bb69147f66b8ae2184c0d79ce28dd70",
+      "calculated": "f0703e4b5bb69147f66b8ae2184c0d79ce28dd70",
+      "archive": "81e0358b74732aead1c1f56129c442344d6e2f3aea594288f1400ecc60447d03",
+      "files": 10478
+    },
+    "base": {
+      "commit": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
+      "expected": "83e558f855012a104cdb3762cecc2ef7dc4ffae3",
+      "calculated": "83e558f855012a104cdb3762cecc2ef7dc4ffae3",
+      "archive": "c7e81cdd9f5d6ab8160b5a4b70f191e48fea0a1d3771b539c093847056282baa",
+      "files": 10489
+    },
+    "packages": {
+      "commit": "f20efbcc5bb8f27b4e88028932ac852bc621a02a",
+      "expected": "6fc46c23106bfd428c78d0d9f250e4ba0e062887",
+      "calculated": "6fc46c23106bfd428c78d0d9f250e4ba0e062887",
+      "archive": "b4e37129e47d0d3a27b6c6360b21d773225de52773e22d772fe4f1917d70fd56",
+      "files": 4988
+    },
+    "luci": {
+      "commit": "1d5ca2b3b30b378cb4147f9c0cb4d827e5bf7473",
+      "expected": "ad4a6590b6325cb0e8773b3f24244548487b1eaa",
+      "calculated": "ad4a6590b6325cb0e8773b3f24244548487b1eaa",
+      "archive": "f2e7617c8078f4469fef4d1732d65a974290c9a6107028e144b56a074156211f",
+      "files": 5317
+    }
+  }
+}
