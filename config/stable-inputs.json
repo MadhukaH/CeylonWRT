@@ -1,25 +1,33 @@
 {
   "baseline_asset_id": null,
-  "build_run_id": 52360782599,
-  "commit": "c70b8fe9bd5ed3dc2fc62f981252c01a51c727a1",
-  "firmware_sha256": "1e0416d7b5fc6488f16b6db4bbc9abae777dbb775a920eb934dcda319c339b10",
+  "build_run_id": 52937775068,
+  "commit": "b09e2784137c10caefaaba3bf71190ed83c8f282",
+  "evidence_artifact_name": "build-evidence-52937775068-1",
+  "evidence_schema": "v2-two-snapshot",
+  "firmware_sha256": "bc8b9ad2acc0828da2c5fbe2e10d114c8f758c9b2dba2b6e060632cec6530824",
   "manifest_sha256": null,
   "package_count": 199,
   "pins": {
-    "baseline.tar.gz": "541c4c1d335ab6421e2f1daaedf845b6374c060d1a044198119c86668b48a5c3",
-    "build/build-info.json": "317e2153efe259b60acb92d9a3737c5e5f80e7a789e0a078cb8670cfa72cd680",
-    "build/corresponding-source.tar.gz": "774d7c6e3803bf784d137d55620101a9a681a6c316964cc976d604db2d8e8554",
-    "build/package-manifest.txt": "5c4e8e04fd6b8c9a96465f1944def09fbe9ab1017f4b0754c9f37f895245ff57",
-    "build/sdk-source.tar.gz": "ec79b6c076388055c88097763df0eaf3577981c126463d26a3b1cde622e1c159",
-    "ca-certificates_20261130.tar.xz": "d469c8dd18e7a86ea8eb2a6ec15b7febdcc7aaf97793dcb63b4ceecb3e9a6e20",
-    "feeds.conf": "34819ac8e8a1d5f1871d50f78d5e553d895e1dcfd05c1a0cb91e4779f123f7c1",
-    "sha256sums": "aed1fc05a21075a55c95eae398525ddbe2d34b9f95e8e7bb01ccdbad8f8e8de1",
-    "sha256sums.asc": "d48ec92ab1e229aab22b404feeb338eb83ebe61436f7e2045763c865a8a86664"
+    "build/build-info.json": "d8b8bbcda6e19923f8ccdeb1ba010309a619a734b5dd3df8c9c8cf6bfe918872",
+    "build/corresponding-source.tar.gz": "e527c48e748ca73d0f861a968978471f61c8911329d0bb396ba702692d5cf5e5",
+    "build/package-manifest.txt": "e6725154a42f4a56a0599f4a1a8e22b4ab4087140f057e230e5651ca294a085d",
+    "build/sdk-source.tar.gz": "c120a4e135109357130ab60052b8c0f521b94c25dd290a1f112bdb4f4e6f3796",
+    "evidence/EVIDENCE.sha256": "6c418def056b56a801b9232c4d31b998f36601278ca2ef84e7e6d6a34685e6bf",
+    "evidence/feed/feeds.conf": "b72d55a58c7f6c7d4232096fd6e35a4cbd2d21917001cac8c8a2adf98fb45993",
+    "evidence/feed/sha256sums": "f9c6dcfe63c5daaace752b53e62335a534bfff41d7f6aabee847bfb9d153c031",
+    "evidence/feed/sha256sums.asc": "7ffb75650471a1bbe47861085b02df62a6223382c323b194d6de077044b09b33",
+    "evidence/target/feeds.buildinfo": "4b47151d04dfea98dcd5419f23804d686f2a4c2ed25983df9d736e50ebc97e77",
+    "evidence/target/sha256sums": "b75b2d5562e69740abadc5c4d105cdd565aad7e1e366bd87b9ee20cffaee5e47",
+    "evidence/target/sha256sums.asc": "a96485d425aa4a149617081cf572673c42e78f313bb27422944788fa6b44cca2"
   },
   "review_sha256": "10e5a849d0f15a81177a43da38ba3fb1c08c716824d3bd50e7402d72e3df8941",
   "revisions": {
-    "luci": "eb5f9cd59706ec37c3b49a28b1bd38b8058363d4",
+    "luci": "1d5ca2b3b30b378cb4147f9c0cb4d827e5bf7473",
     "openwrt": "446ac3d79a80a3c0097c1e357f45537c3b095c2d",
-    "packages": "8d895c05a769f28654ba6e89f6afa875a3fbcb70"
-  }
+    "packages": "f20efbcc5bb8f27b4e88028932ac852bc621a02a",
+    "routing": "373928afa46e63cbe273d037397b7ba52a47fb23",
+    "target": "be3d18fc70e57c6bda02945756935599bf4bb56b"
+  },
+  "sdk_package_count": 20,
+  "tier3_evidence_run_id": 52927054466
 }
