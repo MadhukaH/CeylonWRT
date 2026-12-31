@@ -1,0 +1,74 @@
+name: Capture Tier 3 Build & Licensing Evidence (Read-Only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_run_id:
+        description: "Verified Build Firmware run ID to inspect"
+        type: string
+        required: true
+        default: "52917964525"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  capture-tier3:
+    name: Capture Tier 3 Configs, Object Maps & RRDTool MIPS Render Test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install Linux evidence & emulation prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential libncurses-dev gawk git unzip zstd wget curl \
+            python3 file rsync jq patch ca-certificates gnupg gettext libelf-dev \
+            libssl-dev zlib1g-dev swig time squashfs-tools qemu-user bison flex \
+            nodejs npm
+
+      - name: Download verified Phase 72 firmware artifact
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_RUN_ID" =~ ^[1-9][0-9]*$ ]] || { echo "Invalid run ID"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/p72-artifact"
+          gh run download "$CANDIDATE_RUN_ID" -n ceylonwrt-v1.0.0-tozed_zlt-s12-pro -D "$RUNNER_TEMP/p72-artifact"
+          (cd "$RUNNER_TEMP/p72-artifact" && sha256sum -c SHA256SUMS)
+
+      - name: Cache OpenWrt 25.12.7 SDK archive
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: build/dl
+          key: openwrt-sdk-25.12.7-tozed_zlt-s12-pro-${{ hashFiles('config/release.conf') }}
+
+      - name: Fetch verified OpenWrt 25.12.7 SDK
+        run: |
+          bash scripts/validate-env.sh sdk
+          bash scripts/fetch-openwrt.sh sdk tozed_zlt-s12-pro 25.12.7
+
+      - name: Run read-only Tier 3 evidence collector
+        env:
+          SDK_DIR: ${{ github.workspace }}/build/sdk
+          P72_ARTIFACT_DIR: ${{ runner.temp }}/p72-artifact
+          TIER3_OUT: ${{ runner.temp }}/tier3-evidence
+          TIER3_WORK: ${{ runner.temp }}/tier3-work
+        run: |
+          python3 scripts/capture-tier3-evidence.py
+          (cd "$TIER3_OUT" && sha256sum -c TIER3-EVIDENCE.sha256)
+
+      - name: Upload Tier 3 evidence artifact (90 days)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tier3-evidence-${{ inputs.candidate_run_id }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/tier3-evidence/
+          retention-days: 90
+          if-no-files-found: error
