@@ -522,14 +522,15 @@ def capture_sdk_objects_and_gcc(sdk_dir: Path, p72_art: Path) -> dict:
     rootfs = WORK / "p72-rootfs"
     if rootfs.exists():
         shutil.rmtree(rootfs)
-    sp.run(["unsquashfs", "-offset", str(sq_off), "-d", str(rootfs), str(fw_bin)], check=True, capture_output=True)
+    sp.run(["unsquashfs", "-offset", str(sq_off), "-d", str(rootfs), str(fw_bin), "lib", "usr", "etc"], check=True, capture_output=True)
     test_rrd = rdir / "test.rrd"
     test_png = rdir / "test-graph.png"
     qemu = ["qemu-mipsel", "-L", str(rootfs), str(rootfs / "usr/bin/rrdtool")]
+    qenv = dict(os.environ, TZ="UTC")
     sp.run(qemu + ["create", str(test_rrd), "--start", "1700000000", "--step", "60",
-                   "DS:load:GAUGE:120:0:100", "RRA:AVERAGE:0.5:1:60"], check=True)
+                   "DS:load:GAUGE:120:0:100", "RRA:AVERAGE:0.5:1:60"], check=True, env=qenv)
     for idx in range(1, 20):
-        sp.run(qemu + ["update", str(test_rrd), f"{1700000000 + idx * 60}:{10 + (idx * 7) % 45}"], check=True)
+        sp.run(qemu + ["update", str(test_rrd), f"{1700000000 + idx * 60}:{10 + (idx * 7) % 45}"], check=True, env=qenv)
     g_out = run(qemu + [
         "graph", str(test_png),
         "--start", "1700000000", "--end", "1700001200",
@@ -538,7 +539,7 @@ def capture_sdk_objects_and_gcc(sdk_dir: Path, p72_art: Path) -> dict:
         f"DEF:l={test_rrd}:load:AVERAGE",
         "LINE2:l#5E72E4:CPU Load",
         "GPRINT:l:AVERAGE:Avg %5.1lf%%",
-    ])
+    ], env=qenv)
     png_bytes = test_png.read_bytes()
     assert png_bytes[:8] == b"\x89PNG\r\n\x1a\n" and len(png_bytes) > 1000
     rrd_test_report = {
