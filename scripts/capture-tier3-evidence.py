@@ -533,6 +533,7 @@ def capture_sdk_objects_and_gcc(sdk_dir: Path, p72_art: Path) -> dict:
         sp.run(qemu + ["update", str(test_rrd), f"{1700000000 + idx * 60}:{10 + (idx * 7) % 45}"], check=True, env=qenv)
     g_out = run(qemu + [
         "graph", str(test_png),
+        "--imgformat", "PNG",
         "--start", "1700000000", "--end", "1700001200",
         "--title", "CeylonWRT Phase 72 RRDTool Public Domain Font Test",
         "--vertical-label", "Load %",
@@ -541,7 +542,9 @@ def capture_sdk_objects_and_gcc(sdk_dir: Path, p72_art: Path) -> dict:
         "GPRINT:l:AVERAGE:Avg %5.1lf%%",
     ], env=qenv)
     png_bytes = test_png.read_bytes()
-    assert png_bytes[:8] == b"\x89PNG\r\n\x1a\n" and len(png_bytes) > 1000
+    assert png_bytes[:8] == b"\x89PNG\r\n\x1a\n" and len(png_bytes) > 1000, (
+        f"Unexpected rrdtool output: len={len(png_bytes)}, head={png_bytes[:16]!r}, stdout={g_out.stdout!r}, stderr={g_out.stderr!r}"
+    )
     rrd_test_report = {
         "qemu_mipsel_rrdtool_graph_passed": True,
         "graph_output_dimensions": g_out.stdout.strip(),
